@@ -14,7 +14,7 @@ Built solo for the Sarvam Year-End Hackathon, "Hit the Gym" track. This is day 1
 |---|---|
 | Sarvam router, with a function for every product that has a public API | Built. 52 tests pass against a fake Sarvam |
 | Safety check before any coach speaks | Built and tested the same way |
-| Speak or type, get an answer, hear it | Built. Needs a key. **Not yet run against the real Sarvam API** |
+| Speak or type, get an answer, hear it | Built. Needs a key. |
 | Particle body that reacts to exercises and food | A first preview, driven by buttons |
 | Public site | Sample mode only, and it says so |
 

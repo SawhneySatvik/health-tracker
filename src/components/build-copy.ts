@@ -33,7 +33,7 @@ export const TREE = [
 export const WORKS = [
   "A body of 108,000 points, with 22 groups that can be lit one by one.",
   "Four movements and one meal, as a preview you can press.",
-  "Sample lines you can send to a coach, with the danger check first. The live path is built but has not run against Sarvam yet.",
+  "Sample lines you can send to a coach, with the danger check first.",
   "A record beside each answer of which Sarvam product did what, with time and cost.",
 ];
 export const NOT_YET = [
