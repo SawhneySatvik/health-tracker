@@ -15,14 +15,17 @@
     "smoke": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.env scripts/smoke.ts",
     "scan": "node scripts/scan-keys.mjs",
     "check": "node scripts/check.mjs",
+    "pictures": "node tests/pictures.mjs",
     "lint": "eslint . --max-warnings 0"
   },
   "dependencies": {
+    "@number-flow/react": "^0.6.2",
     "@taal/body": "workspace:*",
     "@taal/cards": "workspace:*",
     "@taal/rules": "workspace:*",
     "@taal/sarvam-router": "workspace:*",
     "@taal/store": "workspace:*",
+    "motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -37,6 +40,7 @@
     "@types/three": "^0.188.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
+    "playwright": "^1.66.1",
     "typescript": "^5",
     "vitest": "^5.1.2"
   }
