@@ -4,13 +4,15 @@
 
 *Resha* means fibre. You open the app and see a body made of 108,000 points of light, gathered into lines like muscle fibres. What you train lights up. What you eat feeds it. Four coaches (trainer, dietitian, mind and sport) are to work from that same picture.
 
+**[See the preview](https://resha-cyan.vercel.app)** · [How it is built](https://resha-cyan.vercel.app/build)
+
 Built solo for the Sarvam Year-End Hackathon, "Hit the Gym" track. This is day 1 of 5.
 
 ## What works today
 
 | | State |
 |---|---|
-| Sarvam router, with a function for every product that has a public API | Built. 51 tests pass against a fake Sarvam |
+| Sarvam router, with a function for every product that has a public API | Built. 52 tests pass against a fake Sarvam |
 | Safety check before any coach speaks | Built and tested the same way |
 | Speak or type, get an answer, hear it | Built. Needs a key. **Not yet run against the real Sarvam API** |
 | Particle body that reacts to exercises and food | A first preview, driven by buttons |
