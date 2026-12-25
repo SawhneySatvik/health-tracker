@@ -3,13 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@11.9.0",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "test": "vitest run",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "smoke": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.env scripts/smoke.ts",
+    "scan": "node scripts/scan-keys.mjs"
   },
   "dependencies": {
     "@resha/sarvam-router": "workspace:*",

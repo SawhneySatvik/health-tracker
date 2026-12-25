@@ -35,7 +35,8 @@ Without a key everything runs in sample mode. Sample answers are always marked, 
 ```bash
 pnpm test               # no key needed, costs nothing
 pnpm typecheck
-node scripts/scan-keys.mjs
+pnpm scan               # looks for keys in the files and in every commit
+pnpm smoke              # lists the live tests. Naming one runs it and spends credits
 ```
 
 ## How it is built
