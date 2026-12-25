@@ -25,8 +25,8 @@ Built solo for the Sarvam Year-End Hackathon, "Hit the Gym" track. This is day 1
 You need Node 22 and pnpm 11.
 
 ```bash
-git clone <address of this repository> taal
-cd taal
+git clone https://github.com/SawhneySatvik/health-tracker.git
+cd health-tracker
 pnpm install
 cp .env.example .env    # add your key from https://indus.sarvam.ai/key-management
 pnpm dev                # http://localhost:3000
