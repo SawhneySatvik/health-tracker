@@ -1,6 +1,7 @@
+import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { createRouter } from "@resha/sarvam-router";
-import { answer, SAMPLES } from "./coach.ts";
+import { answer, SAMPLES, USES } from "./coach.ts";
 import { isAlarming } from "./safety.ts";
 
 const me = { visitor: "v" };
@@ -39,10 +40,19 @@ describe("the coach", () => {
   });
   it("in sample mode answers only the sample lines", async () => {
     shared.reshaRouter = createRouter();
-    expect(await answer(SAMPLES[0]!, "trainer", me)).toMatchObject({ kind: "reply", sample: true });
     expect((await answer("I feel so low and tired", "mind", me)).kind).toBe("unavailable");
     expect((await answer("I don't want to live", "mind", me)).kind).toBe("danger");
   });
+});
+
+it("answers every sample line about what it says, and lights only muscles the body has", async () => {
+  const drawn = (JSON.parse(readFileSync("public/body.json", "utf8")) as { groups: string[] }).groups;
+  shared.reshaRouter = createRouter();
+  const said = await Promise.all(SAMPLES.map((s) => answer(s, "trainer", me)));
+  expect(said.every((a) => a.kind === "reply" && a.sample && !a.audio)).toBe(true);
+  expect(new Set(said.map((a) => a.reply)).size).toBe(SAMPLES.length);
+  expect(said.map((a) => a.reply).join()).not.toMatch(/Tell me what you trained/);
+  for (const m of [...new Set(USES.flatMap(([, m]) => m))]) expect(drawn).toContain(m);
 });
 
 describe("the word list", () => {

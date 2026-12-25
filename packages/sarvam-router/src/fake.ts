@@ -7,7 +7,7 @@ import type { Fetch } from "./http.ts";
 const lines: [RegExp, string][] = [
   [/bench|chest|push.?up|छाती/i, "Chest is done for today, so give it two days. Next time keep the same weight and add one rep to each set. Eat some protein tonight, dal or eggs will do."],
   [/squat|leg|deadlift|पैर/i, "Your legs did the heavy work today. Walk a little tomorrow and leave squats for the day after. Sleep is what rebuilds them."],
-  [/run|km|jog|cricket|badminton|football|दौड़/i, "Good running. Keep tomorrow easy so your calves recover. Drink water before you feel thirsty."],
+  [/\b(run|ran|running|jog)|\bkm\b|kilomet|cricket|badminton|football|दौड़/i, "Good running. Keep tomorrow easy so your calves recover. Drink water before you feel thirsty."],
   [/dal|roti|egg|paneer|rice|chicken|खाना|दाल|रोटी/i, "That is a steady meal. Add curd or one more egg if you trained today, because your muscles are still rebuilding."],
   [/stress|tired|anxious|sad|sleep|नींद|थक/i, "That sounds like a heavy day. Try five slow breaths before you pick up the phone again. Keep tomorrow's session light."],
 ];
