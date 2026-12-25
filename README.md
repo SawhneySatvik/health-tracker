@@ -32,6 +32,8 @@ cp .env.example .env    # add your key from https://indus.sarvam.ai/key-manageme
 pnpm dev                # http://localhost:3000
 ```
 
+Every push to `main` goes live through Vercel, using the settings in [vercel.json](vercel.json).
+
 Without a key everything runs in sample mode. Sample answers are always marked, and only a few fixed sentences are answered.
 
 ```bash
