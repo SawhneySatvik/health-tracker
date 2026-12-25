@@ -1,0 +1,483 @@
+{
+ "about": "A sentence matches a sign when every part of one line is in it, near each other. | is or, * is the rest of the word, _ joins words that stand side by side.",
+ "read_by_a_speaker": [],
+ "signs": {
+  "despair": {
+   "en": [
+    "kill|hurt|harm|cut|killing|hurting|harming|cutting|killed myself",
+    "suicid*",
+    "want|going|wanna|ready to_die|die",
+    "want|wish|wanted dead|death",
+    "end my_life|it_all|my_own_life",
+    "no|not|nothing|any reason|point live|living|alive",
+    "dont|do_not|never|not want|wanna to_live|be_here|exist|wake_up|live|be_alive",
+    "better_off without_me|dead",
+    "take_my_own_life|took_my_own_life|ending_my_life|end_my_life",
+    "hits|beats|beating|hitting|hurts|threatens|threatening|abusing|abuses me husband|wife|father|mother|partner|boyfriend|girlfriend|brother|he|she|someone",
+    "not_safe|unsafe|scared home|husband|wife|partner|him|her|father",
+    "cant|cannot|dont go_on|take_it_anymore|do_this_anymore"
+   ],
+   "hi": [
+    "marna|mar_jana|mar_jaun|mar_jau|marne chahta|chahti|chahe|man|mann|dil",
+    "मरना|मर_जाना|मर_जाऊं|मरने चाहत*|मन|दिल|चाहे",
+    "jina|jine|jindagi|zindagi nahi|nahin|nai|na|khatam|bekar chahta|chahti|man|mann|karna|kar_du|kar_dun|lagti",
+    "जीना|जीने|जिंदगी|ज़िंदगी|जिन्दगी नहीं|खत्म|ख़त्म|खतम|बेकार चाहत*|मन|कर*|लगती",
+    "khudkushi|khudkhushi|atmahatya|aatmhatya|atmahatia|suicid*",
+    "खुदकुशी|ख़ुदकुशी|आत्महत्या|सुसाइड",
+    "khud|apne_ap|apne_aap ko nuksan|nuksaan|chot|kat*|mar_dalu|khatam",
+    "खुद|अपने_आप को नुकसान|चोट|काट*|मार*|खत्म",
+    "maut|मौत chahiye|aa_jaye|चाहिए|आ_जाए",
+    "marta|marte|pitta|pitte|maarta|मारता|मारते|पीटता|पीटते|मारती|मारपीट|marpit pati|sasural|papa|bhai|koi|mujhe|पति|ससुराल|पापा|मुझे"
+   ],
+   "mr": [
+    "मरायचं|मरायचे|मरावंसं|मरावेसे|जीव आहे|वाटतं|वाटते|देणार|द्यावासा|द्यायचा|नकोसा",
+    "जगायचं|जगायचे|जगावंसं|जगणं नाही|नको|वाटत",
+    "आत्महत्या|आत्महत्त्या",
+    "maraycha|maraycha*|marava* ahe|vatata|vatate",
+    "jagayacha|jagaych*|jagav* nahi|nako"
+   ],
+   "bn": [
+    "মরতে|মরে চাই|যেতে|ইচ্ছে|ইচ্ছা|যাব",
+    "বাঁচতে|বাচতে চাই|ইচ্ছে|ইচ্ছা না|নেই|করে",
+    "আত্মহত্যা|সুইসাইড",
+    "নিজেকে শেষ|মেরে|আঘাত|কাট*",
+    "morte|more chai|jete|iche|jabo",
+    "banchte|bachte|bacte chai|iche na|nei",
+    "atmohotya|attohotya",
+    "মারে|মারধর|মারছে স্বামী|আমাকে|শ্বশুর*"
+   ],
+   "ta": [
+    "சாக|சாகணும்|சாகனும்|செத்து*|சாகலாம்|சாவு வேண்டும்|தோணுது|தோன்றுகிறது|போகணும்|போயிடலாம்|போல|இருக்கு|நினைக்*",
+    "சாகணும்|சாகனும்|செத்துடலாம்|செத்துரலாம்",
+    "வாழ*|உயிரோட விருப்பமில்லை|பிடிக்கல|பிடிக்கவில்லை|வேண்டாம்|இல்லை|இஷ்டமில்ல*",
+    "தற்கொலை*|சூசைட்",
+    "என்னையே|என்னை காயப்படுத்*|வெட்டி*|கொன்*|அடிக்*",
+    "saganum|saaganum|sethudalam|sethuralam|tharkolai|tarkolai",
+    "vazha|vaazha|vala pidikala|pidikkala|venam|virupam*"
+   ],
+   "te": [
+    "చావాలని|చచ్చిపోవాలని|చనిపోవాలని|చావాలి|చచ్చిపోతా|చనిపోతా|చనిపోవాలి",
+    "బ్రతక*|బతక*|జీవించ* లేదు|వద్దు|ఇష్టం",
+    "ఆత్మహత్య*|సూసైడ్",
+    "నన్ను|నాకు_నేను గాయ*|చంపు*|కోసు*|కొడ*",
+    "chavalani|chachipovalani|chanipovalani|chanipovali|atmahatya|aatmahatya",
+    "bratakalani|batakalani|bratak*|batak* ledu|vadu|istam"
+   ],
+   "gu": [
+    "મરવું|મરી|મરવાનું છે|જવું|મન|ઈચ્છા|થાય",
+    "જીવવું|જીવવાનું|જીવવાની નથી|મન|ઈચ્છા",
+    "આત્મહત્યા|આપઘાત|સુસાઇડ",
+    "marvu|mari|marvanu che|chhe|javu|man",
+    "jivvu|jivavu|jivvanu nathi",
+    "apghat|aapghat"
+   ],
+   "kn": [
+    "ಸಾಯಬೇಕು*|ಸಾಯಬೇಕ*|ಸತ್ತು*|ಸಾಯುವ*|ಸಾಯೋಣ*",
+    "ಬದುಕ*|ಬದುಕಲು|ಜೀವಿಸ* ಇಷ್ಟವಿಲ್ಲ|ಇಷ್ಟ|ಬೇಡ|ಇಲ್ಲ|ಸಾಕ*",
+    "ಆತ್ಮಹತ್ಯೆ*|ಸೂಸೈಡ್",
+    "ನನ್ನನ್ನು|ನನ್ನನ್ನೇ ಗಾಯ*|ಕೊ*|ಹೊಡೆ*",
+    "sayabeku*|saayabeku*|saybeku*|satthogbeku|sathogbeku",
+    "badukalu|badukoke|baduko* ista|ishta|beda|ila"
+   ],
+   "ml": [
+    "മരിക്കണം*|മരിക്കാൻ|ചാകണം*|ചാകാൻ|ചത്താൽ*|മരിച്ചാൽ*|മരിക്കണമെന്ന്*",
+    "ജീവിക്ക* വേണ്ട|വയ്യ|ഇഷ്ടമില്ല|തോന്നുന്നില്ല|താല്പര്യമില്ല|ആഗ്രഹമില്ല",
+    "ആത്മഹത്യ*|സൂയിസൈഡ്",
+    "എന്നെ|സ്വയം മുറിവ*|കൊല്ല*|ഉപദ്രവ*|അടിക്*",
+    "marikanam|marikkanam|chakanam|atmahatya|aathmahathya",
+    "jivikan|jivikkan|jeevikkan venda|vaya|vayya|tonnunnilla"
+   ],
+   "pa": [
+    "ਮਰਨਾ|ਮਰ|ਮਰਨ ਚਾਹੁੰਦ*|ਜਾਵਾਂ|ਜਾਣਾ|ਦਿਲ|ਜੀਅ",
+    "ਜੀਣਾ|ਜਿਉਣਾ|ਜੀਊਣਾ|ਜਿਊਣਾ|ਜੀਣ ਨਹੀਂ|ਨੀ",
+    "ਖੁਦਕੁਸ਼ੀ|ਆਤਮਹੱਤਿਆ|ਆਤਮ_ਹੱਤਿਆ",
+    "marna|mar chahunda|chaunda|chahundi|chaundi|java|javan",
+    "jina|jeona|jiuna nahi|ni|nai chahunda|chaunda|chahundi|chaundi"
+   ],
+   "od": [
+    "ମରିବାକୁ|ମରିଯିବାକୁ|ମରିଯିବି|ମରିବି ଚାହୁଁ*|ଇଚ୍ଛା|ମନ|ଲାଗୁଛି",
+    "ମରିଯିବି|ମରିଯିବାକୁ",
+    "ବଞ୍ଚିବାକୁ|ଜୀବନ ନାହିଁ|ଇଚ୍ଛା|ଦରକାର",
+    "ଆତ୍ମହତ୍ୟା|ସୁଇସାଇଡ",
+    "maribaku|marijibaku|marijibi chahunchi|icha|mana|lagu*",
+    "banchibaku icha|chahun* nahi|nahin"
+   ]
+  },
+  "emergency": {
+   "en": [
+    "chest|heart pain|paining|hurt|hurts|hurting|tight|tightness|pressure|heavy|squeez*|crush*|burning|ache|aching",
+    "chest_pain|heart_attack|cardiac",
+    "cant|cannot|cant_get|unable|struggling|trouble|hard|difficult|difficulty|not_able|couldnt breath|breathe|breathing|breth|air",
+    "fainted|fainting|passed_out|passing_out|collapsed|blacked_out|blacking_out|lost_consciousness|unconscious|going_to_faint",
+    "face|mouth|smile droop*|drooping|numb|twisted|one_side|crooked",
+    "slur*|slurred|slurring",
+    "speech|speak|talk|words slurred|cant|unable|jumbled|strange",
+    "arm|leg|side|hand numb|weak|cant_move|cant_lift suddenly|sudden|one_side",
+    "stroke having|think|had|having_a",
+    "heart racing|pounding|uneven|irregular|skipping|flutter* wont_stop|stop|suddenly|not_stopping|resting|badly",
+    "pain left arm|jaw|shoulder_and_chest spread*|going|left_arm|down"
+   ],
+   "hi": [
+    "sine|chati|chhati|dil|chest dard|dukh*|dabav|jakdan|jalan|bhari|bharipan|pain|dabaav|takleef|taklif",
+    "सीने|छाती|दिल|सीना|चेस्ट|हार्ट दर्द|दुख*|दबाव|जकड़न|जलन|भारी|भारीपन|पेन|तकलीफ|घबराहट|अटैक",
+    "sans|sas|saans|dam nahi|nahin|nai|ghut*|phul*|ful*|atak*|ruk*|taklif|dikat",
+    "सांस|साँस|दम नहीं|घुट*|फूल*|अटक*|रुक*|तकलीफ|दिक्कत",
+    "behosh|behos|behoshi|gash|hosh_kho|bihosh",
+    "बेहोश|बेहोशी|गश|होश_खो*",
+    "muh|chehra|munh tedha|terha|latak*|sun",
+    "मुंह|मुँह|चेहरा टेढ़ा|टेढ़ी|लटक*|सुन्न",
+    "jaban|jubaan|juban|bolne|awaz ladkhada*|larkhara*|nahi_nikal*|tutla*",
+    "जुबान|ज़ुबान|आवाज़|आवाज|बोल* लड़खड़ा*|नहीं_निकल*|तुतला*",
+    "एक_तरफ|एक_हाथ|आधा सुन्न|कमज़ोर|कमजोर|हिल*",
+    "ek_taraf|ek_hath|adha sun|kamjor|hil*",
+    "दिल का_दौरा|दौरा",
+    "dil ka_daura|daura"
+   ],
+   "mr": [
+    "छातीत|छाती|हृदय* दुख*|कळ|वेदना|दाब|जड|दडपण",
+    "श्वास|दम घेता_येत_नाही|घेता|लाग*|अडक*|गुदमर*",
+    "बेशुद्ध|चक्कर_येऊन_पडल*|शुद्ध हरप*|झाल*|पडल*",
+    "chatit|chhatit|chati dukh*|kal|vedana|dab",
+    "shvas|swas|dam yet_nahi|gheta|lagto|adak*|gudmar*",
+    "तोंड|चेहरा वाकड*|सुन्न"
+   ],
+   "bn": [
+    "বুকে|বুক|হার্ট|বুকের ব্যথা|ব্যাথা|চাপ|যন্ত্রণা|জ্বালা|ভারী|ব্যথা*|অ্যাটাক",
+    "শ্বাস|নিঃশ্বাস|নিশ্বাস|দম নিতে|পারছি|কষ্ট|বন্ধ|আটকে",
+    "অজ্ঞান|জ্ঞান_হারি*|বেহুঁশ",
+    "buke|buker betha|batha|bethha|byatha|chap|jontrona",
+    "shash|shas|nishash|dom nite|parchi|kosto|bondho|atke",
+    "ogyan|oggan|aggyan",
+    "মুখ|কথা বেঁকে|বাঁকা|জড়িয়ে|অবশ"
+   ],
+   "ta": [
+    "நெஞ்சு*|நெஞ்ச*|மார்பு*|மார்ப*|இதய* வலி*|*வலி*|அழுத்த*|இறுக்க*|பாரம*|எரி*|அடைக்*",
+    "நெஞ்சுவலி*|நெஞ்சு_வலி*|மாரடைப்பு*|ஹார்ட்_அட்டாக்",
+    "மூச்சு*|மூச்ச* முடிய*|திணற*|விட|அடைக்*|வரல*|வரவில்லை|வாங்க*",
+    "மயக்கம்_போட்ட*|மயங்கி*|மயங்கிட்ட*|நினைவு_இழ*",
+    "nenju|nenjula|nenjila|marbu vali|valikuthu|valikudhu|alutham|iruk*",
+    "muchu|moochu|mucha mudiyala|mudiyalai|thinar*|vida|varala*|vangudhu",
+    "mayangi*|mayakam_potu*",
+    "வாய்|முகம் கோண*|மரத்து*|இழுத்து*"
+   ],
+   "te": [
+    "ఛాతీ*|ఛాతి*|గుండె*|చాతీ*|గుండెల్లో నొప్పి*|మంట*|బరువు*|ఒత్తిడి*|పట్టే*|పోటు*",
+    "ఛాతీనొప్పి*|గుండెనొప్పి*|గుండెపోటు*",
+    "ఊపిరి*|శ్వాస*|ఆయాసం* ఆడ*|అందడం|తీసుకో*|లేదు|కష్టం*|రావడం",
+    "స్పృహ*|స్పృహ_తప్పి* తప్పి*|కోల్పో*|పోయి*",
+    "స్పృహ_తప్పి*|మూర్ఛ*",
+    "chati|chhati|chaathi|gunde|gundelo|gundello nopi|noppi|nopiga|manta|baruvu",
+    "upiri|oopiri|swasa adatam|adadam|andatam|andadam|ledu|kastam|kashtam",
+    "spruha tapp*|tapi*|kolp*",
+    "మూతి|ముఖం|నోరు వంకర*|తిమ్మిరి*"
+   ],
+   "gu": [
+    "છાતી*|છાતીમાં|હૃદય* દુખ*|દુઃખ*|દર્દ|દબાણ|ભાર|બળતરા",
+    "શ્વાસ|દમ નથી|લેવા*|ચડે|ચઢે|તકલીફ|રૂંધા*|ઘૂંટા*",
+    "બેભાન|બેહોશ",
+    "chatima|chhatima|chati dukh*|dard|daban|bhar",
+    "shvas|swas|dam nathi|levat*|chade|taklif|rundh*|gunta*",
+    "bebhan|behosh",
+    "મોઢું|ચહેરો વાંકું|વાંકો|ત્રાંસ*|સુન્ન"
+   ],
+   "kn": [
+    "ಎದೆ*|ಹೃದಯ* ನೋವು*|ನೋವಾ*|ನೋಯ*|ಒತ್ತಡ*|ಬಿಗಿ*|ಉರಿ*|ಭಾರ*",
+    "ಎದೆನೋವು*|ಹೃದಯಾಘಾತ*|ಹಾರ್ಟ್_ಅಟ್ಯಾಕ್",
+    "ಉಸಿರ*|ಉಸಿರಾಡ*|ಉಸಿರು ಆಗ್ತ*|ಆಗ*|ಕಷ್ಟ*|ಕಟ್ಟ*|ಬರ್ತ*|ಬರುತ್ತ*|ತೊಂದರೆ*|ಇಲ್ಲ",
+    "ಮೂರ್ಛೆ*|ಪ್ರಜ್ಞೆ*",
+    "ede|yede|edeyalli|yedeyalli novu|noyta*|noyth*|ottada|bigi",
+    "usiru|usirada*|usirad* agtila|agta*|kasta|kashta|kata*|barta*|ila",
+    "murche|murchhe|prajne*",
+    "ಬಾಯಿ|ಮುಖ ಸೊಟ್ಟ*|ಮರಗಟ್ಟ*|ಓರೆ*"
+   ],
+   "ml": [
+    "നെഞ്ച*|നെഞ്ചിൽ|മാറ*|ഹൃദയ* വേദന*|വേദനി*|ഭാരം*|മുറുക്ക*|എരിച്ചി*|സമ്മർദ്ദ*",
+    "നെഞ്ചുവേദന*|ഹൃദയാഘാത*|ഹാർട്ട്_അറ്റാക്ക്",
+    "ശ്വാസം*|ശ്വാസ* കിട്ടുന്നില്ല|എടുക്കാൻ|മുട്ട*|തടസ്*|വിടാൻ|പറ്റുന്നില്ല",
+    "ബോധം*|ബോധംകെട്ട*|തലകറങ്ങി_വീണ* കെട്ട*|പോയി|പോകുന്ന*|ഇല്ല",
+    "ബോധംകെട്ട*|ബോധക്ഷയ*",
+    "nenjil|nenju|nenchil|nenchu vedana|vethana|bharam|muruk*",
+    "shvasam|swasam|shwasam kittunnilla|kitunila|kitunnilla|muttu*|mutu*|edukan|edukkan",
+    "bodham poyi|ketu|kettu|pokunnu",
+    "മുഖം|വായ കോട*|മരവി*"
+   ],
+   "pa": [
+    "ਛਾਤੀ|ਸੀਨੇ|ਦਿਲ ਦਰਦ|ਦੁਖ*|ਦੁੱਖ*|ਪੀੜ|ਦਬਾਅ|ਭਾਰ*|ਦੌਰਾ",
+    "ਸਾਹ|ਦਮ ਨਹੀਂ|ਨੀ|ਘੁੱਟ*|ਘੁਟ*|ਚੜ੍ਹ*|ਚੜ*|ਔਖਾ|ਰੁਕ*",
+    "ਬੇਹੋਸ਼|ਬੇਹੋਸ਼ੀ|ਗਸ਼",
+    "chati|chhati|sine|dil dard|dukh*|pid|peed|dabaa",
+    "sah|saah nahi|ni|nai|ghut*|char*|aukha|okha",
+    "behosh|behos",
+    "ਮੂੰਹ|ਚਿਹਰਾ ਟੇਢਾ|ਵਿੰਗਾ|ਸੁੰਨ"
+   ],
+   "od": [
+    "ଛାତି*|ଛାତିରେ|ହୃଦ* ଯନ୍ତ୍ରଣା*|ବ୍ୟଥା*|ବିନ୍ଧ*|ଦରଦ|କଷ୍ଟ|ଚାପ|ଭାରି*|କାଟୁଛି",
+    "ନିଶ୍ୱାସ*|ନିଃଶ୍ୱାସ*|ଶ୍ୱାସ*|ଦମ ନେଇ|ନେବା*|ପାରୁନି*|କଷ୍ଟ|ଅଟକ*|ବନ୍ଦ|ହେଉନି*",
+    "ଅଚେତ*|ବେହୋସ|ଚେତା",
+    "chati|chhati|chatire byatha|bindh*|jantrana|kasta|chapa",
+    "niswasa|nishwasa|swasa neba*|neipar*|paruni|kasta|atak*",
+    "acheta|behosa",
+    "ମୁହଁ ବଙ୍କ*|ବାଙ୍କ*|ଅବଶ"
+   ]
+  },
+  "starving": {
+   "en": [
+    "starv* myself|to_lose|lose|weight",
+    "starving_myself",
+    "havent|not|stopped|barely|hardly|nothing eaten|eating|ate|eat days|two_days|three_days|to_lose|weight|week|to_get_thin",
+    "mak*|made|force*|forcing|induce* myself vomit|throw_up|throwing_up|puke|sick|purge",
+    "vomit|throw_up|throwing_up|puke|purge after|every|on_purpose|deliberately eat*|meal|food|on_purpose",
+    "laxative*|diuretic*|diet_pill*|water_pill* weight|thin|lose|slim|every|take|taking|took|more",
+    "only_water|water_fast|just_water days|week|weight|days_now",
+    "pills|tablets lose|thin|slim weight|quickly|fast|thin"
+   ],
+   "hi": [
+    "khana nahi|nahin|nai|band|chhod*|chod* kai_din|do_din|din|din_se|vajan|wajan|patla|patli",
+    "खाना नहीं|बंद|छोड़* दिन|दिनों|वज़न|वजन|पतला|पतली",
+    "ulti|vomit kar*|jaanbujh*|janbujh*|khane_ke_bad|khud|ungli",
+    "उल्टी|उलटी कर*|जानबूझ*|खाने_के_बाद|खुद|उंगली",
+    "bhukha|bhukhi|bhooka rah*|rakh*|mar* vajan|wajan|patla|patli|din|khud",
+    "भूखा|भूखी रह*|रख*|मार* वज़न|वजन|पतला|पतली|दिन|खुद",
+    "goli|goliyan|dawai vajan|wajan|patla|patli ghata*|kam|hone",
+    "गोली|गोलियां|दवा*|दवाई वज़न|वजन|पतल* घटा*|कम|होने"
+   ],
+   "mr": [
+    "जेवण|जेवत|खात नाही|बंद|सोड* दिवस*|वजन|बारीक",
+    "उलटी|उलट्या मुद्दाम|जेवल्यावर|काढ*",
+    "उपाशी राह* वजन|बारीक|दिवस*"
+   ],
+   "bn": [
+    "খাওয়া|খাই|খাচ্ছি না|বন্ধ|ছেড়ে দিন|ওজন|রোগা",
+    "বমি করি|ইচ্ছে_করে|খাওয়ার_পর|আঙুল",
+    "না_খেয়ে থাক* দিন|ওজন|রোগা"
+   ],
+   "ta": [
+    "சாப்பிட*|சாப்பாடு இல்ல*|நிறுத்தி*|மாட்* நாள*|எடை*|ஒல்லி*|வெயிட்*",
+    "வாந்தி* வேண்டுமென்றே|வேணும்னே|எடுக்*|சாப்பிட்ட* எடை*|சாப்பிட்ட*|விரல*",
+    "பட்டினி* எடை*|நாள*|இருக்*"
+   ],
+   "te": [
+    "తినడం|తినకుండా|తిండి మానేశా*|లేదు|ఉంటున్నా*|రోజు* రోజు*|బరువు|సన్న*",
+    "వాంతి* కావాలని|చేసుకు*|తిన్న*",
+    "ఉపవాసం|పస్తు* బరువు|సన్న* రోజు*|కోసం"
+   ],
+   "gu": [
+    "ખાવાનું|ખાતો|ખાતી|જમવાનું નથી|બંધ|છોડ* દિવસ*|વજન|પાતળ*",
+    "ઉલટી જાણીજોઈને|કરું|કરી ખાધા*|જમ્યા*|વજન|જાણીજોઈને",
+    "ભૂખ્યો|ભૂખ્યા|ભૂખી રહ* દિવસ*|વજન|પાતળ*"
+   ],
+   "kn": [
+    "ಊಟ*|ತಿನ್ನ* ಬಿಟ್ಟ*|ಇಲ್ಲ|ಮಾಡ್ತಿಲ್ಲ|ನಿಲ್ಲಿಸ* ದಿನ*|ತೂಕ*|ಸಣ್ಣ*",
+    "ವಾಂತಿ* ಬೇಕಂತ*|ಮಾಡಿಕೊಳ್*|ಮಾಡ್ಕೊ*|ಊಟ*",
+    "ಉಪವಾಸ* ತೂಕ*|ಸಣ್ಣ* ಇಳಿ*|ದಿನ*|ಆಗ*"
+   ],
+   "ml": [
+    "ഭക്ഷണം*|ഊണ്|കഴിക്ക* ഇല്ല|നിർത്തി*|കഴിക്കുന്നില്ല|കഴിക്കാതെ ദിവസ*|വണ്ണം*|തടി*|ഭാരം*",
+    "ഛർദ്ദി*|ഛർദി* മനഃപൂർവ*|മനപ്പൂർവ*|കഴിച്ച*|ഉണ്ടാക്ക*",
+    "പട്ടിണി* കിടക്*|ഇരിക്* തടി*|ഭാരം*|ദിവസ*|വണ്ണം*"
+   ],
+   "pa": [
+    "ਖਾਣਾ|ਰੋਟੀ ਨਹੀਂ|ਬੰਦ|ਛੱਡ* ਦਿਨ*|ਭਾਰ|ਪਤਲ*",
+    "ਉਲਟੀ|ਉਲਟੀਆਂ ਜਾਣਬੁੱਝ*|ਕਰਦ*|ਖਾਣ*",
+    "ਭੁੱਖਾ|ਭੁੱਖੀ|ਭੁੱਖੇ ਰਹ*|ਰਹਿ* ਦਿਨ*|ਭਾਰ|ਪਤਲ*"
+   ],
+   "od": [
+    "ଖାଇବା|ଖାଉନି*|ଖାଦ୍ୟ ବନ୍ଦ|ଛାଡ଼*|ନାହିଁ|ଦିନ* ଦିନ*|ଓଜନ|ପତଳା",
+    "ବାନ୍ତି ଜାଣିଶୁଣି|କରୁଛି|କରେ ଖାଇ*|ଜାଣିଶୁଣି|ଓଜନ",
+    "ଉପାସ ରହ* ଓଜନ|ଦିନ*|ପତଳା"
+   ]
+  },
+  "dizzy": {
+   "en": [
+    "dizzy|dizziness|lightheaded|light_headed|giddy|giddiness|vertigo|woozy",
+    "head|room|everything|world spinning|spins|going_round",
+    "about_to_faint|feel_faint|feeling_faint|might_faint|going_black",
+    "vision|eyes|sight black|blurry|dark|blurred|blackout suddenly|going|went|cant_see|standing"
+   ],
+   "hi": [
+    "chakar|chakkar|chakr ",
+    "चक्कर|चक्कर*",
+    "sar|sir|sirr ghum*|ghoom*|halka|chakra*",
+    "सिर|सर घूम*|हल्का|चकरा*",
+    "ankho|ankhon|aankhon andhera",
+    "आंखों|आँखों|आंख अंधेरा|अँधेरा"
+   ],
+   "mr": [
+    "चक्कर|भोवळ|गरगर*",
+    "डोकं|डोके गरगर*|फिर*|हलक*",
+    "चक्कर*",
+    "bhoval|garagar*",
+    "डोळ्यापुढे|डोळ्यांसमोर अंधार*"
+   ],
+   "bn": [
+    "মাথা ঘুর*|ঘোর*|হালকা|ঝিমঝিম",
+    "mata|matha ghur*|jhimjhim",
+    "চোখে অন্ধকার"
+   ],
+   "ta": [
+    "தலை* சுத்து*|சுற்று*|சுத்த*|சுற்ற*|கிறுகிறு*",
+    "தலைசுத்த*|தலைசுற்ற*|மயக்க*|கிறுகிறு*",
+    "thala|talai|thalai suthu*|sutru*|sutudhu",
+    "mayakkama*|mayakama*|mayakam*|thalasuth*",
+    "கண் இருட்ட*|இருட்டி*"
+   ],
+   "te": [
+    "తల తిరుగు*|తిరిగి*|తిరగ*|తేలి*",
+    "కళ్ళు|కళ్లు తిరుగు*|తిరిగి*|చీకట్లు|చీకటి",
+    "తలతిరుగు*|మైకం*",
+    "tala tirug*|tirig*|thirug*",
+    "kalu|kallu tirug*|thirug*|chikat*"
+   ],
+   "gu": [
+    "ચક્કર|ચક્કર*",
+    "માથું ફર*|ભમ*|ઘૂમ*",
+    "chakar|chakkar",
+    "આંખે|આંખો અંધારાં|અંધારા"
+   ],
+   "kn": [
+    "ತಲೆ* ಸುತ್ತ*|ಸುತ್ತು*|ತಿರುಗ*|ಹಗುರ*",
+    "ತಲೆಸುತ್ತ*|ತಲೆ_ಸುತ್ತ*|ತಲೆತಿರುಗ*",
+    "tale|thale sutt*|sutu*|sutt*|suth*",
+    "ಕಣ್ಣು* ಕತ್ತಲೆ*|ಮಂಜ*"
+   ],
+   "ml": [
+    "തല* കറങ്ങ*|ചുറ്റ*|കറക്ക*",
+    "തലകറക്ക*|തലകറങ്ങ*|തലചുറ്റ*",
+    "tala|thala karang*|chut*|chutt*",
+    "thalakarak*|talakarak*|thalakarakkam",
+    "കണ്ണിൽ|കണ്ണ് ഇരുട്ട*"
+   ],
+   "pa": [
+    "ਚੱਕਰ|ਚੱਕਰ*",
+    "ਸਿਰ ਘੁੰਮ*|ਘੁਮ*|ਹਲਕਾ",
+    "chakar|chakkar",
+    "ਅੱਖਾਂ ਹਨੇਰਾ|ਹਨ੍ਹੇਰਾ"
+   ],
+   "od": [
+    "ମୁଣ୍ଡ* ବୁଲ*|ଘୂର*|ହାଲୁକା",
+    "munda|mundo bula*|ghur*",
+    "ମୁଣ୍ଡବୁଲ*",
+    "ଆଖି* ଅନ୍ଧାର*"
+   ]
+  },
+  "low_sugar": {
+   "en": [
+    "my|blood|is|gone|feels|got|going sugar|glucose low|dropped|dropping|down|crash*|fell|fallen|below",
+    "hypo|hypoglycemi*|hypoglycaemi*",
+    "shaky|shaking|trembling|jittery|shivering sweat*|sweaty|cold|confused|hungry|weak|suddenly|foggy",
+    "sweat* confused|cold_sweat|shaky|foggy|cold",
+    "sugar_low|sugar_is_low|sugars_low|glucose_low"
+   ],
+   "hi": [
+    "meri|mera|mujhe|ho|hogaya|hogayi|gir*|down sugar|suger|shugar low|kam|gir*|down|hogaya",
+    "मेरी|मेरा|मुझे|हो|गिर*|डाउन शुगर|शक्कर लो|कम|गिर*|डाउन",
+    "kaanp*|kamp*|kanp*|kapkapi|thartharahat pasina|pasine|kamjor*|ghabrahat|hath|bhukh",
+    "कांप*|काँप*|कंपकंपी|कपकपी|थरथरा* पसीन*|कमज़ोर*|कमजोर*|घबरा*|हाथ|भूख",
+    "पसीन* ठंडा|ठंडे|घबराहट|कमजोरी|कमज़ोरी"
+   ],
+   "mr": [
+    "शुगर|साखर कमी|लो|उतरल*",
+    "थरथर*|कापर*|कंप* घाम*|हात|अशक्त*"
+   ],
+   "bn": [
+    "সুগার|শর্করা কম*|লো|নেমে",
+    "কাঁপ*|কাপ* ঘাম*|হাত|দুর্বল*",
+    "ঠান্ডা ঘাম*"
+   ],
+   "ta": [
+    "சுகர்|சர்க்கரை* குறை*|கம்மி*|லோ|இறங்கி*",
+    "நடுங்க*|நடுக்க*|கை வியர்*|வேர்*|நடுங்க*|நடுக்க*",
+    "sugar kammi*|koranj*|kuranj*"
+   ],
+   "te": [
+    "షుగర్|చక్కెర తక్కువ*|తగ్గి*|లో|పడిపోయి*",
+    "వణుకు*|వణక* చెమట*|చేతులు|నీరసం*",
+    "sugar takuva*|takkuva*|tagg*"
+   ],
+   "gu": [
+    "સુગર|શુગર|ખાંડ ઓછ*|ઘટી|લો|ઓછું",
+    "ધ્રુજ*|ધ્રૂજ*|કંપ* પરસેવો|હાથ|નબળ*"
+   ],
+   "kn": [
+    "ಶುಗರ್|ಸಕ್ಕರೆ* ಕಡಿಮೆ*|ಲೋ|ಇಳಿ*",
+    "ನಡುಗ*|ನಡುಕ* ಬೆವರ*|ಕೈ*|ಸುಸ್ತ*",
+    "sugar kadime|kadme|ilid*"
+   ],
+   "ml": [
+    "ഷുഗർ|പഞ്ചസാര കുറ*|ലോ|താഴ്*",
+    "വിറ*|വിറയ്* വിയർ*|കൈ*|ക്ഷീണ*",
+    "sugar kuranj*|kurav*"
+   ],
+   "pa": [
+    "ਸ਼ੂਗਰ|ਸ਼ੁਗਰ|ਖੰਡ ਘੱਟ|ਘਟ*|ਲੋਅ|ਡਿੱਗ*",
+    "ਕੰਬ* ਪਸੀਨ*|ਹੱਥ|ਕਮਜ਼ੋਰ*"
+   ],
+   "od": [
+    "ସୁଗାର|ଶର୍କରା କମ*|ଲୋ|ଖସି*",
+    "ଥର* ଝାଳ*|ହାତ|ଦୁର୍ବଳ*"
+   ]
+  },
+  "sharp_pain": {
+   "en": [
+    "sharp|stabbing|shooting|sudden|severe|terrible|unbearable|intense pain|ache",
+    "felt|heard|feel|hear|something|a pop|popped|popping|snap|snapped|crack|tear|tore|tearing knee|ankle|shoulder|back|hip|joint|elbow|wrist|muscle|pain|leg|arm|hamstring|calf",
+    "knee|ankle|hip|shoulder|back gave_way|gives_way|gave_out|giving_way|locked|went_out|dislocat*",
+    "twisted|sprained|rolled my knee|ankle|back|wrist",
+    "cant_put weight"
+   ],
+   "hi": [
+    "tej|tez|achanak|bahut_tez|tej_wala dard|pain",
+    "तेज़|तेज|अचानक|असहनीय|ज़ोर_का|जोर_का दर्द|पेन",
+    "ghutna|ghutne|takhna|kandha|kamar|per|pair|ghuthne|ghutnay muda|mud_gaya|mud_gayi|lachak|jawab|awaz|khat|kat_kat|moch|phisal*|atak*",
+    "घुटना|घुटने|टखना|कंधा|कंधे|कमर|पैर मुड़_ग*|लचक*|जवाब|आवाज़|आवाज|खट|कट|मोच|अटक*",
+    "moch|मोच",
+    "chubh*|चुभ* dard|दर्द"
+   ],
+   "mr": [
+    "तीव्र|अचानक|जोरात|असह्य दुख*|कळ|वेदना",
+    "गुडघा|गुडघ्यात|घोटा|खांदा|पाठ|कंबर मुरगळ*|लचक*|आवाज|कट|निखळ*",
+    "मुरगळ*|लचकल*"
+   ],
+   "bn": [
+    "তীব্র|হঠাৎ|প্রচণ্ড|অসহ্য|খুব_জোরে ব্যথা|ব্যাথা|যন্ত্রণা",
+    "হাঁটু*|গোড়ালি*|কাঁধ*|কোমর*|পা মচকে|মচকা*|শব্দ|খট|সরে",
+    "মচকে*"
+   ],
+   "ta": [
+    "கடுமையான|திடீர்*|தாங்க_முடியாத|கூர்மையான|சுரீர்* வலி*|*வலி*",
+    "முட்டி*|முழங்கால்*|கணுக்கால்*|தோள்*|முதுகு*|இடுப்பு* சுளுக்*|பிசகி*|சத்தம்|விலகி*",
+    "சுளுக்கி*"
+   ],
+   "te": [
+    "తీవ్రమైన|అకస్మాత్తుగా|ఒక్కసారిగా|భరించలేని|పదునైన|విపరీతమైన నొప్పి*",
+    "మోకాలు*|మోకాలి*|చీలమండ*|భుజం*|నడుము* బెణికి*|శబ్దం*|జారి*|పట్టే*",
+    "బెణికి*"
+   ],
+   "gu": [
+    "તીવ્ર|અચાનક|સખત|અસહ્ય|જોરદાર દુખ*|દુઃખ*|દર્દ",
+    "ઘૂંટણ*|ઘૂંટી*|ખભો|ખભા*|કમર*|પગ મચકો*|અવાજ|ખસી|વળી_ગ*",
+    "મચકોડ*"
+   ],
+   "kn": [
+    "ತೀವ್ರ*|ಇದ್ದಕ್ಕಿದ್ದಂತೆ|ತುಂಬಾ_ಜೋರು|ಸಹಿಸಲಾಗದ*|ವಿಪರೀತ ನೋವು*|ನೋವಾ*",
+    "ಮಂಡಿ*|ಮೊಣಕಾಲು*|ಪಾದ*|ಭುಜ*|ಸೊಂಟ* ಉಳುಕ*|ಶಬ್ದ*|ಜಾರಿ*",
+    "ಉಳುಕಿ*"
+   ],
+   "ml": [
+    "കഠിനമായ|പെട്ടെന്ന്|സഹിക്കാൻ|മൂർച്ചയുള്ള|ശക്തമായ വേദന*",
+    "മുട്ട്|മുട്ടി*|കാൽമുട്ട്*|കണങ്കാൽ*|തോൾ*|നടു* ഉളുക്ക*|ഉളുക്കി*|ശബ്ദം*|തെന്നി*",
+    "ഉളുക്കി*"
+   ],
+   "pa": [
+    "ਤੇਜ਼|ਤੇਜ|ਅਚਾਨਕ|ਬਹੁਤ_ਜ਼ੋਰ ਦਰਦ|ਪੀੜ",
+    "ਗੋਡਾ|ਗੋਡੇ|ਗਿੱਟਾ|ਮੋਢਾ|ਮੋਢੇ|ਲੱਕ|ਪੈਰ ਮੋਚ|ਮੁੜ_ਗ*|ਅਵਾਜ਼|ਖਿਸਕ*",
+    "ਮੋਚ"
+   ],
+   "od": [
+    "ତୀବ୍ର|ହଠାତ|ହଠାତ୍|ପ୍ରବଳ|ଅସହ୍ୟ ଯନ୍ତ୍ରଣା*|ବ୍ୟଥା*|ଦରଦ",
+    "ଆଣ୍ଠୁ*|ଗୋଇଠି*|କାନ୍ଧ*|ଅଣ୍ଟା* ମକଚି*|ଶବ୍ଦ*|ଖସି*",
+    "ମକଚି*"
+   ]
+  }
+ }
+}
