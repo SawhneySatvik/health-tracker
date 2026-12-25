@@ -10,7 +10,7 @@ export default function Build() {
     <main className="article">
       <Link href="/"><span lang="hi">ताल</span></Link>
       <h1>How one sentence becomes a coach’s answer</h1>
-      <p className="lead">Day one, 25 December 2026. Taal is a health app built by one person for the Sarvam Year-End Hackathon. This page is the architecture as it stands tonight.</p>
+      <p className="lead">Day one, 25 December 2026. Taal is a health app built by one person for the Sarvam Year-End Hackathon. This page is the architecture as it stands tonight. <a href="https://github.com/SawhneySatvik/health-tracker">Code on GitHub</a></p>
 
       <section>
         <h2>The path of a sentence</h2>

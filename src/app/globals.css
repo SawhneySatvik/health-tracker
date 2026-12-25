@@ -88,7 +88,7 @@ tbody th { font-family: var(--display), serif; font-weight: 700; font-size: 25px
 tbody th span { display: block; margin-top: 2px; font-size: 18px; font-weight: 500; color: var(--turmeric); }
 .coaches td { width: 40%; }
 .coaches td:last-child { color: var(--dust); }
-.to-build a { display: inline-block; margin-top: 22px; font-size: 21px; font-weight: 500; }
+.to-build a { display: inline-block; margin: 22px 28px 0 0; font-size: 21px; font-weight: 500; }
 footer { padding-bottom: 56px; font-size: 16px; color: var(--dust); display: grid; gap: 12px; }
 footer p { max-width: 62em; }
 

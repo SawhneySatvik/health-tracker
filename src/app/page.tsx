@@ -31,7 +31,7 @@ export default function Home() {
       <section className="to-build">
         <h2>Built in the open</h2>
         <p className="lead">Day one of the Sarvam Year-End Hackathon. The build page shows the path of one sentence through the system, every Sarvam product behind the router, and what doesn’t work yet.</p>
-        <Link href="/build">See how it’s built</Link>
+        <p><Link href="/build">See how it’s built</Link> <a href="https://github.com/SawhneySatvik/health-tracker">Code on GitHub</a></p>
       </section>
       <footer>
         <p>Taal notices things. It doesn’t diagnose, and it isn’t a doctor. If you are in danger, call <a href="tel:112">112</a>. To talk to someone, call Tele-MANAS on <a href="tel:14416">14416</a>.</p>
