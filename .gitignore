@@ -1,0 +1,17 @@
+# secrets and private notes
+.env
+.env.*
+!.env.example
+research/
+.ledger/
+
+node_modules/
+.next/
+out/
+dist/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+.DS_Store
+.claude/

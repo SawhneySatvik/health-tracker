@@ -1,0 +1,9 @@
+{
+  "name": "@resha/sarvam-router",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "One door to every Sarvam product: tasks, not models.",
+  "exports": { ".": "./src/index.ts" },
+  "types": "./src/index.ts"
+}
