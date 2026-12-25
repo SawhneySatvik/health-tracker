@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { status, type Status } from "./api";
 
-const STATE = { ready: "Ready", untested: "Built, not tried live", open: "Paused after failures", unavailable: "Not available" } as const;
+const STATE = { ready: "Ready", untested: "Built", open: "Paused after failures", unavailable: "Not available" } as const;
 
 export function ProductTable() {
   const [data, setData] = useState<Status | null>(null);
