@@ -1,0 +1,10 @@
+{
+  "name": "@taal/body",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Skeleton, poses, contacts and checks. Knows nothing about health or Sarvam.",
+  "exports": { ".": "./src/index.ts" },
+  "types": "./src/index.ts",
+  "dependencies": { "@taal/cards": "workspace:*" }
+}

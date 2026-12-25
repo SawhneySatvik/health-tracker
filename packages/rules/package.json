@@ -1,0 +1,10 @@
+{
+  "name": "@taal/rules",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Danger words, facts, the safety gate and plan rules. Pure functions, no network.",
+  "exports": { ".": "./src/index.ts" },
+  "types": "./src/index.ts",
+  "dependencies": { "@taal/cards": "workspace:*", "@taal/store": "workspace:*", "zod": "^4.6.7" }
+}
