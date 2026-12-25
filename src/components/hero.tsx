@@ -116,7 +116,7 @@ export function Hero() {
       </div>
 
       <div className="words">
-        <h1><span lang="hi">रेशा</span> <span className="latin">Resha</span></h1>
+        <h1><span lang="hi">ताल</span> <span className="latin">Taal</span></h1>
         <p className="line">Your body is the dashboard. See what training, food and sleep do to it.</p>
 
         <form className="talk" onSubmit={send}>

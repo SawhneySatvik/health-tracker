@@ -1,5 +1,5 @@
 import "server-only";
-import { RouterError, type Reason } from "@resha/sarvam-router";
+import { RouterError, type Reason } from "@taal/sarvam-router";
 
 const STATUS: Partial<Record<Reason, number>> = { bad_request: 400, consent_needed: 403, cap_reached: 429, rate_limited: 429, not_available: 501, not_configured: 501 };
 

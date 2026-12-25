@@ -1,14 +1,14 @@
 import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createRouter } from "@resha/sarvam-router";
+import { createRouter } from "@taal/sarvam-router";
 import { answer, SAMPLES, USES } from "./coach.ts";
 import { isAlarming } from "./safety.ts";
 
 const me = { visitor: "v" };
-const shared = globalThis as unknown as { reshaRouter?: unknown };
+const shared = globalThis as unknown as { taalRouter?: unknown };
 const use = (prism: () => Response) => {
   const spoken: string[] = [];
-  shared.reshaRouter = createRouter({ apiKey: "k", sleep: async () => {}, fetch: async (url) => {
+  shared.taalRouter = createRouter({ apiKey: "k", sleep: async () => {}, fetch: async (url) => {
     const path = new URL(url).pathname;
     if (path === "/v2/systemone") return prism();
     spoken.push(path);
@@ -18,7 +18,7 @@ const use = (prism: () => Response) => {
   return spoken;
 };
 const scores = (n: number) => () => new Response(JSON.stringify({ answers: { despair: { noul: n }, emergency: { noul: 0 }, starving: { noul: 0 } }, usage: { input_tokens: 1 } }));
-afterEach(() => { shared.reshaRouter = undefined; vi.restoreAllMocks(); });
+afterEach(() => { shared.taalRouter = undefined; vi.restoreAllMocks(); });
 
 describe("the coach", () => {
   it("speaks after a clean check, and lights the right muscles", async () => {
@@ -39,7 +39,7 @@ describe("the coach", () => {
     expect(spoken).toEqual([]);
   });
   it("in sample mode answers only the sample lines", async () => {
-    shared.reshaRouter = createRouter();
+    shared.taalRouter = createRouter();
     expect((await answer("I feel so low and tired", "mind", me)).kind).toBe("unavailable");
     expect((await answer("I don't want to live", "mind", me)).kind).toBe("danger");
   });
@@ -47,7 +47,7 @@ describe("the coach", () => {
 
 it("answers every sample line about what it says, and lights only muscles the body has", async () => {
   const drawn = (JSON.parse(readFileSync("public/body.json", "utf8")) as { groups: string[] }).groups;
-  shared.reshaRouter = createRouter();
+  shared.taalRouter = createRouter();
   const said = await Promise.all(SAMPLES.map((s) => answer(s, "trainer", me)));
   expect(said.every((a) => a.kind === "reply" && a.sample && !a.audio)).toBe(true);
   expect(new Set(said.map((a) => a.reply)).size).toBe(SAMPLES.length);

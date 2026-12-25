@@ -1,5 +1,5 @@
 {
-  "name": "resha",
+  "name": "taal",
   "version": "0.1.0",
   "private": true,
   "packageManager": "pnpm@11.9.0",
@@ -16,7 +16,7 @@
     "scan": "node scripts/scan-keys.mjs"
   },
   "dependencies": {
-    "@resha/sarvam-router": "workspace:*",
+    "@taal/sarvam-router": "workspace:*",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",

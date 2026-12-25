@@ -6,11 +6,11 @@ Draft for the author to post. Attach a screen recording of the body lighting up.
 
 **1**
 
-Resha रेशा means fibre.
+Taal ताल means beat.
 
 It's a health app where your body is the dashboard: 108,000 points of light, and what you train lights up.
 
-Day 1 of my @SarvamAI Year-End Hackathon build, Hit the Gym track. Live preview: https://resha-cyan.vercel.app
+Day 1 of my @SarvamAI Year-End Hackathon build, Hit the Gym track. Live preview: https://taal-health.vercel.app
 
 @SarvamForDevs #SarvamYearEndHackathon
 
@@ -57,7 +57,7 @@ Next: the Gym and Ground scenes, then four coaches that can disagree with each o
 
 ## LinkedIn
 
-I'm building Resha (रेशा, "fibre") for the Sarvam Year-End Hackathon: a health app where your body is the dashboard. It is drawn with 108,000 points of light, and the muscles you train light up.
+I'm building Taal (ताल, "beat") for the Sarvam Year-End Hackathon: a health app where your body is the dashboard. It is drawn with 108,000 points of light, and the muscles you train light up.
 
 On day 1 I built the part nobody sees first: a router between the app and Sarvam's models.
 
@@ -74,6 +74,6 @@ The folders follow the same idea: the router is its own package and knows nothin
 
 It's early. Nothing is saved yet, the numbers engine isn't built, and the public site answers with marked samples. Next come the Gym and Ground scenes, and four coaches that can disagree with each other.
 
-Live preview: https://resha-cyan.vercel.app
+Live preview: https://taal-health.vercel.app
 
 @Sarvam #SarvamYearEndHackathon

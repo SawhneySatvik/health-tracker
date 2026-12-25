@@ -34,7 +34,7 @@ export default function Home() {
         <Link href="/build">See how it’s built</Link>
       </section>
       <footer>
-        <p>Resha notices things. It doesn’t diagnose, and it isn’t a doctor. If you are in danger, call <a href="tel:112">112</a>. To talk to someone, call Tele-MANAS on <a href="tel:14416">14416</a>.</p>
+        <p>Taal notices things. It doesn’t diagnose, and it isn’t a doctor. If you are in danger, call <a href="tel:112">112</a>. To talk to someone, call Tele-MANAS on <a href="tel:14416">14416</a>.</p>
         <p>Body: BodyParts3D, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0 International</a>. The abs and lats were added by us. It is one adult male body. <a href="/ATTRIBUTION.md">Full credits</a></p>
       </footer>
     </main>

@@ -8,7 +8,7 @@ importers:
 
   .:
     dependencies:
-      '@resha/sarvam-router':
+      '@taal/sarvam-router':
         specifier: workspace:*
         version: link:packages/sarvam-router
       next:

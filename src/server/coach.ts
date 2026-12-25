@@ -1,5 +1,5 @@
 import "server-only";
-import { LANGUAGES, RouterError, type Caller, type Language, type Trace } from "@resha/sarvam-router";
+import { LANGUAGES, RouterError, type Caller, type Language, type Trace } from "@taal/sarvam-router";
 import { router } from "./router.ts";
 import { HELPLINES, inDanger, isAlarming } from "./safety.ts";
 
@@ -15,7 +15,7 @@ const COACHES: Record<Role, { job: string; voice: string; backup: string }> = {
   sport: { job: "You are the sports coach. You think about match days, legs, shoulders and recovery.", voice: "sunny_enhi_customer", backup: "sunny" },
 };
 
-const RULES = `You speak out loud inside a health app called Resha. Answer in at most three short sentences and under 300 characters.
+const RULES = `You speak out loud inside a health app called Taal. Answer in at most three short sentences and under 300 characters.
 Use the language and mix of languages the person used. Use plain words, no lists, no emoji, no markdown.
 Use only what the person said. If you guess a number, say that it is a guess. Never diagnose, never name a medicine, never push extreme targets.
 If something hurts, tell them to stop loading it and see a doctor if it stays.

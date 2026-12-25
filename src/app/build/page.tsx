@@ -3,14 +3,14 @@ import Link from "next/link";
 import { NOT_YET, PATH, ROUTER, TREE, WORKS } from "@/components/build-copy";
 import { ProductTable } from "@/components/product-table";
 
-export const metadata: Metadata = { title: "How Resha is built", description: "The path of one sentence through Resha, the Sarvam router, the folders, and what doesn’t work yet." };
+export const metadata: Metadata = { title: "How Taal is built", description: "The path of one sentence through Taal, the Sarvam router, the folders, and what doesn’t work yet." };
 
 export default function Build() {
   return (
     <main className="article">
-      <Link href="/"><span lang="hi">रेशा</span></Link>
+      <Link href="/"><span lang="hi">ताल</span></Link>
       <h1>How one sentence becomes a coach’s answer</h1>
-      <p className="lead">Day one, 25 December 2026. Resha is a health app built by one person for the Sarvam Year-End Hackathon. This page is the architecture as it stands tonight.</p>
+      <p className="lead">Day one, 25 December 2026. Taal is a health app built by one person for the Sarvam Year-End Hackathon. This page is the architecture as it stands tonight.</p>
 
       <section>
         <h2>The path of a sentence</h2>

@@ -1,10 +1,10 @@
-# Resha रेशा
+# Taal ताल
 
 **A health app where your body is the dashboard.**
 
-*Resha* means fibre. You open the app and see a body made of 108,000 points of light, gathered into lines like muscle fibres. What you train lights up. What you eat feeds it. Four coaches (trainer, dietitian, mind and sport) are to work from that same picture.
+*Taal* means beat, or rhythm. Your heart, your breath, your sets and your sleep all keep one. You open the app and see a body made of 108,000 points of light, gathered into lines like muscle fibres. What you train lights up. What you eat feeds it. Four coaches (trainer, dietitian, mind and sport) are to work from that same picture.
 
-**[See the preview](https://resha-cyan.vercel.app)** · [How it is built](https://resha-cyan.vercel.app/build)
+**[See the preview](https://taal-health.vercel.app)** · [How it is built](https://taal-health.vercel.app/build)
 
 Built solo for the Sarvam Year-End Hackathon, "Hit the Gym" track. This is day 1 of 5.
 
@@ -25,8 +25,8 @@ Built solo for the Sarvam Year-End Hackathon, "Hit the Gym" track. This is day 1
 You need Node 22 and pnpm 11.
 
 ```bash
-git clone https://github.com/SawhneySatvik/resha.git
-cd resha
+git clone <address of this repository> taal
+cd taal
 pnpm install
 cp .env.example .env    # add your key from https://indus.sarvam.ai/key-management
 pnpm dev                # http://localhost:3000
@@ -74,10 +74,10 @@ The whole design, with the folder structure, is in [docs/ARCHITECTURE.md](docs/A
 
 ## Safety and privacy
 
-- Resha notices. It never diagnoses, and it never sets crash diets or extreme targets.
+- Taal notices. It never diagnoses, and it never sets crash diets or extreme targets.
 - If someone sounds in danger, coaching stops and Tele-MANAS (14416) and 112 are shown. The check can miss things.
 - The key stays on the server. Logs hold the task, model, time, cost and request id, never what a person said.
-- Nothing you say is stored by Resha today. It is sent to Sarvam to be processed.
+- Nothing you say is stored by Taal today. It is sent to Sarvam to be processed.
 
 ## Credits
 

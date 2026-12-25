@@ -1,5 +1,5 @@
 import "server-only";
-import type { Caller, Trace } from "@resha/sarvam-router";
+import type { Caller, Trace } from "@taal/sarvam-router";
 import { router } from "./router.ts";
 
 export const HELPLINES = [

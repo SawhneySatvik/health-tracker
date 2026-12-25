@@ -22,7 +22,7 @@ Status table  ────────────────►  /api/status �
 ## Folders
 
 ```
-resha/
+taal/
 ├── packages/
 │   └── sarvam-router/        The AI middleware. Knows nothing about health or this app
 │       ├── src/
