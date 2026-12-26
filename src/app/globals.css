@@ -1,1 +1,91 @@
-:root { color-scheme: light dark; }
+/* The colours can change smoothly from night to day because the browser knows they are colours. */
+@property --page { syntax: "<color>"; inherits: true; initial-value: #090b0e; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #eceee9; }
+@property --soft { syntax: "<color>"; inherits: true; initial-value: #969da3; }
+@property --line { syntax: "<color>"; inherits: true; initial-value: #23282d; }
+@property --lift { syntax: "<color>"; inherits: true; initial-value: #12161a; }
+@property --lit { syntax: "<color>"; inherits: true; initial-value: #e6b68b; }
+@property --fill { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
+:root {
+  --page: #090b0e;
+  --ink: #eceee9;
+  --soft: #969da3;
+  --line: #23282d;
+  --lift: #12161a;
+  --lit: #e6b68b;
+  --stop: #e5786d;
+  /* squares still to come */
+  --rest: #a2aab0;
+  --open: #59616a;
+  color-scheme: dark;
+
+  --font: var(--latin), var(--devanagari), var(--bangla), var(--tamil), var(--telugu), var(--gujarati), var(--kannada), var(--malayalam), var(--gurmukhi), var(--odia), system-ui, sans-serif;
+  --names: var(--latin), var(--n-devanagari), var(--n-bangla), var(--n-tamil), var(--n-telugu), var(--n-gujarati), var(--n-kannada), var(--n-malayalam), var(--n-gurmukhi), var(--n-odia), system-ui, sans-serif;
+
+  --text: 18px;
+  --small: 16px;
+  --coach: clamp(25px, 2.05vw, 31px);
+  --headline: clamp(64px, 6.9vw, 104px);
+  --title: clamp(46px, 4.35vw, 66px);
+
+  /* the words' column, which starts at --side and is --column wide */
+  --side: clamp(28px, 5vw, 72px);
+  --column: min(43vw, 620px);
+  --corner: 10px;
+  --tap: 52px;
+  --settle: cubic-bezier(.22, 1, .36, 1);
+}
+:root[data-light="day"] {
+  --page: #edf0ee;
+  --ink: #14181b;
+  --soft: #566068;
+  --line: #cfd5d2;
+  --lift: #e0e5e2;
+  --lit: #a8512a;
+  --stop: #b3261e;
+  --rest: #4c555c;
+  --open: #6d767d;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-js]) {
+    --page: #edf0ee; --ink: #14181b; --soft: #566068; --line: #cfd5d2; --lift: #e0e5e2; --lit: #a8512a; --stop: #b3261e; --rest: #4c555c; --open: #6d767d;
+    color-scheme: light;
+  }
+}
+:root[data-turning] { transition: --page .5s linear, --ink .5s linear, --soft .5s linear, --line .5s linear, --lift .5s linear, --lit .5s linear; }
+
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  :root { --text: 17px; --coach: 22px; --headline: min(54px, 6.7svh); --title: min(39px, 4.9svh); --side: 24px; --column: calc(100vw - 48px); }
+}
+
+*, ::before, ::after { box-sizing: border-box; margin: 0; }
+html { background: var(--page); -webkit-text-size-adjust: 100%; }
+body { color: var(--ink); font: 400 var(--text)/1.5 var(--font); -webkit-font-smoothing: antialiased; min-height: 100svh; overflow-x: clip; }
+h1, h2, h3 { font-weight: 500; }
+ul, ol { list-style: none; padding: 0; }
+button, input { font: inherit; color: inherit; border: 0; background: none; padding: 0; border-radius: 0; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--lit); outline-offset: 4px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+/* the one canvas. It is as tall as the screen gets, so a phone's address bar can come and go without a redraw */
+.field { position: fixed; inset: 0 0 auto; height: 100lvh; z-index: 0; pointer-events: none; overflow: hidden; contain: strict; }
+.field > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.field > .flat { position: absolute; right: 0; top: 0; width: 55%; height: 100%; object-fit: cover; object-position: 60% 50%; -webkit-mask: linear-gradient(90deg, transparent, #000 45%); mask: linear-gradient(90deg, transparent, #000 45%); }
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .field > .flat { width: 100%; height: 48%; -webkit-mask: linear-gradient(#0006, #000 20%, #000 60%, transparent); mask: linear-gradient(#0006, #000 20%, #000 60%, transparent); }
+}
+.field[data-over] { z-index: 2; }
+
+.page { position: relative; z-index: 1; }
+:root[data-words="waiting"] .page { opacity: 0; }
+.skip { position: fixed; z-index: 9; left: 16px; top: -80px; padding: 12px 18px; background: var(--ink); color: var(--page); border-radius: var(--corner); }
+.skip:focus { top: 16px; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+}

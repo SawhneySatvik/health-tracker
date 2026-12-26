@@ -1,0 +1,49 @@
+/* Buttons. One is solid on each screen, and all of them fill with pixels when pointed at. */
+.button, .icon {
+  position: relative; isolation: isolate; overflow: hidden; flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  height: var(--tap); border-radius: var(--corner);
+  background: var(--lift); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line);
+}
+.button { padding: 2px 24px 0; font-size: 18px; font-weight: 500; white-space: nowrap; }
+.button:disabled, .icon:disabled { color: var(--soft); cursor: default; }
+.main { background: var(--ink); color: var(--page); box-shadow: none; }
+.small { height: 42px; font-size: 16.5px; padding: 2px 18px 0; }
+.button::before, .icon::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: var(--line);
+  --fill: 0%; transition: --fill .32s steps(8);
+  -webkit-mask: linear-gradient(90deg, #000 var(--fill), transparent 0) 0 0/8px 8px, linear-gradient(#000 var(--fill), transparent 0) 0 0/8px 8px;
+  mask: linear-gradient(90deg, #000 var(--fill), transparent 0) 0 0/8px 8px, linear-gradient(#000 var(--fill), transparent 0) 0 0/8px 8px;
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.main::before { background: var(--lit); }
+@media (hover: hover) { .button:not(:disabled):hover::before, .icon:not(:disabled):hover::before { --fill: 100%; } }
+.button:not(:disabled):active::before, .icon:not(:disabled):active::before, .button:focus-visible::before { --fill: 100%; }
+
+.icon { width: var(--tap); transition: color .2s, box-shadow .2s; }
+.icon:not(:disabled):hover, .live { color: var(--lit); box-shadow: inset 0 0 0 1px var(--lit); }
+.round { border-radius: 50%; }
+.plain { width: 44px; height: 44px; flex: none; display: grid; place-items: center; color: var(--soft); transition: color .2s; }
+.plain:hover { color: var(--ink); }
+
+.mark { display: inline-flex; align-items: center; gap: 12px; height: 44px; font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
+.mark span { padding-top: 2px; }
+
+/* The week: seven squares, felt as 3, 2, 2. */
+
+.said { color: var(--soft); display: inline-flex; gap: 8px; align-items: center; }
+
+.reasons { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .32s var(--settle), opacity .2s; }
+.reasons[data-open] { grid-template-rows: 1fr; opacity: 1; }
+.reasons > ul { overflow: hidden; min-height: 0; }
+.reasons li { position: relative; padding: 3px 0 3px 22px; font-size: 17px; line-height: 1.42; max-width: 27em; }
+.reasons li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 8px; background: var(--soft); }
+
+/* a mask would hide the ring round a focused word, so the word itself fills */
+
+.tabrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .button { padding: 2px 18px 0; }
+  .small { height: 44px; font-size: 16px; padding: 2px 14px 0; }
+}
