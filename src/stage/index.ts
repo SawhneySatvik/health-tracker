@@ -1,0 +1,4 @@
+// What the pages may use.
+export { LiveStage, type Quality } from "./stage";
+export { FIRST, HAIR, PLACES, SKINS, WEAR, type PlaceName } from "./looks";
+export { known as knownPart } from "./parts";
