@@ -115,6 +115,9 @@ export class LiveStage implements Stage {
   onTick(tell: (t: Tick) => void) { this.ticks.add(tell); return () => void this.ticks.delete(tell); }
   /** Turns the body under a finger or a mouse. It stays turned until the coach asks for a side. */
   turn(by: number) { this.drag += by; this.stale = true; }
+  /** How much of the picture, from its top, the page can show. The rest breaks up into the page. */
+  room(seen: number) { this.seen = Math.max(0.45, Math.min(1, seen)); }
+  private seen = 1;
   /** The body gathers out of grains, from the ground up. */
   rise() { this.U.uRise.value = 0; }
   /** What the field shows. */
@@ -160,13 +163,15 @@ export class LiveStage implements Stage {
       low = [Math.min(low[0], p.x - room), Math.min(low[1], p.y - room)]; high = [Math.max(high[0], p.x + room), Math.max(high[1], p.y + room)];
     };
     for (const stand of plan.stands) for (const [name, b] of Object.entries(stand.bones)) if (name !== "Root") see((b as { at: readonly number[] }).at, (name === "head" ? 0.17 : 0.06) * tall);
-    const body = { x: (low[0] + high[0]) / 2, y: (low[1] + high[1]) / 2 - (PLACES[this.place].ground === "water" ? 0.09 : 0.02), w: high[0] - low[0], h: high[1] - low[1] };
+    const low0 = low[1], body = { x: (low[0] + high[0]) / 2, y: (low[1] + high[1]) / 2 - (PLACES[this.place].ground === "water" ? 0.09 : 0.02), w: high[0] - low[0], h: high[1] - low[1] };
     let size = Math.max(0.6, Math.min(1, Math.max(body.w, body.h) * 0.5 * 1.3)), x = body.x, y = body.y;
     if (part.length && this.shown) { low = [9, 9]; high = [-9, -9]; for (const b of part) if (this.shown[b]) see(this.shown[b].at, 0.1); const mid = [(low[0] + high[0]) / 2, (low[1] + high[1]) / 2]; size = Math.max(0.5, size * 0.72); x = x + (mid[0] - x) * 0.7; y = y + (mid[1] - y) * 0.7; }
-    // standing on the lake, the moon stays in the picture
-    const moon = PLACES[this.place].ground === "water" && !part.length && size > 0.68;
-    if (moon) size = Math.max(size, 0.88);
-    const to = { x: Math.max(0, Math.min(1 - size, x * 0.5 + 0.5 - size / 2)), y: moon ? 0.015 : Math.max(0, Math.min(1 - size, 0.5 - y * 0.5 - size / 2)), size }, k = this.stale ? 1 : ease(2.4, dt);
+    const { seen } = this, moon = PLACES[this.place].ground === "water" && !part.length && size > 0.68;
+    // Standing on the lake, the moon stays in the picture. Where only the top of it can be seen, we step back until the feet are in that part.
+    if (moon) size = Math.max(size, 0.88, seen < 1 ? (0.5 - low0 * 0.5) / (seen - 0.02) : 0); else if (seen < 1) size = size / (seen + 0.08);
+    size = Math.min(1.18, size); // any wider and a second moon comes in from the side
+    const middle = seen < 1 ? 0.43 : 0.57, y0 = moon ? (seen < 1 ? 0 : 0.015) : 0.5 - y * 0.5 - (size * seen) / 2, x0 = x * 0.5 + 0.5 - size * middle;
+    const to = { x: seen < 1 ? x0 : Math.max(-0.09, Math.min(1 - size, x0)), y: Math.max(0, seen < 1 ? y0 : Math.min(1 - size, y0)), size }, k = this.stale ? 1 : ease(2.4, dt);
     this.crop.x += (to.x - this.crop.x) * k; this.crop.y += (to.y - this.crop.y) * k; this.crop.size += (to.size - this.crop.size) * k;
     const q = this.crop, at = (v: number, o: number) => (v - o) / q.size;
     const goal = [at(body.x * 0.5 + 0.5, q.x), at(0.5 - body.y * 0.5, q.y), Math.min(0.62, (Math.max(body.w, body.h) * 0.25 * 1.05) / q.size), PLACES[this.place].keeps];

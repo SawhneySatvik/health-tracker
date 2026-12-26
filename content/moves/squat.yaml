@@ -106,7 +106,7 @@ checks:
 mistakes:
   - { id: heels_lift, looks: "The heels come off the floor at the bottom.", why: "Stiff ankles, or weight on the toes.", fix: "Go less deep. Keep both heels heavy.", moment: bottom, view: side, pose: { ankle_up: 6, toes_up: 26, root_pitch: 22 } }
   - { id: knees_cave, looks: "The knees fall in towards each other.", why: "Tired hips, or hips that have not switched on.", fix: "Push your knees out over your little toes.", moment: bottom, view: front, pose: { hip_out: -4, hip_turn: -10 } }
-  - { id: back_rounds, looks: "The lower back curls under at the bottom.", why: "Going deeper than the hips allow today.", fix: "Stop a hand-width higher and keep your chest open.", moment: bottom, view: side, pose: { low_back_bend: 28, mid_back_bend: 22, chest_bend: 14 } }
+  - { id: back_rounds, looks: "The lower back curls under at the bottom.", why: "Going deeper than the hips allow today.", fix: "Stop a hand-width higher and keep your chest open.", moment: bottom, view: side, pose: { root_pitch: 20, hip_bend: 112, low_back_bend: 26, mid_back_bend: 16, chest_bend: 6, neck_bend: -26, arm_up: 100 } }
   - { id: only_bending_forward, looks: "The hips shoot up first and the chest drops.", why: "The legs push before the back is ready.", fix: "Chest and hips rise together.", moment: bottom, view: side, pose: { root_pitch: 62, hip_bend: 104, knee_bend: 52, ankle_up: 10 } }
 
 asks:

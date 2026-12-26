@@ -104,7 +104,7 @@ export class Session {
     // Someone with a yes to a health question is never counted in, whichever way the lesson got here.
     if (this.needs.gate !== "go" && (step === "your_turn" || step === "set")) step = "free";
     const mine = ++this.run;
-    this.show({ step, waiting: false, did: null, mistake: null });
+    this.show({ step, waiting: false, mistake: null, ...(step !== this.now_.step && { did: null }) });
     const then = (next: () => void) => () => { if (mine === this.run && !this.closed) next(); };
     if (step === "hello") return this.speak("hello", then(() => this.go("demo")));
     if (step === "demo") { this.show({ state: "speaking" }); return this.needs.body.obey({ do: "show", moment: this.card.moments[0].id, loop: "whole" }); }
@@ -294,6 +294,8 @@ export class Session {
       case "next": case "skip": if (step === "hello" || step === "demo" || step === "your_turn") return this.go("set"); return p.finish();
       case "done": return p.finish();
     }
+    // Asked for in the middle of the showing, it goes on from the same spot, seen the new way.
+    if (GOES_ON.includes(c) && step === "demo" && !this.now_.waiting) { p.resume(); return this.show({ state: "speaking" }); }
     if (GOES_ON.includes(c) && on) { if (step === "free") { p.resume(); return this.idle(); } this.carryOn(); }
   }
   /** Another set, straight away. */

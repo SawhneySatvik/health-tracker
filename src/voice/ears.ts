@@ -66,7 +66,8 @@ export class Ears {
       this.finder = await MicVAD.new({
         model: "v5", baseAssetPath: "/vad/", onnxWASMBasePath: "/vad/", startOnLoad: false, processorType: "auto",
         getStream: async () => this.stream!, pauseStream: async () => {}, resumeStream: async () => this.stream!,
-        positiveSpeechThreshold: 0.6, negativeSpeechThreshold: 0.4, redemptionMs: 550, preSpeechPadMs: 320, minSpeechMs: 260,
+        // A spoken "stop" is only 160 to 190 ms of clear speech, and a "haan" less than 100. A clap, a thud and a breath give none.
+        positiveSpeechThreshold: 0.5, negativeSpeechThreshold: 0.35, redemptionMs: 550, preSpeechPadMs: 320, minSpeechMs: 96,
         onSpeechStart: () => this.on.start(), onSpeechRealStart: () => this.on.sure(), onVADMisfire: () => this.on.nothing(),
         onSpeechEnd: (s) => { if (!this.held) this.on.end(s.length > LONGEST * 16_000 ? s.slice(0, LONGEST * 16_000) : s); },
       });

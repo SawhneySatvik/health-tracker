@@ -48,8 +48,13 @@ describe("a lesson", () => {
     const l = lesson(); l.s.begin(true); l.s.arrived(); await l.pass(120, () => l.s.shown.step === "done");
     const at = (w: string) => l.said.findIndex((x) => x.includes(w));
     expect(at("I'm Taal")).toBe(0); expect(l.said.slice(1, 6)).toEqual(cards.en.squat.moments.map((m) => cards.en.squat.say[m.id].action));
-    expect(l.said.slice(6, 14)).toEqual(["Now you. three, with me. Say stop any time.", "Down", "two", "three", "Hold", "Up", "two", "That's one."]);
-    expect(l.said).toContain("One more."); expect(l.said).toContain("And that's the last one."); expect(l.said.at(-1)).toContain("three done"); expect(l.s.shown.rep).toBe(3);
+    expect(l.said.slice(6, 14)).toEqual(["Now you. Three, with me. Say stop any time.", "Down", "two", "three", "Hold", "Up", "two", "That's one."]);
+    expect(l.said).toContain("One more."); expect(l.said).toContain("And that's the last one."); expect(l.said.at(-1)).toContain("Three done"); expect(l.s.shown.rep).toBe(3);
+  });
+  it("turns the body during the showing without cutting it short", async () => {
+    const l = lesson(); l.s.begin(true); l.s.arrived(); await l.pass(60, () => l.s.shown.step === "demo" && l.s.shown.moment === cards.en.squat.moments[1].id); l.s.type("from the side"); await l.pass(0.2);
+    expect(l.s.shown).toMatchObject({ step: "demo", did: { command: "from_the_side" } }); expect(l.player.frame).toMatchObject({ view: "side", phase: "moving", showing: true });
+    await l.pass(60, () => l.s.shown.step === "set"); expect(l.said).toContain(cards.en.squat.say[cards.en.squat.moments.at(-1)!.id].action); expect(l.s.shown.step).toBe("set");
   });
   it("only shows and explains when the health question got a yes", async () => {
     const l = lesson({ gate: "gentle" }); l.s.begin(true); l.s.arrived(); await l.pass(90);
@@ -100,7 +105,7 @@ describe("a lesson", () => {
     await inSet(l); l.s.type("samajh nahi aa raha hai"); await l.pass(10); l.s.type("abhi bhi samajh nahi aaya mujhe"); await l.pass(10); l.s.type("ek baar phir batao kaise karna hai");
     await l.pass(1); expect(l.asked.map((a) => a.language)).toEqual(["en", "en", "hi"]); expect(l.asked[2].tried).toEqual(["bottom:picture", "bottom:picture"]); expect(l.asked[2].said).toHaveLength(4);
   });
-  it("tells how many are left, then goes on", async () => { const l = lesson(); await inSet(l); l.s.type("how many left"); expect(l.s.shown.reply).toBe("two to go."); await l.pass(3); expect(l.player.frame.phase).toBe("moving"); });
+  it("tells how many are left, then goes on", async () => { const l = lesson(); await inSet(l); l.s.type("how many left"); expect(l.s.shown.reply).toBe("Two to go."); await l.pass(3); expect(l.player.frame.phase).toBe("moving"); });
   it("does nothing more once it is closed", async () => { const l = lesson(); await inSet(l); l.s.close(); const n = l.said.length; await l.pass(20); expect(l.said.length).toBe(n); });
 });
 

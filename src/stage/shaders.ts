@@ -30,7 +30,8 @@ const LIGHT = /* glsl */ `
     vec3 rim = (uSunC * uSunny * smoothstep(-.35, .55, nl) * mix(.35, 1., sh) * .85 + uSkyC * .55) * pow(1. - nv, 3.) * (eye ? 0. : 1.) * rimBy;
     vec3 c = al * L * occ * (1. - .35 * pow(1. - nv, 2.)) + spec + rim * (.35 + al);
     // a working muscle warms from inside, like a hand held over a torch
-    float hot = smoothstep(.06, .95, glow) * (eye || hair ? 0. : cloth ? .85 : 1.); return c * (1. + hot * vec3(.75, .20, -.12)) + uHot * hot * hot * (.13 + .22 * k);
+    float hot = smoothstep(.06, .95, glow) * (eye || hair ? 0. : cloth ? .85 : 1.); if (cloth) return c * (1. + hot * .5) + uHot * vec3(1.25, .62, .30) * hot * hot * (.22 + .95 * smoothstep(.45, .95, mott)) * (.45 + .75 * k); /* embers in the weave, so it never looks like bare skin */
+    return c * (1. + hot * vec3(.75, .20, -.12)) + uHot * hot * hot * (.13 + .22 * k);
   }`;
 
 /** The parts of a face that have no shape of their own: hairline, brows and lips. `r` is measured from between the eyes. */
@@ -86,7 +87,7 @@ export const GRAIN_F = HEAD + /* glsl */ `in vec4 vC; in float vSoft; layout(loc
 
 /** The place behind: our own film, cropped to where the camera looks. */
 export const BACK_V = HEAD + /* glsl */ `out vec2 vS; uniform vec3 uCrop; void main(){ vec2 q = position.xy * .5 + .5; vS = vec2(uCrop.x + q.x * uCrop.z, 1. - (uCrop.y + (1. - q.y) * uCrop.z)); gl_Position = vec4(position.xy, 1., 1.); }`;
-export const BACK_F = HEAD + /* glsl */ `in vec2 vS; uniform sampler2D tA, tB; uniform float uMix, uAbove; uniform vec3 uFar; layout(location = 0) out vec4 o; void main(){ vec3 c = mix(texture(tA, vS).rgb, texture(tB, vS).rgb, uMix); float d = length(vS - vec2(.5, .55)); o = vec4(mix(c, uFar * mix(1.25, .55, smoothstep(.0, .7, d)), uAbove), 1.); }`;
+export const BACK_F = HEAD + /* glsl */ `in vec2 vS; uniform sampler2D tA, tB; uniform float uMix, uAbove; uniform vec3 uFar; layout(location = 0) out vec4 o; void main(){ vec2 m = 1. - abs(1. - abs(vS)); /* past the film's edge the water goes on, mirrored */ vec3 c = mix(texture(tA, m).rgb, texture(tB, m).rgb, uMix); float d = length(vS - vec2(.5, .55)); o = vec4(mix(c, uFar * mix(1.25, .55, smoothstep(.0, .7, d)), uAbove), 1.); }`;
 
 /** The body's shadow on a floor, or the rings it makes on water. */
 export const FLOOR_V = HEAD + PROJECT + /* glsl */ `out vec3 vP; void main(){ vP = position; gl_Position = uView * vec4(position, 1.); }`;

@@ -10,7 +10,8 @@ const LINES = { en, hi } satisfies Partial<Record<Language, { say: Record<LineKe
 export type Taught = keyof typeof LINES;
 export const taught = (l: Language): l is Taught => l in LINES;
 
-export const lineOf = (key: LineKey, l: Taught, blanks: Record<string, string | number> = {}) => LINES[l].say[key].replace(/\{(\w+)\}/g, (all, k: string) => String(blanks[k] ?? all));
+const upper = (s: string) => s.replace(/(^|[.!?] )([a-z])/g, (_, before: string, letter: string) => before + letter.toUpperCase());
+export const lineOf = (key: LineKey, l: Taught, blanks: Record<string, string | number> = {}) => upper(LINES[l].say[key].replace(/\{(\w+)\}/g, (all, k: string) => String(blanks[k] ?? all)));
 /** "Three", as the coach would say it. */
 export const numberOf = (n: number, l: Taught) => LINES[l].numbers[n - 1] ?? String(n);
 /** Told as a rep ends: which one it was, or how close the end is. */

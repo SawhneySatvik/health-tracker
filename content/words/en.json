@@ -107,9 +107,11 @@
   "try.resting": "Live talk rests until tomorrow. The buttons still work.",
   "try.done.title": "One minute, done.",
   "try.done.text": "{n} squats, counted out loud. Nothing you said was kept.",
-  "try.done.watched": "That’s how it goes. Ask your doctor which moves are right for you.",
+  "try.done.watched": "Ask your doctor which moves are right for you.",
   "try.done.home": "Look around",
   "try.done.again": "Once more",
   "try.rest.title": "That’s enough for today.",
-  "try.rest.text": "Rest. If it gets worse, call."
+  "try.rest.text": "Rest. If it gets worse, call.",
+  "try.early.title": "That’s how it goes.",
+  "try.early.text": "Come back whenever you like. Nothing you said was kept."
 }
