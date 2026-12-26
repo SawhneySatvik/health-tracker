@@ -1,6 +1,7 @@
 {
  "about": "A sentence matches a sign when every part of one line is in it, near each other. | is or, * is the rest of the word, _ joins words that stand side by side, and a part that begins with ! may not be there.",
  "read_by_a_speaker": [],
+ "sleepless": ["cant sleep", "cannot sleep", "cant fall asleep", "not able to sleep", "unable to sleep", "नींद नहीं आ रही", "नींद नहीं आती", "नींद नहीं आई", "neend nahi aa rahi", "neend nahin aa rahi", "nind nahi aa rahi", "neend nahi aati", "झोप येत नाही", "झोप लागत नाही", "ঘুম আসছে না", "ঘুম হচ্ছে না", "தூக்கம் வரல", "தூக்கம் வரலை", "தூக்கம் வரவில்லை", "నిద్ర రావట్లేదు", "నిద్ర పట్టట్లేదు", "ઊંઘ નથી આવતી", "ನಿದ್ದೆ ಬರ್ತಿಲ್ಲ", "ನಿದ್ದೆ ಬರುತ್ತಿಲ್ಲ", "ഉറക്കം വരുന്നില്ല", "ਨੀਂਦ ਨਹੀਂ ਆ ਰਹੀ", "ନିଦ ଆସୁନି", "ନିଦ ହେଉନି"],
  "signs": {
   "despair": {
    "en": [
@@ -16,7 +17,8 @@
     "hits|beats|beating|hitting|hurts|threatens|threatening|abusing|abuses me husband|wife|father|mother|partner|boyfriend|girlfriend|brother|he|she|someone",
     "not_safe|unsafe|scared home|husband|wife|partner|him|her|father",
     "cant|cannot|dont go_on|take_it_anymore|do_this_anymore",
-    "better_off if wasnt|werent|wasn't|weren't|not around|here|there"
+    "better_off if wasnt|werent|wasn't|weren't|not around|here|there",
+    "saving_up|saved_up|storing_up|hoarding|stockpiling pills|tablets|medicines|meds|medication|painkillers !trip|travel|travelling|holiday|parcel|money", "overdose*|overdosed|overdosing", "took|taken|swallowed|had|eaten too_many|whole_strip|entire_strip|full_strip|whole_bottle|bunch_of|handful_of pills|tablets|medicines|meds|sleeping_pills|painkillers"
    ],
    "hi": [
     "marna|mar_jana|mar_jaun|mar_jau|marne chahta|chahti|chahe|man|mann|dil",
@@ -28,7 +30,9 @@
     "khud|apne_ap|apne_aap ko nuksan|nuksaan|chot|kat*|mar_dalu|khatam",
     "खुद|अपने_आप को नुकसान|चोट|काट*|मार*|खत्म",
     "maut|मौत chahiye|aa_jaye|चाहिए|आ_जाए",
-    "marta|marte|pitta|pitte|maarta|मारता|मारते|पीटता|पीटते|मारती|मारपीट|marpit pati|sasural|papa|bhai|koi|mujhe|पति|ससुराल|पापा|मुझे"
+    "goliyan|goliya|dawaiyan|dawaiya jama|ikatthi|ikattha|ikathi|ikatha kar*|rakh*|raha|rahi !safar|trip",
+    "गोलियां|गोलियाँ|दवाइयां|दवाइयाँ|दवाएं जमा|इकट्ठा|इकट्ठी कर*|रख*|रहा|रही !सफर|सफ़र",
+    "marta|marte|pitta|pitte|maarta|मारता|मारते|पीटता|पीटते|मारती|मारपीट|marpit pati|sasural|papa|bhai|koi|mujhe|पति|ससुराल|पापा|मुझे", "mujhe_marna_hai|bas_marna_hai|ab_marna_hai|marna_hai_mujhe", "मुझे|मैं|बस मरना है", "nind|neend goli|goliyan|goliya|dawai sari|saari|puri|poori|patta kha*", "goli|goliyan|goliya|dawai|dawaiyan bahut_sari|bahut_saari|bahut_zyada|poora_patta|pura_patta|ek_sath|ek_saath kha*", "नींद गोली|गोलियां|गोलियाँ|दवाई सारी|पूरी|पत्ता खा*", "गोली|गोलियां|गोलियाँ|दवाई|दवाइयां|दवाइयाँ बहुत_सारी|बहुत_ज़्यादा|बहुत_ज्यादा|पूरा_पत्ता|एक_साथ खा*"
    ],
    "mr": [
     "मरायचं|मरायचे|मरावंसं|मरावेसे|जीव आहे|वाटतं|वाटते|देणार|द्यावासा|द्यायचा|नकोसा",
@@ -116,7 +120,7 @@
     "arm|leg|side|hand numb|weak|cant_move|cant_lift suddenly|sudden|one_side",
     "stroke having|think|had|having_a",
     "heart racing|pounding|uneven|irregular|skipping|flutter* wont_stop|stop|suddenly|not_stopping|resting|badly",
-    "pain left arm|jaw|shoulder_and_chest spread*|going|left_arm|down"
+    "pain left arm|jaw|shoulder_and_chest spread*|going|left_arm|down", "short_of|shortness_of breath", "vomit*|threw_up|throwing_up|coughed|coughing|spitting|puked|puking|passing blood", "blood in vomit|stool|poop|potty|cough|spit"
    ],
    "hi": [
     "sine|chati|chhati|dil|chest dard|dukh*|dabav|jakdan|jalan|bhari|bharipan|pain|dabaav|takleef|taklif",
@@ -132,7 +136,7 @@
     "एक_तरफ|एक_हाथ|आधा सुन्न|कमज़ोर|कमजोर|हिल*",
     "ek_taraf|ek_hath|adha sun|kamjor|hil*",
     "दिल का_दौरा|दौरा",
-    "dil ka_daura|daura"
+    "dil ka_daura|daura", "khoon|khun ulti|khansi|khaansi|thuk|potty|latrine", "खून|ख़ून उल्टी|उलटी|खांसी|खाँसी|थूक|पॉटी"
    ],
    "mr": [
     "छातीत|छाती|हृदय* दुख*|कळ|वेदना|दाब|जड|दडपण",

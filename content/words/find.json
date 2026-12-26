@@ -1,0 +1,31 @@
+{
+  "kit": {
+    "chair": ["chair", "stool", "sofa", "bed", "kursi", "कुर्सी", "स्टूल", "सोफ़े", "सोफ़ा"],
+    "wall": ["wall", "deewar", "diwar", "दीवार"],
+    "step": ["step", "stair", "stairs", "seedhi", "सीढ़ी", "सीढ़ियों"],
+    "bench": ["bench", "बेंच"],
+    "mat": ["mat", "floor", "chatai", "चटाई", "मैट", "ज़मीन", "फ़र्श"],
+    "dumbbell": ["dumbbell", "dumbbells", "dumbell", "weight", "weights", "डंबल", "डम्बल", "वज़न", "vajan"]
+  },
+  "nothing": ["nothing", "no equipment", "without equipment", "bodyweight", "कुछ नहीं", "बिना सामान", "kuch nahi"],
+  "body": {
+    "thigh_front": ["leg", "legs", "thigh", "thighs", "quads", "knee", "knees", "पैर", "पैरों", "टाँग", "टाँगें", "जाँघ", "जाँघें", "pair", "jaangh"],
+    "thigh_back": ["leg", "legs", "thigh", "thighs", "hamstring", "hamstrings", "पैर", "पैरों", "टाँग", "टाँगें", "जाँघ", "जाँघें", "pair", "jaangh"],
+    "thigh_inner": ["leg", "legs", "inner thigh", "thigh", "thighs", "पैर", "पैरों", "जाँघ", "जाँघें"],
+    "calf": ["leg", "legs", "calf", "calves", "पैर", "पैरों", "पिंडली", "pindli"],
+    "feet": ["foot", "feet", "ankle", "ankles", "पंजे", "पंजा", "टखने"],
+    "hips": ["hip", "hips", "कूल्हे", "कूल्हा", "kulhe"],
+    "buttocks": ["hip", "hips", "glute", "glutes", "bum", "butt", "कूल्हे", "कूल्हा", "kulhe"],
+    "chest": ["chest", "pecs", "छाती", "सीना", "chhati", "seena"],
+    "back": ["back", "spine", "posture", "पीठ", "peeth"],
+    "upper_back": ["back", "upper back", "posture", "पीठ", "peeth"],
+    "lower_back": ["back", "lower back", "कमर", "पीठ", "kamar", "peeth"],
+    "belly": ["belly", "stomach", "tummy", "abs", "core", "पेट", "pet"],
+    "side_belly": ["belly", "stomach", "sides", "waist", "abs", "core", "पेट", "pet"],
+    "shoulders": ["shoulder", "shoulders", "कंधे", "कंधा", "कंधों", "kandhe"],
+    "arm_front": ["arm", "arms", "bicep", "biceps", "बाँह", "बाँहें", "हाथ", "baazu"],
+    "arm_back": ["arm", "arms", "tricep", "triceps", "बाँह", "बाँहें", "हाथ", "baazu"],
+    "forearm": ["arm", "arms", "forearm", "forearms", "grip"]
+  },
+  "skip": ["what", "which", "can", "i", "do", "with", "a", "an", "the", "for", "my", "me", "some", "any", "show", "find", "exercise", "exercises", "move", "moves", "workout", "using", "only", "just", "have", "to", "in", "on", "at", "and", "best", "good", "क्या", "के", "का", "की", "को", "साथ", "कर", "सकता", "सकती", "हूँ", "से", "मेरे", "मेरी", "लिए", "कौन", "सी", "सा", "एक", "पर", "कोई", "दिखाओ", "कसरत", "ke", "se", "kya", "kar", "sakta", "sakti", "hoon", "hun", "liye", "saath", "wali", "wala"]
+}
