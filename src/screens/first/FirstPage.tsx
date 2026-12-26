@@ -5,7 +5,7 @@ import { useField, type PlaceId } from "@/field";
 import { Button, ButtonLink, LightSwitch, Mark } from "../parts";
 import { useAskedState, useMicrophone, useOnline, type ScreenState } from "../shell/state";
 import { useWords, type WordKey } from "../shell/words";
-import { Ask, Lunch, Mind, Rhythm, Sleep } from "./demos";
+import { Ask, Mind } from "./demos";
 import css from "./first.module.css";
 import { Languages } from "./Languages";
 import { atRest, between, follow, shown } from "./scrub";
@@ -14,6 +14,8 @@ interface Scene { id: string; place: PlaceId; title: WordKey; text: WordKey; Dem
 const SCENES: readonly Scene[] = [
   { id: "squat", place: "lake", title: "first.squat.title", text: "first.squat.text" },
   { id: "ask", place: "gym", title: "first.ask.title", text: "first.ask.text", Demo: Ask },
+  { id: "breath", place: "bank", title: "first.breath.title", text: "first.breath.text", Demo: Mind },
+  { id: "last", place: "temple", title: "first.last.title", text: "first.last.text" },
 ];
 const LAST = SCENES.length - 1;
 const NOTES: Partial<Record<ScreenState, WordKey>> = { empty: "first.state.empty", loading: "first.state.loading", offline: "first.state.offline", error: "first.state.error", no_microphone: "first.state.no_microphone", gentle: "first.state.gentle" };
@@ -134,7 +136,7 @@ export function FirstPage() {
                 )}
                 {i === 0 && <div className={css.actions}>{tryIt}<Button onClick={() => goTo(1)}>{say("first.watch")}</Button></div>}
                 {i === 0 && <Languages />}
-                {i === LAST && <><div className={css.actions}>{tryIt}</div><small className={css.small}>{say("first.rhythm.small")} <Link href="/credits" prefetch={false}>{say("credits.link")}</Link></small></>}
+                {i === LAST && <><div className={css.actions}>{tryIt}</div><small className={css.small}>{say("first.small")} <Link href="/credits" prefetch={false}>{say("credits.link")}</Link></small></>}
               </article>
             );
           })}

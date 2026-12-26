@@ -179,7 +179,7 @@ function After({ shown, gentle, say, onAgain }: { shown: Shown; gentle: boolean;
       <h1>{say(shown.danger ? "try.rest.title" : `try.${how}.title`)}</h1>
       <p>{shown.danger ? say("try.rest.text") : gentle ? say("try.done.watched") : say(`try.${how}.text`, { n: shown.rep })}</p>
       {shown.danger && shown.calls.length > 0 && <div className={css.do}>{shown.calls.map((c) => <a key={c.number} href={`tel:${c.number}`}><b>{c.number}</b> {c.name}</a>)}</div>}
-      <div className={css.do}><ButtonLink main={!shown.danger} href="/home">{say("try.done.home")}</ButtonLink>{!shown.danger && <Button onClick={onAgain}>{say("try.done.again")}</Button>}</div>
+      <div className={css.do}><ButtonLink main={!shown.danger} href="/">{say("try.done.home")}</ButtonLink>{!shown.danger && <Button onClick={onAgain}>{say("try.done.again")}</Button>}</div>
     </section>
   );
 }

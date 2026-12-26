@@ -30,8 +30,6 @@
 .mark { display: inline-flex; align-items: center; gap: 12px; height: 44px; font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
 .mark span { padding-top: 2px; }
 
-/* The week: seven squares, felt as 3, 2, 2. */
-
 .said { color: var(--soft); display: inline-flex; gap: 8px; align-items: center; }
 
 .reasons { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .32s var(--settle), opacity .2s; }
@@ -39,8 +37,6 @@
 .reasons > ul { overflow: hidden; min-height: 0; }
 .reasons li { position: relative; padding: 3px 0 3px 22px; font-size: 17px; line-height: 1.42; max-width: 27em; }
 .reasons li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 8px; background: var(--soft); }
-
-/* a mask would hide the ring round a focused word, so the word itself fills */
 
 .tabrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 

@@ -12,7 +12,7 @@ BodyParts3D, © The Database Center for Life Science licensed under CC Attributi
 - Paper: Mitsuhashi et al. (2009), BodyParts3D: 3D structure database for anatomical concepts. https://doi.org/10.1093/nar/gkn613
 - Converted and simplified meshes: https://github.com/ashemag/human-atlas (code under the MIT licence, data under the licence above)
 
-What we changed: we made one figure that can bend out of the skin, muscles and bones, turned it into grains, gave it hair and shorts, and filmed it in places we drew ourselves. The pictures and films with this body are adapted from BodyParts3D and are shared under the same licence, CC Attribution 4.0 International. The thali has no body in it and is our own drawing.
+What we changed: we made one figure that can bend out of the skin, muscles and bones, turned it into grains, gave it hair and shorts, and filmed it in places we drew ourselves. The pictures and films with this body are adapted from BodyParts3D and are shared under the same licence, CC Attribution 4.0 International.
 
 The body is one adult man. It is not a medical model.
 

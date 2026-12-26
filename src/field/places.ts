@@ -15,7 +15,6 @@ export const PLACES = {
   gym: { focus: [0.5, 0.52, 0.27, 0.2], film: true },
   /** Kneeling by the water, breathing. */
   bank: { focus: [0.5, 0.5, 0.4, 0.8], film: true },
-  /** Standing among the reeds, close. */
   /** Kneeling in a temple court. */
   temple: { focus: [0.45, 0.56, 0.34, 0.35], film: true },
 } as const satisfies Record<string, Place>;

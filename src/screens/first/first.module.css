@@ -5,7 +5,7 @@
 .dots { display: none; }
 
 :global(:root[data-js]) .stop { display: block; height: 150vh; scroll-snap-align: start; }
-:global(:root[data-js]) .stop:nth-of-type(6) { height: 100vh; }
+:global(:root[data-js]) .stop:last-of-type { height: 100vh; }
 :global(:root[data-js]:has([data-first])) { scroll-snap-type: y proximity; }
 :global(:root[data-js]) .stage { position: fixed; inset: 0; padding: 0; pointer-events: none; }
 
@@ -59,7 +59,6 @@ h1.title { --title-size: var(--headline); line-height: .98; max-width: 6.2em; }
 .wait { opacity: 0; }
 .answer { grid-column: 1/-1; font-size: 20px; line-height: 1.4; transition: opacity .5s .3s, translate .6s .3s var(--settle); }
 .answer[data-late] { opacity: 0; translate: 0 8px; transition: none; }
-
 @keyframes rise { from { opacity: 0; translate: 0 10px; } }
 
 .breathe { display: flex; gap: 28px; align-items: center; }

@@ -4,10 +4,12 @@
 .page h1 { font-size: var(--title); letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
 :global(:lang(hi)) .page h1 { letter-spacing: 0; line-height: 1.24; }
 .page p { font-size: 20px; line-height: 1.5; color: var(--soft); max-width: 27em; margin: 22px 0 30px; text-wrap: pretty; }
-.page main > div { display: flex; gap: 12px; flex-wrap: wrap; }
+.do { display: flex; gap: 12px; flex-wrap: wrap; }
+.art { margin: 0 0 34px; }
 @media (max-width: 760px), (max-aspect-ratio: 9/10) {
   .page { padding: 14px var(--side) 40px; }
   .page header { justify-content: space-between; }
   .page main { margin: auto 0 0; }
   .page p { font-size: 17px; margin: 12px 0 20px; }
+  .art { margin: 0 0 20px; }
 }

@@ -15,7 +15,7 @@
   --lift: #12161a;
   --lit: #e6b68b;
   --stop: #e5786d;
-  /* squares still to come */
+  /* realm words that are not chosen, and squares still to come */
   --rest: #a2aab0;
   --open: #59616a;
   color-scheme: dark;
@@ -26,6 +26,7 @@
   --text: 18px;
   --small: 16px;
   --coach: clamp(25px, 2.05vw, 31px);
+  --realm: clamp(56px, min(11.4svh, 7.2vw), 104px);
   --headline: clamp(64px, 6.9vw, 104px);
   --title: clamp(46px, 4.35vw, 66px);
 
@@ -57,7 +58,7 @@
 :root[data-turning] { transition: --page .5s linear, --ink .5s linear, --soft .5s linear, --line .5s linear, --lift .5s linear, --lit .5s linear; }
 
 @media (max-width: 760px), (max-aspect-ratio: 9/10) {
-  :root { --text: 17px; --coach: 22px; --headline: min(54px, 6.7svh); --title: min(39px, 4.9svh); --side: 24px; --column: calc(100vw - 48px); }
+  :root { --text: 17px; --coach: 22px; --realm: min(50px, 6.1svh); --headline: min(54px, 6.7svh); --title: min(39px, 4.9svh); --side: 24px; --column: calc(100vw - 48px); }
 }
 
 *, ::before, ::after { box-sizing: border-box; margin: 0; }
