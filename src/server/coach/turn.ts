@@ -3,6 +3,7 @@ import type { BodyMoment } from "@taal/body";
 import { check, type Card, type Language, type Order } from "@taal/cards";
 import { fixed, help, sort, type Sign } from "@taal/rules";
 import type { TurnEvent } from "@/turn.ts";
+import { isEcho, isOwnLine } from "@/voice/echo.ts";
 import { ladder } from "./ladder.ts";
 import { Sentences } from "./sentences.ts";
 
@@ -20,6 +21,8 @@ export interface Voices {
 export interface Turn {
   said: { words: string } | { sound: { bytes: Uint8Array; mime: string } };
   language: Language; card: Card; now: BodyMoment | null; tried: string[]; lowersSugar: boolean;
+  /** What the coach was saying when the person began, to tell its echo from them. */
+  saying?: string;
   /** False when the person keeps the coach's voice off. */
   aloud: boolean;
   mayChange: (id: string) => boolean;
@@ -63,9 +66,11 @@ export async function* turn(t: Turn, v: Voices, now = Date.now): AsyncGenerator<
     }
     words = words.trim(); heardAt = now() - start;
     if (!words) { yield { is: "lost", why: "unclear", words: fixed("unclear", language) }; yield end(); return; }
-    yield { is: "heard", words, language };
 
+    // Danger comes first. Only a long, exact piece of the coach's own line may be taken for its echo.
     const sorted = sort(words, language);
+    if (t.saying && (sorted.is === "danger" ? isOwnLine : isEcho)(words, t.saying)) { yield end(); return; }
+    yield { is: "heard", words, language };
     if (sorted.is === "danger") { yield inDanger(sorted.sign); yield end(); return; }
     if (sorted.is === "command") { yield { is: "command", command: sorted.command }; yield end(); return; }
     yield { is: "hold" };

@@ -38,6 +38,11 @@ describe("a turn", () => {
     expect(all[1]).toMatchObject({ sign: "emergency", call: [{ number: "112" }] });
     expect(answer).not.toHaveBeenCalled(); expect(danger).not.toHaveBeenCalled();
   });
+  it("drops its own echo, but hears danger in an answer to its own question", async () => {
+    const saying = "Stop there. Is it a sharp pain, or hard work?";
+    expect(kinds(await run(ask("is it a sharp pain or hard work", { saying }), voices()))).toEqual(["end"]);
+    for (const words of ["sharp pain", "a sharp pain", "it is a sharp pain", "yes a sharp pain not hard work"]) expect(kinds(await run(ask(words, { saying }), voices()))).toContain("danger");
+  });
   it("acts on a command with no model", async () => expect(kinds(await run(ask("slower please"), voices()))).toEqual(["heard", "command", "end"]));
   it("shows, moves and says nothing until a slow danger check has passed", async () => {
     let passed = false;

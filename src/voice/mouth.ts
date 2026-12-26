@@ -1,0 +1,60 @@
+"use client";
+import { pcm } from "./wav.ts";
+
+/** Plays the coach's voice: sentences in order, pieces without gaps, and silence the moment it is asked for. */
+export class Mouth {
+  private context?: AudioContext; private out?: GainNode; private ear?: AnalyserNode; private playing = new Set<AudioBufferSourceNode>();
+  private at = 0; private left: number[] = []; private turn = 0; private work = Promise.resolve(); private lines = new Map<string, Promise<AudioBuffer | null>>();
+  /** What is being said now, so its echo can be told from the person. */
+  saying = "";
+  constructor(private done: () => void = () => {}) {}
+
+  /** Must be called from a tap. */
+  open() {
+    if (!this.context) {
+      this.context = new AudioContext(); this.out = this.context.createGain(); this.ear = this.context.createAnalyser(); this.ear.fftSize = 512;
+      this.out.connect(this.ear).connect(this.context.destination);
+    }
+    void this.context.resume();
+  }
+  get busy() { return this.playing.size > 0; }
+  /** 0 to 1, for the rings of the orb. */
+  get level() { if (!this.ear || !this.playing.size) return 0; const d = new Uint8Array(this.ear.fftSize); this.ear.getByteTimeDomainData(d); let sum = 0; for (const v of d) sum += ((v - 128) / 128) ** 2; return Math.min(1, Math.sqrt(sum / d.length) * 4); }
+
+  /** One piece of live voice. Pieces are laid end to end on the audio clock. */
+  add(mime: string, bytes: Uint8Array) {
+    const mine = this.turn, rate = Number(/rate=(\d+)/.exec(mime)?.[1] ?? 24_000);
+    this.work = this.work.then(async () => {
+      if (!this.context || mine !== this.turn) return;
+      let b: AudioBuffer | null;
+      if (/pcm|l16/i.test(mime)) { const p = pcm(bytes, this.left); this.left = p.left; if (!p.samples.length) return; b = this.context.createBuffer(1, p.samples.length, rate); b.copyToChannel(p.samples, 0); }
+      else b = await this.context.decodeAudioData(bytes.slice().buffer).catch(() => null);
+      if (b && mine === this.turn) this.lay(b);
+    }).catch(() => undefined);
+  }
+  private lay(b: AudioBuffer) {
+    const c = this.context!, s = c.createBufferSource(); s.buffer = b; s.connect(this.out!);
+    this.at = Math.max(this.at, c.currentTime + 0.03); s.start(this.at); this.at += b.duration; this.playing.add(s);
+    s.onended = () => { this.playing.delete(s); if (!this.playing.size) { this.saying = ""; this.done(); } };
+  }
+
+  /** A recorded line. Kept after its first use. Gives false when there is no recording. */
+  async line(url: string, words = ""): Promise<boolean> {
+    if (!this.context) return false;
+    const mine = this.turn, b = await this.ready(url);
+    if (!b || mine !== this.turn) return false;
+    this.saying = words; this.lay(b); return true;
+  }
+  ready(url: string): Promise<AudioBuffer | null> {
+    if (!this.lines.has(url)) this.lines.set(url, fetch(url).then(async (r) => (r.ok ? await this.context!.decodeAudioData(await r.arrayBuffer()) : null)).catch(() => null));
+    return this.lines.get(url)!;
+  }
+
+  /** Lower while the person may be starting to speak. */
+  duck(on: boolean) { if (this.out && this.context) this.out.gain.setTargetAtTime(on ? 0.18 : this.volume, this.context.currentTime, 0.04); }
+  private volume = 1;
+  louder(up: boolean) { this.volume = Math.min(1.8, Math.max(0.3, this.volume * (up ? 1.35 : 0.7))); this.duck(false); }
+  /** Silence, now. Anything still arriving for the old turn is dropped. */
+  stop() { this.turn++; this.left = []; this.saying = ""; for (const s of this.playing) { s.onended = null; try { s.stop(); } catch { /* it had not begun */ } } this.playing.clear(); this.at = 0; this.duck(false); }
+  close() { this.stop(); void this.context?.close(); this.context = undefined; }
+}

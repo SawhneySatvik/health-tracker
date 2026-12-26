@@ -1,2 +1,5 @@
 packages:
   - "packages/*"
+# Its script only prints a note.
+allowBuilds:
+  protobufjs: false

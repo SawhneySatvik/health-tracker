@@ -15,3 +15,5 @@ next-env.d.ts
 .vercel
 .DS_Store
 tests/pictures/
+# Copied from their packages by scripts/vad.mjs
+public/vad/
