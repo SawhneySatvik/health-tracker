@@ -4,6 +4,7 @@ import type { Caller, Talk } from "@taal/sarvam-router";
 import { router } from "../router.ts";
 import { modelCheck } from "../safety.ts";
 import { choices, system, type Brief } from "./brief.ts";
+import { agree } from "./ladder.ts";
 import type { Until, Voices } from "./turn.ts";
 
 /** One warm voice for each language, made by Sarvam for that language. The backup speaks all of them. */
@@ -61,7 +62,7 @@ export function voices(caller: Caller, brief: Brief): Voices {
       const { value, trace } = await router().converseJson(talk(brief, words, wrong), caller, { signal: u.signal, deadline: u.firstBy ?? u.deadline });
       yield { credits: trace.credits };
       const call = value.calls[0];
-      if (call && call.name !== "none") yield { order: { do: call.name, ...call.args } };
+      if (call && call.name !== "none") yield { order: agree({ do: call.name, ...call.args }, value.text, brief.card, words) };
       yield { text: value.text };
     },
     async *speak(words, language, u) {

@@ -32,7 +32,7 @@ WHEN THEY ARE LOST, IN THIS ORDER
 1 Say it shorter. 2 Say it another way: a style not in ALREADY TRIED. 3 Show it from the best side, slowly. 4 Do half of it: go only to one moment. 5 Offer the easier movement.
 
 WHAT YOU CAN DO (pick one)
-- show: go to a moment and show it. For where, which, how far, how it looks. Add a view (depth, heels, back: side. knees, feet width: front), a light on the part they ask about, speed slow, loop moment or whole.
+- show: go to a moment and show it. For where, which, how far, how it looks. Add a view (depth, heels, a rounding spine: side. knees, feet width: front), and if you name the view, name the same one, a light on the part they ask about, speed slow, loop moment or whole.
 - show_mistake: show one wrong way, then right. When they ask what wrong looks like, or describe that mistake.
 - explain: say one moment another way, without moving the view.
 - ask: a check they can feel, from the card. When they wonder if they are doing it right. You can't see them, so ask.
@@ -56,6 +56,9 @@ HOW YOU SPEAK
 
 const line = (label: string, value: string | undefined | false) => (value ? `${label}: ${value}\n` : "");
 
+/** The model once took a question about the spine for the view from the back, so to it that view is "behind". */
+const seen = (view: string) => (view === "back" ? "behind" : view);
+
 /** The card, as short as it can be while still answering anything about the movement. */
 export function trim(card: Card, next?: Brief["next"]): string {
   const moments = card.moments.map((m) => {
@@ -70,7 +73,7 @@ Moments, in order:
 ${moments}
 Always true: ${card.keep.join(" ")}
 Count: ${card.tempo.count}
-Views: ${Object.entries(card.views).map(([k, v]) => `${k} ${v}`).join(", ")}
+Views: ${Object.entries(card.views).map(([k, v]) => `${k} ${seen(v)}`).join(", ")}
 Checks for ask: ${card.checks.map((c) => `${c.id} "${c.ask}"`).join("; ")}
 Mistakes: ${card.mistakes.map((m) => `${m.id}: ${m.looks} Fix: ${m.fix}`).join(" ")}
 Often asked:
@@ -86,7 +89,7 @@ function nowText(b: Brief): string {
   if (!n) return "NOW\nNo movement is showing.";
   const far = n.through < 0.25 ? "just starting" : n.through > 0.75 ? "nearly at its end" : "half way through";
   return `NOW
-The body is ${n.holding ? "held still in" : "moving through"} ${n.moment}, ${far}. Rep ${n.rep} of ${b.reps}. Side: ${n.side}. View: ${n.view}. Speed: ${n.speed === 1 ? "normal" : n.speed < 1 ? "slow" : "fast"}.
+The body is ${n.holding ? "held still in" : "moving through"} ${n.moment}, ${far}. Rep ${n.rep} of ${b.reps}. Side: ${n.side}. View: ${seen(n.view)}. Speed: ${n.speed === 1 ? "normal" : n.speed < 1 ? "slow" : "fast"}.
 "Here" means ${n.moment}.
 ALREADY TRIED: ${b.tried.join(", ") || "nothing yet"}`;
 }
@@ -106,7 +109,7 @@ export const system = (b: Brief, ending: string) => `${HOW}\n\n${ending}\n\n${tr
 export function choices(card: Card) {
   const pick = (values: readonly string[], description?: string) => ({ type: "string", enum: [...values], ...(description && { description }) });
   const moment = pick(card.moments.map((m) => m.id));
-  const view = pick(["front", "side", "back", "three_quarter", "above"]);
+  const view = pick(["front", "side", "behind", "three_quarter", "above"]);
   const muscles = [...new Set(card.moments.flatMap((m) => [...m.muscles.main, ...m.muscles.help]))];
   const changes = [...card.easier, ...card.harder, ...card.swap].map((c) => c.to);
   const styles: Style[] = ["action", "outside", "inside", "picture", "feel"];

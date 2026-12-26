@@ -16,6 +16,18 @@ describe("which router the server gets", () => {
       await expect(createRouter(s).coachReply({ system: "s", messages: [] }, { visitor: "v" })).rejects.toMatchObject({ reason: "resting" });
     }
   });
+  it("goes live there only with the word, the key and a database that holds the limits", async () => {
+    const all = { VERCEL: "1", SARVAM_API_KEY: "k", TAAL_MODE: "live", SUPABASE_URL: "https://db.example/", SUPABASE_SECRET_KEY: "s" };
+    for (const missing of Object.keys(all).slice(1)) expect(settings({ ...all, [missing]: undefined }).mode).toBe("resting");
+    const asked: { url: string; body: unknown }[] = [];
+    vi.stubGlobal("fetch", async (url: string, o: RequestInit) => { asked.push({ url, body: JSON.parse(String(o.body)) }); return Response.json({ ok: false, limit: "day" }); });
+    const s = settings(all); expect(s.mode).toBe("live"); expect(s.budget).toBe(s.limits);
+    await expect(s.budget!.reserve({ visitor: "v", purse: "public" }, { credits: 1, seconds: 2 })).rejects.toMatchObject({ reason: "cap_reached", info: { limit: "day" } });
+    expect(asked).toMatchObject([{ url: "https://db.example/rest/v1/rpc/reserve_call", body: { visitor: "v", purse: "public", signed_in: false, credits: 1, seconds: 2, caps: { total: 800 } } }]);
+    vi.stubGlobal("fetch", async () => new Response("secret words", { status: 500 }));
+    await expect(settings(all).budget!.reserve({ visitor: "v" }, { credits: 1, seconds: 2 })).rejects.toThrow(/^The database refused reserve_call \(500\)\.$/);
+    vi.unstubAllGlobals();
+  });
   it("uses samples on our own machine without a key, or when told to", () => {
     expect(settings({}).mode).toBe("sample");
     expect(settings({ SARVAM_API_KEY: "k", TAAL_MODE: "sample" }).mode).toBe("sample");

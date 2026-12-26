@@ -5,7 +5,7 @@ const END = /[.!?।॥…]+["”')]*\s+|\n+/;
 const SEES = /\b(i (can )?see|i'?m watching|looks? (good|great|perfect)|you'?re (doing (great|well|perfect)|at the bottom|too (low|high|fast)))\b|दिख(ा|ाई)? रह[ाे] (है|हैं|हूँ)|देख रह[ाी] हूँ/i;
 
 /** Text ready to be spoken: no marks, no lists, no emoji. */
-export const clean = (s: string) => s.replace(/[*_#`>[\]{}|]/g, "").replace(/\p{Extended_Pictographic}|\ufe0f/gu, "").replace(/\s+/g, " ").trim();
+export const clean = (s: string) => s.replace(/[*_#`>[\]{}|]/g, "").replace(/(\d)\s*[\u2013\u2014]\s*(\d)/g, "$1-$2").replace(/\s*[\u2013\u2014]\s*/g, ", ").replace(/\p{Extended_Pictographic}|\ufe0f/gu, "").replace(/\s+/g, " ").trim();
 export const honest = (s: string) => !SEES.test(s);
 
 /** Cuts a stream of text into sentences, each as soon as it is whole. At most `most` of them. */

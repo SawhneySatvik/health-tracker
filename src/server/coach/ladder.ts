@@ -1,6 +1,6 @@
 import "server-only";
 import type { BodyMoment } from "@taal/body";
-import type { Card, Order, Style } from "@taal/cards";
+import type { Card, Order, Style, View } from "@taal/cards";
 
 export interface Step { order: Order; words: string; tried?: string }
 /** Shortest first, then what helps most people: pictures and things outside the body. */
@@ -46,4 +46,28 @@ export function showFor(words: string, card: Card): Order | null {
   ];
   const best = found.reduce((a, b) => (b.how > a.how ? b : a));
   return best.how >= 0.7 ? best.order : null;
+}
+
+const VIEWS: [View, RegExp][] = [
+  ["side", /\b(from|on) the side\b|\bside se\b|साइड से|बगल से/i], ["front", /\bfrom the front\b|\b(saamne|samne) se\b|सामने से/i], ["back", /\bfrom (behind|the back)\b|\b(peeche|piche) se\b|पीछे से/i], ["above", /\bfrom above\b|\bupar se\b|ऊपर से/i],
+];
+const WRONG = /\b(the )?wrong (way|one)\b|\bgalat\b|ग़लत|गलत/i, SHOWS = /look|show|see|dikh|kais|दिख|कैस|காட்ட|எப்படி|చూపి|ఎలా/i, ASKS_WRONG = /\b(wrong|bad|mistake|incorrect|galat|kharab)\b|ग़लत|गलत|ख़राब|தப்ப|தவற|తప్పు/i;
+/**
+ * The body does what the words say. People believe what they hear, so the words win: which view, and "now the wrong way".
+ * `asked` is what the person said: "what does a bad back look like?" is answered with the wrong way too, never with the right one.
+ */
+export function agree(order: Record<string, unknown>, words: string, card: Card, asked = ""): Record<string, unknown> {
+  if (order.view === "behind") order = { ...order, view: "back" };
+  if (order.do === "show" && WRONG.test(words)) {
+    const said = marks(words), here = (m: Card["mistakes"][number]) => Math.max(share(m.looks, said), share(m.fix, said)) + (m.moment === order.moment ? 0.05 : 0);
+    const best = card.mistakes.reduce((a, b) => (here(b) > here(a) ? b : a));
+    if (here(best) >= 0.4) return { do: "show_mistake", id: best.id };
+  }
+  if (order.do === "show" && ASKS_WRONG.test(asked) && SHOWS.test(asked)) {
+    const long = (s: string) => [...marks(s)].filter((w) => w.length > 3), all = new Set([...long(asked), ...long(words)]), hits = (m: Card["mistakes"][number]) => new Set([...long(m.looks), ...long(m.fix), ...m.id.split("_")].filter((w) => all.has(w))).size;
+    const best = card.mistakes.reduce((a, b) => (hits(b) > hits(a) ? b : a));
+    if (hits(best)) return { do: "show_mistake", id: best.id };
+  }
+  const said = VIEWS.filter(([, r]) => r.test(words));
+  return order.do === "show" && said.length === 1 ? { ...order, view: said[0][0] } : order;
 }

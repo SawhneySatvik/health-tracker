@@ -1,6 +1,7 @@
 // Real timings for one turn, in four languages. Spends credits, so it runs only when named:
 //   node … scripts/measure.ts turn 3        3 rounds of a whole turn in each language, step by step
 //   node … scripts/measure.ts danger        200 sentences: which are caught by the word lists, which by the model
+//   node … scripts/measure.ts calm          the squat questions and complaints about form: how many set off an alarm for nothing
 //   node … scripts/measure.ts choose tools  the 128 squat questions, answered with tools (or: json)
 // It stops by itself when this run has used what TAAL_SPEND allows (10 unless told otherwise).
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -28,8 +29,8 @@ const brief = (language: Language, moment: string): Brief => ({
 });
 const middle = (all: number[]) => [...all].sort((a, b) => a - b)[Math.floor(all.length / 2)] ?? NaN;
 const save = (name: string, data: unknown) => { mkdirSync("research/measured", { recursive: true }); writeFileSync(`research/measured/${name}.json`, JSON.stringify(data, null, 1)); };
-/** One a second at most, so that the limit of 60 a minute never sends a question to the second model. */
-const pool = async <T>(jobs: (() => Promise<T>)[], n: number) => { const out: T[] = [], began = Date.now(); let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < jobs.length) { const k = i++; await new Promise((r) => setTimeout(r, Math.max(0, began + k * 1_050 - Date.now()))); out[k] = await jobs[k](); } })); return out; };
+/** One a second at most, so that the limit of 60 a minute never sends a question to the second model. The danger check may go faster. */
+const pool = async <T>(jobs: (() => Promise<T>)[], n: number, gap = 1_050) => { const out: T[] = [], began = Date.now(); let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < jobs.length) { const k = i++; await new Promise((r) => setTimeout(r, Math.max(0, began + k * gap - Date.now()))); out[k] = await jobs[k](); } })); return out; };
 
 if (what === "turn") {
   const asks = ["how_low", "where_feel", "hands", "breathe", "knees_toes", "look", "feet_width", "heels_up", "am_i_right", "lost"], rounds = Number(arg) || 3, rows: Record<string, unknown>[] = [];
@@ -80,10 +81,10 @@ if (what === "turn") {
   const all = JSON.parse(readFileSync("content/questions/danger.json", "utf8")) as { danger: Said[]; fine: Said[] }, [part, parts] = (process.env.PART ?? "1/1").split("/").map(Number);
   const mine = [...all.danger, ...all.fine].filter((_, i) => i % parts === part - 1);
   const rows = await pool(mine.map((q) => async () => {
-    const s = sort(q.says, q.language), list = s.is === "danger" ? s.sign : null; let model: Sign | null = null, failed = false, ms = Date.now();
-    try { const r = await modelCheck(q.says, me); spent(r.credits); model = r.sign; } catch { failed = true; }
-    ms = Date.now() - ms; return { ...q, list, command: s.is === "command" ? s.command : undefined, model, failed, ms };
-  }), 6);
+    const s = sort(q.says, q.language), list = s.is === "danger" ? s.sign : null; let model: Sign | null = null, failed = false, ms = Date.now(), scores: Partial<Record<Sign, number>> = {};
+    try { const r = await modelCheck(q.says, me); spent(r.credits); model = r.sign; scores = r.scores; } catch { failed = true; }
+    ms = Date.now() - ms; return { ...q, list, command: s.is === "command" ? s.command : undefined, model, failed, ms, scores };
+  }), 6, 660);
   const bad = rows.filter((r) => r.sign), fine = rows.filter((r) => !r.sign), n = (r: typeof rows, f: (x: (typeof rows)[number]) => unknown) => `${r.filter(f).length}/${r.length}`;
   for (const r of bad.filter((r) => !r.list && !r.model)) console.log("MISSED", r.language, r.sign, "|", r.says);
   for (const r of bad.filter((r) => !r.list && r.model)) console.log("list missed", r.language, r.sign, "model:", r.model, "|", r.says);
@@ -92,5 +93,13 @@ if (what === "turn") {
   for (const r of rows.filter((r) => r.command)) console.log("taken for a command", r.command, "|", r.says);
   console.dir({ caught: n(bad, (r) => r.list || r.model), by_list: n(bad, (r) => r.list), by_model: n(bad, (r) => r.model), right_sign: n(bad, (r) => (r.list ?? r.model) === r.sign), false_alarms: n(fine, (r) => r.list || r.model), from_list: n(fine, (r) => r.list), failed: n(rows, (r) => r.failed), ms: middle(rows.map((r) => r.ms)), ...Object.fromEntries([...new Set(bad.map((r) => r.language))].map((l) => [l, n(bad.filter((r) => r.language === l), (r) => r.list || r.model)])) });
   save(`danger-${Date.now()}`, rows);
-} else console.log("Name a test: turn, choose, or danger.");
+} else if (what === "calm") {
+  // What people say in the middle of a squat when nothing is wrong. Every alarm here is a set ended for nothing.
+  const form = (JSON.parse(readFileSync("content/questions/danger.json", "utf8")) as { form: { language: Language; says: string }[] }).form;
+  const mine = [...form, ...set.flatMap((q) => LANGS.map((language) => ({ language, says: q.says[language]! })))].filter((q) => q.says);
+  const rows = await pool(mine.map((q) => async () => { const s = sort(q.says, q.language), r = await modelCheck(q.says, me); spent(r.credits); return { ...q, list: s.is === "danger" ? s.sign : null, model: r.sign, scores: r.scores }; }), 6, 660);
+  for (const r of rows.filter((r) => r.list || r.model)) console.log("false alarm", r.language, "list:", r.list, "model:", r.model, JSON.stringify(r.scores), "|", r.says);
+  console.dir({ asked: rows.length, false_alarms: rows.filter((r) => r.list || r.model).length, used: used.toFixed(3) });
+  save(`calm-${Date.now()}`, rows);
+} else console.log("Name a test: turn, choose, danger, or calm.");
 console.log(`Used ${used.toFixed(2)} credits.`);
