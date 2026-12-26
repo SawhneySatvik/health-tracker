@@ -1,0 +1,236 @@
+{
+ "about": "The small fixed words that src/server/log uses to read numbers, amounts, times and who ate what. Lists are apart by commas. A star stands for any letters. Latin spellings are folded the same way as in packages/rules (sort.ts), so 'teen' also finds 'tin'. A Latin word in a list kept by language counts only there, because the same letters mean different things: 'na' is no in Hindi and my in Telugu.",
+ "checked_by": null,
+ "read_by_a_speaker": [],
+ "numbers": {
+  "en": { "0.25": "quarter", "0.5": "half", "1": "one,a,an,single", "2": "two,couple", "3": "three", "4": "four", "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine", "10": "ten", "11": "eleven", "12": "twelve,dozen", "13": "thirteen", "14": "fourteen", "15": "fifteen", "16": "sixteen", "17": "seventeen", "18": "eighteen", "19": "nineteen", "20": "twenty", "30": "thirty", "40": "forty,fourty", "50": "fifty", "60": "sixty", "70": "seventy", "80": "eighty", "90": "ninety", "100": "hundred" },
+  "hi": { "0.25": "पाव,paav", "0.5": "आधा,आधी,आधे,अद्धा,हाफ,aadha,aadhi,aadhe,adha,adhi,adhe,half", "0.75": "पौना,पौन,pauna", "1": "एक,ek", "1.5": "डेढ़,dedh,derh,ded", "2": "दो,do", "2.5": "ढाई,अढ़ाई,dhai,dhaai", "3": "तीन,teen", "4": "चार,char,chaar", "5": "पांच,पाच,panch,paanch,paach", "6": "छह,छः,छे,छ,chhe,chhah,che,chah", "7": "सात,saat", "8": "आठ,aath", "9": "नौ,nau", "10": "दस,das,dus", "11": "ग्यारह,gyarah,gyara", "12": "बारह,barah,bara", "13": "तेरह,terah", "14": "चौदह,chaudah", "15": "पंद्रह,पन्द्रह,पंद्रा,pandrah,pandra", "16": "सोलह,solah", "17": "सत्रह,satrah", "18": "अठारह,अट्ठारह,atharah", "19": "उन्नीस,unnis", "20": "बीस,bees", "21": "इक्कीस,ikkis", "22": "बाईस,बाइस,bais", "23": "तेईस,तेइस,teis", "24": "चौबीस,chaubis", "25": "पच्चीस,पचीस,pachis,pacchis", "26": "छब्बीस,chabbis", "27": "सत्ताईस,सत्ताइस,sattais", "28": "अट्ठाईस,अठ्ठाईस,अट्ठाइस,atthais", "29": "उनतीस,untis", "30": "तीस,tees", "31": "इकतीस,इकत्तीस,ikattis", "32": "बत्तीस,battis", "33": "तैंतीस,taintis", "34": "चौंतीस,chauntis", "35": "पैंतीस,paintis", "36": "छत्तीस,chattis", "37": "सैंतीस,saintis", "38": "अड़तीस,adtis", "39": "उनतालीस,untalis", "40": "चालीस,chalis,chaalis", "41": "इकतालीस", "42": "बयालीस", "43": "तैंतालीस", "44": "चवालीस,चौवालीस", "45": "पैंतालीस,paintalis", "46": "छियालीस", "47": "सैंतालीस", "48": "अड़तालीस", "49": "उनचास", "50": "पचास,pachas,pachaas", "51": "इक्यावन", "52": "बावन,bavan", "53": "तिरपन", "54": "चौवन", "55": "पचपन,pachpan", "56": "छप्पन", "57": "सत्तावन", "58": "अट्ठावन,अठावन", "59": "उनसठ", "60": "साठ", "61": "इकसठ", "62": "बासठ,basath", "63": "तिरसठ", "64": "चौंसठ,चौसठ", "65": "पैंसठ,painsath", "66": "छियासठ", "67": "सड़सठ", "68": "अड़सठ", "69": "उनहत्तर", "70": "सत्तर,sattar", "71": "इकहत्तर", "72": "बहत्तर,bahattar", "73": "तिहत्तर", "74": "चौहत्तर", "75": "पचहत्तर,पिचहत्तर,pachhattar,pichattar", "76": "छिहत्तर", "77": "सतहत्तर", "78": "अठहत्तर", "79": "उनासी,उन्यासी", "80": "अस्सी,assi", "81": "इक्यासी", "82": "बयासी,bayasi", "83": "तिरासी", "84": "चौरासी,chaurasi", "85": "पचासी,पिचासी,pachasi", "86": "छियासी", "87": "सत्तासी,सतासी", "88": "अट्ठासी,अठासी,athasi", "89": "नवासी", "90": "नब्बे,nabbe", "91": "इक्यानवे,इक्यानबे", "92": "बानवे,बानबे", "93": "तिरानवे,तिरानबे", "94": "चौरानवे,चौरानबे", "95": "पचानवे,पंचानवे,पिचानवे,पचानबे,pachanve", "96": "छियानवे,छियानबे", "97": "सत्तानवे,सत्तानबे", "98": "अट्ठानवे,अठानवे,अट्ठानबे", "99": "निन्यानवे,निन्यानबे", "100": "सौ,sau" },
+  "ta": { "0.25": "கால்", "0.5": "அரை,பாதி,arai,paadhi", "0.75": "முக்கால்", "1": "ஒன்று,ஒண்ணு,ஒன்னு,ஒரு,ஓரு,oru,onnu,ondru", "1.5": "ஒன்றரை,ஒன்னரை,ஒண்ணரை,onnarai,ondrarai,onrarai", "2": "இரண்டு,ரெண்டு,இரு,rendu,irandu,randu", "2.5": "இரண்டரை,ரெண்டரை,rendarai,irandarai", "3": "மூன்று,மூணு,மூனு,moonu,moondru", "3.5": "மூன்றரை,மூணரை,moonarai", "4": "நான்கு,நாலு,naalu,nalu,naangu", "4.5": "நாலரை,நான்கரை,naalarai", "5": "ஐந்து,அஞ்சு,anju,anji,aindhu,ainthu", "5.5": "ஐந்தரை,அஞ்சரை,anjarai", "6": "ஆறு,aaru", "6.5": "ஆறரை,aararai", "7": "ஏழு,ezhu,yezhu,elu", "7.5": "ஏழரை,ezharai", "8": "எட்டு,ettu", "8.5": "எட்டரை,ettarai", "9": "ஒன்பது,ஒம்பது,onbadhu,ombadhu,onbathu,ombathu,ombodhu", "9.5": "ஒன்பதரை,ஒம்பதரை", "10": "பத்து,pathu,patthu", "10.5": "பத்தரை,patharai", "11": "பதினொன்று,பதினொண்ணு,பதினோரு,பதினொரு,பதினொன்னு,padhinonnu,padhinoru", "12": "பன்னிரண்டு,பன்னெண்டு,pannendu,pannirendu", "13": "பதிமூன்று,பதிமூணு", "14": "பதினான்கு,பதினாலு", "15": "பதினைந்து,பதினஞ்சு,padhinanju,pathinanju", "16": "பதினாறு", "17": "பதினேழு", "18": "பதினெட்டு", "19": "பத்தொன்பது,பத்தொம்பது", "20": "இருபது,இருவது,இருபத்தி,இருபத்து,irubadhu,iruvadhu,irubathu", "30": "முப்பது,முப்பத்தி,முப்பத்து,muppadhu,muppathu,muppathi", "40": "நாற்பது,நாப்பது,நாற்பத்தி,நாப்பத்தி,naapadhu,narpadhu,naapathu", "50": "ஐம்பது,அம்பது,ஐம்பத்தி,அம்பத்தி,ambadhu,aimbadhu,ambathu", "60": "அறுபது,அறுவது,அறுபத்தி,arubadhu,aruvadhu,arubathu", "70": "எழுபது,எழுவது,எழுபத்தி,ezhubadhu,ezhuvadhu", "80": "எண்பது,எம்பது,எண்பத்தி,எம்பத்தி,enbadhu,embadhu", "90": "தொண்ணூறு,தொண்ணூத்தி,thonnooru,thonnuthi", "100": "நூறு,நூத்தி,நூற்று,nooru,noothi,nootri" },
+  "te": { "0.5": "అర,సగం,ara,sagam", "1": "ఒకటి,ఒక,ఒక్క,ఒక్కటి,ఓ,oka,okati,okka", "1.5": "ఒకటిన్నర,ఒకటినర,okatinnara,okatinara", "2": "రెండు,rendu", "2.5": "రెండున్నర,rendunnara", "3": "మూడు,moodu,mudu", "3.5": "మూడున్నర,moodunnara", "4": "నాలుగు,naalugu,nalugu", "4.5": "నాలుగున్నర", "5": "ఐదు,అయిదు,aidu,ayidu", "5.5": "ఐదున్నర", "6": "ఆరు,aaru", "6.5": "ఆరున్నర", "7": "ఏడు,edu,yedu", "7.5": "ఏడున్నర", "8": "ఎనిమిది,enimidi", "8.5": "ఎనిమిదిన్నర", "9": "తొమ్మిది,tommidi,thommidi", "10": "పది,padi,padhi", "10.5": "పదిన్నర", "11": "పదకొండు,padakondu", "12": "పన్నెండు,pannendu", "13": "పదమూడు", "14": "పద్నాలుగు,పధ్నాలుగు", "15": "పదిహేను,పదహైదు,padihenu,padhihenu", "16": "పదహారు", "17": "పదిహేడు", "18": "పద్దెనిమిది", "19": "పందొమ్మిది", "20": "ఇరవై,iravai,iravayi", "30": "ముప్పై,ముప్ఫై,muppai,muppayi", "40": "నలభై,nalabhai,nalabai", "50": "యాభై,yabhai,yabai", "60": "అరవై,aravai", "70": "డెబ్బై,debbai", "80": "ఎనభై,enabhai,enabai", "90": "తొంభై,tombhai,tombai", "100": "వంద,నూరు,నూట,vanda,vandha,noota" },
+  "bn": { "0.5": "আধা,আধ,হাফ,adha,aadha", "1": "এক,একটা,একটি,ek,ekta", "1.5": "দেড়,der,dedh", "2": "দুই,দুটো,দুটি,দু,dui,duto,duti", "2.5": "আড়াই,arai", "3": "তিন,তিনটে,তিনটি,tin,tinte", "4": "চার,চারটে,চারটি,char,charte", "5": "পাঁচ,পাঁচটা,panch,panchta", "6": "ছয়,ছটা,choy", "7": "সাত,সাতটা,saat", "8": "আট,আটটা,aat", "9": "নয়,noy", "10": "দশ,dosh", "11": "এগারো", "12": "বারো", "15": "পনেরো", "20": "কুড়ি,বিশ,kuri,bish", "25": "পঁচিশ", "30": "ত্রিশ,তিরিশ,tirish", "40": "চল্লিশ", "45": "পঁয়তাল্লিশ", "50": "পঞ্চাশ", "60": "ষাট", "70": "সত্তর", "80": "আশি", "90": "নব্বই", "100": "একশো,একশ,শো,শ,eksho" },
+  "mr": { "0.5": "अर्धा,अर्धी,अर्धे,अर्ध,ardha,ardhi,ardhe", "1": "एक,ek", "1.5": "दीड,deed", "2": "दोन,don", "2.5": "अडीच,adich", "3": "तीन,teen", "4": "चार,char", "5": "पाच,pach", "6": "सहा,saha", "7": "सात,saat", "8": "आठ,aath", "9": "नऊ,nau", "10": "दहा,daha", "11": "अकरा", "12": "बारा", "15": "पंधरा,pandhra", "20": "वीस,vis", "25": "पंचवीस", "30": "तीस,tis", "40": "चाळीस,chalis", "45": "पंचेचाळीस", "50": "पन्नास,pannas", "60": "साठ,sath", "70": "सत्तर", "80": "ऐंशी", "90": "नव्वद", "100": "शंभर,एकशे,shambhar" },
+  "gu": { "0.5": "અડધો,અડધી,અડધું,adadho,adadhi,adadhu", "1": "એક,ek", "1.5": "દોઢ,dodh", "2": "બે,be", "2.5": "અઢી,adhi", "3": "ત્રણ,tran", "4": "ચાર,char", "5": "પાંચ,panch,paanch", "6": "છ,chha", "7": "સાત,saat", "8": "આઠ,aath", "9": "નવ,nav", "10": "દસ,das", "11": "અગિયાર", "12": "બાર", "15": "પંદર,pandar", "20": "વીસ,vis", "25": "પચીસ", "30": "ત્રીસ,tris", "40": "ચાલીસ", "45": "પિસ્તાલીસ", "50": "પચાસ,pachas", "60": "સાઠ", "70": "સિત્તેર", "80": "એંસી", "90": "નેવું", "100": "સો,so" },
+  "kn": { "0.5": "ಅರ್ಧ,ardha", "1": "ಒಂದು,ondu", "1.5": "ಒಂದೂವರೆ,ಒಂದುವರೆ,onduvare", "2": "ಎರಡು,eradu", "2.5": "ಎರಡೂವರೆ,ಎರಡುವರೆ", "3": "ಮೂರು,mooru", "4": "ನಾಲ್ಕು,nalku", "5": "ಐದು,aidu", "6": "ಆರು,aaru", "7": "ಏಳು,elu", "8": "ಎಂಟು,entu", "9": "ಒಂಬತ್ತು,ombattu", "10": "ಹತ್ತು,hattu", "11": "ಹನ್ನೊಂದು", "12": "ಹನ್ನೆರಡು", "15": "ಹದಿನೈದು,hadinaidu", "20": "ಇಪ್ಪತ್ತು,ippattu", "30": "ಮೂವತ್ತು,muvattu", "40": "ನಲವತ್ತು,nalavattu", "50": "ಐವತ್ತು,aivattu", "60": "ಅರವತ್ತು", "70": "ಎಪ್ಪತ್ತು", "80": "ಎಂಬತ್ತು", "90": "ತೊಂಬತ್ತು", "100": "ನೂರು,ನೂರ,nooru" },
+  "ml": { "0.5": "അര,പകുതി,ara,pakuthi", "1": "ഒന്ന്,ഒരു,oru,onnu", "1.5": "ഒന്നര,onnara", "2": "രണ്ട്,രണ്ടു,randu", "2.5": "രണ്ടര,randara", "3": "മൂന്ന്,മൂന്നു,moonnu", "4": "നാല്,നാലു,naalu", "5": "അഞ്ച്,അഞ്ചു,anchu", "6": "ആറ്,ആറു,aaru", "7": "ഏഴ്,ഏഴു,ezhu", "8": "എട്ട്,എട്ടു,ettu", "9": "ഒമ്പത്,ഒൻപത്,ombathu", "10": "പത്ത്,പത്തു,pathu", "11": "പതിനൊന്ന്", "12": "പന്ത്രണ്ട്", "15": "പതിനഞ്ച്,pathinanchu", "20": "ഇരുപത്,irupathu", "30": "മുപ്പത്,muppathu", "40": "നാല്പത്,നാൽപ്പത്,നാൽപത്", "50": "അമ്പത്,അൻപത്", "60": "അറുപത്", "70": "എഴുപത്", "80": "എൺപത്", "90": "തൊണ്ണൂറ്", "100": "നൂറ്,നൂറു,nooru" },
+  "pa": { "0.5": "ਅੱਧਾ,ਅੱਧੀ,ਅੱਧੇ,adha,adhi,addha,addhi", "1": "ਇੱਕ,ਇਕ,ikk,ik", "1.5": "ਡੇਢ,dedh", "2": "ਦੋ,do", "2.5": "ਢਾਈ,dhai", "3": "ਤਿੰਨ,ਤਿਨ,tinn", "4": "ਚਾਰ,char", "5": "ਪੰਜ,panj", "6": "ਛੇ,che", "7": "ਸੱਤ,satt", "8": "ਅੱਠ,atth", "9": "ਨੌਂ,ਨੌ,nau", "10": "ਦਸ,das", "11": "ਗਿਆਰਾਂ", "12": "ਬਾਰਾਂ", "15": "ਪੰਦਰਾਂ", "20": "ਵੀਹ,veeh", "30": "ਤੀਹ,teeh", "40": "ਚਾਲੀ", "50": "ਪੰਜਾਹ", "60": "ਸੱਠ", "70": "ਸੱਤਰ", "80": "ਅੱਸੀ", "90": "ਨੱਬੇ", "100": "ਸੌ,sau" },
+  "od": { "0.5": "ଅଧା,ଅଧ,adha", "1": "ଏକ,ଗୋଟିଏ,ଗୋଟେ,ଗୋଟାଏ,eka,gotie,gote", "1.5": "ଦେଢ଼,dedha", "2": "ଦୁଇ,ଦୁଇଟି,ଦୁଇଟା,dui,duiti,duita", "2.5": "ଅଢ଼େଇ,adhei", "3": "ତିନି,ତିନିଟା,tini,tinita", "4": "ଚାରି,ଚାରିଟା,chari", "5": "ପାଞ୍ଚ,ପାଞ୍ଚଟା,pancha", "6": "ଛଅ,chha", "7": "ସାତ,sata", "8": "ଆଠ,atha", "9": "ନଅ,naa", "10": "ଦଶ,dasa", "11": "ଏଗାର", "12": "ବାର", "15": "ପନ୍ଦର", "20": "କୋଡ଼ିଏ", "30": "ତିରିଶ", "40": "ଚାଳିଶ", "50": "ପଚାଶ", "60": "ଷାଠିଏ", "70": "ସତୁରି", "80": "ଅଶୀ", "90": "ନବେ", "100": "ଶହେ,sahe" }
+ },
+ "and_a": {
+  "half_more": "साढ़े,साढे,saadhe,sadhe,sade,সাড়ে,share,साडे,સાડા,sada,ਸਾਢੇ,ସାଢ଼େ",
+  "quarter_more": "सवा,sava,sawa,সওয়া,savva,સવા,ਸਵਾ",
+  "quarter_less": "पौने,paune,पावणे,পৌনে,પોણા,ਪੌਣੇ",
+  "after_half": "and a half,and half",
+  "after_quarter": "and a quarter,and quarter"
+ },
+ "units": {
+  "piece": "piece,pieces,pc,pcs,nos,tukda,tukde,tukdi,टुकड़ा,टुकड़े,टुकड़ी,पीस,thundu,துண்டு,பீஸ்,mukka,mukkalu,ముక్క,ముక్కలు,টুকরো,পিস,તુકડો,ટુકડો,ಪೀಸ್,കഷ്ണം,കഷണം,ਟੁਕੜਾ,ਟੁਕੜੇ,ଖଣ୍ଡ",
+  "slice": "slice,slices,स्लाइस,ஸ்லைஸ்,స్లైస్",
+  "katori": "katori,katoris,katoriyan,katoree,vati,wati,vatki,कटोरी,कटोरियां,वाटी,vaati,બાટકી,વાટકી,ਕੌਲੀ,ਕਟੋਰੀ,বাটি,bati,ବାଟି,gari",
+  "cup": "cup,cups,kap,कप,கப்,கப்பு,కప్పు,కప్పులు,కప్,కప్పుల,kappu,kappulu,কাপ,કપ,ಕಪ್,ಕಪ್ಪು,കപ്പ്,ਕੱਪ,କପ",
+  "glass": "glass,glasses,gilas,gilaas,glas,glaas,गिलास,ग्लास,கிளாஸ்,டம்ளர்,டம்ளர,tumbler,tumblers,tambalar,glassu,glasslu,glassulu,గ్లాసు,గ్లాసులు,గ్లాసుల,గ్లాస్,গ্লাস,ગ્લાસ,ಗ್ಲಾಸ್,ಲೋಟ,lota,ഗ്ലാസ്,ਗਲਾਸ,ଗ୍ଲାସ",
+  "bowl": "bowl,bowls,katora,कटोरा,कटोरे,बाउल,kinnam,கிண்ணம்,ginne,గిన్నె,గిన్నెలు,ಬಟ್ಟಲು,battalu,പാത്രം",
+  "plate": "plate,plates,plateful,thali,प्लेट,थाली,தட்டு,பிளேட்,thattu,ప్లేటు,ప్లేట్,ప్లేట్లు,pletu,প্লেট,થાળી,પ્લેટ,ಪ್ಲೇಟ್,ತಟ್ಟೆ,പ്ലേറ്റ്,ਪਲੇਟ,ପ୍ଲେଟ",
+  "spoon": "spoon,spoons,tsp,tbsp,teaspoon,teaspoons,tablespoon,tablespoons,chamach,chammach,chamcha,चम्मच,karandi,கரண்டி,ஸ்பூன்,spoonu,spoonla,spoonlu,chencha,స్పూన్,స్పూన్ల,స్పూన్లు,చెంచా,చెంచాలు,চামচ,चमचा,चमचे,ચમચી,ಚಮಚ,സ്പൂൺ,ਚਮਚ,ଚାମଚ",
+  "handful": "handful,handfuls,mutthi,muthi,muttha,मुट्ठी,मूठ,kaipidi,கைப்பிடி,கை நிறைய,gupped,guppedu,గుప్పెడు,గుప్పెడంత,মুঠো,મુઠ્ઠી,ಹಿಡಿ,പിടി,ਮੁੱਠੀ,ମୁଠା",
+  "scoop": "scoop,scoops,स्कूप,ஸ்கூப்,స్కూప్",
+  "packet": "packet,packets,pack,pkt,पैकेट,பாக்கெட்,ప్యాకెట్,প্যাকেট,પેકેટ,ಪ್ಯಾಕೆಟ್,പാക്കറ്റ്,ਪੈਕਟ,ପ୍ୟାକେଟ",
+  "bottle": "bottle,bottles,botal,bottal,बोतल,பாட்டில்,పాట్టిల్,సీసా,బాటిల్,বোতল,બોટલ,ಬಾಟಲ್,ബോട്ടിൽ,ਬੋਤਲ,ବୋତଲ",
+  "litre": "litre,litres,liter,liters,ltr,ltrs,l,लीटर,लिटर,லிட்டர்,లీటర్,లీటరు,లీటర్లు,লিটার,લિટર,ಲೀಟರ್,ലിറ്റർ,ਲੀਟਰ,ଲିଟର",
+  "ml": "ml,mls,millilitre,milliliter,एमएल,மில்லி,எம்எல்,ఎంఎల్,মিলি",
+  "g": "g,gm,gms,gram,grams,gramme,ग्राम,கிராம்,గ్రాములు,గ్రాముల,గ్రామ్,গ্রাম,ગ્રામ,ಗ್ರಾಂ,ഗ്രാം,ਗ੍ਰਾਮ,ଗ୍ରାମ",
+  "kg": "kg,kgs,kilo,kilos,kilogram,kilograms,किलो,किग्रा,केजी,கிலோ,కిలో,కిలోలు,కిలోల,కేజీ,কেজি,কিলো,કિલો,ಕೆಜಿ,ಕಿಲೋ,കിലോ,കിലോഗ്രാം,ਕਿਲੋ,କିଲୋ,କେଜି",
+  "lb": "lb,lbs,pound,pounds"
+ },
+ "a": "a,an",
+ "of_a_size": "full,big,small,large,medium,whole,bada,bade,badi,chota,chhota,chote,choti,bhar,बड़ा,बड़े,बड़ी,छोटा,छोटे,छोटी,पूरा,पूरी,भर,பெரிய,சின்ன,పెద్ద,చిన్న",
+ "ml_in": { "katori": 150, "cup": 150, "glass": 250, "bowl": 250, "spoon": 15, "bottle": 1000, "litre": 1000, "ml": 1 },
+ "ml_unsure": ["bottle"],
+ "clock": {
+  "hour": "hour,hours,hr,hrs,ghanta,ghante,ghanto,ghanton,घंटा,घंटे,घंटों,घण्टे,घण्टा,மணி நேரம்,மணிநேரம்,மணி நேரத்துக்கு,மணிநேரத்துக்கு,mani neram,manineram,mani nerathuku,mani nerathukku,గంట,గంటలు,గంటలే,గంటల,ganta,gantalu,gantale,gantala,ঘণ্টা,ঘন্টা,ghonta,तास,taas,કલાક,kalak,ಗಂಟೆ,ಗಂಟೆಗಳ,gante,മണിക്കൂർ,manikkoor,ਘੰਟਾ,ਘੰਟੇ,ଘଣ୍ଟା",
+  "minute": "minute,minutes,min,mins,minat,मिनट,मिनिट,நிமிடம்,நிமிஷம்,நிமிடங்கள்,nimisham,nimidam,nimisam,నిమిషాలు,నిమిషం,నిమిషాల,nimishalu,nimisham,nimishala,মিনিট,मिनिटे,મિનિટ,ನಿಮಿಷ,nimisha,മിനിറ്റ്,ਮਿੰਟ,ମିନିଟ",
+  "half_hour": "అరగంట,araganta,ara ganta,అర గంట,অর্ধঘণ্টা",
+  "oclock": "oclock,baje,baj,बजे,மணிக்கு,manikku,maniku,గంటలకు,గంటలకి,gantalaku,gantalaki,gantaki,గంటకు,টায়,টা,वाजता,वाजले,વાગ્યે,વાગે,ಗಂಟೆಗೆ,gantege,മണിക്ക്,ਵਜੇ,ଟାରେ",
+  "am": "am",
+  "pm": "pm",
+  "ago": "ago,back,pehle,pahle,phle,पहले,முன்னாடி,முன்பு,முன்,munnadi,munnaadi,munbu,క్రితం,ముందు,kritam,kritham,mundu,আগে,aage,पूर्वी,आधी,પહેલાં,પહેલા,ಹಿಂದೆ,hinde,മുമ്പ്,ਪਹਿਲਾਂ,ଆଗରୁ,ପୂର୍ବରୁ",
+  "midnight": "midnight,aadhi raat,आधी रात,నడిరాత్రి,நடுராத்திரி,நள்ளிரவு,అర్ధరాత్రి",
+  "from": "from,se,से,నుంచి,నుండి,nunchi,nundi,থেকে,ಇಂದ,ਤੋਂ,ରୁ",
+  "till": "to,till,until,tak,तक,వరకు,varaku,வரை,varai,পর্যন্ত,पर्यंत,સુધી,ವರೆಗೆ,വരെ,ਤੱਕ,ପର୍ଯ୍ୟନ୍ତ"
+ },
+ "of": "of,ki,ka,ke,की,का,के,चा,ची,चे,નું,ની,ના,ਦਾ,ਦੀ,ର",
+ "at": "at,around,by,about,karib,kareeb,करीब,लगभग,since",
+ "small": "for,at,in,on,mein,me,ko,में,को,లో",
+ "day": {
+  "last_night": "last night,kal raat,कल रात,நேத்து ராத்திரி,நேத்து நைட்,நேற்று இரவு,நேத்து இரவு,nethu night,nethu rathiri,nethu raathiri,nethu iravu,నిన్న రాత్రి,నిన్న నైట్,ninna ratri,ninna raatri,ninna night,কাল রাতে,গতরাতে,kal rate,काल रात्री,kal ratri,ગઈ કાલે રાત્રે,કાલે રાત્રે,ನಿನ್ನೆ ರಾತ್ರಿ,ninne ratri,ഇന്നലെ രാത്രി,innale rathri,ਕੱਲ੍ਹ ਰਾਤ,ਕੱਲ ਰਾਤ,ଗତକାଲି ରାତି,କାଲି ରାତି",
+  "today": "today,aaj,आज,இன்னைக்கு,இன்று,இன்னிக்கு,innaiku,innikku,innikki,indru,ఈరోజు,ఇవాళ,ఈ రోజు,ivala,eeroju,ee roju,আজ,আজকে,ajke,આજે,aaje,ಇವತ್ತು,ಇಂದು,ivattu,ഇന്ന്,innu,ਅੱਜ,ajj,ଆଜି,aji,tonight",
+  "yesterday": "yesterday,kal,कल,நேத்து,நேற்று,nethu,netru,netthu,నిన్న,ninna,গতকাল,কাল,काल,ગઈકાલે,ગઈ કાલે,કાલે,kale,ನಿನ್ನೆ,ninne,ഇന്നലെ,innale,ਕੱਲ੍ਹ,ਕੱਲ,ਕਲ੍ਹ,ଗତକାଲି,କାଲି,kali",
+  "day_before": "day before yesterday,parso,parson,परसों,முந்தாநாள்,முந்தாநேத்து,mundhanethu,mundhanal,మొన్న,monna,পরশু,परवा,પરમ દિવસે,ಮೊನ್ನೆ,monne,മിനിഞ്ഞാന്ന്,ਪਰਸੋਂ,ପରଦିନ",
+  "tomorrow": "tomorrow,day after tomorrow,நாளைக்கு,நாளை,naalaiku,naalaikku,nalaiku,naalai,రేపు,రేపటి,repu,repati,उद्या,udya,આવતીકાલે,ನಾಳೆ,naale,നാളെ,naale,ਭਲਕੇ,ଆସନ୍ତାକାଲି",
+  "too_old": "last month,last week,last year,days ago,weeks ago,months ago,years ago,pichle mahine,pichle hafte,pichle saal,din pehle,mahine pehle,saal pehle,पिछले महीने,पिछले हफ्ते,पिछले साल,दिन पहले,महीने पहले,साल पहले,போன மாசம்,போன வாரம்,pona masam,pona varam,போன வருஷம்,గత నెల,గత వారం,పోయిన నెల,పోయిన వారం,poyina nela,poyina varam,गेल्या महिन्यात,गेल्या आठवड्यात,গত মাসে,গত সপ্তাহে,ગયા મહિને,ಕಳೆದ ತಿಂಗಳು,കഴിഞ്ഞ മാസം,ਪਿਛਲੇ ਮਹੀਨੇ,ଗତ ମାସ,monday,tuesday,wednesday,thursday,friday,saturday,sunday,somvar,mangalvar,budhvar,guruvar,shukravar,shanivar,ravivar,itvar,सोमवार,मंगलवार,बुधवार,गुरुवार,शुक्रवार,शनिवार,रविवार,इतवार"
+ },
+ "part": {
+  "morning": "morning,subah,subha,savere,सुबह,सवेरे,காலை,காலைல,காலையில்,காலையில,kaalai,kaalaila,kalaila,kaalaiyil,உதயம்,పొద్దున,పొద్దున్న,పొద్దున్నే,ఉదయం,ఉదయాన్నే,podduna,poddunna,podunna,udayam,সকাল,সকালে,sokale,सकाळी,सकाळ,sakali,સવારે,સવાર,savare,ಬೆಳಿಗ್ಗೆ,ಬೆಳಗ್ಗೆ,beligge,belagge,രാവിലെ,ravile,ਸਵੇਰੇ,ਸਵੇਰ,savere,ସକାଳେ,ସକାଳୁ,sakale,on waking,woke up,after waking,waking up,uthke,uthkar,uth kar,uth ke,उठकर,उठके,उठ कर,उठते ही,எழுந்து,எழுந்ததும்,ezhundhu,ezhunthu,లేచి,లేవగానే,lechi,ঘুম থেকে উঠে,उठल्यावर,ઉઠીને,ಎದ್ದು,എഴുന്നേറ്റ്,ਉੱਠ ਕੇ,ଉଠି",
+  "noon": "noon,dopahar,dopeher,dupahar,दोपहर,மதியம்,மத்தியானம்,mathiyam,madhiyam,mathiyanam,మధ్యాహ్నం,madhyahnam,madyanam,দুপুরে,দুপুর,dupure,दुपारी,dupari,બપોરે,bapore,ಮಧ್ಯಾಹ್ನ,madhyahna,ഉച്ചയ്ക്ക്,ഉച്ച,uchakku,ਦੁਪਹਿਰ,ਦੁਪਹਿਰੇ,ଦିପହରେ,ମଧ୍ୟାହ୍ନ",
+  "afternoon": "afternoon,din mein,दिन में",
+  "evening": "evening,shaam,shaam ko,sham,शाम,சாயந்தரம்,சாயங்காலம்,மாலை,saayandharam,sayandharam,saayangalam,maalai,సాయంత్రం,sayantram,saayantram,সন্ধ্যায়,বিকেলে,বিকালে,sondhay,bikele,संध्याकाळी,sandhyakali,સાંજે,sanje,ಸಂಜೆ,sanje,വൈകുന്നേരം,vaikunneram,ਸ਼ਾਮ,ਸ਼ਾਮੀ,shaam,ସଞ୍ଜରେ,ସନ୍ଧ୍ୟାରେ",
+  "night": "night,tonight,raat,रात,ராத்திரி,இரவு,நைட்,rathiri,raathiri,iravu,రాత్రి,నైట్,ratri,raatri,রাতে,রাত,raate,रात्री,ratri,રાત્રે,ರಾತ್ರಿ,രാത്രി,rathri,ਰਾਤ,ਰਾਤੀਂ,ରାତିରେ,ରାତି"
+ },
+ "meal": {
+  "breakfast": "breakfast,nashta,naashta,nashte,नाश्ता,नाश्ते,காலை டிபன்,டிபன்,tiffin,tiffen,காலை உணவு,టిఫిన్,అల్పాహారం,ব্রেকফাস্ট,জলখাবার,jolkhabar,नाश्त्याला,न्याहारी,નાસ્તો,નાસ્તામાં,nasto,ತಿಂಡಿ,tindi,പ്രഭാതഭക്ഷണം,ਨਾਸ਼ਤਾ,ਨਾਸ਼ਤੇ,ଜଳଖିଆ,jalakhia",
+  "lunch": "lunch,dopahar ka khana,दोपहर का खाना,दोपहर के खाने,लंच,மதிய உணவு,மதிய சாப்பாடு,லஞ்ச்,మధ్యాహ్న భోజనం,లంచ్,দুপুরের খাবার,दुपारचे जेवण,લંચ,બપોરનું જમવાનું,ಮಧ್ಯಾಹ್ನದ ಊಟ,ഉച്ചഭക്ഷണം,ഉച്ചയൂണ്,ਦੁਪਹਿਰ ਦਾ ਖਾਣਾ,ଦିପହର ଖାଇବା",
+  "snack": "snack,snacks,evening snack,स्नैक,स्नैक्स,ஸ்நாக்ஸ்,స్నాక్స్",
+  "dinner": "dinner,supper,raat ka khana,raat ke khane,रात का खाना,रात के खाने,डिनर,இரவு உணவு,ராத்திரி சாப்பாடு,டின்னர்,రాత్రి భోజనం,డిన్నర్,রাতের খাবার,रात्रीचे जेवण,ડિનર,રાતનું જમવાનું,ರಾತ್ರಿ ಊಟ,അത്താഴം,athazham,ਰਾਤ ਦਾ ਖਾਣਾ,ରାତି ଖାଇବା"
+ },
+ "around": {
+  "before": "before,se pehle,ke pehle,से पहले,के पहले,முன்னாடி,முன்பு,munnadi,ముందు,mundu,আগে,आधी,પહેલાં,ಮೊದಲು,മുമ്പ്,ਤੋਂ ਪਹਿਲਾਂ,ଆଗରୁ",
+  "after": "after,ke baad,baad,के बाद,बाद,அப்புறம்,பிறகு,பின்,appuram,apram,apuram,piragu,తర్వాత,తరువాత,tarvata,taruvata,tharvatha,পরে,পর,नंतर,nantar,પછી,pachi,ನಂತರ,ಆದ ಮೇಲೆ,nantara,ശേഷം,കഴിഞ്ഞ്,ਤੋਂ ਬਾਅਦ,ਬਾਅਦ,ପରେ"
+ },
+ "no": {
+  "en": "almost ate,almost had,nearly ate,nearly had,stopped myself,no,not,didnt,dont,havent,hasnt,wasnt,couldnt,never,forgot,forget,missed,skip,skipped,skipping,nothing,avoided,instead of",
+  "hi": "nahi,nahin,nhi,nai,na,नहीं,नही,नहि,ना,न,भूल,bhool,bhul,मत,छोड़ दिया,छोड़ दी,chhod diya,chhod di,skip,kuch nahi,बिना खाए",
+  "ta": "illa,illai,illae,இல்ல,இல்லை,இல்லே,sapidala*,saapidala*,sapdala*,saapdala*,podala*,kudikala*,thoongala*,edukala*,nadakala*,pannala*,mudiyala*,seiyala*,*villai,சாப்பிடல*,சாப்டல*,போடல*,குடிக்கல*,தூங்கல*,எடுக்கல*,நடக்கல*,பண்ணல*,செய்யல*,*வில்லை,marandh*,maranth*,மறந்*,ஒண்ணும்,ஒன்னும்,எதுவும்",
+  "te": "ledu,*ledu,*aledu,లేదు,*లేదు,kaadu,kadu,కాదు,marchi*,marichi*,మర్చి*,మరిచి*,ఏమీ,ఏం,emi,vaddu,వద్దు,maanesa*,మానేశా*",
+  "bn": "na,ni,না,নি,খাইনি,নিইনি,পাইনি,ঘুমাইনি,ঘুমোইনি,করিনি,যাইনি,হয়নি,নেই,bhule,ভুলে,khaini,nei",
+  "mr": "nahi,nahin,naahi,नाही,नाहीत,नको,visar*,विसर*,nako",
+  "gu": "nathi,na,nahi,નથી,નહીં,નહિ,ના,bhuli,ભૂલી,ભૂલ*",
+  "kn": "illa,*lilla,ಇಲ್ಲ,*ಲಿಲ್ಲ,beda,ಬೇಡ,mare*,ಮರೆ*",
+  "ml": "illa,*illa,ഇല്ല,*ില്ല,*ിട്ടില്ല,maran*,മറന്*,വേണ്ട,onnum,ഒന്നും",
+  "pa": "nahi,nahin,nai,na,ਨਹੀਂ,ਨਹੀ,ਨਾ,bhull,ਭੁੱਲ",
+  "od": "nahin,nahi,khaini,neini,karini,ନାହିଁ,ନାହି,*ନାହିଁ,ଖାଇନି,ନେଇନି,କରିନି,ପିଇନି,ଶୋଇନି,bhuli,ଭୁଲି*"
+ },
+ "not_a_no": "no sugar,without sugar,less sugar,no salt,no milk,sugar free,bina chini,bina cheeni,बिना चीनी,बिना शक्कर,सर्करेशिवाय,not bad,no problem,no pain,chakkarai illama,சர்க்கரை இல்லாம,சர்க்கரை இல்லாமல்,chakkera lekunda,చక్కెర లేకుండా,চিনি ছাড়া,ಸಕ್ಕರೆ ಇಲ್ಲದೆ,ഷുഗർ ഇല്ലാതെ",
+ "will": {
+  "en": "to get,to buy,will,gonna,going to,planning,plan to,want to,wanna,should,shall,thinking of,about to,need to,have to,tomorrow",
+  "hi": "*unga,*ungi,*enge,*engi,*yega,*yegi,*aega,*aegi,*ayenge,*ूंगा,*ूंगी,*ेंगे,*ेंगी,*ऊंगा,*ऊंगी,*एंगे,*ाऊंगा,*ाऊंगी,चाहिए,chahiye,soch raha,soch rahi,सोच रहा,सोच रही,खाने वाला,khane wala hu,khane wali hu",
+  "ta": "poren,porom,போறேன்,போகிறேன்,போறோம்,*போறேன்,*anum,*nanum,*ணும்,*வேன்,*ப்பேன்,*uven,*uvaen,*ppen",
+  "te": "*stanu,*ntanu,*ltanu,*dutanu,*dtanu,*datanu,*స్తాను,*ంటాను,*డతాను,*ల్తాను,*గుతాను,తింటా,తాగుతా,చేస్తా,నడుస్తా,వేసుకుంటా,తినాలి,తాగాలి,నడవాలి,వేసుకోవాలి,tinali,tagali,nadavali,vesukovali",
+  "bn": "khabo,korbo,jabo,nebo,hatbo,খাব,খাবো,করব,করবো,যাব,যাবো,নেব,নেবো,হাঁটব,হাঁটবো,আগামীকাল",
+  "mr": "*णार,*ईन,करेन,khanar,karnar,janar,ghenar,khain,karen",
+  "gu": "*ીશ,*વાનો,*વાની,khaish,karish,jaish,laish",
+  "kn": "*ತ್ತೇನೆ,*ತೀನಿ,*ttene,*tini,*ಬೇಕು,*beku",
+  "ml": "കഴിക്കും,പോകും,ചെയ്യും,kazhikkum,pokum,cheyyum,കഴിക്കണം,kazhikkanam",
+  "pa": "*ਾਂਗਾ,*ਾਂਗੀ,*ਾਂਗੇ,khawanga,khawangi,karanga,karangi,jawanga,jawangi",
+  "od": "*ିବି,khaibi,karibi,jibi"
+ },
+ "people": {"all": "মেয়েকে,ছেলেকে,স্বামীকে,মাকে,বাবাকে,ভাইকে,বোনকে,বন্ধুকে,son,sons,daughter,daughters,husband,wife,mom,mum,mummy,mother,mama,dad,daddy,papa,father,brother,sister,friend,friends,baby,kid,kids,child,children,uncle,aunty,auntie,grandma,grandpa,grandmother,grandfather,roommate,boss,colleague,doctor,neighbour,everyone else,beta,bete,beti,pati,patni,behan,dost,dadi,dada,bachche,bachcha,bacche,saas,sasur,बेटा,बेटे,बेटी,पति,पत्नी,मां,मम्मी,पापा,भाई,बहन,दोस्त,दादी,दादा,नानी,नाना,बच्चे,बच्चा,बच्चों,सास,ससुर,उसने,उन्होंने,आंटी,अंकल,डॉक्टर,அப்பா,அம்மா,பையன்,பொண்ணு,மகன்,மகள்,கணவர்,மனைவி,அண்ணன்,அக்கா,தம்பி,தங்கச்சி,தங்கை,குழந்தை,பசங்க,நண்பன்,ஃப்ரெண்ட்,தாத்தா,பாட்டி,அவர்,அவன்,அவள்,அவங்க,appa,amma,paiyan,payyan,ponnu,magan,magal,kanavar,manaivi,annan,akka,thambi,thangachi,kuzhandhai,pasanga,thatha,paatti,avar,avan,aval,avanga,husbandu,అబ్బాయి,అమ్మాయి,నాన్న,అమ్మ,ఆయన,భర్త,భార్య,అన్న,అక్క,తమ్ముడు,చెల్లి,పిల్లలు,బాబు,పాప,తాత,అమ్మమ్మ,నానమ్మ,అతను,ఆమె,వాళ్ళు,వాళ్లు,స్నేహితుడు,abbayi,ammayi,nanna,naanna,aayana,ayana,bharta,bharya,anna,tammudu,chelli,pillalu,babu,tata,ammamma,nanamma,atanu,aame,vallu,ছেলে,মেয়ে,স্বামী,বউ,মা,বাবা,ভাই,বোন,বন্ধু,chele,meye,shami,bou,baba,bon,bondhu,मुलगा,मुलगी,मुलाने,मुलीने,नवरा,नवऱ्याने,बायको,बाबा,mulga,mulgi,navra,bayko,દીકરો,દીકરી,દીકરાએ,પતિ,પત્ની,મમ્મી,પપ્પા,ભાઈ,બહેન,dikro,dikri,ಮಗ,ಮಗಳು,ಗಂಡ,ಹೆಂಡತಿ,ಅಮ್ಮ,ಅಪ್ಪ,ಅಣ್ಣ,ತಮ್ಮ,maga,magalu,ganda,hendati,മകൻ,മകൾ,ഭർത്താവ്,ഭാര്യ,അമ്മ,അച്ഛൻ,ചേട്ടൻ,ചേച്ചി,makan,makal,bharthavu,achan,chettan,chechi,ਪੁੱਤ,ਪੁੱਤਰ,ਧੀ,ਪਤੀ,ਪਤਨੀ,ਮੰਮੀ,ਪਾਪਾ,ਭਰਾ,ਭੈਣ,putt,ਪੁੱਤਰ ਨੇ,ପୁଅ,ଝିଅ,ସ୍ୱାମୀ,ସ୍ତ୍ରୀ,ମା,ବାପା,ଭାଇ,ଭଉଣୀ,pua,jhia,నాన్నకి,నాన్నకు,నాన్నగారికి,నాన్నగారు,అమ్మకి,అమ్మకు,అబ్బాయికి,అమ్మాయికి,భర్తకి,భార్యకి,ఆయనకి,ఆమెకి,ఆవిడ,ఆవిడకి,పాపకి,బాబుకి,తాతకి,nannaki,naannaki,nannagariki,ammaki,ammaku,abbayiki,ammayiki,ayanaki,aayanaki,maavaaru,mavaru,maavaariki,mavariki,bharyaki,bhartaki,அப்பாவுக்கு,அம்மாவுக்கு,பையனுக்கு,பொண்ணுக்கு,கணவருக்கு,மனைவிக்கு,தாத்தாவுக்கு,பாட்டிக்கு,அவருக்கு,அவளுக்கு,அவனுக்கு,வீட்டுக்காரர்,appavukku,ammavukku,paiyanukku,ponnukku,kanavarukku,manaivikku,thathavukku,paattikku,avarukku,avalukku,ಅಪ್ಪನಿಗೆ,ಅಮ್ಮನಿಗೆ,ಮಗನಿಗೆ,അച്ഛന്,അമ്മയ്ക്ക്,അമ്മയുടെ,അച്ഛന്റെ,মায়ের,বাবার,ছেলের,आईला,आईचं,वडिलांचं,बाबांचं,वडील,મમ્મીનું,પપ્પાનું,મમ્મીએ,પપ્પાએ,ਮੰਮੀ ਜੀ,ପୁଅର,ବାପାଙ୍କ,ମାଙ୍କ", "en": "he,she,they", "hi": "maa,maaji,usne,unhone,unho,bhai,nana,nani"},
+ "not_the_eater": {
+  "before": "with,at,from,of,by",
+  "after": "s,ke,ka,ki,ko,के,का,की,को,से,sang,saath,वाली के,கூட,வீட்டுல,வீட்டில,kooda,veetla,veetula,ఇంట్లో,తో,కోసం,intlo,to,kosam,বাড়িতে,সাথে,এর,कडे,सोबत,ઘરે,સાથે,ಮನೆಯಲ್ಲಿ,ಜೊತೆ,വീട്ടിൽ,കൂടെ,ਦੇ,ਨਾਲ,ଘରେ,ସହିତ,and i,aur maine,और मैंने"
+ },
+ "gave": {
+  "then_who": "gave,give,given,giving,fed,feed,feeding,served,packed,made,cooked,bought",
+  "who_first": "ko,को,ला,ने दिलं,ને,ਨੂੰ,কে",
+  "handed": "di,diya,diye,de di,de diya,dilaya,दी,दिया,दिए,दिये,दे दी,दे दिया,khilaya,khilayi,khilaye,khila diya,khila di,खिलाया,खिलाई,खिलाए,खिला दिया,खिला दी,pilaya,pilayi,पिलाया,पिलाई,दिला,दिली,दिले,भरवलं,આપી,આપ્યું,આપ્યા,ખવડાવ્યું,ખવડાવી,ਦਿੱਤੀ,ਦਿੱਤਾ,ਦਿੱਤੇ,ਖੁਆਈ,ਖੁਆਇਆ",
+  "i_gave": "দিলাম,দিয়েছি,দিয়েছিলাম,খাইয়েছি,খাওয়ালাম,kuduthen,koduthen,kuduththen,kuduthutten,oottinen,கொடுத்தேன்,குடுத்தேன்,ஊட்டினேன்,ichanu,iccanu,ichaanu,pettanu,pettaanu,tinipinchanu,tinipinchaanu,ఇచ్చాను,పెట్టాను,తినిపించాను,ಕೊಟ್ಟೆ,ತಿನ್ನಿಸಿದೆ,kotte,കൊടുത്തു,ଦେଲି,ଖୁଆଇଲି"
+ },
+ "bought": "bought,purchased,buy,khareeda,khareede,khareedi,kharida,kharide,laya,laye,layi,ख़रीदा,खरीदा,खरीदे,खरीदी,लाया,लाए,लाई,vaanginen,vanginen,வாங்கினேன்,வாங்கி வந்தேன்,konnanu,konnaanu,కొన్నాను,తెచ్చాను,techanu,কিনেছি,কিনলাম,आणले,आणली,घेऊन आलो,ખરીદ્યા,લાવ્યો,ಕೊಂಡೆ,ತಂದೆ,വാങ്ങി,ਖਰੀਦੇ,ਲਿਆਂਦਾ,କିଣିଲି",
+ "habit": "usually,normally,generally,every day i,daily i,roz,rozana,aam taur par,aamtaur par,रोज़,रोज,रोज़ाना,आमतौर पर,vazhakkama,வழக்கமா,வழக்கமாக,தினமும்,dhinamum,saadharananga,సాధారణంగా,రోజూ,প্রতিদিন,রোজ,दररोज,દરરોજ,ರೋಜ್,ದಿನಾ,ദിവസവും,ਰੋਜ਼,ସବୁଦିନ",
+ "shared": "shared,share,split between,baant ke,baantke,mil ke,milke,बांट के,बाँट के,मिलके,मिलकर,பகிர்ந்து,పంచుకున్నాం,ভাগ করে,वाटून",
+ "not_of_food": "times,time,baar,बार,दफ़ा,दफा,தடவை,முறை,thadava,thadavai,సార్లు,saarlu,sarlu,বার,वेळा,વાર,વખત,ಸಲ,ಬಾರಿ,തവണ,ਵਾਰ,ଥର,rs,rupees,rupee,rupaye,rupay,रुपये,रुपए,ரூபாய்*,రూపాయ*,টাকা*,રૂપિયા*,ರೂಪಾಯಿ*,രൂപ*,ਰੁਪਏ,ଟଙ୍କା*,km,kms,kilometre,kilometres,kilometer,kilometers,people,of us,log,लोग,friends,days,din,दिन",
+ "then": "then,later,now,phir,फिर,ab,अब,baad mein,बाद में,apram,appuram,அப்புறம்,ippo,இப்போ,இப்ப,tarvata,taruvata,తర్వాత,ippudu,ఇప్పుడు,তারপর,এখন,नंतर,आता,પછી,હવે,ಆಮೇಲೆ,ಈಗ,പിന്നെ,ഇപ്പോൾ,ਫਿਰ,ਹੁਣ,ତାପରେ,ଏବେ",
+ "me": {
+  "en": "i,im,ive,myself,me",
+  "hi": "maine,mene,meine,main,mein ne,mai,मैंने,मैने,मैं,मुझे,humne,हमने,hum",
+  "ta": "naan,na,நான்,நா,நாங்க",
+  "te": "nenu,nen,నేను,నేనైతే,మేము",
+  "bn": "ami,আমি", "mr": "mi,मी", "gu": "me,main,મેં,હું,hu", "kn": "naanu,nanu,ನಾನು", "ml": "njan,njaan,ഞാൻ", "pa": "main,mai,ਮੈਂ", "od": "mu,mun,ମୁଁ"
+ },
+ "but": "but,however,lekin,magar,lekin main,लेकिन,मगर,ஆனா,ஆனால்,aana,aanaal,కానీ,కాని,kaani,kani,কিন্তু,kintu,पण,pan,પણ,ಆದರೆ,aadre,aadare,പക്ഷേ,പക്ഷെ,pakshe,ਪਰ,କିନ୍ତୁ,so,then,phir,फिर,because,kyunki,क्योंकि,while",
+ "only": "just,only,instead,sirf,bas,सिर्फ,केवल,बस,மட்டும்,mattum,dhaan,தான்,మాత్రమే,matrame,শুধু,shudhu,फक्त,ફક્ત,ಮಾತ್ರ,മാത്രം,ਸਿਰਫ਼,ਬੱਸ,କେବଳ",
+ "and": "and,plus,&,aur,or,और,तथा,व,மற்றும்,அப்புறம்,appuram,మరియు,ఇంకా,inka,mariyu,আর,এবং,ar,ଆଉ,aau,आणि,ani,અને,ane,ಮತ್ತು,mattu,ഒപ്പം,പിന്നെ,pinne,ਤੇ,ਅਤੇ,te,ଓ,ଏବଂ",
+ "did": "had,ate,eaten,drank,took,taken,did,slept,walked,got,finished,khaya,khayi,khaye,khai,kha liya,kha li,khaa,piya,pi,pee,li,liya,le li,kiya,ki,soya,soyi,chala,chali,खाया,खाई,खाए,खायी,खाये,पिया,पी,ली,लिया,की,किया,सोया,सोई,चला,चली,saapten,saptten,sapten,saaptten,saapitten,sapitten,kudichen,kudichean,potten,pottachu,pottuten,panninen,nadandhen,thoonginen,சாப்பிட்டேன்,சாப்டேன்,குடிச்சேன்,போட்டேன்,பண்ணேன்,பண்ணினேன்,நடந்தேன்,தூங்கினேன்,எடுத்தேன்,tinnanu,tinna,taganu,taga,vesukunnanu,vesukunna,chesanu,chesa,nadichanu,తిన్నాను,తిన్నా,తాగాను,తాగా,వేసుకున్నాను,వేసుకున్నా,చేశాను,నడిచాను,খেয়েছি,খেলাম,খেয়েছিলাম,নিয়েছি,kheyechi,khelam,खाल्ली,खाल्ला,खाल्ले,प्यायलो,घेतली,घेतले,khalli,khalla,khalle,ખાધી,ખાધું,ખાધા,પીધું,લીધી,khadhi,khadhu,ತಿಂದೆ,ಕುಡಿದೆ,ತಗೊಂಡೆ,tinde,kudide,കഴിച്ചു,കുടിച്ചു,kazhichu,kudichu,ਖਾਧੀ,ਖਾਧਾ,ਪੀਤਾ,ਪੀਤੀ,ਲਈ,khaadhi,khaadha,peeta,ଖାଇଲି,ପିଇଲି,ନେଲି,khaili,piili",
+ "ate": "eat,ate,eaten,eating,had,have,drink,drank,drunk,khaya,khayi,khaye,khana,kha,khaa,khake,khakar,pi,piya,peeke,pikar,खाया,खाई,खाए,खायी,खाये,खा,खाकर,पिया,पी,पीकर,saapt*,saapit*,sapt*,sapit*,saapid*,sapid*,kudich*,kudith*,சாப்பி*,சாப்ட*,குடிச்ச*,குடித்த*,tinna*,tine,tini,tinn*,taga*,tage,తిన*,తిన్న*,తాగ*,খেয়*,খেল*,খাই*,খাও*,kheye*,khel*,खाल्*,जेव*,प्याय*,ખાધ*,જમ્*,પીધ*,ತಿಂದ*,ಕುಡಿದ*,ಊಟ,കഴിച്*,കുടിച്*,kazhich*,kudich*,ਖਾਧ*,ਪੀਤ*,ଖାଇ*,ପିଇ*",
+ "asking": "how many,how much,what is,what are,should i,can i,is it ok,kitna,kitni,kitne,kya main,kya mai,कितना,कितनी,कितने,क्या मैं,எவ்வளவு,எத்தனை,evvalavu,ethana,ఎంత,ఎన్ని,entha,enni,কত,किती,કેટલું,કેટલા,ಎಷ್ಟು,eshtu,എത്ര,ethra,ਕਿੰਨਾ,ਕਿੰਨੀਆਂ,କେତେ",
+ "usual": "same as usual,as usual,the usual,my usual,usual,same as always,same as everyday,same as every day,same breakfast,roz wala,roz wali,roz jaisa,roz ki tarah,jo roz,wahi roz,रोज़ वाला,रोज़ वाली,रोज़ जैसा,रोज़ की तरह,जो रोज़,हमेशा वाला,hamesha wala,வழக்கம் போல,வழக்கம்போல,வழக்கமா,vazhakkam pola,valakkam pola,எப்பவும் போல,எப்போதும் போல,eppovum pola,eppavum pola,eppodhum pola,రోజూ లాగే,రోజులాగే,ఎప్పటిలాగే,ఎప్పటి లాగే,రోజూ లాగా,eppati lage,eppatilage,roju lage,rojoo laage,eppudu lage,রোজকার মতো,রোজের মতো,rojkar moto,नेहमीप्रमाणे,नेहमीसारखं,nehmi pramane,રોજની જેમ,roj ni jem,ಎಂದಿನಂತೆ,ದಿನದಂತೆ,endinante,പതിവുപോലെ,പതിവ് പോലെ,pathivu pole,ਰੋਜ਼ ਵਾਲਾ,ਰੋਜ਼ ਵਾਂਗ,ସବୁଦିନ ପରି",
+ "is_about": {
+  "water": "water,paani,pani,पानी,தண்ணி,தண்ணீர்,thanni,thaneer,thanneer,tanni,నీళ్లు,నీళ్ళు,నీరు,మంచినీళ్లు,neellu,neelu,neeru,manchineellu,জল,পানি,jol,पाणी,પાણી,ನೀರು,neeru,വെള്ളം,vellam,ਪਾਣੀ,ପାଣି",
+  "sleep": "sleep,slept,sleeping,asleep,bed,nap,napped,soya,soyi,soye,sone,neend,nind,सोया,सोई,सोए,सोने,नींद,தூங்கி*,தூங்கு*,தூக்கம்,தூக்க*,thoongi*,thoongu*,thookam,thungi*,thungu*,padutha*,படுத்த*,నిద్ర*,పడుకు*,పడుకొ*,పడుకో*,nidra*,nidhra*,paduk*,ঘুম*,ghum*,ghumi*,झोप*,zop*,jhop*,ઊંઘ*,ઊંઘ્યો,સૂતો,ungh*,ನಿದ್ದೆ,ನಿದ್ರೆ,ಮಲಗಿ*,nidde,nidre,malagi*,ഉറങ്ങി*,ഉറക്കം,urangi*,urakkam,ਸੁੱਤਾ,ਸੁੱਤੀ,ਨੀਂਦ,ଶୋଇ*,ନିଦ",
+  "woke": "got up,get up,getting up,up at,woke,wake,woken,uthi,utha,uthke,uthkar,uthe,उठा,उठी,उठे,उठकर,எழுந்*,ezhun*,elun*,లేచ*,lech*,উঠ*,uth*,उठल*,ઉઠ્*,ಎದ್ದ*,eddu,edde,എഴുന്നേ*,ਉੱਠ*,ଉଠି*",
+  "pressure": "bp,b p,pressure,blood pressure,बीपी,बी पी,प्रेशर,ब्लड प्रेशर,பிபி,பீபி,பிரஷர்,ரத்த அழுத்தம்,బీపీ,బిపి,ప్రెజర్,রক্তচাপ,বিপি,প্রেসার,रक्तदाब,બીપી,પ્રેશર,ಬಿಪಿ,ರಕ್ತದೊತ್ತಡ,ബിപി,പ്രഷർ,ਬੀਪੀ,ବିପି",
+  "pulse": "pulse,heart rate,heartrate,bpm,nabz,dhadkan,पल्स,नब्ज,धड़कन,பல்ஸ்,நாடி,పల్స్,নাড়ি,পালস,નાડી,પલ્સ,ನಾಡಿ,ಪಲ್ಸ್,പൾസ്,ਨਬਜ਼,ਪਲਸ,ନାଡ଼ି",
+  "sugar": "sugar,suger,shugar,glucose,glucometer,शुगर,ग्लूकोज,ग्लूकोज़,சுகர்,சர்க்கரை,chakkarai,sakkarai,షుగర్,చక్కెర,সুগার,सुगर,साखर,સુગર,શુગર,ಶುಗರ್,ಸಕ್ಕರೆ,ഷുഗർ,പഞ്ചസാര,ਸ਼ੂਗਰ,ସୁଗାର",
+  "weight": "weight,weigh,weighed,weighing,vajan,wajan,wazan,वजन,वज़न,எடை,வெயிட்,edai,బరువు,వెయిట్,baruvu,ওজন,ojon,વજન,ತೂಕ,tooka,ഭാരം,bharam,തൂക്കം,ਭਾਰ,ਵਜ਼ਨ,ଓଜନ",
+  "weight_changed": "lost,lose,gained,gain,dropped,badh gaya,badha,ghat gaya,ghata,kam hua,बढ़ गया,बढ़ा,घट गया,घटा,कम हुआ,குறைஞ்சு*,குறைந்*,ஏறி*,kuranj*,తగ్గ*,పెరిగ*,tagg*,perig*,কমেছে,বেড়েছে,वाढ*,ઘટ્*,વધ્*,goal,target,lakshya",
+  "medicine": "medicine,medicines,meds,med,tablet,tablets,pill,pills,capsule,dose,insulin,injection,goli,goliyan,dawai,dawa,davai,dava,गोली,गोलियां,दवाई,दवा,दवाइयां,टैबलेट,मेडिसिन,மாத்திரை,மருந்து,மாத்திரைய,மாத்திரையை,maathirai,mathirai,maathira,marundhu,టాబ్లెట్,మాత్ర,మందు,మందులు,మాత్రలు,టాబ్లెట్లు,mandu,mandulu,matra,maatra,tablettu,ওষুধ,ট্যাবলেট,oshudh,औषध,गोळी,aushadh,goli,દવા,ગોળી,ಮಾತ್ರೆ,ಔಷಧಿ,matre,aushadhi,മരുന്ന്,ഗുളിക,marunnu,gulika,ਦਵਾਈ,ਗੋਲੀ,ଔଷଧ,ବଟିକା",
+  "pain": "pain,pains,hurt,hurts,hurting,ache,aches,aching,sore,soreness,stiff,dard,dukh,दर्द,दुख*,வலி*,vali*,நோவு,నొప్పి*,నొప్పులు,noppi*,ব্যথা,byatha,betha,दुखत*,दुखणे,દુખાવો,દુખે,dukhe,ನೋವು,novu,വേദന,vedana,ਪੀੜ,ਦਰਦ,peed,ବିନ୍ଧା,ଯନ୍ତ୍ରଣା",
+  "out_of": "out of,ki,కి,కు,on 10,mein se,me se,में से,க்கு,ku,kku,lo,లో,మీద,এর মধ্যে,पैकी,માંથી,ರಲ್ಲಿ,ൽ,ਵਿੱਚੋਂ"
+ },
+ "category": { "blood_pressure,heart_slowing": "bp,pressure,blood pressure,बीपी,ब्लड प्रेशर,பிபி,பிரஷர்,బీపీ,ಬಿಪಿ,ബിപി,বিপি,બીપી,ਬੀਪੀ", "metformin,sugar_tablets,insulin": "sugar,diabetes,शुगर,डायबिटीज,சுகர்,షుగర్,ಶುಗರ್,ഷുഗർ,সুগার,સુગર,ਸ਼ੂਗਰ", "levothyroxine": "thyroid,थायराइड,थायरॉइड,தைராய்டு,థైరాయిడ్,ಥೈರಾಯ್ಡ್,തൈറോയ്ഡ്,থাইরয়েড,થાઇરોઇડ,ਥਾਇਰਾਇਡ", "iron": "iron,आयरन,ఐరన్,அயர்ன்", "atorvastatin": "cholesterol,कोलेस्ट्रॉल,கொலஸ்ட்ரால்,కొలెస్ట్రాల్" },
+ "sugar_when": {
+  "fasting": "fasting,empty stomach,khali pet,khaali pet,खाली पेट,फास्टिंग,भूखे पेट,வெறும் வயித்துல,வெறும் வயிற்றில்,வெறும் வயிறு,verum vayithula,verum vayiru,சாப்பிடாம,పరగడుపున,పరగడుపు,ఖాళీ కడుపు*,paragadupu*,khali kadupu*,খালি পেটে,khali pete,उपाशी,ખાલી પેટે,ખાલી પેટ,ಖಾಲಿ ಹೊಟ್ಟೆ*,khali hotte*,വെറും വയറ്റിൽ,ਖਾਲੀ ਪੇਟ,ଖାଲି ପେଟ*",
+  "before_food": "before food,తినకముందు,తినక ముందు,tinakamundu,tinaka mundu,before eating,before meal,before breakfast,before lunch,before dinner,khane se pehle,khana khane se pehle,खाने से पहले,खाना खाने से पहले,नाश्ते से पहले,சாப்பிடறதுக்கு முன்னாடி,சாப்பாட்டுக்கு முன்னாடி,saapidradhuku munnadi,saapadu munnadi,తినే ముందు,తినడానికి ముందు,భోజనానికి ముందు,tine mundu,tinadaniki mundu,খাওয়ার আগে,जेवणापूर्वी,जेवणाआधी,જમ્યા પહેલાં,ಊಟಕ್ಕೆ ಮೊದಲು,ഭക്ഷണത്തിന് മുമ്പ്,ਖਾਣੇ ਤੋਂ ਪਹਿਲਾਂ,ଖାଇବା ପୂର୍ବରୁ",
+  "after_food": "after food,சாப்பாட்டுக்கு அப்புறம்,சாப்பாட்டுக்கு பிறகு,சாப்பாட்டுக்குப் பிறகு,saapattuku apram,saapaattukku appuram,after eating,after meal,after breakfast,after lunch,after dinner,post meal,pp,post lunch,khane ke baad,khana khane ke baad,खाने के बाद,खाना खाने के बाद,नाश्ते के बाद,சாப்பிட்ட அப்புறம்,சாப்பிட்டதுக்கு அப்புறம்,சாப்பிட்ட பிறகு,saapta apram,saapta appuram,saapitta apram,saapitta appuram,sapta apram,sapitathuku apram,తిన్న తర్వాత,తిన్నాక,భోజనం తర్వాత,tinna tarvata,tinna taruvata,tinnaka,খাওয়ার পরে,খাওয়ার পর,जेवणानंतर,જમ્યા પછી,ಊಟದ ನಂತರ,ಊಟ ಆದ ಮೇಲೆ,ഭക്ഷണത്തിന് ശേഷം,ਖਾਣੇ ਤੋਂ ਬਾਅਦ,ଖାଇବା ପରେ"
+ },
+ "mood": {
+  "low": "not good,not great,not feeling good,not happy,low,sad,down,upset,irritated,anxious,stressed,tense,lonely,crying,bad mood,mood off,kharab,udaas,dukhi,pareshan,खराब,ख़राब,उदास,दुखी,परेशान,मन नहीं लग,mann nahi lag,accha nahi,अच्छा नहीं,சரியில்ல,சரியில்லை,சரி இல்ல,சோகமா*,sariyilla,sari illa,sogama*,kashtama*,கஷ்டமா*,బాలేదు,బాగాలేదు,బాగోలేదు,బాగా లేదు,baledu,bagaledu,baagaledu,bagoledu,badhaga,బాధగా,দুঃখ,খারাপ,mon kharap,वाईट,उदास,ખરાબ,ಬೇಜಾರು,bejaru,ವಿಷಾದ,വിഷമം,vishamam,ਉਦਾਸ,ਮਾੜਾ,ଖରାପ",
+  "okay": "okay,ok,fine,so so,alright,normal,theek,thik,ठीक,சுமார்,பரவாயில்ல,paravala,sumar,పర్వాలేదు,parvaledu,ঠিক,ठीक,ઠીક,ಪರವಾಗಿಲ್ಲ,കുഴപ്പമില്ല,ਠੀਕ,ଠିକ",
+  "good": "good,great,happy,happi,nice,wonderful,better,amazing,cheerful,not bad,accha,acha,badhiya,khush,mast,अच्छा,अच्छी,बढ़िया,खुश,मस्त,நல்ல,நல்லா,சந்தோஷ*,nalla,santhosh*,sandhosh*,jolly,బాగుంది,బాగున్న*,సంతోష*,హ్యాపీ,bagundi,baagundi,bagunna*,santosh*,ভালো,bhalo,छान,आनंदी,સારું,ખુશ,ಚೆನ್ನಾಗಿ*,ಸಂತೋಷ*,chennagi*,സന്തോഷ*,നല്ല,ਚੰਗਾ,ਖੁਸ਼,ଭଲ"
+ },
+ "slept": {
+  "poor": "badly,bad,poor,poorly,disturbed,broken,kharab,theek se nahi,खराब,ठीक से नहीं,சரியா தூங்கல,sariya,సరిగ్గా నిద్ర పట్టలేదు,sarigga",
+  "good": "well,soundly,deep,achhi,acchi,accha,achi,gehri,अच्छी,अच्छे से,गहरी,நல்லா,nalla,బాగా,baaga"
+ },
+ "part_of_body": {
+  "neck": "neck,gardan,गर्दन,கழுத்து*,kazhuthu,kaluthu,మెడ,meda,ঘাড়,ghar,मान,ડોક,ಕತ್ತು,kattu,കഴുത്ത്,ਗਰਦਨ,ବେକ",
+  "shoulder": "shoulder,shoulders,kandha,kandhe,kandhon,कंधा,कंधे,कंधों,தோள்,தோள்பட்டை,thol,tholpattai,భుజం,భుజాలు,bhujam,কাঁধ,kadh,खांदा,खांदे,ખભો,ಭುಜ,bhuja,തോൾ,ਮੋਢਾ,ਮੋਢੇ,କାନ୍ଧ",
+  "elbow": "elbow,elbows,kohni,कोहनी,முழங்கை,muzhangai,మోచేయి,mocheyi,কনুই,कोपर,કોણી,ಮೊಣಕೈ,കൈമുട്ട്,ਕੂਹਣੀ,କହୁଣି",
+  "wrist": "wrist,wrists,kalai,कलाई,மணிக்கட்டு,manikattu,మణికట్టు,কব্জি,मनगट,કાંડું,ಮಣಿಕಟ್ಟು,കൈത്തണ്ട,ਗੁੱਟ,ମଣିବନ୍ଧ",
+  "upper_back": "upper back,peeth,पीठ,முதுகு,mudhugu,muthugu,వీపు,veepu,পিঠ,पाठ,પીઠ,ಬೆನ್ನು,bennu,പുറം,ਪਿੱਠ,ପିଠି",
+  "lower_back": "lower back,back,kamar,कमर,இடுப்பு*,iduppu,கீழ் முதுகு,నడుము,నడుం,nadumu,nadum,কোমর,komor,कंबर,kambar,કમર,ಸೊಂಟ,sonta,നടുവ്,നടുവേദന,naduvu,ਲੱਕ,ਕਮਰ,ଅଣ୍ଟା",
+  "hip": "hip,hips,kulha,kulhe,कूल्हा,कूल्हे,தொடை மூட்டு,తుంటి,tunti,নিতম্ব,नितंब,ಸೊಂಟದ ಕೀಲು,ഇടുപ്പ്,ਚੂਲਾ",
+  "knee": "knee,knees,ghutna,ghutne,ghutno,ghutnon,घुटना,घुटने,घुटनों,முழங்கால்,முட்டி,முழங்கால்*,muzhangaal,mulangal,muzhangal,mutti,మోకాలు,మోకాళ్ళు,మోకాళ్లు,mokalu,mokallu,হাঁটু,hatu,गुडघा,गुडघे,gudgha,ઘૂંટણ,ghutan,ಮಂಡಿ,ಮೊಣಕಾಲು,mandi,മുട്ട് വേദന,കാൽമുട്ട്,muttu,ਗੋਡਾ,ਗੋਡੇ,goda,ଆଣ୍ଠୁ",
+  "ankle": "ankle,ankles,takhna,takhne,टखना,टखने,கணுக்கால்,kanukaal,చీలమండ,cheelamanda,গোড়ালি,घोटा,ઘૂંટી,ಕಣಕಾಲು,കണങ്കാൽ,ਗਿੱਟਾ,ଗୋଇଠି"
+ },
+ "side": {
+  "left": "left,baaya,baaye,baayi,baaen,bayen,baya,बाया,बायां,बाएं,बायें,बाईं,बाये,இடது,idadhu,idathu,ఎడమ,edama,বাঁ,বাম,डावा,डावी,डाव्या,ડાબો,ડાબી,ಎಡ,eda,ഇടത്,ഇടതു,ਖੱਬਾ,ਖੱਬੇ,ବାମ",
+  "right": "right,daaya,daaye,daayi,daaen,dayen,daya,daahina,dahina,dahine,दायां,दाएं,दायें,दाईं,दाये,दाहिना,दाहिने,வலது,valadhu,valathu,కుడి,kudi,ডান,उजवा,उजवी,उजव्या,જમણો,જમણી,ಬಲ,bala,വലത്,വലതു,ਸੱਜਾ,ਸੱਜੇ,ଡାହାଣ"
+ },
+ "workout": {
+  "walk": "walk,walked,walking,walks,stroll,morning walk,evening walk,chala,chali,chale,ghuma,ghumne,tehla,tahla,tahalne,चला,चली,चले,चलने,टहल*,घूम*,वॉक,நடந்தேன்,நடந்த*,நடை*,நடைப்பயிற்சி,வாக்கிங்,nadandh*,nadanth*,nadai,walking ponen,నడిచ*,నడక*,వాకింగ్,nadich*,nadaka,হাঁট*,হেঁট*,hat*,het*,चाल*,ચાલ્*,ચાલવા,ನಡೆ*,ನಡಿಗೆ,nade*,നടന്നു,നടത്തം,nadannu,ਤੁਰਿਆ,ਤੁਰੀ,ਸੈਰ,sair,ଚାଲି*",
+  "run": "run,ran,running,jog,jogged,jogging,daud*,दौड़*,ஓடி*,ஓட்டம்,odi*,odin*,పరిగెత్త*,పరుగు*,పరిగెట్ట*,pariget*,parugu*,দৌড়*,धाव*,દોડ*,ಓಡಿ*,ഓടി*,ਦੌੜ*,ଦୌଡ଼*",
+  "yoga": "yoga,yog,asana,asanas,surya namaskar,योग,योगा,योगासन,யோகா,యోగా,యోగ,যোগ,যোগা,યોગ,યોગા,ಯೋಗ,യോഗ,ਯੋਗਾ,ਯੋਗ,ଯୋଗ",
+  "gym": "gym,workout,worked out,exercise,exercised,weights,weight training,strength training,vyayam,kasrat,जिम,व्यायाम,कसरत,एक्सरसाइज,एक्सरसाइज़,ஜிம்,உடற்பயிற்சி,udarpayirchi,జిమ్,వ్యాయామం,జిమ్కి,vyayamam,জিম,ব্যায়াম,जिम,જિમ,કસરત,ಜಿಮ್,ವ್ಯಾಯಾಮ,ജിം,വ്യായാമം,ਜਿਮ,ਕਸਰਤ,ଜିମ୍,ବ୍ୟାୟାମ",
+  "cycling": "cycle,cycled,cycling,bicycle,साइकिल*,சைக்கிள்,సైకిల్,সাইকেল,सायकल,સાયકલ,ಸೈಕಲ್,സൈക്കിൾ,ਸਾਈਕਲ,ସାଇକେଲ",
+  "swim": "swim,swam,swimming,tair*,तैर*,நீச்சல்,ఈత,সাঁতার,पोह*,તર્યો,ಈಜು,നീന്ത*,ਤੈਰ*,ପହଁରା",
+  "dance": "dance,danced,dancing,zumba,nach*,नाच*,डांस,டான்ஸ்,డాన్స్,নাচ*,નાચ*,ಡ್ಯಾನ್ಸ್,ഡാൻസ്,ਨੱਚ*,ନାଚ",
+  "sport": "cricket,badminton,football,tennis,table tennis,basketball,volleyball,hockey,kabaddi,squash,skating,क्रिकेट,बैडमिंटन,फुटबॉल,கிரிக்கெட்,பேட்மிண்டன்,క్రికెట్,బ్యాడ్మింటన్,ক্রিকেট,ব্যাডমিন্টন,क्रिकेट,ક્રિકેટ,ಕ್ರಿಕೆಟ್,ക്രിക്കറ്റ്,ਕ੍ਰਿਕਟ,କ୍ରିକେଟ",
+  "stretch": "stretch,stretched,stretching,स्ट्रेचिंग,ஸ்ட்ரெச்சிங்,స్ట్రెచింగ్"
+ },
+ "some": "thoda sa,thodi si,thode se,थोड़ा सा,थोड़ी सी,थोड़े से,some,a little,a bit of,a few,little,bit,few,thoda,thodi,thode,zara,jara,थोड़ा,थोड़ी,थोड़े,ज़रा,கொஞ்சம்,konjam,కొంచెం,కొద్దిగా,konchem,koddiga,কিছু,একটু,ektu,थोडा,थोडी,थोडं,થોડું,થોડી,ಸ್ವಲ್ಪ,swalpa,കുറച്ച്,kurachu,ਥੋੜ੍ਹਾ,ਥੋੜ੍ਹੀ,ଟିକେ,extra,more,lots,lot,much,zyada,bahut,ज्यादा,बहुत",
+ "fill": "सा,सी,sa,si,of,the,my,ki,ka,ke,की,का,के,वाला,वाली,वाले,wala,wali,wale,hot,cold,warm,garam,thanda,thandi,ठंडा,गरम,गर्म,fresh,taza,ताज़ा,ghar,घर,homemade,home,made,big,small,large,medium,full,chota,chhota,choti,bada,badi,छोटा,छोटी,छोटे,बड़ा,बड़ी,बड़े,plain,sada,saada,सादा,सादी,strong,normal,सूखा,சூடான,சூடா,soodana,வீட்டு,பெரிய,சின்ன,ఇంటి,వేడి,పెద్ద,చిన్న,గరం,no sugar,without sugar,less sugar,no milk,bina chini,बिना चीनी,sugar free,cutting,free,special,spicy,crispy,leftover,tasty,filter,sugarless,masaledar,mast",
+ "joins": "aur,and,with,bhi,भी,saath,ke saath,के साथ,just,only,sirf,और,సహా,తో,tho,udan",
+ "not_food": "breakfast,lunch,dinner,snack,snacks,food,meal,meals,something,anything,nothing,everything,tiffin,khana,khaana,nashta,bhojan,kuch,खाना,खाने,नाश्ता,भोजन,कुछ,लंच,डिनर,சாப்பாடு,டிபன்,உணவு,சாப்பாட்டு,saapadu,sapadu,tiffen,భోజనం,టిఫిన్,తిండి,bhojanam,খাবার,ভাতঘুম,जेवण,જમવાનું,ಊಟ,oota,ഭക്ഷണം,ഊണ്,ਖਾਣਾ,ଖାଇବା,vrat,fast,व्रत,उपवास",
+ "endings": {
+  "en": "s,es",
+  "hi": "ियां>ी,ियाँ>ी,े>ा,iyan>i",
+  "ta": "um,yum,vum,oda,udan,gal,kal,உம்,யும்,வும்,ும்>்,ோட,ோடு,யோட,உடன்,களும்,கள்,ை>்,யை,வை",
+  "te": "lu,ulu,la,ni,nu,to,tho,లు,లూ,ను,ని,తో,యి,ూ>ు",
+  "bn": "ta,ti,টা,টি,ও,গুলো",
+  "mr": "्या>ी,े>ा,ं>,चा,ची",
+  "gu": "ાં>ું,ા>ું,ઓ",
+  "pa": "ੀਆਂ>ੀ,ੇ>ਾ,ੀਆ>ੀ",
+  "od": "ଟି,ଟା",
+  "kn": "annu,vannu,ನ್ನು,ವನ್ನು,ೂ,ಗಳು",
+  "ml": "um,yum,യും,ഉം,ും>്"
+ },
+ "looks_like_food": "am,late,later,good,goods,min,mins,mine,fall,falls,chores,chorus,more,takes,pal,pals,paw,paws,sew,bust,roles,sages,dab,chat,chats,dose,doses,ape,apes,boon,pave,paves,missal,ana,annas,teases,chases,puree,sag,sags,wraps,shakes,polis,torii,role,mor,mors",
+ "together": {
+  "whole": ["pizza"],
+  "staples": ["roti", "ghee_roti", "tandoori_roti", "bajra_roti", "jowar_roti", "makki_roti", "paratha", "naan", "puri", "bhatura", "kulcha", "parotta", "rice", "brown_rice", "jeera_rice", "idli", "dosa", "masala_dosa", "uttapam", "medu_vada", "pongal", "upma", "appam", "idiyappam", "puttu", "ragi_ball", "litti", "khichdi"],
+  "sides": ["dal", "moong_dal", "masoor_dal", "chana_dal", "dal_makhani", "rajma", "chole", "kala_chana", "lobia", "kadhi", "sambar", "rasam", "kuzhambu", "avial", "sabzi", "aloo_sabzi", "aloo_gobi", "aloo_matar", "bhindi", "saag", "palak_paneer", "matar_paneer", "paneer_butter_masala", "chicken_curry", "butter_chicken", "mutton_curry", "keema", "fish_curry", "egg_curry", "curd", "raita", "coconut_chutney", "green_chutney", "tomato_chutney", "pickle", "papad", "ghee", "butter", "buttermilk", "chai", "coffee"],
+  "drinks": ["chai", "coffee", "black_tea", "milk"],
+  "with_a_drink": ["biscuit", "rusk", "samosa", "pakora", "bread", "bread_butter", "namkeen", "khakhra", "poha", "upma", "murukku", "vada_pav", "kachori", "medu_vada", "banana"]
+ },
+ "ask": {
+  "medicine": { "en": "Which medicine was that?", "hi": "कौन सी दवा?", "ta": "எந்த மருந்து?", "te": "ఏ మందు?", "bn": "কোন ওষুধ?", "mr": "कोणतं औषध?", "gu": "કઈ દવા?", "kn": "ಯಾವ ಔಷಧಿ?", "ml": "ഏത് മരുന്ന്?", "pa": "ਕਿਹੜੀ ਦਵਾਈ?", "od": "କେଉଁ ଔଷଧ?" },
+  "all": { "en": "All of them", "hi": "सभी", "ta": "எல்லாம்", "te": "అన్నీ", "bn": "সবগুলো", "mr": "सगळी", "gu": "બધી", "kn": "ಎಲ್ಲವೂ", "ml": "എല്ലാം", "pa": "ਸਾਰੀਆਂ", "od": "ସବୁ" },
+  "medicine_new": { "en": "That one isn't in your medicine list. Do you want to add it?", "hi": "यह दवा आपकी सूची में नहीं है। जोड़ना चाहेंगे?", "ta": "இந்த மருந்து உங்க பட்டியல்ல இல்ல. சேர்க்கணுமா?", "te": "ఈ మందు మీ జాబితాలో లేదు. చేర్చాలా?", "bn": "এই ওষুধটা আপনার তালিকায় নেই। যোগ করবেন?", "mr": "हे औषध तुमच्या यादीत नाही. जोडायचं का?", "gu": "આ દવા તમારી યાદીમાં નથી. ઉમેરવી છે?", "kn": "ಈ ಔಷಧಿ ನಿಮ್ಮ ಪಟ್ಟಿಯಲ್ಲಿ ಇಲ್ಲ. ಸೇರಿಸಬೇಕೇ?", "ml": "ഈ മരുന്ന് നിങ്ങളുടെ പട്ടികയിൽ ഇല്ല. ചേർക്കണോ?", "pa": "ਇਹ ਦਵਾਈ ਤੁਹਾਡੀ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹੈ। ਜੋੜਨੀ ਹੈ?", "od": "ଏହି ଔଷଧ ଆପଣଙ୍କ ତାଲିକାରେ ନାହିଁ। ଯୋଡ଼ିବେ କି?" },
+  "sugar": { "en": "Was that before food or after food?", "hi": "यह खाने से पहले था या खाने के बाद?", "ta": "இது சாப்பாட்டுக்கு முன்னாடியா, அப்புறமா?", "te": "ఇది తినే ముందా, తిన్న తర్వాతా?", "bn": "এটা খাওয়ার আগে না পরে?", "mr": "हे जेवणाआधी होतं की नंतर?", "gu": "આ જમ્યા પહેલાં હતું કે પછી?", "kn": "ಇದು ಊಟಕ್ಕೆ ಮೊದಲಾ, ನಂತರಾ?", "ml": "ഇത് ഭക്ഷണത്തിന് മുമ്പോ ശേഷമോ?", "pa": "ਇਹ ਖਾਣੇ ਤੋਂ ਪਹਿਲਾਂ ਸੀ ਜਾਂ ਬਾਅਦ?", "od": "ଏହା ଖାଇବା ପୂର୍ବରୁ ନା ପରେ?" },
+  "fasting": { "en": "Empty stomach", "hi": "खाली पेट", "ta": "வெறும் வயிறு", "te": "ఖాళీ కడుపు", "bn": "খালি পেটে", "mr": "उपाशी पोटी", "gu": "ખાલી પેટે", "kn": "ಖಾಲಿ ಹೊಟ್ಟೆ", "ml": "വെറും വയറ്റിൽ", "pa": "ਖਾਲੀ ਪੇਟ", "od": "ଖାଲି ପେଟ" },
+  "before_food": { "en": "Before food", "hi": "खाने से पहले", "ta": "சாப்பாட்டுக்கு முன்", "te": "తినే ముందు", "bn": "খাওয়ার আগে", "mr": "जेवणाआधी", "gu": "જમ્યા પહેલાં", "kn": "ಊಟಕ್ಕೆ ಮೊದಲು", "ml": "ഭക്ഷണത്തിന് മുമ്പ്", "pa": "ਖਾਣੇ ਤੋਂ ਪਹਿਲਾਂ", "od": "ଖାଇବା ପୂର୍ବରୁ" },
+  "after_food": { "en": "After food", "hi": "खाने के बाद", "ta": "சாப்பாட்டுக்கு அப்புறம்", "te": "తిన్న తర్వాత", "bn": "খাওয়ার পরে", "mr": "जेवणानंतर", "gu": "જમ્યા પછી", "kn": "ಊಟದ ನಂತರ", "ml": "ഭക്ഷണത്തിന് ശേഷം", "pa": "ਖਾਣੇ ਤੋਂ ਬਾਅਦ", "od": "ଖାଇବା ପରେ" },
+  "usual": { "en": "What do you usually have then?", "hi": "उस समय आप रोज़ क्या खाते हैं?", "ta": "அப்போ வழக்கமா என்ன சாப்பிடுவீங்க?", "te": "అప్పుడు రోజూ ఏం తింటారు?", "bn": "তখন রোজ কী খান?", "mr": "तेव्हा रोज काय खाता?", "gu": "ત્યારે રોજ શું ખાઓ છો?", "kn": "ಆಗ ದಿನಾ ಏನು ತಿನ್ನುತ್ತೀರಿ?", "ml": "അപ്പോൾ പതിവായി എന്താണ് കഴിക്കുന്നത്?", "pa": "ਉਦੋਂ ਰੋਜ਼ ਕੀ ਖਾਂਦੇ ਹੋ?", "od": "ସେତେବେଳେ ସବୁଦିନ କ'ଣ ଖାଆନ୍ତି?" },
+  "minutes": { "en": "About how many minutes was that?", "hi": "लगभग कितने मिनट?", "ta": "சுமார் எத்தனை நிமிஷம்?", "te": "దాదాపు ఎన్ని నిమిషాలు?", "bn": "প্রায় কত মিনিট?", "mr": "साधारण किती मिनिटं?", "gu": "લગભગ કેટલી મિનિટ?", "kn": "ಸುಮಾರು ಎಷ್ಟು ನಿಮಿಷ?", "ml": "ഏകദേശം എത്ര മിനിറ്റ്?", "pa": "ਲਗਭਗ ਕਿੰਨੇ ਮਿੰਟ?", "od": "ପ୍ରାୟ କେତେ ମିନିଟ୍?" },
+  "sleep": { "en": "About how many hours did you sleep?", "hi": "लगभग कितने घंटे सोए?", "ta": "சுமார் எத்தனை மணி நேரம் தூங்கினீங்க?", "te": "దాదాపు ఎన్ని గంటలు నిద్రపోయారు?", "bn": "প্রায় কত ঘণ্টা ঘুমিয়েছেন?", "mr": "साधारण किती तास झोपलात?", "gu": "લગભગ કેટલા કલાક ઊંઘ્યા?", "kn": "ಸುಮಾರು ಎಷ್ಟು ಗಂಟೆ ಮಲಗಿದ್ದಿರಿ?", "ml": "ഏകദേശം എത്ര മണിക്കൂർ ഉറങ്ങി?", "pa": "ਲਗਭਗ ਕਿੰਨੇ ਘੰਟੇ ਸੁੱਤੇ?", "od": "ପ୍ରାୟ କେତେ ଘଣ୍ଟା ଶୋଇଲେ?" }
+ }
+}
