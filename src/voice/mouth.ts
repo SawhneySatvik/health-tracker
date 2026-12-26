@@ -1,6 +1,8 @@
 "use client";
 import { pcm } from "./wav.ts";
 
+/** A line that isn't here after this long is only shown. */
+const PATIENCE = 3_500;
 /** Plays the coach's voice: sentences in order, pieces without gaps, and silence the moment it is asked for. */
 export class Mouth {
   private context?: AudioContext; private out?: GainNode; private ear?: AnalyserNode; private playing = new Set<AudioBufferSourceNode>();
@@ -40,15 +42,20 @@ export class Mouth {
     s.onended = () => { this.playing.delete(s); if (!this.playing.size) { this.saying = ""; this.done(); } };
   }
 
-  /** A recorded line. Kept after its first use. Gives false when there is no recording. */
-  async line(url: string, words = ""): Promise<boolean> {
+  private here = new Set<string>();
+  /**
+   * A recorded line. Kept after its first use. Gives false when there is no recording, or when it takes too long: the words are on screen by then.
+   * On a beat (`now`) it must be here already.
+   */
+  async line(url: string, words = "", now = false): Promise<boolean> {
     if (!this.context) return false;
-    const mine = this.turn, b = await this.ready(url);
+    if (now && !this.here.has(url)) { void this.ready(url); return false; }
+    const mine = this.turn, b = await Promise.race([this.ready(url), new Promise<null>((r) => setTimeout(r, PATIENCE, null))]);
     if (!b || mine !== this.turn) return false;
     this.saying = words; this.lay(b); return true;
   }
   ready(url: string): Promise<AudioBuffer | null> {
-    if (!this.lines.has(url)) this.lines.set(url, fetch(url).then(async (r) => (r.ok ? await this.context!.decodeAudioData(await r.arrayBuffer()) : null)).catch(() => null));
+    if (!this.lines.has(url)) this.lines.set(url, fetch(url).then(async (r) => (r.ok ? await this.context!.decodeAudioData(await r.arrayBuffer()) : null)).then((b) => { if (b) this.here.add(url); else this.lines.delete(url); return b; }).catch(() => { this.lines.delete(url); return null; }));
     return this.lines.get(url)!;
   }
 

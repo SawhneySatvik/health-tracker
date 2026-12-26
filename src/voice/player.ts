@@ -9,11 +9,13 @@ export interface Frame {
   view: View; light: string | null; speed: number; mistake: string | null; range: Record<string, number>;
   /** Something is being shown outside the set. It never counts. */
   showing: boolean;
+  /** Seconds still to hold, and how many in all. Only while a hold is on. */
+  hold: { left: number; of: number } | null;
 }
 export type Tick =
   | { tick: "moment"; moment: string } | { tick: "count"; n: number } | { tick: "rep"; rep: number; left: number }
-  | { tick: "shown" } | { tick: "set_done"; set: number } | { tick: "rest"; seconds: number } | { tick: "all_done" };
-export interface Plan { card: Card; reps: number; sets: number; rest: number; side?: Side; speed?: number }
+  | { tick: "shown" } | { tick: "side_done" } | { tick: "set_done"; set: number } | { tick: "rest"; seconds: number } | { tick: "all_done" };
+export interface Plan { card: Card; reps: number; sets: number; rest: number; side?: Side; speed?: number; /** One moment that lasts as long as the plan says, not as long as the card does. */ hold?: { moment: string; seconds: number } }
 
 const SPEEDS = [0.4, 0.55, 0.75, 1, 1.25];
 /** One step of a nudge, and which joints it moves. */
@@ -42,9 +44,12 @@ export class Player {
   private get list() { return this.card.moments; }
   /** The first moment is getting ready. Reps go round the rest, unless there is only one. */
   private get from() { return this.list.length > 1 && /^(set_up|sit_tall|start|ready)/.test(this.list[0].id) ? 1 : 0; }
+  /** How long this moment lasts now. A showing is always as short as the card. */
+  private lasts(m: Card["moments"][number]) { return !this.showing && this.plan.hold?.moment === m.id ? this.plan.hold.seconds : m.seconds; }
   get frame(): Frame {
+    const held = !this.showing && this.plan.hold?.moment === this.list[this.i].id;
     const wrong = this.wrong?.stage === "wrong" ? this.wrong.id : null;
-    return { phase: this.phase, clock: { moment: this.list[this.i].id, through: Math.min(1, this.t / this.list[this.i].seconds), side: this.side }, rep: this.rep, reps: this.plan.reps, set: this.set, sets: this.plan.sets, restLeft: this.restLeft, view: this.view, light: this.light, speed: this.speed, mistake: wrong, range: this.range, showing: Boolean(this.showing || this.wrong) };
+    return { phase: this.phase, clock: { moment: this.list[this.i].id, through: Math.min(1, this.t / this.list[this.i].seconds), side: this.side }, rep: this.rep, reps: this.plan.reps, set: this.set, sets: this.plan.sets, restLeft: this.restLeft, view: this.view, light: this.light, speed: this.speed, mistake: wrong, range: this.range, showing: Boolean(this.showing || this.wrong), hold: held ? { left: Math.max(0, this.plan.hold!.seconds - this.t), of: this.plan.hold!.seconds } : null };
   }
   now(at = Date.now()): BodyMoment {
     const f = this.frame;
@@ -59,17 +64,19 @@ export class Player {
 
   step(ms: number) {
     let s = ms / 1000;
-    if (this.phase === "rest") { this.restLeft = Math.max(0, this.restLeft - s); if (!this.restLeft) { this.phase = "moving"; this.i = this.from; this.t = 0; this.tell({ tick: "moment", moment: this.list[this.i].id }); } return; }
+    if (this.phase === "rest") { this.restLeft = Math.max(0, this.restLeft - s); if (!this.restLeft && !this.wait()) { this.resting = false; this.phase = "moving"; this.i = this.from; this.t = 0; this.tell({ tick: "moment", moment: this.list[this.i].id }); } return; }
     if (this.phase !== "moving") return;
     if (this.wrong) { this.wrong.left -= s; if (this.wrong.left <= 0) { if (this.wrong.stage === "wrong") this.wrong = { ...this.wrong, stage: "right", left: 2.5 }; else { this.wrong = null; this.rest(); } } return; }
-    s *= this.showing?.slow ? this.speed / 2 : this.speed;
+    const m = this.list[this.i], seconds = this.lasts(m);
+    // A hold is counted in real seconds, however slowly they like to move.
+    s *= seconds !== m.seconds ? 1 : this.showing?.slow ? this.speed / 2 : this.speed;
     // A tab that slept for a minute must not play a minute at once.
     s = Math.min(s, 0.25);
     this.t += s;
-    const m = this.list[this.i], n = Math.min(Math.ceil(m.seconds), Math.floor(this.t) + 1);
-    if (!this.showing && n !== this.lastCount && this.t < m.seconds) { this.lastCount = n; this.tell({ tick: "count", n }); }
-    if (this.t < m.seconds) return;
-    if (this.wait()) { this.t = m.seconds; return; }
+    const n = Math.min(Math.ceil(seconds), Math.floor(this.t) + 1);
+    if (!this.showing && n !== this.lastCount && this.t < seconds) { this.lastCount = n; this.tell({ tick: "count", n }); }
+    if (this.t < seconds) return;
+    if (this.wait()) { this.t = seconds; return; }
     this.lastCount = 0;
     if (this.showing) return this.nextShown();
     const last = this.i === this.list.length - 1;
@@ -81,12 +88,12 @@ export class Player {
   }
   private go(i: number) { this.i = i; this.t = 0; this.tell({ tick: "moment", moment: this.list[i].id }); }
   private endSet() {
-    this.tell({ tick: "set_done", set: this.set });
     const otherSide = this.card.sides === "one_then_other" && this.side === (this.plan.side ?? "right");
-    if (otherSide) { this.side = this.side === "left" ? "right" : "left"; this.rep = 1; return this.go(this.from); }
+    if (otherSide) { this.tell({ tick: "side_done" }); this.side = this.side === "left" ? "right" : "left"; this.rep = 1; return this.go(this.from); }
+    this.tell({ tick: "set_done", set: this.set });
     if (this.set >= this.plan.sets) { this.phase = "done"; this.t = this.list[this.i].seconds; this.tell({ tick: "all_done" }); return; }
     if (this.card.sides === "one_then_other") this.side = this.plan.side ?? "right";
-    this.set++; this.rep = 1; this.phase = "rest"; this.restLeft = this.plan.rest; this.tell({ tick: "rest", seconds: this.plan.rest });
+    this.set++; this.rep = 1; this.phase = "rest"; this.resting = true; this.restLeft = this.plan.rest; this.tell({ tick: "rest", seconds: this.plan.rest });
   }
   private nextShown() {
     const s = this.showing!;
@@ -95,7 +102,8 @@ export class Player {
     if (--s.left <= 0) { this.t = this.list[this.i].seconds; this.rest(); } else this.go(this.from);
   }
   /** What was being shown is over. The body waits. */
-  private rest() { this.showing = null; this.phase = "held"; this.tell({ tick: "shown" }); }
+  private resting = false;
+  private rest() { this.showing = null; this.phase = this.resting ? "rest" : "held"; this.tell({ tick: "shown" }); }
 
   /** What the coach asked for. Names were checked before they came here. */
   obey(o: Order) {
@@ -119,6 +127,8 @@ export class Player {
   otherSide() { if (this.side !== "both") { this.side = this.side === "left" ? "right" : "left"; this.i = this.from; this.t = 0; } }
   again() { this.show(this.i, "moment", false); }
   pace(to: "slower" | "faster") { const i = SPEEDS.findIndex((s) => s >= this.speed - 0.01); this.speed = SPEEDS[Math.min(SPEEDS.length - 1, Math.max(0, (i < 0 ? 3 : i) + (to === "faster" ? 1 : -1)))]; }
+  /** This set is over now, however many were done. */
+  endNow() { if (this.phase !== "moving" && this.phase !== "held") return; this.showing = null; this.wrong = null; this.phase = "moving"; this.endSet(); }
   finish() { this.phase = "done"; this.tell({ tick: "all_done" }); }
   get left() { return this.plan.reps - this.rep + 1; }
   /** The person's own range moves by one step, within what the card allows. */

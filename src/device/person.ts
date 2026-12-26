@@ -1,0 +1,75 @@
+// Who the rules are planning for, put together from what this device holds. Nothing here leaves the device.
+import type { Card } from "@taal/cards";
+import { allowed, change, conditionsOf, factsOf, forToday, makeWeek, ON_REQUEST, readDose, rowOf, sessionsOf, type Item, type Person, type PlanChange, type Shelf, type Small, type Verdict } from "@taal/rules";
+import { addDays, dayOf, marksNow, newId, wholeSetup, type Entry, type PlanItem, type Profile } from "@taal/store";
+
+export interface Held { profile: Profile; entries: Entry[]; now: Date; zone: string; cards: readonly Card[]; small?: Small[] }
+const find = (cards: readonly Card[]) => (id: string) => cards.find((c) => c.id === id) ?? null;
+
+export function personOf({ profile, entries, now, zone, cards }: Held): Person {
+  const who = {
+    setup: wholeSetup(profile.setup, zone), concerns: profile.concerns, medicines: profile.medicines, marks: marksNow(profile.marks, +now),
+    age: profile.birth_year ? now.getFullYear() - profile.birth_year : null,
+  };
+  return { ...who, facts: factsOf(who, entries, now, find(cards)) };
+}
+export const shelfOf = ({ entries, cards, small }: Held): Shelf => ({ cards: [...cards], small, past: (move) => sessionsOf(entries, move) });
+
+export const toPlan = (items: Item[]): PlanItem[] => items.map((i) => ({ ...i, id: newId(), state: "to_do", entry_id: null }));
+export const toItem = ({ day, slot, kind, what, why }: PlanItem): Item => ({ day, slot, kind: kind as Item["kind"], what, why });
+
+/** Seven days from today, by rules alone. */
+export const newWeek = (held: Held, start = dayOf(held.now, held.zone)): PlanItem[] => toPlan(makeWeek(personOf(held), start, shelfOf(held)));
+/** After something about the person has changed: what was done stays, and the days still to come in this cycle are made again. */
+export function remake(held: Held, plan: readonly PlanItem[]): PlanItem[] {
+  const today = dayOf(held.now, held.zone), kept = plan.filter((i) => i.day < today || i.state === "done"), moved = kept.some((i) => i.day === today && i.kind === "move");
+  return [...kept, ...newWeek(held, cycleStart(held)).filter((i) => i.day >= today && !(i.day === today && ((moved && i.kind === "move") || kept.some((k) => k.day === today && k.kind === i.kind && k.what === i.what))))].toSorted((a, b) => a.day.localeCompare(b.day));
+}
+/** Whether a change to the person means that the days to come should be made again: other movements are allowed, or the week would look different. */
+export function weekChanges(before: Held, after: Held): boolean {
+  const view = (h: Held) => { const who = personOf(h); return JSON.stringify([who.facts.gate, [...conditionsOf(who)].sort(), makeWeek(who, cycleStart(h), shelfOf(h))]); };
+  return view(before) !== view(after);
+}
+/** The week has run out, or its shape no longer fits what the person told us. */
+export const weekIsOver = (plan: readonly PlanItem[], day: string) => !plan.some((i) => i.day >= day);
+
+/** Today's plan as it stands after last night and whatever hurts. What is already done stays done. */
+export function planToday(held: Held, plan: readonly PlanItem[]): { items: PlanItem[]; why: string[] } {
+  const day = dayOf(held.now, held.zone), mine = plan.filter((i) => i.day === day), open = mine.filter((i) => i.state === "to_do"), who = personOf(held);
+  // The rules carry each line along, so one that was changed keeps its own id, and ticking it off still ticks the plan.
+  const { items, why } = forToday(open as (PlanItem & Item)[], who, shelfOf(held));
+  return { items: [...mine.filter((i) => i.state === "done"), ...(items as PlanItem[])], why };
+}
+
+/** One change to the saved plan, by tap or by voice. What is already done is never touched. A refusal says which rule, and leaves the plan alone. */
+export function changePlan(held: Held, plan: readonly PlanItem[], c: PlanChange, day: string): { verdict: Verdict; plan: PlanItem[] } {
+  const all = [...plan], open = all.filter((i) => i.state === "to_do"), r = change(open as (PlanItem & Item)[], c, day, personOf(held), shelfOf(held));
+  if (!r.verdict.ok) return { verdict: r.verdict, plan: all };
+  // The rules carry each line along, so its id comes back with it. Only a line that is new needs one.
+  const next = r.items.map((i) => ("id" in i ? (i as PlanItem) : toPlan([i])[0]));
+  return { verdict: r.verdict, plan: [...all.filter((i) => i.state !== "to_do"), ...next].toSorted((a, b) => a.day.localeCompare(b.day)) };
+}
+/** The seven days we are in. They began on the day setup was finished. */
+export function cycleStart(held: Pick<Held, "profile" | "now" | "zone">): string {
+  const today = dayOf(held.now, held.zone), first = dayOf(new Date(held.profile.ready_at ?? held.now), held.zone);
+  return addDays(today, -(Math.max(0, Math.round((Date.parse(today) - Date.parse(first)) / 86_400_000)) % 7));
+}
+/** What could stand in for a movement: the same part of the body, allowed for this person, with what they have. Easier ones first. */
+export function swapsFor(held: Held, plan: readonly PlanItem[], item: PlanItem): Card[] {
+  const id = readDose(item.what)?.id, row = id ? rowOf(id) : null, who = personOf(held), there = new Set(plan.filter((i) => i.day === item.day).map((i) => readDose(i.what)?.id));
+  if (!row) return [];
+  return held.cards.filter((c) => rowOf(c.id)?.pattern === row.pattern && !there.has(c.id) && !ON_REQUEST.includes(c.id) && changePlan(held, plan, { on: "move", do: "swap", what: id!, to: c.id }, item.day).verdict.ok && allowed(c, who).ok)
+    .toSorted((a, b) => rowOf(a.id)!.level - rowOf(b.id)!.level).slice(0, 5);
+}
+
+/** What the coach may know in a lesson: careful points, never a diagnosis and never the reason someone gave. */
+export function forLesson(held: Held): { gate: Person["facts"]["gate"]; careful: string[]; conditions: string[]; lowersSugar: boolean; name?: string; goal?: string } {
+  const who = personOf(held), conditions = [...conditionsOf(who)].map(String);
+  return {
+    gate: who.facts.gate, careful: who.facts.pain.slice(0, 6).map((p) => `${p.side ? `${p.side} ` : ""}${p.part.replaceAll("_", " ")} hurts today`), conditions: conditions.slice(0, 20),
+    lowersSugar: conditions.includes("sugar_lowering_medicine"), ...(held.profile.name && { name: held.profile.name.slice(0, 40) }), goal: who.setup.goal,
+  };
+}
+
+/** Ends today's workouts until the day turns over at 4 am. */
+export const overUntil = (now: Date, zone: string): string => { const next = addDays(dayOf(now, zone), 1); for (let h = 0; h < 30; h++) { const t = new Date(+now + h * 3_600_000); if (dayOf(t, zone) === next) return new Date(+t).toISOString(); } return new Date(+now + 86_400_000).toISOString(); };
