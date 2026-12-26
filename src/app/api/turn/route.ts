@@ -1,4 +1,4 @@
-import { allowed, noFacts } from "@taal/rules";
+import { allowed } from "@taal/rules";
 import { TurnAsk, type TurnEvent } from "@/turn.ts";
 import { card } from "@/server/cards.ts";
 import type { Brief } from "@/server/coach/brief.ts";
@@ -27,12 +27,12 @@ export async function POST(req: Request) {
     const move = card(ask.card, ask.language);
     if (!move) return refuse("Nobody has written that movement yet.", 404);
 
-    const { who } = ask, facts = { ...noFacts(new Date().toISOString().slice(0, 10), who.gate), pain: who.conditions.map((part) => ({ part })) };
+    const { who } = ask;
     const brief: Brief = { card: move, now: ask.now, reps: ask.reps, tried: ask.tried, language: ask.language, name: who.name, goal: who.goal, careful: who.gate === "go" ? who.careful : [WATCH_ONLY, ...who.careful], facts: [], today: [], said: ask.said };
     const events = turn({
       said: spoken ? { sound: { bytes: new Uint8Array(await spoken.arrayBuffer()), mime: "audio/wav" } } : { words: ask.words! },
       language: ask.language, card: move, now: ask.now, tried: ask.tried, lowersSugar: who.lowersSugar, saying: ask.saying, aloud: ask.aloud, gone: req.signal,
-      mayChange: (id) => { const c = card(id); return c !== null && allowed(c, { facts, concerns: [], medicines: [] }).ok; },
+      mayChange: (id) => { const c = card(id); return c !== null && allowed(c, who.gate, who.conditions).ok; },
     }, voices(callerOf(req), brief));
     return new Response(lines(events), { headers: { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store, no-transform", "x-accel-buffering": "no" } });
   } catch (e) { return failed(e); }

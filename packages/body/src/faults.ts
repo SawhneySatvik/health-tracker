@@ -33,7 +33,7 @@ function framesOf(card: Card, plan: Plan): Frame[] {
   });
 }
 
-/** The eleven checks of docs/movement.md, section 8, on one body. An empty list is a pass. */
+/** The eleven checks on one body. An empty list is a pass. */
 export function faults(card: Card, person: Person): Fault[] {
   const found = new Map<string, Fault>();
   /** Keeps only the worst of each kind in each moment, so a list can be read. */

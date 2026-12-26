@@ -10,7 +10,7 @@ export const LIMITS: Record<Limit, number> = {
 
 const step = (product: Step["product"], model: string, limit: Limit, timeoutMs: number, usualMs = 400, firstMs?: number): Step => ({ product, model, limit, timeoutMs, usualMs, firstMs });
 
-// The waits are a first guess, from what Sarvam publishes. docs/measured.md will correct them.
+// The waits are a first guess, from what Sarvam publishes.
 const talk = step("Sarvam 105B", "sarvam-105b-conversations", "chat_sarvam", 12_000, 250, 1_800);
 const think = step("Sarvam 105B", "sarvam-105b", "chat_sarvam", 30_000, 1_500);
 // Another product with its own limit, so it still answers when the first one is down or full. It calls tools, and doesn't think first.
