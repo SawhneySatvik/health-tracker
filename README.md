@@ -142,14 +142,14 @@ This is what happens between your last word and the coach's first.
 ```mermaid
 flowchart TD
   you([You speak]) --> saaras["<b>Saaras</b> turns your voice into words"]
-  saaras --> words{"Danger words?<br/>checked in 11 languages"}
+  saaras --> words{{"Danger words? In 11 languages"}}
   words -- yes --> stop["The coach stops. Help comes up"]
-  words -- no --> cmd{"A quick command?<br/>stop, slower, from the side"}
+  words -- no --> cmd{{"A quick command? Stop, slower, from the side"}}
   cmd -- yes --> body["The body obeys at once"]
   cmd -- no --> hold["The body holds still"]
   hold --> prism["<b>Sarvam Prism</b><br/>six danger questions"]
   hold --> llm["<b>Sarvam 105B</b><br/>one thing to show, one thing to say"]
-  prism --> gate{"Safe?"}
+  prism --> gate{{"Safe?"}}
   llm --> gate
   gate -- "no, or no answer" --> stop
   gate -- yes --> body2["The body shows it"]
@@ -183,13 +183,13 @@ A piece of that file, shortened, from [`content/moves/squat.yaml`](content/moves
 ## One day, in one breath
 
 ```mermaid
-flowchart LR
-  say(["Two rotis and dal, slept six hours,<br/>took my tablet"]) --> safe{"Danger?<br/>words, then <b>Prism</b>"}
+flowchart TD
+  say(["Two rotis and dal, slept six hours, took my tablet"]) --> safe{{"Danger? The words, then <b>Prism</b>"}}
   safe -- yes --> help["Help comes up"]
-  safe -- no --> mark["<b>Sarvam 105B</b> marks which words<br/>are food, sleep, a tablet"]
-  mark --> code["Code looks up the dish, the amount,<br/>the time and the medicine"]
-  code --> lines["Three lines, guesses marked"]
-  lines --> yes{"The tablet<br/>waits for your yes"}
+  safe -- no --> mark["<b>Sarvam 105B</b> marks the food, the sleep, the tablet"]
+  mark --> code["Code looks up the dish, amount, time and medicine"]
+  code --> lines["Food and sleep are written down, guesses marked"]
+  code --> yes["The tablet waits for your yes"]
 ```
 
 The model only points at words. Code finds the dish in our own table, reads the number and works out the time. So a food, a dose or a number that you didn't say has a hard time getting in.
@@ -197,14 +197,14 @@ The model only points at words. Code finds the dish in our own table, reads the 
 ### Four specialists, and rules that decide
 
 ```mermaid
-flowchart LR
+flowchart TD
   day["Your day, as facts"] --> m["Move"] & f["Food"] & h["Health"] & n["Mind"]
-  m & f & h & n --> read["Each reads the others once,<br/>and agrees, objects or changes"]
-  read --> rules{"Rules in code"}
-  rules --> plan["At most a few changes,<br/>each with its reason"]
+  m & f & h & n --> read["Each reads the others once, and agrees, objects or changes"]
+  read --> rules{{"Rules in code decide"}}
+  rules --> plan["At most a few changes, each with its reason"]
 ```
 
-Each specialist is one short question to Sarvam 105B. They can only suggest changes from a list that code made. Then the rules decide, in this order: safety, then pain and sleep, then your days and time, then your goal. You can see every suggestion, what became of it, and why.
+Each specialist is a short question to Sarvam 105B, asked twice at most: once on its own, and once after reading the others. They can only suggest changes from a list that code made. Then the rules decide, in this order: safety, then pain and sleep, then your days and time, then your goal. You can see every suggestion, what became of it, and why.
 
 Mind is kept apart. What you say there never reaches the others. They only learn *low*, *okay* or *good*.
 
