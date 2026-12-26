@@ -17,8 +17,11 @@
     "smoke": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.env scripts/smoke.ts",
     "measure": "node --experimental-transform-types --disable-warning=ExperimentalWarning --conditions react-server --import ./scripts/at.mjs --env-file-if-exists=.env scripts/measure.ts",
     "lines": "node --experimental-transform-types --disable-warning=ExperimentalWarning --conditions react-server --import ./scripts/at.mjs --env-file-if-exists=.env scripts/lines.ts",
+    "preview": "node --experimental-transform-types --disable-warning=ExperimentalWarning --conditions react-server --import ./scripts/at.mjs scripts/preview.ts",
     "scan": "node scripts/scan-keys.mjs",
     "check": "node scripts/check.mjs",
+    "access": "node tests/access.mjs",
+    "pictures": "node tests/pictures.mjs",
     "lint": "eslint . --max-warnings 0"
   },
   "dependencies": {
@@ -29,6 +32,7 @@
     "@taal/rules": "workspace:*",
     "@taal/sarvam-router": "workspace:*",
     "@taal/store": "workspace:*",
+    "dexie": "4.4.7",
     "next": "16.5.3",
     "onnxruntime-web": "^1.31.1",
     "react": "19.3.1",
@@ -38,12 +42,14 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
     "@types/node": "^22.20.8",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.188.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
+    "fake-indexeddb": "^6.2.9",
     "playwright": "^1.66.1",
     "typescript": "^5",
     "vitest": "^5.1.2"

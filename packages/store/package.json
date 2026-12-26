@@ -3,9 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Shared limits on calls.",
+  "sideEffects": false,
+  "description": "Logs and the device store.",
   "exports": {
-    "./limits": "./src/limits.ts"
+    ".": "./src/index.ts",
+    "./limits": "./src/limits.ts",
+    "./mind": "./src/mind.ts"
   },
-  "types": "./src/limits.ts"
+  "types": "./src/index.ts",
+  "dependencies": {
+    "@taal/cards": "workspace:*",
+    "dexie": "4.4.7",
+    "zod": "^4.6.7"
+  }
 }
