@@ -23,10 +23,11 @@ describe("the words on screen", () => {
     expect(Object.values(read(id)).filter((t) => /[\u2013\u2014]/.test(t))).toEqual([]);
   });
   it("writes Hindi in its own letters", () => {
-    expect(Object.entries(read("hi")).filter(([, t]) => !/[\u0900-\u097f]/.test(t)).map(([k]) => k)).toEqual([]);
+    // a line that is only blanks and signs, such as "3 × 8", has no letters in any language
+    expect(Object.entries(read("hi")).filter(([k, t]) => !/[\u0900-\u097f]/.test(t) && /[a-z]/i.test(en[k].replace(/\{\w+\}/g, ""))).map(([k]) => k)).toEqual([]);
   });
   it("keeps no line that nothing shows", () => {
-    const code = ["src/screens", "src/app"].flatMap((d) => readdirSync(root + d, { recursive: true, encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f) && !f.endsWith(".test.ts")).map((f) => readFileSync(`${root}${d}/${f}`, "utf8"))).join("\n");
+    const code = ["src/screens", "src/app", "src/device"].flatMap((d) => readdirSync(root + d, { recursive: true, encoding: "utf8" }).filter((f) => /\.tsx?$/.test(f) && !f.endsWith(".test.ts")).map((f) => readFileSync(`${root}${d}/${f}`, "utf8"))).join("\n");
     // a key may be put together, as in `home.${realm}.${tab}`
     const made = [...code.matchAll(/`([a-z_.]+\.\$\{[^`]*)`/g)].map((m) => new RegExp(`^${m[1].replace(/\./g, "\\.").replace(/\$\{[^}]*\}/g, "[a-z_0-9]+")}$`));
     expect(keys.filter((k) => !code.includes(`"${k}"`) && !made.some((m) => m.test(k)))).toEqual([]);

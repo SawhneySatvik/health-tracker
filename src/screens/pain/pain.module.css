@@ -1,0 +1,64 @@
+.page { min-height: 100svh; }
+/* The body is behind the words. Only what can be read or tapped stops a finger, so the rest of the page reaches it. */
+.column { position: relative; z-index: 1; width: var(--column); margin-left: var(--side); min-height: 100svh; padding: 28px 0 36px; display: flex; flex-direction: column; pointer-events: none; }
+.header, .ask { pointer-events: auto; }
+.header { display: flex; align-items: center; gap: 24px; font-size: 1.0625rem; color: var(--soft); }
+.header > :first-child { color: var(--ink); margin-right: 8px; }
+.body { position: fixed; inset: 0 0 0 48vw; touch-action: pan-y; cursor: grab; }
+.body[data-taps] { cursor: pointer; }
+
+.ask { margin: auto 0; padding: 24px 0 8px; animation: come .38s var(--settle) both; }
+@keyframes come { from { opacity: 0; translate: 0 8px; } }
+.ask h1 { font-size: var(--title); letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
+.ask h1:focus-visible { outline: none; }
+:global(:lang(hi)) .ask h1 { letter-spacing: 0; line-height: 1.24; }
+.ask .fixed { font-size: var(--coach); font-weight: 500; letter-spacing: -.015em; line-height: 1.3; }
+.ask h2 { font-size: 1.25rem; margin-top: 26px; }
+.ask > p { font-size: 1.1875rem; line-height: 1.45; color: var(--soft); max-width: 28em; margin-top: 12px; text-wrap: pretty; }
+.ask > .what { font-size: 1.375rem; color: var(--ink); }
+.do { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.call { font-size: 1.1875rem; min-height: 52px; display: inline-flex; align-items: center; gap: 10px; padding: 0 22px; border-radius: var(--corner); background: var(--ink); color: var(--page); }
+.call b { font-size: 1.5rem; }
+.quiet { min-height: 44px; margin-top: 10px; font-size: 1.125rem; color: var(--soft); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 6px; transition: color .2s; }
+.quiet:disabled { text-decoration: none; }
+
+.group { margin-top: 18px; }
+.group h2 { margin: 0; font-size: var(--small); font-weight: 400; color: var(--soft); }
+.group > div { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.group button { min-height: 44px; font-size: 1.25rem; color: var(--ink); transition: color .2s; }
+
+.sides { display: flex; gap: 26px; margin-top: 12px; }
+.sides button { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 1.1875rem; color: var(--rest); transition: color .2s; }
+.sides [aria-pressed="true"] { color: var(--ink); }
+.sides i, .changes i { width: 12px; height: 12px; flex: none; box-shadow: inset 0 0 0 1.5px var(--open); transition: background .24s steps(3); }
+.sides [aria-pressed="true"] i { background: var(--lit); box-shadow: none; }
+
+.changes { margin: 14px 0 0; }
+.changes li { display: flex; align-items: baseline; gap: 14px; padding: 6px 0; font-size: 1.1875rem; line-height: 1.4; text-wrap: pretty; }
+.changes i { background: var(--soft); box-shadow: none; }
+
+/* a finger leaves no hover behind */
+@media (hover: hover) {
+  .quiet:hover:not(:disabled), .sides button:hover { color: var(--ink); }
+  .group button:hover { color: var(--lit); }
+}
+
+@media (max-width: 34em), (max-aspect-ratio: 9/10) {
+  .column { width: auto; margin: 0 var(--side); padding: 14px 0 28px; }
+  .header { gap: 18px; font-size: 1rem; margin-bottom: 38svh; }
+  .header > :first-child { margin-right: auto; }
+  .body { inset: 0 0 56svh; }
+  .ask { margin: auto 0 0; padding: 0; }
+  .ask h1 { font-size: calc(var(--title) * .86); }
+  .ask > p { font-size: 1.0625rem; margin-top: 8px; }
+  .ask > .what { font-size: 1.25rem; }
+  .ask h2 { font-size: 1.125rem; margin-top: 16px; }
+  .do { margin-top: 12px; gap: 10px; }
+  .do > * { flex: 1 0 auto; }
+  .group { margin-top: 12px; }
+  .group h2 { margin: 0; font-size: 0.9375rem; }
+  .group > div { gap: 0 20px; }
+  .group button { font-size: 1.125rem; }
+  .sides { margin-top: 6px; }
+  .changes li { font-size: 1.0625rem; }
+}

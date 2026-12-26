@@ -1,0 +1,18 @@
+.page main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 24vw); gap: 0 clamp(28px, 3.4vw, 60px); align-items: end; max-width: none; width: 100%; margin: auto 0; }
+.frame { position: relative; justify-self: end; width: min(100%, (100svh - 150px) * 16 / 9); aspect-ratio: 16 / 9; background: #090b0e; }
+.frame video { display: block; width: 100%; height: 100%; }
+/* The whole picture can be pressed. The mark sits in its empty corner, never over her. */
+.frame button { position: absolute; inset: 0; display: flex; align-items: flex-end; width: 100%; padding: 4.5% 5.5%; }
+.frame svg { width: clamp(30px, 3.4vw, 50px); height: auto; fill: #e6b68b; transition: fill .2s, transform .3s var(--settle); }
+.frame button:hover svg { fill: #fff3de; transform: translateX(6px); }
+.frame button:focus-visible { outline: 3px solid var(--lit); outline-offset: 3px; }
+.page .about h1 { font-size: clamp(1.9rem, 2.9vw, 3rem); }
+.page .about p { margin: 16px 0 26px; font-size: 1.125rem; }
+@media (max-width: 34em), (max-aspect-ratio: 9/10) {
+  .page main { display: block; margin: 14px 0 0; }
+  .frame { width: 100%; margin-bottom: 22px; }
+  .frame[data-tall] { aspect-ratio: 4 / 5; }
+  .frame svg { width: 44px; }
+  .page .about h1 { font-size: var(--title); }
+  .page .about p { margin: 12px 0 20px; }
+}

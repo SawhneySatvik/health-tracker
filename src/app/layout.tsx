@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: { default: en["app.title"], template: `%s · ${en["app.name"]}` },
   description: en["app.about"],
   applicationName: en["app.name"],
+  metadataBase: new URL("https://taal-health.vercel.app"),
+  openGraph: { type: "website", siteName: en["app.name"], images: [{ url: "/film/clock-card.jpg", width: 1200, height: 630, alt: en["app.title"] }] },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -21,7 +24,7 @@ export const viewport: Viewport = {
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={fonts} suppressHydrationWarning>
+    <html data-scroll-behavior="smooth" lang="en" className={fonts} suppressHydrationWarning>
       <head>
         {/* Before the first paint, so neither the light nor the language flashes. */}
         <script dangerouslySetInnerHTML={{ __html: HEAD_SCRIPT }} />

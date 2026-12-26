@@ -1,0 +1,41 @@
+.page { min-height: 100svh; }
+.column { position: relative; z-index: 1; width: var(--column); margin-left: var(--side); min-height: 100svh; padding: 28px 0 48px; display: flex; flex-direction: column; }
+.header { display: flex; align-items: center; gap: 24px; font-size: 1.0625rem; color: var(--soft); }
+.header > :first-child { color: var(--ink); margin-right: 8px; }
+.all { margin: auto 0; padding: 32px 0 0; animation: come .38s var(--settle) both; }
+@keyframes come { from { opacity: 0; translate: 0 8px; } }
+.all h1 { font-size: var(--title); letter-spacing: -.035em; line-height: 1.04; }
+:global(:lang(hi)) .all h1 { letter-spacing: 0; line-height: 1.24; }
+.all > p { font-size: 1.125rem; line-height: 1.45; color: var(--soft); max-width: 28em; margin: 10px 0 14px; text-wrap: pretty; }
+.all > .asks { color: var(--ink); }
+.do { display: flex; gap: 12px; margin-top: 22px; }
+.week > li { border-bottom: 1px solid var(--line); }
+.week > li:last-child { border-bottom: 0; }
+.week > li > button { width: 100%; min-height: 48px; display: grid; grid-template-columns: 46px 12px minmax(0, 1fr); gap: 16px; align-items: center; text-align: left; font-size: 1.1875rem; line-height: 1.3; }
+.week b { font-weight: 500; font-size: 1.0625rem; color: var(--soft); }
+.week b[data-today] { color: var(--lit); }
+.week > li > button > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.week button > i { width: 12px; height: 12px; box-shadow: inset 0 0 0 1.5px var(--open); transition: background .2s; }
+.week button:hover > i, .week [data-open] button > i, .week button > i[data-done] { background: var(--lit); box-shadow: none; }
+.day { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .34s var(--settle), opacity .2s; }
+[data-open] > .day { grid-template-rows: 1fr; opacity: 1; }
+.day > div { overflow: hidden; min-height: 0; padding-left: 74px; }
+.day ul li { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; padding: 6px 0 14px; }
+.day h3 { flex-basis: 100%; font-size: 1.0625rem; font-weight: 500; }
+.day h3 small { margin-left: 6px; font-size: var(--small); font-weight: 400; color: var(--soft); }
+.day ul li > p { flex-basis: 100%; font-size: 1.0625rem; line-height: 1.4; color: var(--soft); margin: 2px 0 10px; text-wrap: pretty; }
+.day li[data-eaten] h3, .day [aria-pressed="true"] { color: var(--lit); }
+.day ul li > .no { color: var(--lit); margin: 8px 0 0; }
+.sum { font-size: var(--small); color: var(--soft); padding: 2px 0 18px; text-wrap: pretty; }
+@media (max-width: 34em), (max-aspect-ratio: 9/10) {
+  .column { width: auto; margin: 0 var(--side); padding: 14px 0 32px; }
+  .header { gap: 18px; font-size: 1rem; margin-bottom: 32svh; }
+  .header > :first-child { margin-right: auto; }
+  .all { margin: 0; padding: 0; }
+  .all h1 { font-size: calc(var(--title) * .86); }
+  .all > p { font-size: 1rem; margin: 6px 0 8px; }
+  .week > li > button { font-size: 1.0625rem; min-height: 44px; gap: 12px; grid-template-columns: 38px 12px minmax(0, 1fr); padding: 9px 0; }
+  .week > li > button > span { white-space: normal; text-wrap: pretty; }
+  .week b { font-size: 1rem; }
+  .day > div { padding-left: 62px; }
+}

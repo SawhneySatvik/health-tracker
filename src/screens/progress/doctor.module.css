@@ -1,0 +1,25 @@
+.page { min-height: 100svh; padding: 28px var(--side) 56px; position: relative; z-index: 1; background: var(--page); }
+.header { display: flex; align-items: center; gap: 24px; }
+.header > button { margin-left: auto; }
+.sheet { max-width: 720px; margin: 44px auto 0; }
+.sheet h1 { font-size: calc(var(--title) * .8); letter-spacing: -.03em; line-height: 1.1; }
+.sheet p { font-size: 1.125rem; line-height: 1.5; color: var(--soft); margin: 8px 0 0; }
+.sheet section { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); break-inside: avoid; }
+.sheet h2 { font-size: 1.25rem; margin-bottom: 8px; }
+.sheet li { font-size: 1.125rem; line-height: 1.45; padding: 4px 0; }
+.sheet li small { display: block; color: var(--soft); font-size: var(--small); }
+.sheet h3 { font-size: 1.0625rem; margin-bottom: 10px; }
+.drawn { display: flex; flex-wrap: wrap; gap: 22px 40px; margin: 12px 0 20px; }
+.drawn > div { flex: 0 1 300px; min-width: 0; break-inside: avoid; }
+.sheet table { border-collapse: collapse; width: 100%; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.sheet th { text-align: left; font-weight: 400; color: var(--soft); width: 110px; padding: 5px 0; }
+@media print {
+  .page { --page: #fff; --ink: #000; --soft: #333; --line: #bbb; color: #000; padding: 0; }
+  .header { display: none; }
+  .sheet { margin: 0; max-width: none; }
+  /* a long list may run over to the next sheet of paper, but a heading never stands alone at the foot of one */
+  .sheet section, .sheet table { break-inside: auto; }
+  .sheet h2, .sheet h3 { break-after: avoid; }
+  .sheet tr { break-inside: avoid; }
+  :global(.skip):has(~ :global(.page) .sheet) { display: none; }
+}

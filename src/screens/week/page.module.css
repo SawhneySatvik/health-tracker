@@ -1,0 +1,25 @@
+.page { min-height: 100svh; }
+.column { position: relative; z-index: 1; width: var(--column); margin-left: var(--side); min-height: 100svh; padding: 28px 0 48px; display: flex; flex-direction: column; }
+.header { display: flex; align-items: center; gap: 24px; font-size: 1.0625rem; color: var(--soft); }
+.header > :first-child { color: var(--ink); margin-right: 8px; }
+.turn { position: fixed; inset: 0 0 0 48vw; touch-action: pan-y; cursor: grab; }
+.turn:active { cursor: grabbing; }
+.all { margin: auto 0; padding: 32px 0 0; animation: come .38s var(--settle) both; }
+@keyframes come { from { opacity: 0; translate: 0 8px; } }
+.all h1 { font-size: var(--title); letter-spacing: -.035em; line-height: 1.04; }
+:global(:lang(hi)) .all h1 { letter-spacing: 0; line-height: 1.24; }
+.said { font-size: 1.125rem; line-height: 1.45; color: var(--soft); margin: 10px 0 14px; min-height: 1.45em; }
+.said button { color: var(--ink); min-height: 32px; margin-left: 6px; text-decoration: underline 1px var(--soft); text-underline-offset: 5px; }
+.no { color: var(--lit); }
+.add { padding: 0 0 16px; }
+.more { margin-top: 20px; }
+.do { display: flex; gap: 12px; margin-top: 22px; }
+@media (max-width: 34em), (max-aspect-ratio: 9/10) {
+  .column { width: auto; margin: 0 var(--side); padding: 14px 0 32px; }
+  .header { gap: 18px; font-size: 1rem; margin-bottom: 32svh; }
+  .header > :first-child { margin-right: auto; }
+  .all { margin: 0; padding: 0; }
+  .all h1 { font-size: calc(var(--title) * .86); }
+  .said { font-size: 1rem; margin: 6px 0 8px; }
+  .turn { inset: 0 0 64svh; }
+}

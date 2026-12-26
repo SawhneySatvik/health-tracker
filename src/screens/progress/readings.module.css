@@ -1,0 +1,19 @@
+/* A row is a square and the gap above it. With few rows they stand further apart, so the two numbers beside them never touch. */
+.ladder { --row: max(11px, 46px / var(--rows)); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 14px; max-width: 520px; }
+.ends { display: flex; flex-direction: column; justify-content: space-between; min-width: 2.2em; font-size: var(--small); line-height: 1; color: var(--soft); font-variant-numeric: tabular-nums; }
+.ends b { font-weight: 400; }
+.ends b:last-child:first-child { margin-top: auto; }
+.days { grid-column: 2 / 4; display: flex; gap: 4px; }
+.days span { flex: 1 1 0; min-width: 2px; max-width: 14px; display: grid; grid-template-rows: repeat(var(--rows), var(--row)); align-items: end; }
+/* two on one day stand closer together than two days do */
+.days span[data-same] { margin-left: -3px; }
+.days i { display: block; width: 100%; height: 9px; background: var(--soft); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.days i[data-between] { background: color-mix(in srgb, var(--soft) 34%, transparent); }
+.days [data-new] i { background: var(--ink); }
+.days [data-new] i[data-between] { background: color-mix(in srgb, var(--ink) 34%, transparent); }
+.days [data-guess] i { background: conic-gradient(var(--soft) 25%, transparent 0 50%, var(--soft) 0 75%, transparent 0) 0 0/4px 4px; }
+.days [data-guess] i[data-between] { opacity: .45; }
+.days i[data-none] { height: 1px; background: var(--open); }
+.ladder small { font-size: 0.875rem; color: var(--soft); white-space: nowrap; }
+.ladder small:nth-of-type(1) { grid-column: 2; }
+.guess { display: inline-flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }

@@ -8,7 +8,7 @@ export type Cell = (x: number, y: number, seconds: number) => readonly [number, 
 
 interface Props { columns: number; rows: number; size: number; gap: number; cell: Cell; moving: boolean; label?: string; onFrame?: (seconds: number) => void }
 
-/** A small drawing made of squares: a voice, a breath. It moves only while `moving`, in the field's own loop. */
+/** A small drawing made of squares: a voice, a breath, a week of sleep. It moves only while `moving`, in the field's own loop. */
 export function Cells({ columns, rows, size, gap, cell, moving, label, onFrame }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null), field = useField(), light = useLight();
   const w = columns * (size + gap) - gap, h = rows * (size + gap) - gap;

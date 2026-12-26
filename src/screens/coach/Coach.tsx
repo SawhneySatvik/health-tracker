@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "re
 import { useField, type Mood } from "@/field";
 import { Button, IconButton } from "../parts";
 import { Icon } from "../parts/Icon";
+import { TALK } from "../shell/preview";
 import { useWords, type WordKey } from "../shell/words";
 import css from "./coach.module.css";
 import type { CoachMic, CoachProps, CoachState } from "./types";
@@ -17,6 +18,9 @@ function label(state: CoachState, mic: CoachMic): WordKey {
   if (state !== "listening" || mic === "on") return `coach.${state === "away" ? "leaving" : state}`;
   return mic === "off" ? "coach.mic.off" : "coach.type.only";
 }
+
+/** Why it isn't hearing anyone. Where talking hasn't opened yet, that is the reason, not their microphone. */
+const why = (mic: CoachMic): WordKey => (TALK || mic === "on" ? `coach.mic.${mic}` : "preview.tap");
 
 /** Tab goes round inside the panel, because the page behind it is asleep. */
 function keepInside(e: KeyboardEvent, panel: HTMLElement) {
@@ -110,7 +114,7 @@ export function Coach(props: CoachProps) {
       <div ref={spot} className={css.spot} />
       <div className={css.words}>
         <p className={css.state}>{danger && <i aria-hidden="true" />}{say(label(state, mic))}{note && !danger && <small>{note}</small>}</p>
-        {!danger && <p className={css.heard}>{heard || (canTalk || reply ? "" : say(mic === "none" ? "coach.mic.none" : "coach.mic.refused"))}</p>}
+        {!danger && <p className={css.heard}>{heard || (canTalk || reply ? "" : say(why(mic)))}</p>}
         <p className={css.reply} data-long={reply.length > 150 || undefined}>{words.map((word, i) => <span key={`${i}${words[0]}`}>{word}</span>)}</p>
         {did && !danger && <p className={css.did}><i aria-hidden="true" />{did}</p>}
       </div>
@@ -118,14 +122,14 @@ export function Coach(props: CoachProps) {
       <p className="unseen" role={danger ? "alert" : "status"}>{open && (danger || state === "listening") ? reply : ""}</p>
       {danger && calls.length > 0 && (
         <div className={css.calls}>
-          {calls.map(({ name, number }, i) => <a key={number} href={`tel:${number.replace(/[^\d+]/g, "")}`} data-main={i === 0 || undefined} aria-label={say("coach.call", { name, number })}><Icon name="call" size={18} /><b>{number}</b><span>{name}</span></a>)}
+          {calls.map(({ name, number }, i) => <a key={number} href={`tel:${number.replace(/[^\d+]/g, "")}`} data-main={i === 0 || undefined}><Icon name="call" size={18} /><b>{number}</b> <span>{name}</span></a>)}
         </div>
       )}
-      {!danger && tries.length > 0 && <div className={css.tries} data-all={props.allTries || undefined}>{tries.map((t) => <button key={t.id} type="button" onClick={() => props.onTry?.(t.id)}>{t.name}</button>)}</div>}
+      {!danger && tries.length > 0 && <div key={props.allTries ? tries.map((t) => t.id).join() : "few"} className={css.tries} data-all={props.allTries ? (props.allTries === "list" ? "list" : "signs") : undefined}>{tries.map((t) => <button key={t.id} type="button" onClick={() => props.onTry?.(t.id)}>{t.name}</button>)}</div>}
       <form className={css.bar} onSubmit={send}>
-        <IconButton icon="mic" round live={mic === "on"} disabled={!canTalk} name={say(mic === "on" ? "coach.mic.on" : canTalk ? "coach.mic.off" : mic === "none" ? "coach.mic.none" : "coach.mic.refused")} onClick={props.onMic} />
+        <IconButton icon="mic" round live={mic === "on"} disabled={!canTalk} name={say(why(mic))} onClick={props.onMic} />
         <span className={css.type}>
-          <input ref={input} value={text} onChange={(e) => setText(e.target.value)} aria-label={say("coach.type.label")} placeholder={say(canTalk ? "coach.type" : "coach.type.only")} enterKeyHint="send" autoComplete="off" />
+          <input ref={input} value={text} maxLength={2000} onChange={(e) => setText(e.target.value)} aria-label={say("coach.type.label")} placeholder={say(canTalk ? "coach.type" : "coach.type.only")} enterKeyHint="send" autoComplete="off" />
           {text.trim() && <button type="submit" aria-label={say("coach.send")}><Icon name="send" size={18} /></button>}
         </span>
         <Button onClick={props.onClose}>{say("coach.done")}</Button>

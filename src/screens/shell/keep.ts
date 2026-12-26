@@ -1,0 +1,32 @@
+"use client";
+import { useEffect } from "react";
+import { FILMED, still as filmed } from "@/field/places";
+import { DATA, later, PAGES } from "./pages";
+
+const LIGHTS = ["day", "night"] as const;
+/** Still pictures of every place, the two bodies, and the coach's recorded lines. About 4 MB, once. */
+async function files(): Promise<string[]> {
+  const { PLACES, still } = await import("@/stage/looks"), stages = Object.keys(PLACES) as (keyof typeof PLACES)[];
+  const lines = await Promise.all(["en", "hi"].map(async (l) => { const all = await fetch(`/lines/${l}/index.json`).then((r) => r.json() as Promise<Record<string, string>>); return [`/lines/${l}/index.json`, ...Object.values(all).map((f) => `/lines/${l}/${f}`)]; })).catch(() => []);
+  return [...LIGHTS.flatMap((l) => [...stages.map((p) => still(p, l)), ...FILMED.map((p) => filmed(p, l))]), "/body/person.bin", "/body/person.json", ...DATA, ...lines.flat()];
+}
+/**
+ * Lets the app open with no signal. `public/sw.js` keeps our own files, never anything about the person.
+ * Only on a built site: while building, a kept file would hide the change just made.
+ */
+export function useKept() {
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
+    let gone = false;
+    // After the page has settled, so that nothing here slows the first look.
+    const wait = setTimeout(() => void (async () => {
+      await navigator.serviceWorker.register("/sw.js", { scope: "/", updateViaCache: "none" });
+      const { active } = await navigator.serviceWorker.ready;
+      await later();
+      const ours = await files();
+      if (gone || !active) return;
+      active.postMessage({ files: [...performance.getEntriesByType("resource").map((e) => e.name), ...ours], pages: PAGES });
+    })().catch(() => { /* a private window: it still works, only not without a signal */ }), 4_000);
+    return () => { gone = true; clearTimeout(wait); };
+  }, []);
+}

@@ -2,14 +2,14 @@
 .button, .icon {
   position: relative; isolation: isolate; overflow: hidden; flex: none;
   display: inline-flex; align-items: center; justify-content: center;
-  height: var(--tap); border-radius: var(--corner);
+  min-height: var(--tap); border-radius: var(--corner);
   background: var(--lift); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line);
 }
-.button { padding: 2px 24px 0; font-size: 18px; font-weight: 500; white-space: nowrap; }
+.button { padding: 2px 24px 0; font-size: 1.125rem; font-weight: 500; white-space: nowrap; }
 .button:disabled, .icon:disabled { color: var(--soft); cursor: default; }
 .main { background: var(--ink); color: var(--page); box-shadow: none; }
 .main:disabled { background: var(--lift); box-shadow: inset 0 0 0 1px var(--line); }
-.small { height: 42px; font-size: 16.5px; padding: 2px 18px 0; }
+.small { min-height: 42px; font-size: 1.0312rem; padding: 2px 18px 0; }
 .button::before, .icon::before {
   content: ""; position: absolute; inset: 0; z-index: -1; background: var(--line);
   --fill: 0%; transition: --fill .32s steps(8);
@@ -27,20 +27,57 @@
 .plain { width: 44px; height: 44px; flex: none; display: grid; place-items: center; color: var(--soft); transition: color .2s; }
 .plain:hover { color: var(--ink); }
 
-.mark { display: inline-flex; align-items: center; gap: 12px; height: 44px; font-size: 21px; font-weight: 600; letter-spacing: -.01em; }
+.mark { display: inline-flex; align-items: center; gap: 12px; height: 44px; font-size: 1.3125rem; font-weight: 600; letter-spacing: -.01em; }
 .mark span { padding-top: 2px; }
 
-.said { color: var(--soft); display: inline-flex; gap: 8px; align-items: center; }
+/* The week: seven squares, felt as 3, 2, 2. */
+.week { display: inline-flex; align-items: center; gap: calc(var(--beat) * .34 + 1px); }
+.week i { width: var(--beat); height: var(--beat); box-shadow: inset 0 0 0 1.5px var(--open); }
+.week i:nth-child(3), .week i:nth-child(5) { margin-right: calc(var(--beat) * .55 + 1px); }
+.week [data-beat="done"] { background: var(--lit); box-shadow: none; }
+.week [data-beat="rest"] { box-shadow: none; --dot: calc(var(--beat) / 3); background: conic-gradient(from 90deg at 43% 43%, var(--lit) 90deg, transparent 0) 0 0/var(--dot) var(--dot); }
 
+.guess { color: var(--lit); padding: 8px 0; margin: -8px 0; text-decoration: underline; text-decoration-style: dotted; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.said { color: var(--soft); display: inline-flex; gap: 8px; align-items: center; }
+.unsent { color: var(--soft); font-size: var(--small); display: inline-flex; gap: 10px; align-items: center; }
+.unsent i { width: 10px; height: 10px; box-shadow: inset 0 0 0 2px var(--soft); }
+
+.why > button { color: var(--soft); font-size: 1.0625rem; display: inline-flex; gap: 8px; align-items: center; min-height: 32px; vertical-align: top; transition: color .2s; }
+.why > button:hover { color: var(--ink); }
+.why > button svg { transition: rotate .3s steps(3); }
+.why > button[aria-expanded="true"] svg { rotate: 180deg; }
 .reasons { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .32s var(--settle), opacity .2s; }
 .reasons[data-open] { grid-template-rows: 1fr; opacity: 1; }
 .reasons > ul { overflow: hidden; min-height: 0; }
-.reasons li { position: relative; padding: 3px 0 3px 22px; font-size: 17px; line-height: 1.42; max-width: 27em; }
+.reasons li { position: relative; padding: 3px 0 3px 22px; font-size: 1.0625rem; line-height: 1.42; max-width: 27em; }
 .reasons li::before { content: ""; position: absolute; left: 0; top: .72em; width: 8px; height: 8px; background: var(--soft); }
 
-.tabrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+/* Realm words: pixels at rest, solid when chosen. */
+.realms { display: grid; justify-items: start; }
+.realms button {
+  font-size: var(--realm); line-height: 1.02; font-weight: 500; letter-spacing: -.04em; text-align: left; color: var(--rest);
+  --cell: 4px; --fill: 75%; transition: --fill .45s steps(8), color .4s;
+  -webkit-mask: linear-gradient(90deg, #000 var(--fill), transparent 0) 0 0/var(--cell) var(--cell), linear-gradient(#000 var(--fill), transparent 0) 0 0/var(--cell) var(--cell);
+  mask: linear-gradient(90deg, #000 var(--fill), transparent 0) 0 0/var(--cell) var(--cell), linear-gradient(#000 var(--fill), transparent 0) 0 0/var(--cell) var(--cell);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}
+.realms button:hover { color: var(--ink); }
+.realms button[aria-pressed="true"] { color: var(--ink); }
+.realms button[aria-pressed="true"]:not([data-forming]) { --fill: 100%; }
+/* a mask would hide the ring round a focused word, so the word itself fills */
+.realms button:focus-visible { outline-offset: 2px; --fill: 100%; color: var(--lit); }
+:lang(hi) .realms button { letter-spacing: 0; font-weight: 600; line-height: 1.18; font-size: calc(var(--realm) * .88); }
 
-@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+.tabrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.tabs { position: relative; display: inline-flex; padding: 4px; border-radius: var(--corner); background: var(--lift); box-shadow: inset 0 0 0 1px var(--line); }
+.tabs button { position: relative; z-index: 1; min-height: 36px; padding: 2px 16px 0; font-size: 1.0625rem; color: var(--soft); transition: color .2s; }
+.tabs button[aria-pressed="true"] { color: var(--ink); }
+.tabs s { position: absolute; top: 4px; bottom: 4px; left: 0; width: var(--wide, 0); translate: var(--at, 0) 0; border-radius: 7px; background: color-mix(in srgb, var(--ink) 14%, var(--lift)); transition: translate .4s var(--settle), width .4s var(--settle); }
+
+@media (max-width: 34em), (max-aspect-ratio: 9/10) {
   .button { padding: 2px 18px 0; }
-  .small { height: 44px; font-size: 16px; padding: 2px 14px 0; }
+  .small { min-height: 44px; font-size: 1rem; padding: 2px 14px 0; }
+  .realms button { --cell: 3px; --fill: 66.67%; line-height: 1.06; }
+  .realms button[aria-pressed="true"]:not([data-forming]), .realms button:focus-visible { --fill: 100%; }
+  .tabs button { font-size: 1rem; padding: 2px 13px 0; }
 }

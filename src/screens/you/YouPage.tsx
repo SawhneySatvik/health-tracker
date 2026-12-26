@@ -1,0 +1,109 @@
+"use client";
+import { dayOf, forget, type Medicine, type Profile } from "@taal/store";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { calendar, giveFile } from "@/device/calendar";
+import { heldBy, tellTaal, useCards, useMinute, useTaal, zoneHere } from "@/device/taal";
+import { Button, ButtonLink, LightSwitch, Mark } from "../parts";
+import { FIRST_LOOK } from "../setup/PersonStep";
+import { StepForm } from "../setup/StepForm";
+import { answerHealth, needsDoctor, screenOf, stepsFor, type Step } from "../setup/steps";
+import form from "../setup/setup.module.css";
+import { LANGUAGES } from "../shell/languages";
+import { show, useClear, useStage } from "../shell/useStage";
+import { Unopened } from "../shell/Unopened";
+import { chooseLanguage, useWords, type WordKey } from "../shell/words";
+import { bodyName } from "../week/words";
+import css from "./you.module.css";
+
+type Row = "about" | "person" | "goal" | "time" | "place" | "food" | "health" | "medicines" | "coach" | "remind" | "remembered" | "language" | "data";
+const hash = () => location.hash.slice(1), noHash = () => "", onHash = (tell: () => void) => { addEventListener("hashchange", tell); return () => removeEventListener("hashchange", tell); };
+const TALK = ["full", "less", "counts"] as const;
+
+/** Everything Taal knows about someone, one line each. A line opens to be changed, and "/you#medicines" opens that one. */
+export function YouPage() {
+  const { say, language } = useWords(), router = useRouter(), taal = useTaal(), cards = useCards(), now = useMinute();
+  const { profile: p, store } = taal, held = useMemo(() => heldBy(taal, cards, now), [taal, cards, now]), ready = Boolean(p?.ready_at);
+  const linked = useSyncExternalStore(onHash, hash, noHash), [picked, setPicked] = useState<Row | "" | null>(null), open = picked ?? linked;
+  const [ticked, setTicked] = useState<number[] | null>(null), [note, setNote] = useState<WordKey | null>(null), [sure, setSure] = useState(false);
+
+  // the body sits quietly, and stands up when it is what you are changing
+  const move = cards.find((c) => c.id === (open === "person" ? "squat" : "easy_seat")) ?? cards.find((c) => c.id === "squat"), column = useRef<HTMLElement>(null), playing = useRef<string | undefined>(undefined);
+  const { stage, body } = useStage({ person: p && (p.look ?? FIRST_LOOK.woman), first: move, place: "lake" });
+  useClear(stage, column);
+  useEffect(() => { const s = stage.current; if (body !== "ready" || !s || !move) return; if (playing.current && playing.current !== move.id) show(s, move); playing.current = move.id; }, [body, move, stage]);
+  // a link to one line brings it into view once there is something to see
+  useEffect(() => { if (p && linked) document.getElementById(`row-${linked}`)?.scrollIntoView({ block: "center" }); }, [p === null, linked]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const tell = (change: (now: Profile) => Partial<Profile>) => { if (held) void tellTaal(change, held).then((again) => setNote(again ? "you.replanned" : "you.saved"), () => setNote("you.failed")); };
+  const flip = (r: Row) => { setPicked(open === r ? "" : r); setTicked(null); setNote(null); setSure(false); };
+  const step = (s: Exclude<Step, "week">) => <StepForm step={s} profile={p!} save={tell} ticks={ticks} onTicks={setTicked} light={(w) => { if (move) stage.current?.obey({ do: "show", moment: move.moments[0].id, loop: "whole", light: w }); }} />;
+
+  const ticks = ticked ?? (p ? [0, 1, 2, 3, 4, 5].filter((k) => screenOf(p)[k] === true) : []);
+  const open6 = p ? screenOf(p).slice(0, 6).some((a) => a === null) : false, concerns = p?.concerns.filter((c) => c.state !== "gone") ?? [], own = concerns.filter((c) => c.kind !== "allergy"), facts = store?.facts().filter((f) => f.state === "kept" && f.fact) ?? [];
+  const value: Partial<Record<Row, string>> = p ? {
+    about: [p.name, p.birth_year].filter(Boolean).join(", "), person: say(`try.${(p.look ?? FIRST_LOOK.woman).shape}`), goal: p.setup.goal && say(`setup.goal.${p.setup.goal}`),
+    time: p.setup.days && p.setup.minutes ? say("you.plan.time", { days: p.setup.days, minutes: p.setup.minutes }) : undefined, place: p.setup.place && say(`setup.place.${p.setup.place}`),
+    food: [p.setup.food_type && say(`setup.food.${p.setup.food_type}`), ...concerns.filter((c) => c.kind === "allergy").map((c) => say("you.food.without", { what: c.what }))].filter(Boolean).join(", "),
+    health: own.length ? own.map((c) => bodyName(c.what, say)).join(", ") : open6 ? say("you.health.open") : needsDoctor(p) ? say(`setup.health.${(screenOf(p).findIndex((a) => a === true) + 1) as 1}`) : say("you.health.none"),
+    medicines: p.medicines.filter((m: Medicine) => m.active).map((m) => m.name).join(", ") || say("you.medicines.none"), coach: say(`you.coach.${p.talk_level}`), remind: say("you.remind.sum"),
+  } : {};
+  const lines: { id: Row; name: string; value?: string; inside: () => ReactNode }[] = [
+    ...(p && ready ? [
+      { id: "about" as const, name: say("you.name"), inside: () => step("about") }, { id: "person" as const, name: say("you.person"), inside: () => step("person") },
+      { id: "goal" as const, name: say("you.goal"), inside: () => step("goal") }, { id: "time" as const, name: say("you.time"), inside: () => step("time") },
+      { id: "place" as const, name: say("you.place"), inside: () => step("place") },
+      { id: "food" as const, name: say("you.food"), inside: () => <>{step("food")}{p.marks.some((m) => m.kind === "no_weight_goals") && <p className={css.more}>{say("you.food_off")} <button type="button" onClick={() => tell((q) => ({ marks: q.marks.filter((m) => m.kind !== "no_weight_goals") }))}>{say("you.food_on")}</button></p>}</> },
+      { id: "health" as const, name: say("you.health"), inside: () => <>
+        {step("health")}
+        {/* six answers go in together, so that a tick on one never answers the other five by itself */}
+        {(ticked || open6) && <div className={css.do}><Button small main onClick={() => { tell((q) => answerHealth(q, ticks)); setTicked(null); }}>{say(ticks.length ? "setup.health.some" : "setup.health.none")}</Button></div>}
+        {!ticked && (stepsFor(p).includes("more") || screenOf(p)[6] === true) && step("more")}
+        <h2>{say("setup.active")}</h2>{step("active")}
+      </> },
+      { id: "medicines" as const, name: say("you.medicines"), inside: () => step("medicines") },
+      { id: "coach" as const, name: say("you.coach"), inside: () => <><div className={form.chips} role="group" aria-label={say("you.coach")}>{TALK.map((t) => <button key={t} type="button" aria-pressed={p.talk_level === t} onClick={() => tell(() => ({ talk_level: t }))}>{say(`you.coach.${t}`)}</button>)}</div><small>{say("you.coach.text")}</small></> },
+      { id: "remind" as const, name: say("you.remind"), inside: () => <Reminders profile={p} plan={taal.plan} /> },
+      ...(facts.length ? [{ id: "remembered" as const, name: say("you.remembered"), value: String(facts.length), inside: () => <ul className={form.list}>{facts.map((f) => <li key={f.id}><span>{f.fact}</span><button type="button" className={form.skip} aria-label={say("you.forget", { fact: f.fact! })} onClick={() => void store!.saveFacts(forget(store!.facts(), f.id))}>{say("you.forget.do")}</button></li>)}</ul> }] : []),
+    ] : []),
+    ...(p ? [
+      { id: "language" as const, name: say("app.language"), value: LANGUAGES.find((l) => l.id === language)!.name, inside: () => <div className={form.chips} role="group" aria-label={say("app.language")}>{LANGUAGES.filter((l) => l.ready).map((l) => <button key={l.id} type="button" lang={l.id} aria-pressed={language === l.id} onClick={() => void chooseLanguage(l.id)}>{l.name}</button>)}</div> },
+      { id: "data" as const, name: say("you.data"), value: say("you.data.sum", { n: taal.entries.length }), inside: () => <>
+        <p>{say("you.data.text")}</p>
+        {!sure ? <div className={css.do}><Button small onClick={() => void store!.download().then((f) => giveFile(f.name, f.type, f.text), () => setNote("you.failed"))}>{say("you.download")}</Button><Button small onClick={() => setSure(true)}>{say("you.delete")}</Button></div>
+          : <div role="alert"><p className={css.stop}>{say("you.delete.sure")}</p><div className={css.do}><Button small main onClick={() => setSure(false)}>{say("you.delete.no")}</Button><Button small onClick={() => void store!.deleteEverything().then(() => router.push("/"), () => setNote("you.failed"))}>{say("you.delete.yes")}</Button></div></div>}
+      </> },
+    ] : []),
+  ];
+
+  return (
+    <div className={css.page}>
+      <div className={css.turn} onPointerMove={(e) => { if (e.buttons || e.pointerType === "touch") stage.current?.turn(e.movementX * 0.011); }} aria-hidden="true" />
+      <main id="words" ref={column} className={css.column}>
+        <header className={css.header}><Mark href="/home" /><LightSwitch /></header>
+        <section className={css.all}>
+          {p ? <h1>{p.name || say("you.title")}</h1> : <Unopened failed={taal.failed} />}
+          {p && <p className={css.said} role="status">{say(note ?? "you.text")}</p>}
+          <ul className={css.rows}>{lines.map((l) => (
+            <li key={l.id} id={`row-${l.id}`} data-open={open === l.id || undefined}>
+              <button type="button" aria-expanded={open === l.id} onClick={() => flip(l.id)}><b>{l.name}</b><span>{l.value ?? value[l.id]}</span></button>
+              {open === l.id && <div className={css.inside}>{l.inside()}</div>}
+            </li>
+          ))}</ul>
+          {p && !ready && <div className={css.do}><ButtonLink main href="/setup">{say("home.setup")}</ButtonLink></div>}
+          {p && <footer className={css.foot}><p>{say("you.note")}</p><ButtonLink small href="/doctor">{say("progress.doctor")}</ButtonLink><ButtonLink small href="/credits">{say("you.credits")}</ButtonLink></footer>}
+        </section>
+      </main>
+    </div>
+  );
+}
+
+/** A file for the phone's own calendar. It rings with Taal closed, and names no medicine. */
+function Reminders({ profile, plan }: { profile: Profile; plan: Parameters<typeof calendar>[0]["plan"] }) {
+  const { say } = useWords(), [empty, setEmpty] = useState(false), minutes = profile.setup.minutes ?? 20;
+  const make = () => {
+    const made = new Date(), file = calendar({ from: dayOf(made, zoneHere()), medicines: profile.medicines, plan, minutes, link: `${location.origin}/home`, made, words: { medicine: say("remind.medicine"), workout: say("remind.workout", { n: minutes }) } });
+    setEmpty(!file); if (file) giveFile("taal.ics", "text/calendar;charset=utf-8", file);
+  };
+  return <><p>{say("you.remind.text")}</p><div className={css.do}><Button small main onClick={make}>{say("you.remind.do")}</Button></div><small role="status">{say(empty ? "you.remind.nothing" : "you.remind.again")}</small></>;
+}

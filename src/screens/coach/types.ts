@@ -4,7 +4,8 @@ import type { Box } from "@/field";
 export type CoachState = "away" | "arriving" | "listening" | "thinking" | "speaking" | "showing" | "danger" | "leaving";
 
 /** `off` can be turned on. `refused` and `none` can't, so the panel asks for typing instead. */
-export type CoachMic = "on" | "off" | "refused" | "none";
+/** `offline`: there may be a microphone, but nobody to hear it. */
+export type CoachMic = "on" | "off" | "refused" | "none" | "offline";
 
 export interface CoachCall { name: string; number: string }
 export interface CoachTry { id: string; name: string }
@@ -21,8 +22,8 @@ export interface CoachProps {
   did?: string;
   /** Things to ask with one tap. */
   tries?: readonly CoachTry[];
-  /** Show every one at once, also on a phone. */
-  allTries?: boolean;
+  /** Shows every button at once: the warning signs. "list" is a long set of answers, which may scroll. */
+  allTries?: boolean | "list";
   mic?: CoachMic;
   /** People to call. Shown large in `danger`. */
   calls?: readonly CoachCall[];
