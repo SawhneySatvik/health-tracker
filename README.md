@@ -6,7 +6,7 @@
 
 *A real recording. Asked "Wait, where should my knees go?", the body turns to the front and the coach answers.*
 
-**[▶ Watch the film, 88 seconds, with sound](media/taal-film.mp4)**
+**[▶ Watch the film, 88 seconds, with sound](https://taal-health.vercel.app/film/taal.mp4)**
 
 **[Open the preview](https://taal-health.vercel.app)** · [Try a squat](https://taal-health.vercel.app/try) · [How one question travels](#one-question-start-to-finish) · [How Sarvam is used](#how-taal-uses-sarvam) · [Run it](#run-it)
 
@@ -18,7 +18,7 @@ People who train at home follow videos. A video can't hear you. Halfway down a s
 
 Taal is for beginners in India who train without a trainer. It speaks, it listens, and it has a body that shows what it means. *Taal* is the beat in Indian music. A set has one, and so does your breath.
 
-[![The film. A question is asked, the coach answers, and the body shows it from the side.](media/taal-film.jpg)](media/taal-film.mp4)
+[![The film. A question is asked, the coach answers, and the body shows it from the side.](media/taal-film.jpg)](https://taal-health.vercel.app/film/taal.mp4)
 
 *The film: one question, what each Sarvam product did with it, the same lesson in Hindi, seven moves, and what happens when someone sounds in danger.*
 
