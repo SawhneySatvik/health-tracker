@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
+import Link from "next/link";
 import { useField, type PlaceId } from "@/field";
 import { Button, ButtonLink, LightSwitch, Mark } from "../parts";
 import { useAskedState, useMicrophone, useOnline, type ScreenState } from "../shell/state";
@@ -133,7 +134,7 @@ export function FirstPage() {
                 )}
                 {i === 0 && <div className={css.actions}>{tryIt}<Button onClick={() => goTo(1)}>{say("first.watch")}</Button></div>}
                 {i === 0 && <Languages />}
-                {i === LAST && <><div className={css.actions}>{tryIt}</div><small className={css.small}>{say("first.rhythm.small")}</small></>}
+                {i === LAST && <><div className={css.actions}>{tryIt}</div><small className={css.small}>{say("first.rhythm.small")} <Link href="/credits" prefetch={false}>{say("credits.link")}</Link></small></>}
               </article>
             );
           })}
