@@ -13,7 +13,7 @@ const { value, trace } = await r.hear(clip, { visitor }, { deadline: Date.now() 
 
 Live talk:
 
-- `hear(audio, caller, { language?, words?, written? })`: up to 30 seconds of speech to words, and the language it was in. `written` is `mixed` (the usual: English words in English letters), `native` or `latin`.
+- `hear(audio, caller, { language?, words?, written? })`: up to 30 seconds of speech to words, and the language it was in. `written` is `mixed` (the usual: English words in English letters), `native` or `latin`. Pass `audio.seconds`: Sarvam doesn't say how long the sound was, so without it all 30 seconds are counted.
 - `converse({ system, messages, tools?, maxTokens? }, caller)`: a reply as it is made. Gives `text`, then a `call` the moment each tool call is whole, and `end` last.
 - `converseJson(...)`: the same question answered as one JSON object. Only for comparing the two.
 - `speakStream(text, { language, voice, backup?, pace? }, caller)`: speech as it is made. Gives `sound` pieces, and `end` last.
