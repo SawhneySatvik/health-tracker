@@ -42,6 +42,16 @@ describe("which router the server gets", () => {
     vi.stubEnv("VERCEL", "1");
     expect(callerOf(asked()).purse).toBe("public");
   });
+  it("can't be turned back into an address, and changes every day", () => {
+    const from = (a: string, day = "2026-12-26T10:00:00+05:30") => callerOf(new Request("http://x/", { headers: { "x-forwarded-for": a } }), new Date(day)).visitor;
+    vi.stubEnv("SARVAM_API_KEY", "one"); const mine = from("1.2.3.4");
+    expect(from("1.2.3.4")).toBe(mine); expect(from("1.2.3.5")).not.toBe(mine); expect(from("1.2.3.4", "2026-12-27T00:01:00+05:30")).not.toBe(mine);
+    vi.stubEnv("SARVAM_API_KEY", "two"); expect(from("1.2.3.4")).not.toBe(mine);
+  });
+  it("counts one home as one visitor, however many long addresses it has", () => {
+    const from = (a: string) => callerOf(new Request("http://x/", { headers: { "x-forwarded-for": a } })).visitor;
+    expect(from("2401:4900:1c2b:77aa:1:2:3:4")).toBe(from("2401:4900:1c2b:77aa:9:9:9:9")); expect(from("2401:4900:1c2b:77ab:1:2:3:4")).not.toBe(from("2401:4900:1c2b:77aa:1:2:3:4"));
+  });
 });
 
 describe("the danger check on the server", () => {

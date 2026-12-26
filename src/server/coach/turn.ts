@@ -61,21 +61,26 @@ const base64 = (b: Uint8Array) => Buffer.from(b).toString("base64");
 export async function* turn(t: Turn, v: Voices, now = Date.now): AsyncGenerator<TurnEvent> {
   const start = now(), deadline = start + FIRST_SOUND, stop = new AbortController();
   const u: Until = { signal: t.gone ? AbortSignal.any([stop.signal, t.gone]) : stop.signal, deadline };
-  let credits = 0, heardAt = 0, soundAt = 0, language = t.language;
+  let credits = 0, heardAt = 0, soundAt = 0, language = t.language, said = "";
   const end = (): TurnEvent => ({ is: "end", ms: { heard: heardAt, first_sound: soundAt, all: now() - start }, credits: Math.round(credits * 1e4) / 1e4 });
-  const inDanger = (sign: Sign): TurnEvent => { const h = help(sign, language, t.lowersSugar); return { is: "danger", sign: h.sign, words: h.words, call: h.call }; };
+  const inDanger = (sign: Sign): TurnEvent => { const h = help(sign, language, t.lowersSugar, said); return { is: "danger", sign: h.sign, words: h.words, call: h.call }; };
   try {
     let words = "words" in t.said ? t.said.words : "";
     if ("sound" in t.said) {
       try { const h = await by(v.hear(t.said.sound, t.language, u), deadline, now); words = h.words; credits += h.credits; language = h.language ?? language; }
       catch (e) { yield resting(e) ?? { is: "lost", why: "down", words: fixed("lost", language) }; yield end(); return; }
     }
-    words = words.trim(); heardAt = now() - start;
+    words = said = words.trim(); heardAt = now() - start;
     if (!words) { yield { is: "lost", why: "unclear", words: fixed("unclear", language) }; yield end(); return; }
 
     // Danger comes first. Only a long, exact piece of the coach's own line may be taken for its echo.
     const sorted = sort(words, language);
-    if (t.saying && (sorted.is === "danger" ? isOwnLine : isEcho)(words, t.saying)) { yield end(); return; }
+    if (t.saying && (sorted.is === "danger" ? isOwnLine : isEcho)(words, t.saying)) {
+      // Someone may answer in the coach's own words: "a sharp pain". So even an echo is checked, unless it is a long exact piece of the coach's line.
+      // The coach speaks of sharp pain too often to stop a lesson for its echo. The word list has heard "a sharp pain" by now.
+      if (!isOwnLine(words, t.saying)) { const d = await by(v.danger(words, u), deadline, now).catch(() => null); if (d) { credits += d.credits; if (d.sign && d.sign !== "sharp_pain") yield inDanger(d.sign); } }
+      yield end(); return;
+    }
     yield { is: "heard", words, language };
     if (sorted.is === "danger") { yield inDanger(sorted.sign); yield end(); return; }
     if (sorted.is === "command") { yield { is: "command", command: sorted.command }; yield end(); return; }

@@ -188,6 +188,8 @@ export function createRouter(options: Options = {}) {
       const one = asOneObject(p), messages = toMessages({ ...p, system: one.system });
       return chat("converse_json", caller, { messages, text: JSON.stringify([messages, one.schema]), maxTokens: p.maxTokens ?? 300, schema: { name: "reply", schema: one.schema } }, fromOneObject, o);
     },
+    /** What someone wants, in one flat form where every field is filled, and the answer beside it. As quick as talk. */
+    understand: <T>(p: Shaped, caller: Caller, o: CallOptions = {}) => chat<T>("converse_json", caller, { ...prompt(p, 260), schema: { name: p.name, schema: p.schema } }, json<T>, o),
     /**
      * Speech as it is made: plain 16-bit sound at 24,000 samples a second, in pieces that can be played one after the other.
      * `voice` is the newer voice. `backup` is the nearest one in the older model: without it there is no second try there.

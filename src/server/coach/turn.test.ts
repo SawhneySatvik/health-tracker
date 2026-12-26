@@ -39,6 +39,11 @@ describe("a turn", () => {
     expect(all[1]).toMatchObject({ sign: "emergency", call: [{ number: "112" }] });
     expect(answer).not.toHaveBeenCalled(); expect(danger).not.toHaveBeenCalled();
   });
+  it("checks an echo for danger too, and takes a yes or a no for an answer", async () => {
+    const saying = "Is your arm going numb while you hold it there, or is it only tired?", echo = "arm going numb only", numb = voices({ danger: async () => ({ sign: "emergency", credits: 0.01 }) });
+    expect(kinds(await run(ask(echo, { saying }), voices()))).toEqual(["end"]); expect(kinds(await run(ask(echo, { saying }), numb))).toEqual(["danger", "end"]);
+    expect(kinds(await run(ask("yes arm going numb", { saying }), voices()))).toContain("heard");
+  });
   it("drops its own echo, but hears danger in an answer to its own question", async () => {
     const saying = "Stop there. Is it a sharp pain, or hard work?";
     expect(kinds(await run(ask("is it a sharp pain or hard work", { saying }), voices()))).toEqual(["end"]);

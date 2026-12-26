@@ -26,7 +26,7 @@ describe("asking the coach", () => {
   it("refuses other sites, wrong shapes, both or neither, too much, and movements nobody wrote", async () => {
     replaceRouter(createRouter({ apiKey: "test", fetch: standIn() })); const wav = new Blob([new Uint8Array(4000)], { type: "audio/wav" });
     expect((await send({ ...ask, words: "hi" }, undefined, { origin: "https://elsewhere.example" })).status).toBe(403);
-    for (const bad of ["{", { ...ask, words: "hi", extra: 1 }, { ...ask, words: "hi", card: "../../.env" }, { ...ask }, { ...ask, words: "x".repeat(700) }]) expect((await send(bad)).status).toBe(400);
+    for (const bad of ["{", { ...ask, words: "hi", extra: 1 }, { ...ask, words: "hi", card: "../../.env" }, { ...ask }, { ...ask, words: "x".repeat(2100) }]) expect((await send(bad)).status).toBe(400);
     expect((await send({ ...ask, words: "hi" }, wav)).status).toBe(400);
     expect((await send(ask, new Blob([new Uint8Array(910_000)]))).status).toBe(413);
     expect((await send({ ...ask, words: "hi", card: "flying" })).status).toBe(404);

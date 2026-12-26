@@ -1,4 +1,5 @@
 import { Command, Language, Order, Side, View } from "@taal/cards";
+import { Entry } from "@taal/store";
 import { z } from "zod";
 
 /**
@@ -12,6 +13,7 @@ export const TurnEvent = z.discriminatedUnion("is", [
   z.strictObject({ is: z.literal("do"), order: Order }),
   z.strictObject({ is: z.literal("say"), n: z.number().int(), words: z.string() }),
   z.strictObject({ is: z.literal("sound"), n: z.number().int(), mime: z.string(), base64: z.string() }),
+  z.strictObject({ is: z.literal("logged"), entries: z.array(Entry), ask: z.string().nullable() }),
   z.strictObject({ is: z.literal("danger"), sign: z.string(), words: z.string(), call: z.array(z.strictObject({ name: z.string(), number: z.string() })) }),
   z.strictObject({ is: z.literal("resting"), why: z.enum(["visitor", "day", "all"]) }),
   /** It couldn't answer in time, or the words made no sense. The body stays held. */
@@ -21,10 +23,12 @@ export const TurnEvent = z.discriminatedUnion("is", [
 export type TurnEvent = z.infer<typeof TurnEvent>;
 
 const short = (n: number) => z.string().max(n);
+/** Longer than anyone says in one go. The box to type in stops here too. */
+export const LONGEST = 2000;
 /** What the page sends with each turn: the words or the sound, and what the body was showing when the person began. */
 export const TurnAsk = z.strictObject({
   /** Left out when there is sound. */
-  words: z.string().trim().min(1).max(600).optional(),
+  words: z.string().trim().min(1).max(LONGEST).optional(),
   language: Language,
   card: z.string().regex(/^[a-z0-9_]{1,40}$/),
   now: z.strictObject({ move: short(40), moment: short(40), through: z.number().min(0).max(1), rep: z.number().int().min(0).max(999), side: z.union([Side, z.literal("both")]), view: View, speed: z.number().min(0).max(4), holding: z.boolean(), at: z.number() }).nullable(),

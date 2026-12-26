@@ -38,7 +38,7 @@ export const ROUTES: Record<Task, Route> = {
   coach_propose:   { steps: [think, glm], attempts: 2, repeatable: true, cacheSeconds: 0, maxCredits: 2 },
   check_safety:    { steps: [prism, clef], attempts: 2, repeatable: true, cacheSeconds: 3600, maxCredits: 0.5 },
   said_or_guessed: { steps: [prism, clef], attempts: 2, repeatable: true, cacheSeconds: 3600, maxCredits: 0.5 },
-  read_plate:      { steps: [gemma, glm], attempts: 2, repeatable: true, cacheSeconds: DAY, maxCredits: 2 },
+  read_plate:      { steps: [gemma, glm], attempts: 2, repeatable: true, cacheSeconds: 0, maxCredits: 2 },
   embed:           { steps: [step("Token Factory", "embeddinggemma-2", "decide", 10_000)], attempts: 3, repeatable: true, cacheSeconds: 30 * DAY, maxCredits: 1 },
   speak:           { steps: [step("Bulbul", "bulbul:v4-flash", "tts", 15_000), step("Bulbul", "bulbul:v3", "tts", 15_000)], attempts: 2, repeatable: true, cacheSeconds: 7 * DAY, maxCredits: 4 },
   translate:       { steps: [step("Mayura / Sarvam Translate", "mayura:v1", "translate", 12_000), step("Mayura / Sarvam Translate", "sarvam-translate:v1", "translate", 12_000)], attempts: 2, repeatable: true, cacheSeconds: 30 * DAY, maxCredits: 4 },

@@ -45,18 +45,23 @@ export function talk(b: Brief, words: string, wrong?: { order: unknown; allowed:
   return { system: system(b, ENDING) + again, messages: [...earlier, { role: "user", content: words }], tools: tools(b), maxTokens: 220 };
 }
 
+const times = (u: Until) => ({ signal: u.signal, deadline: u.deadline, ...(u.firstBy && { firstBy: u.firstBy }) });
+/** What was said, in words. `names` are words to listen for, such as the movement's. */
+export async function hear(caller: Caller, sound: { bytes: Uint8Array; mime: string }, language: Language, u: Until, names: (string | undefined)[]) {
+  // 16-bit, one channel, 16,000 a second: the length is known, so only that is set aside.
+  const seconds = /wav/.test(sound.mime) ? Math.min(30, (sound.bytes.length - 44) / 32_000) : undefined;
+  // Sarvam refuses a list that holds the same word twice.
+  const { value, trace } = await router().hear({ ...sound, seconds }, caller, { ...times(u), words: [...new Set(names.filter((x): x is string => Boolean(x)))] });
+  return { words: value.text, language: value.language ?? language, credits: trace.credits };
+}
+export async function* speak(caller: Caller, words: string, language: Language, u: Until) {
+  for await (const p of router().speakStream(words, { language, voice: VOICE[language], backup: BACKUP }, caller, times(u))) yield p.is === "sound" ? { mime: p.mime, bytes: p.bytes } : { credits: p.trace.credits };
+}
+
 /** The real outside: Sarvam, through the one router. */
 export function voices(caller: Caller, brief: Brief): Voices {
-  const times = (u: Until) => ({ signal: u.signal, deadline: u.deadline, ...(u.firstBy && { firstBy: u.firstBy }) });
   return {
-    async hear(sound, language, u) {
-      // 16-bit, one channel, 16,000 a second: the length is known, so only that is set aside.
-      const seconds = /wav/.test(sound.mime) ? Math.min(30, (sound.bytes.length - 44) / 32_000) : undefined;
-      // Sarvam refuses a list that holds the same word twice.
-      const heardAs = [...new Set([brief.card.names.en, brief.card.names[brief.language]].filter((x): x is string => Boolean(x)))];
-      const { value, trace } = await router().hear({ ...sound, seconds }, caller, { ...times(u), words: heardAs });
-      return { words: value.text, language: value.language ?? language, credits: trace.credits };
-    },
+    hear: (sound, language, u) => hear(caller, sound, language, u, [brief.card.names.en, brief.card.names[brief.language]]),
     danger: (words, u) => modelCheck(words, caller, times(u)),
     async *answer(words, u, wrong) {
       const { value, trace } = await router().converseJson(talk(brief, words, wrong), caller, { signal: u.signal, deadline: u.firstBy ?? u.deadline });
@@ -65,8 +70,6 @@ export function voices(caller: Caller, brief: Brief): Voices {
       if (call && call.name !== "none") yield { order: agree({ do: call.name, ...call.args }, value.text, brief.card, words) };
       yield { text: value.text };
     },
-    async *speak(words, language, u) {
-      for await (const p of router().speakStream(words, { language, voice: VOICE[language], backup: BACKUP }, caller, times(u))) yield p.is === "sound" ? { mime: p.mime, bytes: p.bytes } : { credits: p.trace.credits };
-    },
+    speak: (words, language, u) => speak(caller, words, language, u),
   };
 }

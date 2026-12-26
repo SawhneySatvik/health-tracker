@@ -1,5 +1,5 @@
 import "server-only";
-import { createHash } from "node:crypto";
+import { createHmac } from "node:crypto";
 import { capsFrom, createRouter, FileBudget, MemoryBudget, MemoryLimits, RouterError, type Caller, type Options, type Router } from "@taal/sarvam-router";
 import { sharedLimits } from "@taal/store/limits";
 import { database } from "./db.ts";
@@ -35,8 +35,13 @@ export const router = (): Router => (shared.taalRouter ??= createRouter({ ...set
 /** For tests: puts another router in place. Called with nothing, the next `router()` is a fresh real one. */
 export function replaceRouter(other?: Router) { shared.taalRouter = other; }
 
-/** A visitor is a one-way mark made from the address, only to share out the daily limits. Our own machine spends from the building purse. */
-export function callerOf(req: Request): Caller {
-  const address = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  return { visitor: createHash("sha256").update(`taal:${address}`).digest("hex").slice(0, 16), purse: deployed(process.env) ? "public" : "building" };
+/** One home has a whole block of the newer, longer addresses, so only its first half counts. Otherwise one person could be a new visitor with each call. */
+const homeOf = (address: string) => (address.includes(":") && !address.includes(".") ? address.split("::")[0].split(":").slice(0, 4).join(":") : address);
+/**
+ * A visitor is a mark made from the address, only to share out the daily limits. Our own machine spends from the building purse.
+ * It is made with our secret and the date, so nobody can find the address by trying them all, and nobody can be followed from one day to the next.
+ */
+export function callerOf(req: Request, now = new Date()): Caller {
+  const address = homeOf(req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local"), day = now.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
+  return { visitor: createHmac("sha256", process.env.SARVAM_API_KEY || "taal").update(`${day} ${address}`).digest("hex").slice(0, 16), purse: deployed(process.env) ? "public" : "building" };
 }
