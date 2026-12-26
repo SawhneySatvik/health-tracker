@@ -18,6 +18,15 @@ function label(state: CoachState, mic: CoachMic): WordKey {
   return mic === "off" ? "coach.mic.off" : "coach.type.only";
 }
 
+/** Tab goes round inside the panel, because the page behind it is asleep. */
+function keepInside(e: KeyboardEvent, panel: HTMLElement) {
+  const stops = [...panel.querySelectorAll<HTMLElement>("a[href], button:not(:disabled), input")], at = document.activeElement;
+  const edge = e.shiftKey ? stops[0] : stops.at(-1), other = e.shiftKey ? stops.at(-1) : stops[0];
+  if (at !== edge && at !== panel && panel.contains(at)) return;
+  e.preventDefault();
+  other?.focus();
+}
+
 /** The orb and its panel. It knows nothing of the network or the microphone: the page tells it what to show. */
 export function Coach(props: CoachProps) {
   const { state, level, heard, reply = "", did, tries = [], mic = "off", calls = [], note } = props;
@@ -74,7 +83,10 @@ export function Coach(props: CoachProps) {
   }, [here, formed, canTalk]);
   useEffect(() => {
     if (!here) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") latest.current.onClose(); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") latest.current.onClose();
+      if (e.key === "Tab" && panel.current && !panel.current.inert) keepInside(e, panel.current);
+    };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
   }, [here]);
