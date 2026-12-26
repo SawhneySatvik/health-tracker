@@ -5,7 +5,7 @@ import { fixed, help, sort, type Sign } from "@taal/rules";
 import { whyResting } from "@taal/sarvam-router";
 import type { TurnEvent } from "@/turn.ts";
 import { isEcho, isOwnLine } from "@/voice/echo.ts";
-import { ladder, wordsFor } from "./ladder.ts";
+import { ladder, showFor, wordsFor } from "./ladder.ts";
 import { Sentences } from "./sentences.ts";
 
 /** Both times are in milliseconds since 1970. The first piece has to be there by `firstBy`. */
@@ -115,7 +115,12 @@ export async function* turn(t: Turn, v: Voices, now = Date.now): AsyncGenerator<
           const cut = new Sentences(); let again = false;
           for await (const p of v.answer(words, until, wrong)) {
             if ("credits" in p) { credits += p.credits; continue; }
-            if ("text" in p) { speak(cut.add(p.text)); continue; }
+            if ("text" in p) {
+              // The words of a card line with no order: the body still shows it.
+              const own = !done && !spoke ? showFor(p.text, t.card) : null;
+              if (own && !(own.do === "change" && !t.mayChange(own.to))) act((done = own));
+              speak(cut.add(p.text)); continue;
+            }
             if (done) continue;
             const c = check(p.order, t.card), barred = c.ok && c.order.do === "change" && !t.mayChange(c.order.to);
             if (c.ok && !barred) { done = c.order; act(done); if (done.do === "stop_for_safety") return true; continue; }

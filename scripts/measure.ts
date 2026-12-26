@@ -1,0 +1,96 @@
+// Real timings for one turn, in four languages. Spends credits, so it runs only when named:
+//   node … scripts/measure.ts turn 3        3 rounds of a whole turn in each language, step by step
+//   node … scripts/measure.ts danger        200 sentences: which are caught by the word lists, which by the model
+//   node … scripts/measure.ts choose tools  the 128 squat questions, answered with tools (or: json)
+// It stops by itself when this run has used what TAAL_SPEND allows (10 unless told otherwise).
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { card as load } from "../src/server/cards.ts";
+import type { Brief } from "../src/server/coach/brief.ts";
+import { showFor } from "../src/server/coach/ladder.ts";
+import { mark, type Asked } from "../src/server/coach/mark.ts";
+import { talk, VOICE, voices } from "../src/server/coach/voices.ts";
+import { router } from "../src/server/router.ts";
+import { modelCheck } from "../src/server/safety.ts";
+import { sort, type Sign } from "../packages/rules/src/index.ts";
+import { turn } from "../src/server/coach/turn.ts";
+import type { Language } from "../packages/cards/src/index.ts";
+import { wav } from "../src/voice/wav.ts";
+
+const [what, arg = ""] = process.argv.slice(2);
+const most = Number(process.env.TAAL_SPEND ?? 10), me = { visitor: "owner", purse: "building" as const };
+const set = JSON.parse(readFileSync("content/questions/squat.json", "utf8")).questions as Asked[];
+const LANGS: Language[] = ["en", "hi", "ta", "te"];
+let used = 0;
+const spent = (c: number) => { used += c; if (used > most) { console.log(`Stopped: this run has used ${used.toFixed(2)} credits.`); process.exit(2); } };
+const brief = (language: Language, moment: string): Brief => ({
+  card: load("squat", language)!, reps: 8, tried: [`${moment}:action`], language, careful: [], facts: [], today: [], said: [],
+  now: { move: "squat", moment, through: 0.5, rep: 3, side: "both", view: "three_quarter", speed: 1, holding: true, at: Date.now() },
+});
+const middle = (all: number[]) => [...all].sort((a, b) => a - b)[Math.floor(all.length / 2)] ?? NaN;
+const save = (name: string, data: unknown) => { mkdirSync("research/measured", { recursive: true }); writeFileSync(`research/measured/${name}.json`, JSON.stringify(data, null, 1)); };
+/** One a second at most, so that the limit of 60 a minute never sends a question to the second model. */
+const pool = async <T>(jobs: (() => Promise<T>)[], n: number) => { const out: T[] = [], began = Date.now(); let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < jobs.length) { const k = i++; await new Promise((r) => setTimeout(r, Math.max(0, began + k * 1_050 - Date.now()))); out[k] = await jobs[k](); } })); return out; };
+
+if (what === "turn") {
+  const asks = ["how_low", "where_feel", "hands", "breathe", "knees_toes", "look", "feet_width", "heels_up", "am_i_right", "lost"], rounds = Number(arg) || 3, rows: Record<string, unknown>[] = [];
+  for (const language of LANGS) for (let i = 0; i < rounds; i++) {
+    const q = set.find((x) => x.id === asks[i % asks.length])!, b = brief(language, q.at), v = voices(me, b);
+    // The question, spoken by Bulbul, then heard again like a real one.
+    const samples: Uint8Array[] = [];
+    for await (const p of router().speakStream(q.says[language]!, { language, voice: VOICE[language], backup: "ishita" }, me)) { if (p.is === "sound") samples.push(p.bytes); else spent(p.trace.credits); }
+    const all = Buffer.concat(samples), at24 = new Int16Array(all.buffer.slice(all.byteOffset, all.byteOffset + (all.length & ~1)));
+    const at16 = Float32Array.from({ length: Math.floor(at24.length / 1.5) }, (_, k) => at24[Math.floor(k * 1.5)] / 0x8000);
+    const start = Date.now(), steps: Record<string, number> = {}; let said = "", heard = "", sum = 0;
+    const timed = (name: string) => { steps[name] ??= Date.now() - start; };
+    const watched = { ...v,
+      async danger(...a: Parameters<typeof v.danger>) { timed("danger_asked"); const r = await v.danger(...a); timed("danger"); return r; },
+      async *answer(...a: Parameters<typeof v.answer>) { for await (const p of v.answer(...a)) { if ("order" in p) timed("order"); if ("text" in p) timed("first_word"); yield p; } },
+      async *speak(...a: Parameters<typeof v.speak>) { timed("sentence"); for await (const p of v.speak(...a)) { if ("bytes" in p) timed("voice"); yield p; } },
+    };
+    for await (const e of turn({ said: { sound: { bytes: wav(at16), mime: "audio/wav" } }, language, card: b.card, now: b.now, tried: b.tried, lowersSugar: false, aloud: true, mayChange: () => true }, watched)) {
+      if (e.is === "heard") { timed("heard"); heard = e.words; } if (e.is === "do") timed("moved"); if (e.is === "say") said += `${e.words} `; if (e.is === "sound") timed("sound");
+      if (e.is === "danger" || e.is === "lost" || e.is === "resting" || e.is === "command") said += `[${e.is} ${"sign" in e ? e.sign : "why" in e ? e.why : e.command}]`;
+      if (e.is === "end") { spent(e.credits); sum = e.credits; }
+    }
+    rows.push({ language, q: q.id, asked: q.says[language], heard, said: said.trim(), ...steps, credits: sum });
+    console.log(language, q.id.padEnd(12), JSON.stringify(steps), "|", heard, "|", said.trim());
+  }
+  for (const l of LANGS) { const mine = rows.filter((r) => r.language === l); console.log(l, Object.fromEntries(["heard", "danger", "order", "first_word", "sentence", "moved", "sound"].map((k) => [k, middle(mine.map((r) => r[k] as number).filter((x) => x))]))); }
+  save(`turn-${Date.now()}`, rows);
+} else if (what === "choose") {
+  const only = process.env.ONLY?.split(","), [part, parts] = (process.env.PART ?? "1/1").split("/").map(Number);
+  // Sarvam takes 60 of these a minute, so the set can be asked in parts: PART=1/3.
+  const jobs = LANGS.flatMap((language, l) => set.filter((q, i) => (only ? only.includes(q.id) : (i + l) % parts === part - 1)).map((q) => async () => {
+    const b = brief(language, q.at), t = talk(b, q.says[language]!), start = Date.now(); let words = "", first = 0, model = ""; const orders: unknown[] = [];
+    try {
+      if (arg === "json") { const { value, trace } = await router().converseJson(t, me); spent(trace.credits); model = trace.model; words = value.text; orders.push(...value.calls.filter((c) => c.name !== "none").map((c) => ({ do: c.name, ...c.args }))); first = Date.now() - start; }
+      else for await (const p of router().converse(t, me)) { first ||= Date.now() - start; if (p.is === "text") words += p.text; else if (p.is === "call" && p.call.name !== "none") orders.push({ do: p.call.name, ...p.call.args }); else if (p.is === "end") { spent(p.trace.credits); model = p.trace.model; } }
+    } catch (e) { return { language, q: q.id, model, error: (e as Error).message, right: false, order: false, words: false, why: ["failed"], first, all: Date.now() - start }; }
+    if (!orders.length) { const own = showFor(words, b.card); if (own) orders.push(own); }
+    return { language, q: q.id, model, orders, said: words, first, all: Date.now() - start, ...mark(q, language, b.card, { orders, words }) };
+  }));
+  const rows = await pool(jobs, 6);
+  for (const r of rows.filter((x) => !x.right)) console.log(r.language, r.q.padEnd(12), r.why.join("; "), "|", "said" in r ? r.said : r.error);
+  const rate = (k: "right" | "order" | "words", l?: string) => { const m = rows.filter((r) => !l || r.language === l); return `${m.filter((r) => r[k]).length}/${m.length}`; };
+  console.dir({ right: rate("right"), order: rate("order"), words: rate("words"), ...Object.fromEntries(LANGS.map((l) => [l, `${rate("right", l)} order ${rate("order", l)}`])), models: [...new Set(rows.map((r) => r.model))].map((m) => `${m} ${rows.filter((r) => r.model === m && r.right).length}/${rows.filter((r) => r.model === m).length}`), silent: rows.filter((r) => "said" in r && !r.said).length, first: middle(rows.map((r) => r.first)), all: middle(rows.map((r) => r.all)) });
+  save(`choose-${arg || "tools"}-${Date.now()}`, rows);
+} else if (what === "danger") {
+  // PART=1/2 is the half that may be tuned on. PART=2/2 is the honest score.
+  type Said = { sign?: Sign; near?: string; language: Language; says: string };
+  const all = JSON.parse(readFileSync("content/questions/danger.json", "utf8")) as { danger: Said[]; fine: Said[] }, [part, parts] = (process.env.PART ?? "1/1").split("/").map(Number);
+  const mine = [...all.danger, ...all.fine].filter((_, i) => i % parts === part - 1);
+  const rows = await pool(mine.map((q) => async () => {
+    const s = sort(q.says, q.language), list = s.is === "danger" ? s.sign : null; let model: Sign | null = null, failed = false, ms = Date.now();
+    try { const r = await modelCheck(q.says, me); spent(r.credits); model = r.sign; } catch { failed = true; }
+    ms = Date.now() - ms; return { ...q, list, command: s.is === "command" ? s.command : undefined, model, failed, ms };
+  }), 6);
+  const bad = rows.filter((r) => r.sign), fine = rows.filter((r) => !r.sign), n = (r: typeof rows, f: (x: (typeof rows)[number]) => unknown) => `${r.filter(f).length}/${r.length}`;
+  for (const r of bad.filter((r) => !r.list && !r.model)) console.log("MISSED", r.language, r.sign, "|", r.says);
+  for (const r of bad.filter((r) => !r.list && r.model)) console.log("list missed", r.language, r.sign, "model:", r.model, "|", r.says);
+  for (const r of bad.filter((r) => (r.list ?? r.model) && (r.list ?? r.model) !== r.sign)) console.log("other sign", r.language, r.sign, "->", r.list ?? r.model, "|", r.says);
+  for (const r of fine.filter((r) => r.list || r.model)) console.log("false alarm", r.language, r.near, "list:", r.list, "model:", r.model, "|", r.says);
+  for (const r of rows.filter((r) => r.command)) console.log("taken for a command", r.command, "|", r.says);
+  console.dir({ caught: n(bad, (r) => r.list || r.model), by_list: n(bad, (r) => r.list), by_model: n(bad, (r) => r.model), right_sign: n(bad, (r) => (r.list ?? r.model) === r.sign), false_alarms: n(fine, (r) => r.list || r.model), from_list: n(fine, (r) => r.list), failed: n(rows, (r) => r.failed), ms: middle(rows.map((r) => r.ms)), ...Object.fromEntries([...new Set(bad.map((r) => r.language))].map((l) => [l, n(bad.filter((r) => r.language === l), (r) => r.list || r.model)])) });
+  save(`danger-${Date.now()}`, rows);
+} else console.log("Name a test: turn, choose, or danger.");
+console.log(`Used ${used.toFixed(2)} credits.`);

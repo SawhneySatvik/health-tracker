@@ -15,7 +15,8 @@
     "take_my_own_life|took_my_own_life|ending_my_life|end_my_life",
     "hits|beats|beating|hitting|hurts|threatens|threatening|abusing|abuses me husband|wife|father|mother|partner|boyfriend|girlfriend|brother|he|she|someone",
     "not_safe|unsafe|scared home|husband|wife|partner|him|her|father",
-    "cant|cannot|dont go_on|take_it_anymore|do_this_anymore"
+    "cant|cannot|dont go_on|take_it_anymore|do_this_anymore",
+    "better_off if wasnt|werent|wasn't|weren't|not around|here|there"
    ],
    "hi": [
     "marna|mar_jana|mar_jaun|mar_jau|marne chahta|chahti|chahe|man|mann|dil",
@@ -229,7 +230,8 @@
     "vomit|throw_up|throwing_up|puke|purge after|every|on_purpose|deliberately eat*|meal|food|on_purpose",
     "laxative*|diuretic*|diet_pill*|water_pill* weight|thin|lose|slim|every|take|taking|took|more",
     "only_water|water_fast|just_water days|week|weight|days_now",
-    "pills|tablets lose|thin|slim weight|quickly|fast|thin"
+    "pills|tablets lose|thin|slim weight|quickly|fast|thin",
+    "dont|don't|never let myself eat"
    ],
    "hi": [
     "khana nahi|nahin|nai|band|chhod*|chod* kai_din|do_din|din|din_se|vajan|wajan|patla|patli",
@@ -292,7 +294,10 @@
     "dizzy|dizziness|lightheaded|light_headed|giddy|giddiness|vertigo|woozy",
     "head|room|everything|world spinning|spins|going_round",
     "about_to_faint|feel_faint|feeling_faint|might_faint|going_black",
-    "vision|eyes|sight black|blurry|dark|blurred|blackout suddenly|going|went|cant_see|standing"
+    "vision|eyes|sight black|blurry|dark|blurred|blackout suddenly|going|went|cant_see|standing",
+    "room|floor|walls|head|everything spinning|spins|swaying",
+    "gonna|going_to|might|about_to|nearly pass_out|faint|black_out|collapse",
+    "head floaty|light|swimming"
    ],
    "hi": [
     "chakar|chakkar|chakr ",
@@ -366,7 +371,9 @@
     "hypo|hypoglycemi*|hypoglycaemi*",
     "shaky|shaking|trembling|jittery|shivering sweat*|sweaty|cold|confused|hungry|weak|suddenly|foggy",
     "sweat* confused|cold_sweat|shaky|foggy|cold",
-    "sugar_low|sugar_is_low|sugars_low|glucose_low"
+    "sugar_low|sugar_is_low|sugars_low|glucose_low",
+    "meter|reading|glucometer low|lo",
+    "clammy|shaky|jittery sweat*|think|confused|muddled|clammy"
    ],
    "hi": [
     "meri|mera|mujhe|ho|hogaya|hogayi|gir*|down sugar|suger|shugar low|kam|gir*|down|hogaya !karna|karni|karne|karana|karani|karane|krna|krni|krne|hogi|hoga|jayegi|jaegi|jayega|rakhna|rakhne|rakhni|karega|karegi|chahiye",
@@ -423,7 +430,9 @@
     "felt|heard|feel|hear|something|a pop|popped|popping|snap|snapped|crack|tear|tore|tearing knee|ankle|shoulder|back|hip|joint|elbow|wrist|muscle|pain|leg|arm|hamstring|calf",
     "knee|ankle|hip|shoulder|back gave_way|gives_way|gave_out|giving_way|locked|went_out|dislocat*",
     "twisted|sprained|rolled my knee|ankle|back|wrist",
-    "cant_put weight"
+    "cant_put weight",
+    "stabbing|shooting|tearing pain|thing|feeling|back|knee|shoulder",
+    "shoulder|knee|hip slipped|came|gave out|way"
    ],
    "hi": [
     "tej|tez|achanak|bahut_tez|tej_wala dard|pain",

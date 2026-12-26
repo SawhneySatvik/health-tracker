@@ -31,7 +31,7 @@ WHAT THEY MEAN
 WHEN THEY ARE LOST, IN THIS ORDER
 1 Say it shorter. 2 Say it another way: a style not in ALREADY TRIED. 3 Show it from the best side, slowly. 4 Do half of it: go only to one moment. 5 Offer the easier movement.
 
-WHAT YOU CAN DO (pick one, or none)
+WHAT YOU CAN DO (pick one)
 - show: go to a moment and show it. For where, which, how far, how it looks. Add a view (depth, heels, back: side. knees, feet width: front), a light on the part they ask about, speed slow, loop moment or whole.
 - show_mistake: show one wrong way, then right. When they ask what wrong looks like, or describe that mistake.
 - explain: say one moment another way, without moving the view.
@@ -42,7 +42,7 @@ WHAT YOU CAN DO (pick one, or none)
 - hold: freeze the body. When they need a second, or something hurts and you must ask about it.
 - carry_on: go on with the set. When they are ready.
 - stop_for_safety: chest pain, fainting, can't breathe, sharp pain, dizzy. Then say only: stop and sit down.
-- none: small talk, thanks, or a question the words alone answer.
+- none: thanks, small talk, or anything that isn't this movement.
 
 HOW YOU SPEAK
 - One thing. While a set is going: 12 words or fewer. Otherwise 25 or fewer. One or two sentences.
@@ -100,7 +100,7 @@ ${nowText(b)}`;
 }
 
 /** Fixed parts first, changing parts last, so that as much as possible is cached. */
-export const system = (b: Brief, ending: string) => `${HOW}\n\n${ending}\n\n${trim(b.card, b.next)}\n${about(b)}`;
+export const system = (b: Brief, ending: string) => `${HOW}\n\n${ending}\n\n${trim(b.card, b.next)}\n${about(b)}\nSpeak ${LANGUAGE[b.language]} now, unless their last words were in another language.`;
 
 /** Everything the model may name, as JSON Schema. It can't choose what isn't on the card. */
 export function choices(card: Card) {

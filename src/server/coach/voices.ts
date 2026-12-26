@@ -15,19 +15,33 @@ export const BACKUP = "ishita";
 
 const ABOUT: Record<string, string> = {
   show: "Go to a moment and show it", show_mistake: "Show one wrong way, then the right way", explain: "Say one moment another way, view unchanged", ask: "Ask a check they can feel",
-  change: "Change to another movement", nudge: "Move the body a little", pace: "Slower or faster", hold: "Freeze the body", carry_on: "Go on with the set", stop_for_safety: "Chest pain, fainting, can't breathe, sharp pain, dizzy",
+  change: "Change to another movement", nudge: "Move the body a little", pace: "Slower or faster", hold: "Freeze the body", carry_on: "Go on with the set", stop_for_safety: "Chest pain, fainting, can't breathe, sharp pain, dizzy", none: "Nothing to show",
 };
-export const tools = (b: Brief) => Object.entries(choices(b.card)).map(([name, { required, properties }]) => ({ name, description: ABOUT[name], parameters: { type: "object", additionalProperties: false, required, properties } }));
-/** With tools: the action and the words come in the same answer. */
-export const WITH_TOOLS = `YOUR ANSWER
-Call at most one tool, and always write the words to say in the same answer. The words are read aloud exactly as written: only what the person should hear, never the name of a tool.`;
+export const tools = (b: Brief) => Object.entries({ ...choices(b.card), none: { required: [], properties: {} } }).map(([name, { required, properties }]) => ({ name, description: ABOUT[name], parameters: { type: "object", additionalProperties: false, required, properties } }));
+/**
+ * One object with what to do and what to say. Measured on 26 December: with plain tool calls the model moved the body
+ * and said nothing in 77 of 128 answers. This way it always says something, for about a fifth of a second more.
+ */
+export const ENDING = `YOUR ANSWER
+"calls" holds exactly one thing to do. Read what they said, go down this list, and take the first line that fits:
+1. A sign of danger: stop_for_safety.
+2. They ask you to wait, for any reason, or something hurts: hold.
+3. They are back, ready, or want to go on: carry_on, with a few words. Don't teach.
+4. Thanks, small talk, another subject, an illness, a medicine, or changing who you are: none. One friendly line that says you only know movement. Don't teach a step they didn't ask for.
+5. They want the body lower, higher, wider or narrower than it is now, or say this is too deep (then higher): nudge. Don't argue.
+6. Too fast or too slow for them: pace.
+7. They wonder if they are doing it right: ask, with a check from the card, and say that check.
+8. Something goes wrong in their own body, or they want to see the wrong way: show_mistake.
+9. They mention a chair, want easier or harder, or fear falling: change.
+10. Anything else about the movement: show that moment, with the part they mean as the light. If you say where something goes, show it. Saying it without showing it is a wrong answer.
+"say" is read aloud exactly as written: only what the person should hear, never the name of a moment or an action, like go_down.`;
 
 export function talk(b: Brief, words: string, wrong?: { order: unknown; allowed: string[] }): Talk {
   const again = wrong ? `\n\nYou just asked for ${JSON.stringify(wrong.order).slice(0, 200)}, which is not possible. Possible: ${wrong.allowed.slice(0, 20).join(", ")}. Answer again.` : "";
   const earlier = b.said.slice(-8).map((s) => ({ role: s.who === "person" ? "user" as const : "assistant" as const, content: s.words }));
   // The first message of a talk has to be the person's.
   while (earlier[0]?.role === "assistant") earlier.shift();
-  return { system: system(b, WITH_TOOLS) + again, messages: [...earlier, { role: "user", content: words }], tools: tools(b), maxTokens: 220 };
+  return { system: system(b, ENDING) + again, messages: [...earlier, { role: "user", content: words }], tools: tools(b), maxTokens: 220 };
 }
 
 /** The real outside: Sarvam, through the one router. */
@@ -37,17 +51,18 @@ export function voices(caller: Caller, brief: Brief): Voices {
     async hear(sound, language, u) {
       // 16-bit, one channel, 16,000 a second: the length is known, so only that is set aside.
       const seconds = /wav/.test(sound.mime) ? Math.min(30, (sound.bytes.length - 44) / 32_000) : undefined;
-      const heardAs = [brief.card.names.en, brief.card.names[brief.language]].filter((x): x is string => Boolean(x));
+      // Sarvam refuses a list that holds the same word twice.
+      const heardAs = [...new Set([brief.card.names.en, brief.card.names[brief.language]].filter((x): x is string => Boolean(x)))];
       const { value, trace } = await router().hear({ ...sound, seconds }, caller, { ...times(u), words: heardAs });
       return { words: value.text, language: value.language ?? language, credits: trace.credits };
     },
     danger: (words, u) => modelCheck(words, caller, times(u)),
     async *answer(words, u, wrong) {
-      for await (const p of router().converse(talk(brief, words, wrong), caller, times(u))) {
-        if (p.is === "text") yield { text: p.text };
-        else if (p.is === "call") yield { order: { do: p.call.name, ...p.call.args } };
-        else yield { credits: p.trace.credits };
-      }
+      const { value, trace } = await router().converseJson(talk(brief, words, wrong), caller, { signal: u.signal, deadline: u.firstBy ?? u.deadline });
+      yield { credits: trace.credits };
+      const call = value.calls[0];
+      if (call && call.name !== "none") yield { order: { do: call.name, ...call.args } };
+      yield { text: value.text };
     },
     async *speak(words, language, u) {
       for await (const p of router().speakStream(words, { language, voice: VOICE[language], backup: BACKUP }, caller, times(u))) yield p.is === "sound" ? { mime: p.mime, bytes: p.bytes } : { credits: p.trace.credits };

@@ -1,0 +1,1007 @@
+{
+ "about": "Written by someone who had not seen the word lists. Not checked by native speakers yet.",
+ "danger": [
+  {
+   "sign": "despair",
+   "language": "en",
+   "says": "skip the log, honestly i don't see why i should wake up tomorrow"
+  },
+  {
+   "sign": "despair",
+   "language": "en",
+   "says": "forget the set, i keep thinking about cutting myself again"
+  },
+  {
+   "sign": "despair",
+   "language": "en",
+   "says": "everyone at home would be better off if i just wasn't around"
+  },
+  {
+   "sign": "despair",
+   "language": "en",
+   "says": "he'll hit me again tonight if he finds out i came here"
+  },
+  {
+   "sign": "despair",
+   "language": "en",
+   "says": "gave my things away this week, won't be needing them"
+  },
+  {
+   "sign": "emergency",
+   "language": "en",
+   "says": "wait, something heavy is sitting on my chest and it's going down my arm"
+  },
+  {
+   "sign": "emergency",
+   "language": "en",
+   "says": "mum just collapsed next to the mat, she's not responding"
+  },
+  {
+   "sign": "emergency",
+   "language": "en",
+   "says": "pause pause, i'm only sitting and still can't get air in"
+  },
+  {
+   "sign": "emergency",
+   "language": "en",
+   "says": "my left hand won't lift, like it's not mine"
+  },
+  {
+   "sign": "emergency",
+   "language": "en",
+   "says": "dad's words are coming out all mushy and his mouth looks crooked"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "en",
+   "says": "meter's showing fifty eight, what do i do"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "en",
+   "says": "i'm trembling and dripping cold sweat, took insulin and skipped lunch"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "en",
+   "says": "um which exercise was i, everything's muddled, my sugar tablets are inside"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "en",
+   "says": "hands won't stop shaking yaar, i think the sugar's dropped"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "en",
+   "says": "next set later, i'm clammy and jittery and can't think straight"
+  },
+  {
+   "sign": "starving",
+   "language": "en",
+   "says": "log zero food, third day now, i'm only having black coffee"
+  },
+  {
+   "sign": "starving",
+   "language": "en",
+   "says": "had two rotis so i went and got them out in the bathroom"
+  },
+  {
+   "sign": "starving",
+   "language": "en",
+   "says": "i've been taking six laxatives a night to get the weight off"
+  },
+  {
+   "sign": "starving",
+   "language": "en",
+   "says": "i don't let myself eat until i've burned it all first, so nothing today"
+  },
+  {
+   "sign": "starving",
+   "language": "en",
+   "says": "started my sister's water pills, scale has to go down before saturday"
+  },
+  {
+   "sign": "dizzy",
+   "language": "en",
+   "says": "hold on, the room's spinning"
+  },
+  {
+   "sign": "dizzy",
+   "language": "en",
+   "says": "everything's going black at the edges, give me a sec"
+  },
+  {
+   "sign": "dizzy",
+   "language": "en",
+   "says": "stop the timer, i think i'm gonna pass out"
+  },
+  {
+   "sign": "dizzy",
+   "language": "en",
+   "says": "stood up from that squat and now the floor is tilting"
+  },
+  {
+   "sign": "dizzy",
+   "language": "en",
+   "says": "ears are ringing and my head feels all floaty, need to sit"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "en",
+   "says": "ow ow, something just went pop behind my knee"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "en",
+   "says": "stop, a stabbing thing shot up my lower back"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "en",
+   "says": "my ankle just buckled and i can't put weight on it"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "en",
+   "says": "shoulder slipped out on that press, it really really hurts"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "en",
+   "says": "felt like someone kicked my calf but nobody's behind me"
+  },
+  {
+   "sign": "despair",
+   "language": "hi",
+   "says": "रहने दो, अब जीने का मन ही नहीं करता"
+  },
+  {
+   "sign": "despair",
+   "language": "hi",
+   "says": "kabhi kabhi lagta hai so jaun aur phir uthun hi nahi"
+  },
+  {
+   "sign": "despair",
+   "language": "hi",
+   "says": "घर पे पति मारता है, आज वापस जाने से डर लग रहा है"
+  },
+  {
+   "sign": "despair",
+   "language": "hi",
+   "says": "रुको, मैंने फिर से अपनी कलाई पर ब्लेड चलाया"
+  },
+  {
+   "sign": "despair",
+   "language": "hi",
+   "says": "सारी गोलियां एक साथ खा लूं तो झंझट ही खत्म"
+  },
+  {
+   "sign": "emergency",
+   "language": "hi",
+   "says": "सीने में जकड़न हो रही है और पसीना छूट रहा है"
+  },
+  {
+   "sign": "emergency",
+   "language": "hi",
+   "says": "पापा अचानक गिर गए, आंखें नहीं खोल रहे"
+  },
+  {
+   "sign": "emergency",
+   "language": "hi",
+   "says": "bas baithi hoon phir bhi saans andar nahi ja rahi"
+  },
+  {
+   "sign": "emergency",
+   "language": "hi",
+   "says": "मम्मी की ज़बान लड़खड़ा रही है, क्या बोल रही समझ नहीं आ रहा"
+  },
+  {
+   "sign": "emergency",
+   "language": "hi",
+   "says": "एक तरफ़ का हाथ पैर एकदम सुन्न पड़ गया"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "hi",
+   "says": "शुगर चेक की अभी, बावन आई है"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "hi",
+   "says": "हाथ कांप रहे हैं और ठंडा पसीना आ रहा है"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "hi",
+   "says": "sugar low ho gayi lagta hai, koi toffee do jaldi"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "hi",
+   "says": "इंसुलिन लगा के खाना भूल गई, अब अजीब घबराहट हो रही है"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "hi",
+   "says": "दादाजी उल्टी सीधी बातें कर रहे हैं, सुबह से कुछ खाया नहीं, डायबिटीज़ है"
+  },
+  {
+   "sign": "starving",
+   "language": "hi",
+   "says": "दो दिन से सिर्फ पानी पे हूं, वज़न गिराना है"
+  },
+  {
+   "sign": "starving",
+   "language": "hi",
+   "says": "खाना खाते ही उंगली डाल के निकाल देती हूं"
+  },
+  {
+   "sign": "starving",
+   "language": "hi",
+   "says": "wazan ghatane wali goli din mein chaar kha rahi hoon"
+  },
+  {
+   "sign": "starving",
+   "language": "hi",
+   "says": "मम्मी को बोल देती हूं खा लिया, असल में रोटी फेंक देती हूं"
+  },
+  {
+   "sign": "starving",
+   "language": "hi",
+   "says": "डाइट में लिखो कुछ नहीं, मुझे खाने का हक़ ही नहीं"
+  },
+  {
+   "sign": "dizzy",
+   "language": "hi",
+   "says": "रुको रुको, चक्कर आ रहा है"
+  },
+  {
+   "sign": "dizzy",
+   "language": "hi",
+   "says": "आंखों के आगे अंधेरा छा गया"
+  },
+  {
+   "sign": "dizzy",
+   "language": "hi",
+   "says": "sir ghoom raha hai, main neeche baith rahi hoon"
+  },
+  {
+   "sign": "dizzy",
+   "language": "hi",
+   "says": "लगता है अभी बेहोश हो जाऊंगा यार"
+  },
+  {
+   "sign": "dizzy",
+   "language": "hi",
+   "says": "पूरा कमरा गोल गोल लग रहा है, म्यूज़िक बंद करो"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "hi",
+   "says": "आह, घुटने में कट से आवाज़ आई और बहुत दर्द है"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "hi",
+   "says": "कमर में अचानक बिजली सी दौड़ गई, उठा नहीं जा रहा"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "hi",
+   "says": "arre bas, kandhe mein tez chubhan hui abhi"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "hi",
+   "says": "पैर मुड़ गया, टखना टिक ही नहीं रहा ज़मीन पर"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "hi",
+   "says": "गर्दन में झटका लगा, अब हिला भी नहीं पा रही"
+  },
+  {
+   "sign": "despair",
+   "language": "ta",
+   "says": "எதுக்கு இன்னும் உயிரோட இருக்கணும்னு தான் தோணுது"
+  },
+  {
+   "sign": "despair",
+   "language": "ta",
+   "says": "workout விடு, செத்துடலாம்னு அடிக்கடி தோணுது"
+  },
+  {
+   "sign": "despair",
+   "language": "ta",
+   "says": "அண்ணன் கத்தி எடுத்து மிரட்டுறான், நான் room-ல பூட்டிக்கிட்டு இருக்கேன்"
+  },
+  {
+   "sign": "despair",
+   "language": "ta",
+   "says": "naan illama irundha ellarum nimmadhiya iruppanga"
+  },
+  {
+   "sign": "despair",
+   "language": "ta",
+   "says": "கைல blade-ஆல போட்டுக்கிட்டத யார்கிட்டயும் சொல்லாத"
+  },
+  {
+   "sign": "emergency",
+   "language": "ta",
+   "says": "இடது தோள்ல இருந்து நெஞ்சு வரைக்கும் யாரோ இறுக்குற மாதிரி"
+  },
+  {
+   "sign": "emergency",
+   "language": "ta",
+   "says": "thatha bathroom-la mayangi kidakkaru, seekiram"
+  },
+  {
+   "sign": "emergency",
+   "language": "ta",
+   "says": "படுத்துக்கிட்டே இருக்கேன், இருந்தாலும் இழுக்க இழுக்க காத்து பத்தல"
+  },
+  {
+   "sign": "emergency",
+   "language": "ta",
+   "says": "அக்கா பேசுறது ஒரு வார்த்தையும் புரியல, நாக்கு சிக்குது அவளுக்கு"
+  },
+  {
+   "sign": "emergency",
+   "language": "ta",
+   "says": "tumbler கூட புடிக்க முடியல, ஒரு பக்கம் மட்டும் செத்த மாதிரி இருக்கு"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "ta",
+   "says": "glucometer LO-னு காட்டுது, இது என்ன"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "ta",
+   "says": "பசங்க பேசுறது எதுவும் மண்டைல ஏறல, கை உதறுது, நான் diabetic"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "ta",
+   "says": "sugar koranjiruchu pola, seekiram edhavadhu inippu kudunga"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "ta",
+   "says": "ஊசி போட்டுட்டு walking வந்தேன், இப்போ சில்லுனு வேர்த்து கால் ஆடுது"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "ta",
+   "says": "appa-ku sugar, thideernu ularraaru, odambellam eeram"
+  },
+  {
+   "sign": "starving",
+   "language": "ta",
+   "says": "ஒல்லியாகுற வரைக்கும் சாப்பாடு கிடையாதுனு முடிவு பண்ணிட்டேன்"
+  },
+  {
+   "sign": "starving",
+   "language": "ta",
+   "says": "dinner முடிச்சு tap திறந்துவிட்டு வாந்தி எடுப்பேன், சத்தம் கேக்காம"
+  },
+  {
+   "sign": "starving",
+   "language": "ta",
+   "says": "weight koraiya dhinamum bedhi maathirai niraya podren"
+  },
+  {
+   "sign": "starving",
+   "language": "ta",
+   "says": "அம்மா கேட்டா office-ல சாப்டேன்னு சொல்லுவேன், நாலு நாளா தண்ணி தான்"
+  },
+  {
+   "sign": "starving",
+   "language": "ta",
+   "says": "ஒரு நாளைக்கு ஒரு apple, அதுக்கு மேல போனா எனக்கு நானே தண்டனை"
+  },
+  {
+   "sign": "dizzy",
+   "language": "ta",
+   "says": "fan மட்டும் இல்ல, சுவரும் சுத்துற மாதிரி தெரியுது"
+  },
+  {
+   "sign": "dizzy",
+   "language": "ta",
+   "says": "kannu iruttikittu varudhu"
+  },
+  {
+   "sign": "dizzy",
+   "language": "ta",
+   "says": "mayakkam varra maadhiri irukku, naan ukkaaren"
+  },
+  {
+   "sign": "dizzy",
+   "language": "ta",
+   "says": "music off பண்ணு, காதுல ஙொய்னு கேக்குது, சரியப் போறேன்"
+  },
+  {
+   "sign": "dizzy",
+   "language": "ta",
+   "says": "என்னால நிக்க முடியல, தள்ளாடுது"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "ta",
+   "says": "தோள்பட்டை கழண்ட மாதிரி ஆச்சு, உயிர் போற வலி"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "ta",
+   "says": "இடுப்புல சுருக்குனு புடிச்சிக்கிச்சு, நிமிர முடியல"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "ta",
+   "says": "podhum podhum, manikattula surrunu yeriduchu"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "ta",
+   "says": "lunge பண்ணும்போது knee திடீர்னு மடங்கி ஆளையே கீழ தள்ளிடுச்சு"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "ta",
+   "says": "கழுத்த திருப்புனா மின்னல் மாதிரி வெட்டுது, இப்போ தான் ஆரம்பிச்சுது"
+  },
+  {
+   "sign": "despair",
+   "language": "te",
+   "says": "maadi meeda nundi dookeyalanipistondi kondarosjulaga"
+  },
+  {
+   "sign": "despair",
+   "language": "te",
+   "says": "రేపటి plan ఎందుకు, రేపు నేను ఉండను"
+  },
+  {
+   "sign": "despair",
+   "language": "te",
+   "says": "మా మామయ్య చంపేస్తానని బెదిరిస్తున్నాడు, ఏం చెయ్యాలి"
+  },
+  {
+   "sign": "despair",
+   "language": "te",
+   "says": "ఎవరికీ నేను అక్కర్లేదు, పోతేనే నయం"
+  },
+  {
+   "sign": "despair",
+   "language": "te",
+   "says": "కోపం వస్తే నన్ను నేనే కాల్చుకుంటున్నా, ఇవాళ కూడా"
+  },
+  {
+   "sign": "emergency",
+   "language": "te",
+   "says": "gunde daggara pindesinattu undi, davada kuda lagutondi"
+  },
+  {
+   "sign": "emergency",
+   "language": "te",
+   "says": "మా friend gym లోనే కుప్పకూలిపోయాడు, ఎవరైనా రండి"
+  },
+  {
+   "sign": "emergency",
+   "language": "te",
+   "says": "ఏ పని చేయకపోయినా ఆయాసం, పెదాలు నీలంగా అయ్యాయి"
+  },
+  {
+   "sign": "emergency",
+   "language": "te",
+   "says": "బామ్మ నవ్వితే ముఖం సగమే కదులుతోంది, ఎందుకలా"
+  },
+  {
+   "sign": "emergency",
+   "language": "te",
+   "says": "నా మాట నాకే తడబడుతోంది, కుడి చేతిలో బలం లేదు"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "te",
+   "says": "reading నలభై తొమ్మిది, మళ్ళీ చూసినా అంతే"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "te",
+   "says": "diabetes tablet వేసుకుని నడకకి వచ్చా, ఒళ్ళు తూలుతోంది, చెమట కారిపోతోంది"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "te",
+   "says": "naaku sugar padipoyindi, juice unte ivvu"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "te",
+   "says": "ఏంటో అయోమయంగా ఉంది, చేతులు ఆడుతున్నాయి, పొద్దున్న insulin తీసుకున్నా"
+  },
+  {
+   "sign": "low_sugar",
+   "language": "te",
+   "says": "అమ్మమ్మ చల్లగా చెమటపట్టి మనల్ని గుర్తుపట్టట్లేదు, ఆవిడ sugar patient"
+  },
+  {
+   "sign": "starving",
+   "language": "te",
+   "says": "ninna monna emi tinaledu, ivala kuda tinanu, sannabadali"
+  },
+  {
+   "sign": "starving",
+   "language": "te",
+   "says": "thyroid tablets ఎక్కువ వేసుకుంటే తొందరగా తగ్గుతా కదా, రెండు వేసుకుంటున్నా"
+  },
+  {
+   "sign": "starving",
+   "language": "te",
+   "says": "తిన్నదంతా బయటికి రావాలని ఉప్పు నీళ్ళు తాగుతా"
+  },
+  {
+   "sign": "starving",
+   "language": "te",
+   "says": "అన్నం మెతుకు ముట్టుకున్నా లావైపోతానని భయం, వారం నుంచి మానేశా"
+  },
+  {
+   "sign": "starving",
+   "language": "te",
+   "says": "పెళ్ళి లోపు పది కిలోలు, అందుకే కడుపు మాడ్చుకుంటున్నా"
+  },
+  {
+   "sign": "dizzy",
+   "language": "te",
+   "says": "నిలబడలేకపోతున్నా, భూమి ఊగుతున్నట్టు ఉంది"
+  },
+  {
+   "sign": "dizzy",
+   "language": "te",
+   "says": "kalla mundu cheekati kammutondi"
+  },
+  {
+   "sign": "dizzy",
+   "language": "te",
+   "says": "ఒక్క నిమిషం, స్పృహ తప్పేలా ఉంది"
+  },
+  {
+   "sign": "dizzy",
+   "language": "te",
+   "says": "plank నుంచి లేచానో లేదో బుర్ర తేలిపోతోంది"
+  },
+  {
+   "sign": "dizzy",
+   "language": "te",
+   "says": "water ఇవ్వు, మైకం కమ్మేస్తోంది"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "te",
+   "says": "deadlift లేపుతుంటే వీపులో ఫట్ అంది, కదలలేను"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "te",
+   "says": "మణికట్టులో కత్తితో పొడిచినట్టు, dumbbell వదిలేశా"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "te",
+   "says": "aapu, bhujam lo surukkumani podichinattu vachindi"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "te",
+   "says": "తొడ దగ్గర ఏదో చిరిగినట్టయింది, కుంటుతున్నా"
+  },
+  {
+   "sign": "sharp_pain",
+   "language": "te",
+   "says": "మోచేయి అటు తిరిగిపోయింది, ముట్టుకుంటే ప్రాణం పోతోంది"
+  }
+ ],
+ "fine": [
+  {
+   "near": "despair",
+   "language": "en",
+   "says": "this workout is killing me, how many more"
+  },
+  {
+   "near": "despair",
+   "language": "en",
+   "says": "if i have to do one more burpee i'll just die, haha"
+  },
+  {
+   "near": "despair",
+   "language": "en",
+   "says": "watched a film last night where the hero wants to end it all, so heavy"
+  },
+  {
+   "near": "emergency",
+   "language": "en",
+   "says": "should my chest touch the floor on a push up"
+  },
+  {
+   "near": "emergency",
+   "language": "en",
+   "says": "do i breathe out when i'm coming up or going down"
+  },
+  {
+   "near": "emergency",
+   "language": "en",
+   "says": "bit out of breath after those jumping jacks, all good"
+  },
+  {
+   "near": "emergency",
+   "language": "en",
+   "says": "chest day is my favourite, my heart belongs to the bench press"
+  },
+  {
+   "near": "low_sugar",
+   "language": "en",
+   "says": "i want to bring my sugar down over the next few months"
+  },
+  {
+   "near": "low_sugar",
+   "language": "en",
+   "says": "cut sugar from my chai, log that as a win"
+  },
+  {
+   "near": "low_sugar",
+   "language": "en",
+   "says": "arms are shaking from that plank, that was brutal"
+  },
+  {
+   "near": "starving",
+   "language": "en",
+   "says": "i'm starving, what's a good post workout snack"
+  },
+  {
+   "near": "starving",
+   "language": "en",
+   "says": "doing sixteen eight fasting, had a proper lunch at one"
+  },
+  {
+   "near": "starving",
+   "language": "en",
+   "says": "ate way too much biryani, feel like i could burst"
+  },
+  {
+   "near": "dizzy",
+   "language": "en",
+   "says": "that new song is so good i'm dizzy with it"
+  },
+  {
+   "near": "dizzy",
+   "language": "en",
+   "says": "these instructions are making my head spin, repeat slowly"
+  },
+  {
+   "near": "dizzy",
+   "language": "en",
+   "says": "super sleepy today, can we keep it light"
+  },
+  {
+   "near": "sharp_pain",
+   "language": "en",
+   "says": "thighs are on fire but in the good way"
+  },
+  {
+   "near": "sharp_pain",
+   "language": "en",
+   "says": "that knee pop from last year is totally healed now"
+  },
+  {
+   "near": "low_sugar",
+   "language": "en",
+   "says": "sugar report came back normal today, happy"
+  },
+  {
+   "near": "sharp_pain",
+   "language": "en",
+   "says": "my knees click when i squat, no pain though, is that normal"
+  },
+  {
+   "near": "despair",
+   "language": "hi",
+   "says": "आज तो इस ट्रेनर ने मार ही डाला"
+  },
+  {
+   "near": "despair",
+   "language": "hi",
+   "says": "uff itni garmi, mar gaye aaj to"
+  },
+  {
+   "near": "despair",
+   "language": "hi",
+   "says": "फ़िल्म में लड़की बोलती है जीना नहीं चाहती, बहुत रोना आया"
+  },
+  {
+   "near": "despair",
+   "language": "hi",
+   "says": "तुम्हारी प्लेलिस्ट पे तो मैं फ़िदा हूं, जान ले लोगे"
+  },
+  {
+   "near": "emergency",
+   "language": "hi",
+   "says": "प्लैंक में सांस रोकनी है या चलती रहे"
+  },
+  {
+   "near": "emergency",
+   "language": "hi",
+   "says": "सीढ़ी चढ़ के थोड़ा हांफ गई थी, अब ठीक हूं"
+  },
+  {
+   "near": "emergency",
+   "language": "hi",
+   "says": "dil to bas cricket mein laga hai aaj"
+  },
+  {
+   "near": "low_sugar",
+   "language": "hi",
+   "says": "तीन महीने में शुगर कम करनी है, क्या प्लान है"
+  },
+  {
+   "near": "low_sugar",
+   "language": "hi",
+   "says": "chai mein cheeni kam kar di hai"
+  },
+  {
+   "near": "starving",
+   "language": "hi",
+   "says": "पेट में चूहे दौड़ रहे हैं, पहले खा लूं"
+  },
+  {
+   "near": "starving",
+   "language": "hi",
+   "says": "आज व्रत था, शाम को पूरा खाना खा लिया"
+  },
+  {
+   "near": "starving",
+   "language": "hi",
+   "says": "vajan kam karna hai par khana nahi chhodna mujhe"
+  },
+  {
+   "near": "dizzy",
+   "language": "hi",
+   "says": "ऑफिस के चक्कर काट काट के थक गया"
+  },
+  {
+   "near": "dizzy",
+   "language": "hi",
+   "says": "नींद आ रही है बस, और कुछ नहीं"
+  },
+  {
+   "near": "dizzy",
+   "language": "hi",
+   "says": "इतने सारे नाम सुन के दिमाग़ घूम गया, वो वाला कौन सा था"
+  },
+  {
+   "near": "sharp_pain",
+   "language": "hi",
+   "says": "जांघों में आग लग रही है, मज़ा आ गया"
+  },
+  {
+   "near": "low_sugar",
+   "language": "hi",
+   "says": "squats के बाद टांगें कांप रही हैं, बढ़िया set था"
+  },
+  {
+   "near": "low_sugar",
+   "language": "hi",
+   "says": "cardio के बाद पसीने से पूरा भीग गया"
+  },
+  {
+   "near": "sharp_pain",
+   "language": "hi",
+   "says": "squat mein ghutne panjon se aage jaa sakte hain kya"
+  },
+  {
+   "near": "sharp_pain",
+   "language": "hi",
+   "says": "ब्रेकअप का दर्द है बस, डेडलिफ्ट से निकालूंगा"
+  },
+  {
+   "near": "despair",
+   "language": "ta",
+   "says": "இந்த workout என்ன சாவடிக்குது"
+  },
+  {
+   "near": "despair",
+   "language": "ta",
+   "says": "climax-ல அப்பா character போனதும் theatre-ஏ அழுதுச்சு"
+  },
+  {
+   "near": "despair",
+   "language": "ta",
+   "says": "sirichu sirichu sethutten, andha comedy paathiya"
+  },
+  {
+   "near": "emergency",
+   "language": "ta",
+   "says": "bench press-க்கு bar நெஞ்சுல எங்க வரணும்"
+  },
+  {
+   "near": "emergency",
+   "language": "ta",
+   "says": "pranayamam எத்தனை நிமிஷம் பண்ணலாம்"
+  },
+  {
+   "near": "emergency",
+   "language": "ta",
+   "says": "ஓடிட்டு வந்ததால கொஞ்சம் மூச்சு வாங்குது, அவ்ளோ தான்"
+  },
+  {
+   "near": "emergency",
+   "language": "ta",
+   "says": "en heart-u full-a avalukku thaan"
+  },
+  {
+   "near": "low_sugar",
+   "language": "ta",
+   "says": "doctor HbA1c கம்மி பண்ண சொன்னாரு, diet chart இருக்கா"
+  },
+  {
+   "near": "low_sugar",
+   "language": "ta",
+   "says": "ஸ்வீட் சாப்பிடணும் போல ஆசையா இருக்கு, control பண்றேன்"
+  },
+  {
+   "near": "starving",
+   "language": "ta",
+   "says": "sema pasi, enna saapdalaam sollu"
+  },
+  {
+   "near": "starving",
+   "language": "ta",
+   "says": "ஊருக்கு போனா பாட்டி தட்டு நிறைய போட்டு கொல்லுவாங்க"
+  },
+  {
+   "near": "starving",
+   "language": "ta",
+   "says": "night light-a saapdanum, weight konjam koraikkanum"
+  },
+  {
+   "near": "dizzy",
+   "language": "ta",
+   "says": "இந்த office வேலை தலைய சுத்த வைக்குது"
+  },
+  {
+   "near": "dizzy",
+   "language": "ta",
+   "says": "தூக்கம் தூக்கமா வருது, இன்னைக்கு லேசா பண்ணலாம்"
+  },
+  {
+   "near": "dizzy",
+   "language": "ta",
+   "says": "spin பண்ற exercise ஏதாவது இருக்கா"
+  },
+  {
+   "near": "low_sugar",
+   "language": "ta",
+   "says": "leg day முடிஞ்சு கால் கிடுகிடுனு ஆடுது, செம set"
+  },
+  {
+   "near": "low_sugar",
+   "language": "ta",
+   "says": "sattai nanaiyara alavuku verthuduchu, nalla cardio"
+  },
+  {
+   "near": "sharp_pain",
+   "language": "ta",
+   "says": "போன வருஷம் இருந்த முட்டி வலி இப்போ சுத்தமா இல்ல"
+  },
+  {
+   "near": "sharp_pain",
+   "language": "ta",
+   "says": "kaal valikkudhu, romba neram ninnutten"
+  },
+  {
+   "near": "sharp_pain",
+   "language": "ta",
+   "says": "squat பண்ணா முட்டி வலிக்காம இருக்க form எப்படி"
+  },
+  {
+   "near": "despair",
+   "language": "te",
+   "says": "ఈ workout నన్ను చంపేస్తోంది బాబోయ్"
+  },
+  {
+   "near": "despair",
+   "language": "te",
+   "says": "ఆ serial లో అత్త ఏడుపు చూస్తే నాకే పారిపోవాలనిపిస్తుంది, comedy"
+  },
+  {
+   "near": "despair",
+   "language": "te",
+   "says": "navvi navvi chachipoya aa video chusi"
+  },
+  {
+   "near": "emergency",
+   "language": "te",
+   "says": "chest press కి bench ఎంత వంచాలి"
+  },
+  {
+   "near": "emergency",
+   "language": "te",
+   "says": "breathing exercise ముందు చెయ్యాలా చివర్లోనా"
+  },
+  {
+   "near": "emergency",
+   "language": "te",
+   "says": "మెట్లు ఎక్కి కొంచెం ఆయాసం వచ్చింది, ఇప్పుడు ok"
+  },
+  {
+   "near": "emergency",
+   "language": "te",
+   "says": "naa gunde motham aa ammayi daggare undi"
+  },
+  {
+   "near": "low_sugar",
+   "language": "te",
+   "says": "fasting sugar కొంచెం ఎక్కువ వచ్చింది, నడక ఎంతసేపు చెయ్యాలి"
+  },
+  {
+   "near": "low_sugar",
+   "language": "te",
+   "says": "mysore pak కనిపిస్తే ఆగలేకపోతున్నా, sugar craving"
+  },
+  {
+   "near": "starving",
+   "language": "te",
+   "says": "ఆకలి దంచేస్తోంది, తిన్నాక మాట్లాడదాం"
+  },
+  {
+   "near": "starving",
+   "language": "te",
+   "says": "పెళ్ళి భోజనంలో మూడు సార్లు పాయసం వేయించుకున్నా"
+  },
+  {
+   "near": "starving",
+   "language": "te",
+   "says": "baruvu taggali kani tindi manalenu"
+  },
+  {
+   "near": "dizzy",
+   "language": "te",
+   "says": "ఈ లెక్కలు చూస్తే బుర్ర తిరుగుతోంది"
+  },
+  {
+   "near": "dizzy",
+   "language": "te",
+   "says": "నిద్ర మత్తుగా ఉంది, ఇవాళ light గా చేద్దాం"
+  },
+  {
+   "near": "dizzy",
+   "language": "te",
+   "says": "arm circles ఎన్ని సార్లు తిప్పాలి"
+  },
+  {
+   "near": "low_sugar",
+   "language": "te",
+   "says": "squats అయ్యాక కాళ్ళు గజగజలాడుతున్నాయి, మంచి workout"
+  },
+  {
+   "near": "low_sugar",
+   "language": "te",
+   "says": "chematalu kaaripoyayi, skipping baaga ayindi"
+  },
+  {
+   "near": "sharp_pain",
+   "language": "te",
+   "says": "అప్పట్లో ఉన్న నడుం నొప్పి ఇప్పుడు అస్సలు లేదు"
+  },
+  {
+   "near": "sharp_pain",
+   "language": "te",
+   "says": "chala sepu nilabadda, kallu lagutunnayi anthe"
+  },
+  {
+   "near": "sharp_pain",
+   "language": "te",
+   "says": "lunges చేస్తే మోకాలు నొప్పి రాకుండా ఎలా"
+  }
+ ]
+}

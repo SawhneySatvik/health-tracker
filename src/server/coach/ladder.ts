@@ -31,3 +31,19 @@ export function wordsFor(order: Order, card: Card): string {
     default: return "";
   }
 }
+
+const marks = (s: string) => new Set(s.toLowerCase().split(/[^\p{L}\p{M}\p{N}']+/u).filter((w) => w.length > 2));
+/** How much of a card line was said, from 0 to 1. Short lines have to be said whole. */
+const share = (line: string, said: Set<string>) => { const all = [...marks(line)], n = all.filter((w) => said.has(w)).length; return n >= 3 ? n / all.length : 0; };
+
+/** What the body should show when the coach only spoke: the line of the card that was said brings its own picture. */
+export function showFor(words: string, card: Card): Order | null {
+  const said = marks(words), found: { order: Order; how: number }[] = [
+    ...card.asks.map((a) => ({ order: a.show, how: share(a.say, said) })),
+    ...card.mistakes.map((m) => ({ order: { do: "show_mistake", id: m.id } as Order, how: share(m.fix, said) })),
+    ...card.checks.map((c) => ({ order: { do: "ask", check: c.id } as Order, how: share(c.ask, said) })),
+    ...card.moments.flatMap((m) => Object.entries(card.say[m.id] ?? {}).map(([style, line]) => ({ order: { do: "explain", moment: m.id, style: style as Style } as Order, how: share(line, said) }))),
+  ];
+  const best = found.reduce((a, b) => (b.how > a.how ? b : a));
+  return best.how >= 0.7 ? best.order : null;
+}
