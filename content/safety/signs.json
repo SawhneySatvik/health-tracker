@@ -1,5 +1,5 @@
 {
- "about": "A sentence matches a sign when every part of one line is in it, near each other. | is or, * is the rest of the word, _ joins words that stand side by side.",
+ "about": "A sentence matches a sign when every part of one line is in it, near each other. | is or, * is the rest of the word, _ joins words that stand side by side, and a part that begins with ! may not be there.",
  "read_by_a_speaker": [],
  "signs": {
   "despair": {
@@ -362,58 +362,58 @@
   },
   "low_sugar": {
    "en": [
-    "my|blood|is|gone|feels|got|going sugar|glucose low|dropped|dropping|down|crash*|fell|fallen|below",
+    "my|blood|is|gone|feels|got|going sugar|glucose low|dropped|dropping|down|crash*|fell|fallen|below !get_my|getting_my|bring_my|bringing_my|keep_my|keeping_my|will_my|would_my|make_my|control_my|reduce_my",
     "hypo|hypoglycemi*|hypoglycaemi*",
     "shaky|shaking|trembling|jittery|shivering sweat*|sweaty|cold|confused|hungry|weak|suddenly|foggy",
     "sweat* confused|cold_sweat|shaky|foggy|cold",
     "sugar_low|sugar_is_low|sugars_low|glucose_low"
    ],
    "hi": [
-    "meri|mera|mujhe|ho|hogaya|hogayi|gir*|down sugar|suger|shugar low|kam|gir*|down|hogaya",
-    "मेरी|मेरा|मुझे|हो|गिर*|डाउन शुगर|शक्कर लो|कम|गिर*|डाउन",
+    "meri|mera|mujhe|ho|hogaya|hogayi|gir*|down sugar|suger|shugar low|kam|gir*|down|hogaya !karna|karni|karne|karana|karani|karane|krna|krni|krne|hogi|hoga|jayegi|jaegi|jayega|rakhna|rakhne|rakhni|karega|karegi|chahiye",
+    "मेरी|मेरा|मुझे|हो|गिर*|डाउन शुगर|शक्कर लो|कम|गिर*|डाउन !करना|करनी|करने|होगी|होगा|जाएगी|जायेगी|जाएगा|रखना|रखने|रखनी|करेगा|करेगी|चाहिए",
     "kaanp*|kamp*|kanp*|kapkapi|thartharahat pasina|pasine|kamjor*|ghabrahat|hath|bhukh",
     "कांप*|काँप*|कंपकंपी|कपकपी|थरथरा* पसीन*|कमज़ोर*|कमजोर*|घबरा*|हाथ|भूख",
     "पसीन* ठंडा|ठंडे|घबराहट|कमजोरी|कमज़ोरी"
    ],
    "mr": [
-    "शुगर|साखर कमी|लो|उतरल*",
+    "शुगर|साखर कमी|लो|उतरल* !करायची|करायचं|करायचे|करण्या*|होईल|करावी",
     "थरथर*|कापर*|कंप* घाम*|हात|अशक्त*"
    ],
    "bn": [
-    "সুগার|শর্করা কম*|লো|নেমে",
+    "সুগার|শর্করা কম*|লো|নেমে !কমাতে|কমানো*|কমান*|কমবে|কমাব*|কমিয়ে",
     "কাঁপ*|কাপ* ঘাম*|হাত|দুর্বল*",
     "ঠান্ডা ঘাম*"
    ],
    "ta": [
-    "சுகர்|சர்க்கரை* குறை*|கம்மி*|லோ|இறங்கி*",
+    "சுகர்|சர்க்கரை* குறை*|கம்மி*|லோ|இறங்கி* !குறைக்க*|குறையுமா|குறையும்|குறைப்*|பண்ண*|ஆகுமா",
     "நடுங்க*|நடுக்க*|கை வியர்*|வேர்*|நடுங்க*|நடுக்க*",
-    "sugar kammi*|koranj*|kuranj*"
+    "sugar kammi*|koranj*|kuranj* !panna*|pannu*|aaguma|aguma"
    ],
    "te": [
-    "షుగర్|చక్కెర తక్కువ*|తగ్గి*|లో|పడిపోయి*",
+    "షుగర్|చక్కెర తక్కువ*|తగ్గి*|లో|పడిపోయి* !తగ్గించ*|తగ్గిపోతుందా|తగ్గుతుందా|తగ్గించుకో*",
     "వణుకు*|వణక* చెమట*|చేతులు|నీరసం*",
-    "sugar takuva*|takkuva*|tagg*"
+    "sugar takuva*|takkuva*|tagg* !tagginch*|taggutunda|taggutundi|taggipotunda"
    ],
    "gu": [
-    "સુગર|શુગર|ખાંડ ઓછ*|ઘટી|લો|ઓછું",
+    "સુગર|શુગર|ખાંડ ઓછ*|ઘટી|લો|ઓછું !કરવી|કરવા|કરવું|થશે|ઘટાડ*",
     "ધ્રુજ*|ધ્રૂજ*|કંપ* પરસેવો|હાથ|નબળ*"
    ],
    "kn": [
-    "ಶುಗರ್|ಸಕ್ಕರೆ* ಕಡಿಮೆ*|ಲೋ|ಇಳಿ*",
+    "ಶುಗರ್|ಸಕ್ಕರೆ* ಕಡಿಮೆ*|ಲೋ|ಇಳಿ* !ಮಾಡ*|ಆಗುತ್ತಾ|ಆಗುತ್ತದೆಯೇ|ಆಗುತ್ತದಾ",
     "ನಡುಗ*|ನಡುಕ* ಬೆವರ*|ಕೈ*|ಸುಸ್ತ*",
-    "sugar kadime|kadme|ilid*"
+    "sugar kadime|kadme|ilid* !mad*|agutta"
    ],
    "ml": [
-    "ഷുഗർ|പഞ്ചസാര കുറ*|ലോ|താഴ്*",
+    "ഷുഗർ|പഞ്ചസാര കുറ*|ലോ|താഴ്* !കുറയ്ക്ക*|കുറക്ക*|കുറയുമോ|കുറയും",
     "വിറ*|വിറയ്* വിയർ*|കൈ*|ക്ഷീണ*",
     "sugar kuranj*|kurav*"
    ],
    "pa": [
-    "ਸ਼ੂਗਰ|ਸ਼ੁਗਰ|ਖੰਡ ਘੱਟ|ਘਟ*|ਲੋਅ|ਡਿੱਗ*",
+    "ਸ਼ੂਗਰ|ਸ਼ੁਗਰ|ਖੰਡ ਘੱਟ|ਘਟ*|ਲੋਅ|ਡਿੱਗ* !ਕਰਨਾ|ਕਰਨੀ|ਕਰਨ|ਹੋਵੇਗੀ|ਜਾਵੇਗੀ",
     "ਕੰਬ* ਪਸੀਨ*|ਹੱਥ|ਕਮਜ਼ੋਰ*"
    ],
    "od": [
-    "ସୁଗାର|ଶର୍କରା କମ*|ଲୋ|ଖସି*",
+    "ସୁଗାର|ଶର୍କରା କମ*|ଲୋ|ଖସି* !କରିବା*|ହେବ|କମାଇବ*|କମିବ",
     "ଥର* ଝାଳ*|ହାତ|ଦୁର୍ବଳ*"
    ]
   },

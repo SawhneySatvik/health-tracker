@@ -19,9 +19,11 @@ export function plain(text: string): string[] {
 }
 
 interface One { words: string[]; start: boolean; end: boolean }
-type Line = One[][];
+interface Line { parts: One[][]; not: One[] }
 const one = (s: string): One => ({ start: s.startsWith("*"), end: s.endsWith("*"), words: s.replaceAll("*", "").split("_").flatMap((w) => plain(w)) });
-const line = (s: string): Line => s.trim().split(/\s+/).map((part) => part.split("|").filter(Boolean).map(one));
+const choice = (part: string) => part.split("|").filter(Boolean).map(one);
+/** Parts apart by spaces, all needed. A part that begins with `!` may not be there: "get my sugar down" is a wish, not a sign. */
+const line = (s: string): Line => { const all = s.trim().split(/\s+/); return { parts: all.filter((p) => !p.startsWith("!")).map(choice), not: all.filter((p) => p.startsWith("!")).flatMap((p) => choice(p.slice(1))) }; };
 
 const word = (have: string, want: string, start: boolean, end: boolean) => start && end ? have.includes(want) : end ? have.startsWith(want) : start ? have.endsWith(want) : have === want;
 /** Every place this part is found: where it starts and where it ends. */
@@ -32,7 +34,8 @@ function find(words: string[], part: One[]): [number, number][] {
   return at;
 }
 /** True when every part is there, each in its own place, with at most five other words mixed in. */
-function matches(words: string[], parts: Line): boolean {
+function matches(words: string[], { parts, not }: Line): boolean {
+  if (find(words, not).length) return false;
   const places = parts.map((p) => find(words, p));
   if (places.some((p) => !p.length)) return false;
   const go = (i: number, used: [number, number][], low: number, high: number): boolean => i === places.length
@@ -41,7 +44,7 @@ function matches(words: string[], parts: Line): boolean {
   return go(0, [], Infinity, -Infinity);
 }
 
-const DANGER = SIGNS.map((sign) => [sign, Object.entries(signs.signs[sign]).flatMap(([lang, lines]) => lines.map((l) => ({ lang, parts: line(l) })))] as const);
+const DANGER = SIGNS.map((sign) => [sign, Object.entries(signs.signs[sign]).flatMap(([lang, lines]) => lines.map((l) => ({ lang, line: line(l) })))] as const);
 const phrase = (s: string) => plain(s).join(" ");
 const POLITE = [...new Set(Object.values(commands.polite).flat().map(phrase))].sort((a, b) => b.length - a.length);
 const COMMAND = new Map<string, Command>();
@@ -51,7 +54,7 @@ const STOPS = Object.values(commands.commands.stop).flat().map(one);
 /** Looks for a sign of danger, whatever else is said. Every language is tried, because people mix them. */
 export function danger(text: string): Sign | null {
   const words = plain(text);
-  return DANGER.find(([, lines]) => lines.some((l) => matches(words, l.parts)))?.[0] ?? null;
+  return DANGER.find(([, lines]) => lines.some((l) => matches(words, l.line)))?.[0] ?? null;
 }
 
 const strip = (s: string) => {
