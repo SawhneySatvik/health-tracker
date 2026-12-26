@@ -2,7 +2,8 @@
 //   node src/field/make-places.mjs            all of them
 //   node src/field/make-places.mjs gym        one place
 //   node src/field/make-places.mjs --stills   only the stills
-//   node src/field/make-places.mjs lake --from=/tmp/films    sources found there are used first (see film-lake.mjs)
+//   node src/field/make-places.mjs lake --from=/tmp/films    sources found there are used first
+// The lake needs --from: its first films show him standing still at night. Film it again with film-lake.mjs before remaking it.
 // The filmed sources stay out of git (research/looks/home). They already loop: the last frame leads into the first.
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -65,4 +66,5 @@ async function make([name, scene, kb], light) {
 }
 
 const wanted = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+if (!newer && (!wanted.length || wanted.includes("lake"))) throw new Error("The lake has newer films: run film-lake.mjs first, then give their folder with --from");
 for (const place of PLACES.filter(([name]) => !wanted.length || wanted.includes(name))) await Promise.all([make(place, "night"), make(place, "day")]);
