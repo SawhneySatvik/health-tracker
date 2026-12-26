@@ -19,3 +19,9 @@ export function failed(e: unknown): Response {
   return Response.json({ error: "Something went wrong on our side." }, { status: 500 });
 }
 export const refuse = (error: string, status = 400) => Response.json({ error }, { status });
+/** True when the page that asks is one of ours. Keeps other sites from spending our credits through a visitor's browser. */
+export function ours(req: Request): boolean {
+  const from = req.headers.get("origin");
+  if (!from) return req.headers.get("sec-fetch-site") !== "cross-site";
+  try { return new URL(from).host === (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? new URL(req.url).host); } catch { return false; }
+}

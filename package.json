@@ -16,6 +16,7 @@
     "typecheck": "tsc --noEmit",
     "smoke": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.env scripts/smoke.ts",
     "measure": "node --experimental-transform-types --disable-warning=ExperimentalWarning --conditions react-server --import ./scripts/at.mjs --env-file-if-exists=.env scripts/measure.ts",
+    "lines": "node --experimental-transform-types --disable-warning=ExperimentalWarning --conditions react-server --import ./scripts/at.mjs --env-file-if-exists=.env scripts/lines.ts",
     "scan": "node scripts/scan-keys.mjs",
     "check": "node scripts/check.mjs",
     "pictures": "node tests/pictures.mjs",

@@ -28,6 +28,8 @@ export interface Turn {
   /** False when the person keeps the coach's voice off. */
   aloud: boolean;
   mayChange: (id: string) => boolean;
+  /** The person has gone, or has begun to speak again. */
+  gone?: AbortSignal;
 }
 /** From the last word to the first sound. After that the coach admits it lost the thread. */
 export const FIRST_SOUND = 4_000;
@@ -58,7 +60,7 @@ const base64 = (b: Uint8Array) => Buffer.from(b).toString("base64");
 /** One turn. Danger first, always. Nothing is shown, moved or said until the danger check has passed. */
 export async function* turn(t: Turn, v: Voices, now = Date.now): AsyncGenerator<TurnEvent> {
   const start = now(), deadline = start + FIRST_SOUND, stop = new AbortController();
-  const u: Until = { signal: stop.signal, deadline };
+  const u: Until = { signal: t.gone ? AbortSignal.any([stop.signal, t.gone]) : stop.signal, deadline };
   let credits = 0, heardAt = 0, soundAt = 0, language = t.language;
   const end = (): TurnEvent => ({ is: "end", ms: { heard: heardAt, first_sound: soundAt, all: now() - start }, credits: Math.round(credits * 1e4) / 1e4 });
   const inDanger = (sign: Sign): TurnEvent => { const h = help(sign, language, t.lowersSugar); return { is: "danger", sign: h.sign, words: h.words, call: h.call }; };
@@ -95,7 +97,7 @@ export async function* turn(t: Turn, v: Voices, now = Date.now): AsyncGenerator<
       const say = (s: string) => {
         const k = n++; sentences.push(s);
         // Each sentence goes to the voice at once. They are handed over in order.
-        const sound = t.aloud ? collect(v.speak(s, language, { signal: stop.signal, deadline: start + LONGEST, firstBy: k ? undefined : deadline })) : null;
+        const sound = t.aloud ? collect(v.speak(s, language, { signal: u.signal, deadline: start + LONGEST, firstBy: k ? undefined : deadline })) : null;
         voices = voices.then(async () => { line.push({ is: "say", n: k, words: s }); if (sound) for await (const s of sound) line.push({ is: "sound", n: k, ...s }); }).catch(() => undefined);
       };
       const act = (order: Order) => { if (order.do === "stop_for_safety") line.push(inDanger(SIGNS_OF[order.sign] ?? "sharp_pain")); else line.push({ is: "do", order }); };
@@ -107,7 +109,7 @@ export async function* turn(t: Turn, v: Voices, now = Date.now): AsyncGenerator<
     /** True when something was said. The body moves once at most: a second order would undo the first. */
     async function think(words: string, act: (o: Order) => void, say: (s: string) => void): Promise<boolean> {
       const own = new AbortController(), firstBy = deadline - FOR_VOICE, late = setTimeout(() => own.abort(), Math.max(0, firstBy - now()));
-      const until = { signal: AbortSignal.any([stop.signal, own.signal]), deadline: start + LONGEST, firstBy };
+      const until = { signal: AbortSignal.any([u.signal, own.signal]), deadline: start + LONGEST, firstBy };
       let wrong: { order: unknown; allowed: string[] } | undefined, spoke = 0, done: Order | undefined;
       const speak = (all: string[]) => { for (const s of all) { clearTimeout(late); say(s); spoke++; } };
       try {

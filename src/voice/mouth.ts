@@ -18,6 +18,8 @@ export class Mouth {
     void this.context.resume();
   }
   get busy() { return this.playing.size > 0; }
+  /** Seconds of sound still to come. */
+  get ahead() { return this.context && this.playing.size ? Math.max(0, this.at - this.context.currentTime) : 0; }
   /** 0 to 1, for the rings of the orb. */
   get level() { if (!this.ear || !this.playing.size) return 0; const d = new Uint8Array(this.ear.fftSize); this.ear.getByteTimeDomainData(d); let sum = 0; for (const v of d) sum += ((v - 128) / 128) ** 2; return Math.min(1, Math.sqrt(sum / d.length) * 4); }
 
