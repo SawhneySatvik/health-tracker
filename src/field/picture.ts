@@ -30,7 +30,7 @@ void main(){
     col=there?fromB(at):fromA(at);
     col=mix(page,col,mix(mix(.55,1.,sc),1.,step(g,1.)));
     // on a tall screen the header sits on the picture, so the top gives way to the page
-    col=mix(page,col,mix(1.,mix(.30,1.,smoothstep(0.,120.,p.y)),tall));
+    col=mix(page,col,mix(1.,mix(.22,1.,smoothstep(0.,130.,p.y)),tall));
   }
 
   // the page's grid, brighter in slow drifting patches, near the picture, and under the pointer

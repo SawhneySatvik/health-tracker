@@ -83,7 +83,7 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
   let light = start.light, a: End = { place: null, light }, b: End = { place: null, light }, k = 0;
   let change: Change | null = null, next: (() => void) | null = null, held = false, dropNext: (() => void) | null = null;
   let leaving: HTMLElement | null = null, arriving: HTMLElement | null = null, reread = true;
-  let keep: (() => number) | null = null, back: (() => number) | null = null, over = 1;
+  let keep: (() => number) | null = null, back: (() => number) | null = null, over = 1, room = [0, 0];
   const page: Rgb = rgb(TONES[light].page), ink: Rgb = rgb(TONES[light].ink);
   const mouse = [0, 0, 0], followers = new Set<(s: number) => void>(), missing = new Set<(p: PlaceId) => void>();
   let moved = 0;
@@ -192,6 +192,9 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
     mouse[2] += (Math.min(1, moved * 1.6) - mouse[2]) * Math.min(1, dt * 7);
     if (coach.busy) touched = true;
     if (liveOn() && reel.look()) touched = true;
+    // the page may have moved under a picture that is otherwise holding still
+    const edges = [keep?.() ?? (tallQuery.matches ? H * 0.49 : W * 0.3), back?.() ?? 0];
+    if (edges.some((v, i) => Math.abs(v - room[i]) > 0.002)) { room = edges; touched = true; }
     coach.step(dt, light, calm());
     if (layers && !gl!.isContextLost() && (touched || !calm())) { draw(now); touched = false; }
   }
@@ -216,8 +219,7 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
     else {
       const tall = tallQuery.matches, flying = k > 0 && k < 1;
       const values: Values = {
-        S: [W, H], t: calm() ? 3 : (now - began) / 1000, tall: tall ? 1 : 0, k, P, back: back?.() ?? 0,
-        keep: keep?.() ?? (tall ? H * 0.49 : W * 0.3), M: calm() ? [0, 0, 0] : mouse, page, ink,
+        S: [W, H], t: calm() ? 3 : (now - began) / 1000, tall: tall ? 1 : 0, k, P, keep: room[0], back: room[1], M: calm() ? [0, 0, 0] : mouse, page, ink,
         FA: focus(a.place), FB: focus(b.place), dA: a.light === "day" ? 1 : 0, dB: b.light === "day" ? 1 : 0,
         A: 0, B: 1, hasA: bind(0, a, k < 1) ? 1 : 0, hasB: bind(1, b, k > 0) ? 1 : 0,
       };

@@ -20,7 +20,7 @@ float raw(vec2 p){
   float a=mix(p.y*.0017,p.x*.0045,tall);
   float w=n(vec2(a*1.9,t*.035))*.58+n(vec2(a*5.3+9.,t*.06))*.28+n(vec2(a*15.,t*.1+4.))*.14-.5;
   float v=(mix(p.x/S.x-.425-.075*back,.470-.62*back-p.y/S.y,tall)+w*mix(.19,.10,tall))/mix(.19,.13,tall);
-  float room=mix((p.x-keep)/(S.x*.17)+w*.22*smoothstep(keep,keep+S.x*.08,p.x),(keep-p.y)/(S.y*.045),tall);
+  float room=mix((p.x-keep)/(S.x*.17)+w*.22*smoothstep(keep,keep+S.x*.08,p.x),(keep-p.y)/(S.y*.085)+w*.5*smoothstep(keep,keep-S.y*.04,p.y),tall);
   return min(v,room);
 }
 float solid(vec2 p){return clamp(raw(p),0.,1.);}
