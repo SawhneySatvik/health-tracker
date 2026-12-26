@@ -4,9 +4,12 @@
 !.env.example
 research/
 .ledger/
+.lines/
+.films/
 
 node_modules/
 .next/
+.preview/
 out/
 dist/
 coverage/

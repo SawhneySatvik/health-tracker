@@ -4,20 +4,23 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { taught, toRecord, type Taught } from "../src/coach/lines.ts";
+import { linesFor, taught, toRecord, type Taught } from "../src/coach/lines.ts";
+import { rowOf } from "../packages/rules/src/index.ts";
+import { OPEN_MOVES } from "../src/screens/shell/preview.ts";
 import { card } from "../src/server/cards.ts";
 import { BACKUP, VOICE } from "../src/server/coach/voices.ts";
 import { router } from "../src/server/router.ts";
 import type { Language } from "../packages/cards/src/index.ts";
 
-const [what, ...rest] = process.argv.slice(2), most = Number(process.env.TAAL_SPEND ?? 10), MOVES = (process.env.TAAL_MOVES ?? "squat,sit_to_stand").split(","), REPS = 5;
+const [what, ...rest] = process.argv.slice(2), most = Number(process.env.TAAL_SPEND ?? 10), MOVES = (process.env.TAAL_MOVES ?? ["sit_to_stand", ...OPEN_MOVES].join(",")).split(","), REPS = 5;
 let used = 0;
 console.log = ((say) => (...a: unknown[]) => { if (!String(a[0]).startsWith("{")) say(...a); })(console.log);
 /** No silence before the first sound, so a count lands on its beat, and small enough for a phone. */
 const tidy = (sound: Buffer) => execFileSync("ffmpeg", ["-v", "error", "-i", "pipe:0", "-af", "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse", "-ac", "1", "-ar", "24000", "-b:a", "56k", "-f", "mp3", "pipe:1"], { input: sound, maxBuffer: 1e8 });
 for (const l of rest.filter((x) => taught(x as Language)) as Taught[]) {
   const dir = `public/lines/${l}`, index = `${dir}/index.json`, kept: Record<string, string> = existsSync(index) ? JSON.parse(readFileSync(index, "utf8")) : {};
-  const all = toRecord(MOVES.map((id) => card(id, l)!), l, REPS), name = (w: string) => `${createHash("sha256").update(`${VOICE[l]}:${w}`).digest("hex").slice(0, 12)}.mp3`;
+  const cards = MOVES.map((id) => card(id, l)!), lesson = (id: string) => { const long = rowOf(id)?.seconds?.[0]; return { sets: 1, ...(long ? { seconds: long } : { reps: REPS }) }; };
+  const all = [...new Set([...toRecord(cards, l, REPS), ...cards.flatMap((c) => linesFor(c, lesson(c.id), l))])], name = (w: string) => `${createHash("sha256").update(`${VOICE[l]}:${w}`).digest("hex").slice(0, 12)}.mp3`;
   const missing = all.filter((w) => kept[w] !== name(w) || !existsSync(`${dir}/${name(w)}`)), size = missing.join("").length;
   console.log(`${l}: ${all.length} lines, ${missing.length} to record, ${size} characters, about ${(size * 0.002).toFixed(2)} credits`);
   if (what !== "make") continue;
