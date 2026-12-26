@@ -58,6 +58,8 @@ export interface Job<T> {
 const MAX_WAIT = 8_000;
 /** The longest silence inside a stream that has begun. */
 const GAP = 3_000;
+/** The longest an answer waits for its cost to be written down. The writing goes on after that. */
+const SETTLE = 500;
 /** How long live talk rests after Sarvam says the credits are gone. Then one call is let through to see. */
 const REST = 10 * 60_000;
 
@@ -203,10 +205,13 @@ export class Core {
     try { return await until(p, watch.signal); }
     catch (e) { throw e instanceof RouterError ? e : resting(); }
   }
-  /** Returns true if the money had to stay set aside. An answer that has been given is never lost because of it. */
+  /** Returns true if the money was still set aside when we stopped waiting. An answer that is ready is never lost, or late, because of it. */
   private async settle(hold: Hold | undefined, real: Cost): Promise<boolean> {
     if (!hold) return false;
-    try { await this.budget.settle(hold, { credits: real.credits, seconds: real.seconds }); return false; } catch { return true; }
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const slow = new Promise<true>((r) => { timer = setTimeout(() => r(true), SETTLE); });
+    try { return await Promise.race([this.budget.settle(hold, { credits: real.credits, seconds: real.seconds }).then(() => false), slow]); }
+    catch { return true; } finally { clearTimeout(timer); }
   }
   private async wait(ms: number, o: CallOptions) {
     const watch = new Watch(this.now, o);

@@ -73,6 +73,19 @@ describe("one deadline for a whole turn", () => {
     expect(s.fetch.sent).toHaveLength(0);
     expect(await budget.spent("v1")).toMatchObject({ total: 0, mine: { seconds: 0 } });
   });
+  it("doesn't hold back a finished answer while a slow database writes down the cost", async () => {
+    const budget = new MemoryBudget(), real = budget.settle.bind(budget);
+    budget.settle = async (...a) => { await new Promise((r) => setTimeout(r, 5_000)); return real(...a); };
+    const s = setup({}, { budget });
+    let ms = -1;
+    const from = Date.now(), call = s.r.hear(clip, me, { deadline: soon(2_000) }).then(() => { ms = Date.now() - from; });
+    await vi.runAllTimersAsync();
+    await call;
+    expect(ms).toBe(500);
+    expect(s.logs).toMatchObject([{ ok: true, held: true }]);
+    // It was written down after all.
+    expect((await budget.spent("v1")).mine.seconds).toBe(2);
+  });
   it("cuts a stream that is still going", async () => {
     const s = setup({ converse: { text: "one two three four five six", gapMs: 500 } });
     const g = await run(s.r.converse(talk, me, { deadline: soon(1_700) }));
