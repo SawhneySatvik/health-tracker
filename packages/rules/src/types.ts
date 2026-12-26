@@ -1,15 +1,24 @@
-import type { Card } from "@taal/cards";
+import type { Side } from "@taal/cards";
+import type * as Kept from "@taal/store";
+import type { Setup } from "@taal/store";
 
-/** What someone may do after the health questions: everything, easy movements only, or see a doctor first. */
 export type Gate = "go" | "gentle" | "doctor";
-export type Verdict = { ok: true } | { ok: false; rule: string };
+export type Mark = "today_over" | "no_weight_goals";
+/** The shapes a person's own answers are kept in. The rules need no ids. */
+export type { Screen, Setup } from "@taal/store";
+export type Concern = Omit<Kept.Concern, "id">;
+export type Medicine = Omit<Kept.Medicine, "id" | "strength">;
+/** Everything the rules may know about someone. Nothing said in Mind is in here, only what it adds up to. */
+export interface Person { setup: Setup; concerns: Concern[]; medicines: Medicine[]; marks: Mark[]; age: number | null; facts: Facts }
 
-/** What someone may do until a doctor has agreed: easy, slow, and nothing held. */
-const GENTLE = ["sit_to_stand"];
-/** The one gate. Every change by the coach asks it. `has` is what this person told us: a part that hurts, or a condition. */
-export function allowed(card: Card, gate: Gate, has: readonly string[] = []): Verdict {
-  if (gate === "doctor") return { ok: false, rule: "doctor_first" };
-  if (gate === "gentle" && !GENTLE.includes(card.id)) return { ok: false, rule: "gentle_only" };
-  const bar = card.not_today.find((c) => has.includes(c)) ?? card.caution.find((c) => has.includes(c.who) && (c.do === "avoid" || c.do === "easier" || (c.do === "ask_doctor" && gate !== "go")))?.who;
-  return bar ? { ok: false, rule: `caution:${bar}` } : { ok: true };
+export interface Facts {
+  day: string; sleep_hours: number | null; protein_g: [number, number] | null; energy_kcal: [number, number] | null;
+  needs_kcal: number | null; bmi: number | null; last_meal: string | null; marks: Mark[];
+  load: Record<string, number>; worked: Record<string, string>; pain: { part: string; side?: Side }[];
+  mood: "low" | "okay" | "good" | null; minutes: number; beats: number; gate: Gate; /** A doctor knows, and has said yes. */ agreed: boolean;
 }
+/** `what` and `to` are ids of a move, dish, breath or plan item. An unknown id is refused. */
+export interface PlanChange { on: "set" | "move" | "meal" | "breath" | "sleep"; do: "add" | "remove" | "swap" | "shift" | "lighten"; what: string; to?: string }
+export interface Idea { from: "move" | "food" | "mind" | "health"; change: PlanChange; why: string[] }
+export interface Decision { taken: Idea[]; trimmed: { idea: Idea; rule: string }[]; dropped: { idea: Idea; rule: string }[] }
+export type Verdict = { ok: true } | { ok: false; rule: string; use?: string };

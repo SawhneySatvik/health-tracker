@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "sideEffects": false,
   "description": "Danger words, facts, the safety gate and plan rules. Pure functions, no network.",
   "exports": { ".": "./src/index.ts" },
   "types": "./src/index.ts",

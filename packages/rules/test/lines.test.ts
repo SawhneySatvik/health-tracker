@@ -14,6 +14,8 @@ describe("help", () => {
   });
   it("speaks of low sugar only to someone whose medicine lowers it", () => {
     expect(help("low_sugar", "en", true).sign).toBe("low_sugar");
-    expect(help("low_sugar", "en", false).sign).toBe("dizzy");
+    expect(help("low_sugar", "en", false).sign).toBe("dizzy"); expect(help("low_sugar", "en", false, "I'm shaky and sweating").sign).toBe("dizzy");
+    // Somebody who names their sugar means sugar, whatever we know of their medicines.
+    expect(help("low_sugar", "en", false, "my sugar is 52").sign).toBe("low_sugar");
   });
 });
