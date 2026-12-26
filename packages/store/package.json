@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Shared limits on calls.",
   "exports": {
-    ".": "./src/index.ts"
+    "./limits": "./src/limits.ts"
   },
   "types": "./src/limits.ts"
 }
