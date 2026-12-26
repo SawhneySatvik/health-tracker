@@ -13,7 +13,7 @@ type Bends = readonly [number, number, number];
  * over the fingers for the fist, and round a 30 mm bar for the grip.
  */
 const SHAPES: Record<Exclude<Shape, "open">, { fingers: Record<string, Bends>; fan: number; thumb?: { root: Vec; bends: readonly [number, number] } }> = {
-  flat: { fingers: { index: [0, 0, 0], middle: [0, 0, 0], ring: [0, 0, 0], pinky: [0, 0, 0] }, fan: 1 },
+  flat: { fingers: { index: [0, 0, 0], middle: [0, 0, 0], ring: [0, 0, 0], pinky: [0, 0, 0] }, fan: 1, thumb: { root: [0, -4, 40], bends: [-8, 10] } },
   fist: { fingers: { index: [80, 98, 60], middle: [82, 98, 60], ring: [84, 98, 60], pinky: [86, 96, 60] }, fan: 0, thumb: { root: [-4.5, -31, -4.5], bends: [36, 26] } },
   grip: { fingers: { index: [66, 62, 55], middle: [70, 64, 60], ring: [72, 66, 60], pinky: [76, 66, 55] }, fan: 0.15, thumb: { root: [-15, -32, 9], bends: [18, 34] } },
   mudra: { fingers: { index: [42, 58, 30], middle: [22, 10, 6], ring: [18, 10, 6], pinky: [15, 10, 6] }, fan: 0.6, thumb: { root: [12, -12, -3], bends: [6, -2] } },

@@ -1,8 +1,8 @@
 import { SIDES, tag } from "./bones.ts";
 import { add, clamp, dot, far, mix, scale, sub, turned, undo, type Vec } from "./math.ts";
-import { restOf, type Rest } from "./rest.ts";
-import { SKIN_BONES } from "./skin.ts";
-import type { Person, Skeleton } from "./types.ts";
+import { restOf, type Mark, type Rest } from "./rest.ts";
+import { SKIN_BONES, onSkin, type Move } from "./skin.ts";
+import type { Skeleton } from "./types.ts";
 
 /** The body as simple shapes: limbs are round rods, the trunk is a stack of ovals, the head is a ball. Enough to feel what is inside what. */
 export interface Rod { name: string; from: string; to: string; radius: number }
@@ -17,15 +17,17 @@ export function volumeOf(rest: Rest): Volume {
   let v = known.get(rest);
   if (v) return v;
   const main = rest.marks.map((m) => SKIN_BONES[m.on[m.by.indexOf(Math.max(...m.by))]]);
-  const rods = SIDES.flatMap((side) => RODS.map(([from, to]): Rod => {
+  // Measured on both sides together, so they always weigh the same.
+  const round = RODS.map(([from, to]) => middle(SIDES.flatMap((side) => {
     const s = tag(side), a = rest.joints[`${from}_${s}`], b = rest.joints[`${to}_${s}`], out: number[] = [];
     rest.marks.forEach((m, i) => {
       if (!main[i].endsWith(`_${s}`) || /clavicle/.test(main[i])) return;
       const t = dot(sub(m.at, a), sub(b, a)) / far(a, b) ** 2, d = far(m.at, mix(a, b, t));
       if (t > 0.15 && t < 0.85 && d < 0.14) out.push(d);
     });
-    return { name: `${from}_${s}`, from: `${from}_${s}`, to: `${to}_${s}`, radius: middle(out) };
-  }));
+    return out;
+  })));
+  const rods = SIDES.flatMap((side) => RODS.map(([from, to], i): Rod => { const s = tag(side); return { name: `${from}_${s}`, from: `${from}_${s}`, to: `${to}_${s}`, radius: round[i] }; }));
   const levels = ["pelvis", "spine_01", "spine_02", "spine_03", "neck_01"].map((b) => rest.joints[b]), trunk = ["pelvis", "spine_01", "spine_02", "spine_03"].map((bone, i): Oval => {
     const low = levels[i][1] - (i ? 0 : 0.09), high = i === 3 ? rest.joints.upperarm_l[1] : levels[i + 1][1];
     const ring = rest.marks.filter((m, k) => /^(pelvis|spine|clavicle|hip|leg_top|shoulder)/.test(main[k]) && m.at[1] > low - 0.03 && m.at[1] < high + 0.03).map((m) => m.at);
@@ -63,17 +65,24 @@ const MASS: Record<string, readonly [share: [number, number], along: [number, nu
 };
 const TRUNK: Record<string, string> = { pelvis: "lower", spine_01: "middle", spine_02: "middle", spine_03: "upper" };
 
-export function weightCentre(person: Person, b: Skeleton): Vec {
-  const now = volumeOf(restOf(person)), plain = volumeOf(restOf({ ...person, height_cm: person.shape === "man" ? 173 : 160, build: 0.5, muscle: 0.5, curves: 0.5 })), i = person.shape === "man" ? 1 : 0;
-  let sum: Vec = [0, 0, 0], all = 0;
-  const put = (p: Vec, m: number) => { sum = add(sum, scale(p, m)); all += m; }, tall = person.height_cm / (i ? 173 : 160);
-  now.rods.forEach((r, k) => { const [share, along] = MASS[r.name.slice(0, -2)]; put(mix(b[r.from].at, b[r.to].at, along[i]), share[i] * (r.radius / plain.rods[k].radius / tall) ** 2); });
-  now.trunk.forEach((o, k) => {
-    const was = plain.trunk[k], part = TRUNK[o.bone];
-    put(add(b[o.bone].at, turned(b[o.bone].turn, o.middle)), MASS[part][0][i] * (part === "middle" ? 0.5 : 1) * ((o.wide * o.deep) / (was.wide * was.deep) / tall ** 2));
-  });
-  put(add(b.head.at, turned(b.head.turn, now.head.middle)), MASS.head[0][i]);
-  return scale(sum, 1 / all);
+const weighed = new WeakMap<Rest, { points: Mark[]; share: number[] }>();
+/** The body's weight as seventeen heavy points, each fixed to its bone. */
+export function massOf(rest: Rest): { points: Mark[]; share: number[] } {
+  const had = weighed.get(rest);
+  if (had) return had;
+  const p = rest.person, i = p.shape === "man" ? 1 : 0, normal = i ? 173 : 160, tall = p.height_cm / normal;
+  const now = volumeOf(rest), plain = volumeOf(restOf({ ...p, height_cm: normal, build: 0.5, muscle: 0.5, curves: 0.5 })), points: Mark[] = [], share: number[] = [];
+  const put = (bone: string, at: Vec, m: number) => { points.push({ part: "weight", on: [SKIN_BONES.indexOf(bone)], by: [1], at }); share.push(m); };
+  now.rods.forEach((r, k) => { const [m, along] = MASS[r.name.slice(0, -2)]; put(r.from, mix(rest.joints[r.from], rest.joints[r.to], along[i]), m[i] * (r.radius / plain.rods[k].radius / tall) ** 2); });
+  now.trunk.forEach((o, k) => { const was = plain.trunk[k], part = TRUNK[o.bone]; put(o.bone, add(rest.joints[o.bone], o.middle), MASS[part][0][i] * (part === "middle" ? 0.5 : 1) * ((o.wide * o.deep) / (was.wide * was.deep) / tall ** 2)); });
+  put("head", add(rest.joints.head, now.head.middle), MASS.head[0][i]);
+  const all = share.reduce((a, b) => a + b, 0), out = { points, share: share.map((m) => m / all) };
+  weighed.set(rest, out);
+  return out;
+}
+export function weightCentre(rest: Rest, moves: Move[]): Vec {
+  const { points, share } = massOf(rest);
+  return points.map((p, i) => scale(onSkin(moves, p), share[i])).reduce(add);
 }
 
 /** How far a spot on the floor is outside the shape these points make. Below 0 it is inside. */

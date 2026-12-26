@@ -7,7 +7,7 @@ import type { Person } from "./types.ts";
 export interface Mark { part: string; on: readonly number[]; by: readonly number[]; at: Vec }
 /** One person as the data drew them: legs a little apart, arms half raised, elbows bent. */
 export interface Rest {
-  shape: Shape;
+  person: Person; shape: Shape;
   /** Lifts and scales the drawn body so the soles are at 0 and the height is right. */
   lift: number; size: number;
   joints: Record<string, Vec>;
@@ -48,7 +48,7 @@ function make(p: Person): Rest {
   const { floor, height } = tallness(shape), size = want / height;
   const place = (row: readonly number[]): Vec => { const v = at(row, shape); return scale([v[0], v[1] - floor, v[2]], size); };
   const joints = Object.fromEntries(Object.entries(JOINTS).map(([j, row]) => [j, place(row)]));
-  return { shape, lift: -floor, size, joints, bind: bindOf(joints), marks: MARKS.map((m) => ({ part: m.part, on: m.on, by: m.by, at: place(m.row) })) };
+  return { person: p, shape, lift: -floor, size, joints, bind: bindOf(joints), marks: MARKS.map((m) => ({ part: m.part, on: m.on, by: m.by, at: place(m.row) })) };
 }
 
 /** Bones hang down their own -y when standing. `side` is roughly where their x axis points. */

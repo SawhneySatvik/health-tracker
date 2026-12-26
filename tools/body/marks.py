@@ -81,7 +81,9 @@ def make_marks(points, shapes, index, amount, w, quads, groups, joints):
     named = [i for v in marks.values() for i in v]
     fingers_too = ~np.isin(main, [B[f"{f}_0{i}_{s}"] for f in ("thumb", "index", "middle", "ring", "pinky") for i in (1, 2, 3) for s in "lr"])
     inside = (p[:, 2] < joints["head"][2] + 0.06) | (np.abs(x) > 0.03) | (main != B["head"])  # leaves out the mouth
-    marks["skin"] = spread(p, fingers_too & inside, 170, named)
+    # Half of them on the left, and the same ones in the mirror, so both sides always feel the same.
+    half = spread(p, fingers_too & inside & (x > 0.004), 90, named)
+    marks["skin"] = [j for i in half for j in (i, int(np.argmin(np.linalg.norm(p - p[i] * (-1, 1, 1), axis=1))))]
     rows = []
     for part, ids in marks.items():
         for i in ids:
