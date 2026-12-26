@@ -4,3 +4,8 @@ export { restOf, type Rest } from "./rest.ts";
 export { shapeOf, type Shape, type ShapeName } from "./shape.ts";
 export { SKIN_BONES } from "./skin.ts";
 export { posed } from "./free.ts";
+export { poseAt, planOf, type Clock, type Plan } from "./pose.ts";
+export { measure, type Measured } from "./measure.ts";
+export { LIMITS } from "./limits.ts";
+export { degreesOf, type Degrees, type Pose } from "./turns.ts";
+export { GARMENTS, type Garment } from "./cloth.ts";

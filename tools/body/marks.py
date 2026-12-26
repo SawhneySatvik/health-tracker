@@ -54,9 +54,10 @@ def make_marks(points, shapes, index, amount, w, quads, groups, joints):
         marks[b("knee")] = outer(p, knee & of(b("calf"), b("thigh")), (0, 0, 1), (0, -0.6, 1), (0, 0.6, 1), (k * 0.6, 0, 1), (-k * 0.6, 0, 1))
         leg = of(b("calf")); down = joints[b("foot")][1] - joints[b("calf")][1]
         marks[b("shin")] = [outer(p, leg & (np.abs(y - joints[b("calf")][1] - down * t) < 0.015), (0, 0, 1))[0] for t in (0.25, 0.5, 0.75)]
+        marks[b("instep")] = outer(p, foot & (np.abs(z - (joints[b("foot")][2] * 0.5 + toe[2] * 0.5)) < 0.02), (0, 1, 0.3)) + outer(p, toes, (0, 1, 0.2))
         # The seat: the low back of each buttock, and the side of the hip for lying on it.
         near = (of("pelvis", b("thigh"))) & (x * k > 0.02) & (y > joints[b("thigh")][1] - 0.13) & (y < joints["spine_01"][1] + 0.05)
-        marks[b("hip")] = outer(p, near & (x * k < 0.12), (0, 0, -1), (0, -0.6, -1), (0, 0.6, -1), (0, -1, -0.6)) + outer(p, near, (k, 0, 0))
+        marks[b("hip")] = outer(p, near & (x * k < 0.12), (0, 0, -1), (0, -0.6, -1), (0, 0.6, -1), (0, -1, -0.6)) + spread(p, near & (z < joints[b("thigh")][2]) & (x * k < 0.14), 8) + outer(p, near, (k, 0, 0))
         # Palm frame from the knuckles.
         wrist, mid = joints[b("hand")], joints[b("middle_01")]
         fingers = mid - wrist; fingers /= np.linalg.norm(fingers)

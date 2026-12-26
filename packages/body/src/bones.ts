@@ -18,5 +18,3 @@ export const TREE: readonly (readonly [bone: string, parent: string | null])[] =
 ];
 export const BONES = TREE.map(([b]) => b);
 export const PARENT: Readonly<Record<string, string | null>> = Object.fromEntries(TREE);
-export const FINGER_BONES = FINGERS.flatMap((f) => [1, 2, 3].map((i) => `${f}_0${i}`));
-export const mirrorBone = (b: string) => b.replace(/_([lr])$/, (_, s) => (s === "l" ? "_r" : "_l"));

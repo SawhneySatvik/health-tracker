@@ -1,7 +1,8 @@
 import { blend, split } from "./smooth.ts";
 import { SKIN_BONES, skinMoves } from "./skin.ts";
-import { restOf } from "./rest.ts";
-import { add, scale, turned } from "./math.ts";
+import { plainJoint, restOf } from "./rest.ts";
+import { add, scale, turned, type Vec } from "./math.ts";
+import { armward, type Edge, type Garment, type Spots } from "./cloth.ts";
 import type { Person, Skeleton } from "./types.ts";
 import type { ShapeName } from "./shape.ts";
 
@@ -20,9 +21,11 @@ export interface Piece {
   indices: Uint32Array;
 }
 /** Which piece to make, from which part of the file, and how it is changed. */
-export interface Cut { name: string; group: string; faces?: (face: number) => boolean; push?: number }
+export interface Cut { name: string; group: string; edges?: Garment["edges"]; push?: number; /** Leaves out skin that these garments hide. */ under?: readonly Garment[] }
 
-interface Shaped { index: Uint32Array; region: Uint8Array; joints: Uint8Array; weights: Uint8Array; uv: Float32Array; indices: Uint32Array; copies: Uint32Array; steps: ReturnType<typeof split>[]; quads: Uint32Array; points: Uint32Array }
+interface Shaped { index: Uint32Array; region: Uint8Array; joints: Uint8Array; weights: Uint8Array; uv: Float32Array; indices: Uint32Array; copies: Uint32Array; steps: ReturnType<typeof split>[]; quads: Uint32Array; points: Uint32Array; hems: Hem[] }
+/** A point on an edge, slid part of the way to its neighbour so the hem is straight. */
+interface Hem { point: number; to: number; share: number }
 
 export class Source {
   readonly about: About;
@@ -51,12 +54,13 @@ export class Source {
     return out;
   }
 
-  piece(cut: Cut, points: Float32Array, smooth: number): Piece {
-    const key = `${cut.name}:${smooth}`;
+  piece(cut: Cut, person: Person, points: Float32Array, smooth: number): Piece {
+    const key = [cut.name, cut.edges || cut.under ? person.shape : "", cut.group, smooth, (cut.under ?? []).map((u) => u.push), cut.push].join();
     let s = this.kept.get(key);
-    if (!s) this.kept.set(key, (s = this.shape(cut, smooth)));
+    if (!s) this.kept.set(key, (s = this.shape(cut, smooth, person.shape)));
     let at: Float32Array = new Float32Array(s.points.length * 3);
     s.points.forEach((p, i) => { for (let a = 0; a < 3; a++) at[i * 3 + a] = points[p * 3 + a]; });
+    for (const h of s.hems) for (let a = 0; a < 3; a++) at[h.point * 3 + a] += (points[h.to * 3 + a] - points[s.points[h.point] * 3 + a]) * h.share;
     if (cut.push) { const n = normalsOf(at, s.points.length, s.quads); for (let i = 0; i < at.length; i++) at[i] += n[i] * cut.push; }
     let quads = s.quads;
     for (const step of s.steps) { at = blend(step.mix, at, 3); quads = step.quads; }
@@ -65,17 +69,37 @@ export class Source {
   }
 
   /** The part that doesn't depend on the person: worked out once. */
-  private shape(cut: Cut, smooth: number): Shaped {
+  private shape(cut: Cut, smooth: number, sex: Person["shape"]): Shaped {
     const g = this.about.groups.find((x) => x.name === cut.group)!, quads = this.read("quads"), corners = this.read("quad_uv"), uvs = this.read("uv");
-    const faces: number[] = [];
-    for (let f = g.faces[0]; f < g.faces[0] + g.faces[1]; f++) if (!cut.faces || cut.faces(f)) faces.push(f);
+    const joint = this.read("joint"), weight = this.read("weight"), base = this.read("base"), faces: number[] = [], gone: number[] = [];
+    const man = this.read("shape:man"), more = sex === "man" ? man.scale : 0, spots: Spots = (j) => plainJoint(j, sex);
+    const place = (p: number) => [0, 1, 2].map((a) => base[p * 3 + a] * base.scale + man[p * 3 + a] * more) as Vec;
+    const inside = (edges: readonly Edge[], p: number) => { const at = place(p), arm = armward(at, spots, joint, weight, p, SKIN_BONES); return Math.min(...edges.map((e) => e(at, arm))); };
+    const own = cut.edges?.(spots), over = cut.under?.map((u) => u.edges(spots));
+    const deep = new Map<number, number>(), depth = (p: number) => { let d = deep.get(p); if (d === undefined) deep.set(p, (d = own ? inside(own, p) : 1)); return d; };
+    for (let f = g.faces[0]; f < g.faces[0] + g.faces[1]; f++) {
+      const on = [0, 1, 2, 3].map((c) => quads[f * 4 + c]), mean = on.reduce((a, p) => a + depth(p), 0);
+      const hidden = over?.some((edges) => on.every((p) => inside(edges, p) > 0.025));
+      if (mean > 0 && !hidden) faces.push(f); else gone.push(f);
+    }
     const renumber = (from: ArrayLike<number>) => {
       const seen = new Map<number, number>(), list: number[] = [], out = new Uint32Array(faces.length * 4);
       faces.forEach((f, i) => { for (let c = 0; c < 4; c++) { const v = from[f * 4 + c]; let n = seen.get(v); if (n === undefined) { n = list.length; seen.set(v, n); list.push(v); } out[i * 4 + c] = n; } });
       return { quads: out, list };
     };
     const body = renumber(quads), flat = renumber(corners), first = body.quads, points = new Uint32Array(body.list);
-    const joint = this.read("joint"), weight = this.read("weight"), region = this.read("region"), bones = SKIN_BONES.length;
+    const region = this.read("region"), bones = SKIN_BONES.length, hems: Hem[] = [];
+    if (cut.edges) {
+      const rim = new Map<number, number[]>(), kept = new Map(body.list.map((p, i) => [p, i]));
+      for (const f of gone) for (let c = 0; c < 4; c++) { const p = quads[f * 4 + c]; if (kept.has(p)) for (const n of [quads[f * 4 + ((c + 1) % 4)], quads[f * 4 + ((c + 3) % 4)]]) rim.set(p, [...(rim.get(p) ?? []), n]); }
+      for (const f of faces) for (let c = 0; c < 4; c++) { const p = quads[f * 4 + c]; if (rim.has(p)) for (const n of [quads[f * 4 + ((c + 1) % 4)], quads[f * 4 + ((c + 3) % 4)]]) rim.get(p)!.push(n); }
+      for (const [p, others] of rim) {
+        // Slide along whichever edge crosses the hem most squarely.
+        const d = depth(p), to = others.reduce((a, b) => (Math.abs(depth(b) - d) * +(Math.sign(depth(b) - d) !== Math.sign(d) || d === 0) > Math.abs(depth(a) - d) * +(Math.sign(depth(a) - d) !== Math.sign(d)) ? b : a));
+        const share = d / (d - depth(to));
+        if (share > 0 && share < 1.5) hems.push({ point: kept.get(p)!, to, share });
+      }
+    }
     let dense = new Float32Array(points.length * bones), look = Uint8Array.from(points, (p) => region[p]);
     points.forEach((p, i) => { for (let c = 0; c < 4; c++) dense[i * bones + joint[p * 4 + c]] += weight[p * 4 + c] / 255; });
     let uv = Float32Array.from(flat.list.flatMap((t) => [uvs[t * 2] / 65535, uvs[t * 2 + 1] / 65535]));
@@ -93,7 +117,7 @@ export class Source {
     for (let c = 0; c < q.length; c++) { const k = q[c] * 1e6 + t[c]; let n = pairs.get(k); if (n === undefined) { n = copies.length; pairs.set(k, n); copies.push(q[c]); flats.push(t[c]); } corner[c] = n; }
     for (let f = 0; f < q.length / 4; f++) { const [a, b, c, d] = corner.subarray(f * 4, f * 4 + 4); indices.set([a, b, c, a, c, d], f * 6); }
     const same = new Uint32Array(copies);
-    return { index: points, points, quads: first, steps, copies: same, indices, uv: copy(uv, new Uint32Array(flats), 2), region: copy(look, same, 1), joints: copy(joints, same, 4), weights: copy(weights, same, 4) };
+    return { index: points, points, quads: first, steps, copies: same, hems, indices, uv: copy(uv, new Uint32Array(flats), 2), region: copy(look, same, 1), joints: copy(joints, same, 4), weights: copy(weights, same, 4) };
   }
 }
 

@@ -32,6 +32,8 @@ const at = (row: readonly number[], shape: Shape): Vec => {
   SHAPES.forEach((name, i) => { const k = shape[name]; if (k) for (let a = 0; a < 3; a++) v[a] += k * row[3 + i * 3 + a]; });
   return scale(v, 1e-4);
 };
+/** A joint of the plain woman or man, before any other change. Clothes are cut on these two. */
+export const plainJoint = (joint: string, sex: Person["shape"]) => at(JOINTS[joint], { man: sex === "man" ? 1 : 0 });
 const SOLE = MARKS.filter((m) => m.part.startsWith("heel") || m.part.startsWith("ball")), CROWN = MARKS.find((m) => m.part === "crown");
 function tallness(shape: Shape) {
   const soles = SOLE.map((m) => at(m.row, shape)[1]).sort((a, b) => a - b), floor = soles.slice(0, 4).reduce((a, b) => a + b, 0) / 4;

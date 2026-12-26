@@ -1,6 +1,7 @@
 import { PAIRED, TURNS, type Hand, type Paired, type PoseKey, type Turn } from "@taal/cards";
-import { BONES, FINGER_BONES, PARENT, SIDES, hand, tag } from "./bones.ts";
+import { BONES, PARENT, SIDES, hand, tag } from "./bones.ts";
 import { STILL, add, chain, clamp, rx, ry, rz, sub, times, turned, undo, type Quat, type Vec } from "./math.ts";
+import { handTurns } from "./hands.ts";
 import type { Rest } from "./rest.ts";
 
 export type Pose = Partial<Record<PoseKey, number>>;
@@ -37,7 +38,7 @@ export const girdle = (armUp: number) => Math.max(0, armUp - 30) / 3;
 const COLLAR = 0.6;
 
 /** How each bone is turned from where it hangs when standing, measured from the bone it hangs from. */
-export function localTurns(d: Degrees, hands: Record<"l" | "r", Hand>): Turned {
+export function localTurns(rest: Rest, d: Degrees, hands: Hand): Turned {
   const q: Turned = {
     pelvis: chain(ry(d.root_yaw), rx(d.root_pitch), rz(-d.root_roll)),
     spine_01: chain(ry(d.back_twist * 0.15), rx(d.low_back_bend), rz(-d.back_side * 0.35)),
@@ -54,7 +55,7 @@ export function localTurns(d: Degrees, hands: Record<"l" | "r", Hand>): Turned {
     q[`upperarm_${s}`] = times(undo(collar), armOf(up, round, d[`arm_turn_${s}`], k));
     q[`lowerarm_${s}`] = rx(-d[`elbow_bend_${s}`]);
     q[`hand_${s}`] = times(ry(k * d[`forearm_turn_${s}`]), rz(-k * d[`wrist_bend_${s}`]));
-    for (const f of FINGER_BONES) q[`${f}_${s}`] = finger(f, hands[s], k);
+    Object.assign(q, handTurns(rest, s, hands));
     q[`thigh_${s}`] = chain(rx(-d[`hip_bend_${s}`]), rz(k * d[`hip_out_${s}`]), ry(k * d[`hip_turn_${s}`]));
     q[`calf_${s}`] = rx(d[`knee_bend_${s}`]);
     q[`foot_${s}`] = rx(-d[`ankle_up_${s}`]);
@@ -68,18 +69,6 @@ export const armOf = (up: number, round: number, turn: number, k: number) => cha
 export function collarOf(up: number, round: number, shrug: number, k: number): Quat {
   const lift = girdle(up) * COLLAR + shrug, forward = Math.sin(up * (Math.PI / 180)) * Math.cos(round * (Math.PI / 180));
   return times(ry(-k * 12 * clamp(forward, -1, 1)), rz(k * lift));
-}
-
-/** Curl at the three knuckles, and how far each finger opens from its neighbour. Degrees from the easy, slightly curled hand of the data. */
-const CURL: Record<Hand, Record<string, readonly [number, number, number]>> = {
-  open: { thumb: [0, 0, 0], index: [0, 0, 0], middle: [0, 0, 0], ring: [0, 0, 0], pinky: [0, 0, 0] },
-  fist: { thumb: [20, 30, 40], index: [70, 85, 45], middle: [75, 85, 45], ring: [78, 85, 45], pinky: [80, 80, 45] },
-  grip: { thumb: [15, 25, 25], index: [48, 62, 30], middle: [54, 62, 30], ring: [58, 62, 30], pinky: [62, 58, 30] },
-  mudra: { thumb: [12, 18, 25], index: [42, 45, 25], middle: [0, 0, 0], ring: [0, 0, 0], pinky: [0, 0, 0] },
-};
-function finger(name: string, shape: Hand, k: number): Quat {
-  const [which, joint] = name.split("_0"), bend = CURL[shape][which][+joint - 1];
-  return which === "thumb" ? rx(0) : rz(-k * bend);
 }
 
 /** Puts the bones end to end, starting from the hips. */
