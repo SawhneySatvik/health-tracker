@@ -6,6 +6,8 @@
 
 *A real recording. Asked "Wait, where should my knees go?", the body turns to the front and the coach answers.*
 
+**[▶ Watch the film, 88 seconds, with sound](media/taal-film.mp4)**
+
 **[Open the preview](https://taal-health.vercel.app)** · [Try a squat](https://taal-health.vercel.app/try) · [How one question travels](#one-question-start-to-finish) · [How Sarvam is used](#how-taal-uses-sarvam) · [Run it](#run-it)
 
 Built by Satvik Sawhney for the Sarvam Year-End Hackathon, "Hit the Gym" track.
@@ -16,11 +18,15 @@ People who train at home follow videos. A video can't hear you. Halfway down a s
 
 Taal is for beginners in India who train without a trainer. It speaks, it listens, and it has a body that shows what it means. *Taal* is the beat in Indian music. A set has one, and so does your breath.
 
+[![The film. A question is asked, the coach answers, and the body shows it from the side.](media/taal-film.jpg)](media/taal-film.mp4)
+
+*The film: one question, what each Sarvam product did with it, the same lesson in Hindi, seven moves, and what happens when someone sounds in danger.*
+
 ## What you can do with it
 
 - **Learn a movement step by step.** The coach shows it once, then counts with you.
 - **Interrupt at any moment.** Ask a question, or say "slower", "stop" or "show me from the side". The voice stops and the body responds.
-- **Be answered by the body, not only the voice.** Ask about your knees and it turns to where knees are easiest to see.
+- **Be answered by the body, not only the voice.** Ask about your knees, and it turns to the side where knees are easiest to see and lights them up.
 - **Speak English or Hindi.** Quick commands and danger words are understood in eleven languages.
 - **See it on a phone or a laptop**, by day or by night, with the moving picture on no more than about half the screen.
 
@@ -43,28 +49,27 @@ Squat · Reverse lunge · Glute bridge · Push-up · Shoulder press · Warrior t
 This is what happens between your last word and the coach's first.
 
 ```mermaid
-flowchart LR
-  you([You speak]) --> vad[Your device notices<br/>you have stopped]
-  vad --> saaras[<b>Saaras</b><br/>voice to words]
-  saaras --> cmd{A quick command?<br/>stop, slower, side}
-  cmd -- yes --> body[The body obeys at once]
-  cmd -- no --> hold[The body holds still]
-  hold --> words[Danger words<br/>11 languages, no network]
-  hold --> prism[<b>Sarvam Prism</b><br/>six danger questions]
-  words --> gate{Safe?}
+flowchart TD
+  you([You speak]) --> saaras["<b>Saaras</b> turns your voice into words"]
+  saaras --> cmd{"A quick command?<br/>stop, slower, from the side"}
+  cmd -- yes --> body["The body obeys at once"]
+  cmd -- no --> hold["The body holds still"]
+  hold --> words["Danger words, in 11 languages"]
+  hold --> prism["<b>Sarvam Prism</b>: six danger questions"]
+  words --> gate{"Safe?"}
   prism --> gate
-  gate -- no, or no answer --> stop[The coach stops.<br/>Help comes up]
-  gate -- yes --> llm[<b>Sarvam 105B</b><br/>one thing to show,<br/>one thing to say]
-  llm --> body2[The body shows it]
-  llm --> bulbul[<b>Bulbul</b><br/>says it aloud]
+  gate -- "no, or no answer" --> stop["The coach stops. Help comes up"]
+  gate -- yes --> llm["<b>Sarvam 105B</b> picks one thing to show<br/>and one thing to say"]
+  llm --> body2["The body shows it"]
+  llm --> bulbul["<b>Bulbul</b> says it aloud"]
 ```
 
-And this is the real answer from the recording at the top. Our server had the words after 0.36 seconds and the first sound of the reply after 0.82.
+And this is the real answer from the recording at the top. In that one, on a busy laptop, our server had the words after 0.63 seconds and the first sound of the reply after 1.45.
 
 ```json
 { "heard": "Wait, where should my knees go?", "language": "en" }
-{ "do": "show", "moment": "bottom", "view": "front", "speed": "slow", "loop": "moment" }
-{ "say": "At the bottom, push your knees out over your little toes, same way your toes point." }
+{ "do": "show", "moment": "bottom", "view": "front", "speed": "slow", "loop": "moment", "light": "knees" }
+{ "say": "At the bottom, push your knees out over your little toes, in the same direction your toes point." }
 ```
 
 Three things in this order matter:
@@ -129,7 +134,7 @@ It has not been tested on a real phone, or with many different voices in a noisy
 
 This repository is the **first part** of Taal: the voice lesson for the squat, its easier version, the body, the danger check, the router and the first page. You can run all of it.
 
-The [preview](https://taal-health.vercel.app) is made from a newer build, with seven moves open. There the coach teaches aloud and you steer it with buttons. **Talking to it is not switched on in the public preview yet.** It works on our own machine, which is where the recordings come from. In them, the person's questions are spoken by a computer voice.
+The [preview](https://taal-health.vercel.app) is made from a newer build, with seven moves open. There the coach teaches aloud and you steer it with buttons. **Talking to it is not switched on in the public preview yet.** It works on our own machine, which is where the recordings come from. In them and in the film, the person's questions are spoken by a computer voice. The film's storyteller is Bulbul.
 
 The rest is being built and will be opened soon.
 
