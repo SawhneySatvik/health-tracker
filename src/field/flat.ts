@@ -16,6 +16,8 @@ export function flatField(host: HTMLElement, start: { light: Light }): Field {
     if (to === place && img.dataset.light === light) return;
     place = to;
     if (!to) return img.remove();
+    // the body can't be drawn here either
+    if (to === "live") { img.remove(); return missing.forEach((tell) => tell(to)); }
     img.dataset.light = light;
     img.src = still(to, light);
     if (!img.isConnected) host.append(img);
@@ -32,7 +34,7 @@ export function flatField(host: HTMLElement, start: { light: Light }): Field {
     go(to, o = {}) { show(to); o.landed?.(); return Promise.resolve(); },
     hold(from, to, k) { show(k < 0.5 ? from : to); },
     light(to) { light = to; show(place); },
-    ready() {}, words() {}, keep() {}, back() {}, over() {}, speed() {}, calm() {},
+    ready() {}, live() {}, words() {}, keep() {}, back() {}, over() {}, speed() {}, calm() {},
     clear(on) { img.hidden = on; },
     follow(tell) { followers.add(tell); return () => { followers.delete(tell); }; },
     onMissing(tell) { missing.add(tell); return () => { missing.delete(tell); }; },

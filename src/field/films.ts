@@ -1,22 +1,23 @@
 // The stills and films behind the field. A still comes first, then its film takes over on the same frame.
-import { film, still, type Light, type PlaceId } from "./places";
+import { liveShot, type Live } from "./live";
+import { film, still, type Filmed, type Light, type PlaceId } from "./places";
 
 export interface Shot {
   key: string; place: PlaceId; light: Light;
-  /** What to draw now: the still, or the film once it runs. */
-  source: HTMLImageElement | HTMLVideoElement | null;
+  /** What to draw now: the still, or the film once it runs, or the live canvas. */
+  source: HTMLImageElement | HTMLVideoElement | HTMLCanvasElement | null;
   /** True when there is a new frame to send to the graphics card. */
   fresh: boolean;
 }
-interface Reel extends Shot { waiting: Promise<boolean> | null; video: HTMLVideoElement | null; url: string | null; asked: boolean }
+interface Reel extends Shot { place: Filmed; waiting: Promise<boolean> | null; video: HTMLVideoElement | null; url: string | null; asked: boolean }
 
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 export function films(host: HTMLElement, options: { moving: () => boolean }) {
-  const reels = new Map<string, Reel>();
+  const reels = new Map<string, Reel>(), live = liveShot();
   let playing: string[] = [], rate = 1, paused = false, closed = false;
 
-  function reel(place: PlaceId, light: Light): Reel {
+  function reel(place: Filmed, light: Light): Reel {
     const key = `${place}-${light}`;
     let r = reels.get(key);
     if (!r) reels.set(key, (r = { key, place, light, source: null, fresh: false, waiting: null, video: null, url: null, asked: false }));
@@ -25,6 +26,7 @@ export function films(host: HTMLElement, options: { moving: () => boolean }) {
 
   /** Resolves true once the still can be drawn. A failure is tried once more, then given up until asked again. */
   function load(place: PlaceId, light: Light): Promise<boolean> {
+    if (place === "live") return Promise.resolve(live.has());
     const r = reel(place, light);
     return (r.waiting ??= (async () => {
       for (let go = 0; go < 2 && !closed; go++) {
@@ -82,7 +84,10 @@ export function films(host: HTMLElement, options: { moving: () => boolean }) {
   addEventListener("pointerdown", settle, { passive: true });
 
   return {
-    shot: (place: PlaceId, light: Light): Shot => reel(place, light),
+    shot: (place: PlaceId, light: Light): Shot => (place === "live" ? live.shot : reel(place, light)),
+    live: (source: Live | null) => live.set(source),
+    look: live.look,
+    focus: live.focus,
     load,
     /** The places on screen. Their stills come at once, their films when the stills are in. */
     async show(places: PlaceId[], light: Light) {
@@ -93,13 +98,13 @@ export function films(host: HTMLElement, options: { moving: () => boolean }) {
       for (const p of places) {
         await load(p, light);
         if (playing !== wanted || closed) return;
-        await open(reel(p, light));
+        if (p !== "live") await open(reel(p, light));
       }
     },
     speed(n: number) { rate = n; settle(); },
     pause(on: boolean) { paused = on; settle(); },
     /** After a lost context, everything has to be sent again. */
-    refresh() { for (const r of reels.values()) r.fresh = r.source !== null; },
+    refresh() { for (const r of [...reels.values(), live.shot]) r.fresh = r.source !== null; },
     close() {
       closed = true;
       removeEventListener("pointerdown", settle);
@@ -108,6 +113,7 @@ export function films(host: HTMLElement, options: { moving: () => boolean }) {
         if (r.url) URL.revokeObjectURL(r.url);
       }
       reels.clear();
+      live.set(null);
     },
   };
 }

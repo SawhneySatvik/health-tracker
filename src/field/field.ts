@@ -1,8 +1,9 @@
 // One field of square pixels: the place, the page's grid, the headlines and the coach are all drawn here,
 // on one canvas, in one loop. This file decides what is on show and when; the layers do the drawing.
 import { dust } from "./dust";
-import { films } from "./films";
+import { films, type Shot } from "./films";
 import { gpu, type Gpu, type Values } from "./gl";
+import type { Focus, Live } from "./live";
 import { orbLayer, orbState, type Orb } from "./orb";
 import { picture } from "./picture";
 import { PLACES, type Light, type PlaceId } from "./places";
@@ -25,6 +26,11 @@ export interface Field {
   hold(from: PlaceId, to: PlaceId, k: number): void;
   /** The headlines that leave and arrive while it is held part-way. */
   words(leaving: HTMLElement | null, arriving: HTMLElement | null): void;
+  /**
+   * What `go("live")` shows: a canvas that someone else draws as it happens. It breaks up and re-forms like any film.
+   * Both lights use the same canvas, so whoever draws it changes its light. `null` takes it away: go somewhere else first.
+   */
+  live(source: Live | null): void;
   /** The same place at the other time of day. */
   light(light: Light): void;
   /** Where the words begin, asked every frame: px from the left, or from the top on a tall screen. The picture ends before it. */
@@ -84,7 +90,7 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
 
   // ---- the graphics card. All of this is made again after a lost context.
   let g: Gpu, layers: { picture: ReturnType<typeof picture>; dust: ReturnType<typeof dust>; words: ReturnType<typeof words>; orb: ReturnType<typeof orbLayer> } | null = null;
-  const textures = new Map<string, { texture: WebGLTexture; used: number }>();
+  const textures = new Map<string, { texture: WebGLTexture; used: number; shot: Shot }>();
   let blank: WebGLTexture;
 
   function build() {
@@ -108,9 +114,9 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
       if (textures.size >= 6) {
         const [oldest, old] = [...textures].sort((x, y) => x[1].used - y[1].used)[0];
         g.drop(old.texture); textures.delete(oldest);
-        reel.shot(oldest.split("-")[0] as PlaceId, oldest.split("-")[1] as Light).fresh = true;
+        old.shot.fresh = true;
       }
-      textures.set(shot.key, (t = { texture: g.texture(), used: 0 }));
+      textures.set(shot.key, (t = { texture: g.texture(), used: 0, shot }));
       shot.fresh = true;
     }
     t.used = performance.now();
@@ -167,6 +173,10 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
     });
   }
 
+  /** The 3D body is what the page is about, so it moves even when less movement is asked for. */
+  const liveOn = () => (a.place === "live" && k < 1) || (b.place === "live" && k > 0);
+  const focus = (place: PlaceId | null): Focus => (place === "live" ? reel.focus() : PLACES[place ?? "lake"].focus);
+
   // ---- one frame
   function advance(dt: number, now: number) {
     if (change) {
@@ -181,6 +191,7 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
     moved = Math.max(0, moved - dt * 0.7);
     mouse[2] += (Math.min(1, moved * 1.6) - mouse[2]) * Math.min(1, dt * 7);
     if (coach.busy) touched = true;
+    if (liveOn() && reel.look()) touched = true;
     coach.step(dt, light, calm());
     if (layers && !gl!.isContextLost() && (touched || !calm())) { draw(now); touched = false; }
   }
@@ -207,7 +218,7 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
       const values: Values = {
         S: [W, H], t: calm() ? 3 : (now - began) / 1000, tall: tall ? 1 : 0, k, P, back: back?.() ?? 0,
         keep: keep?.() ?? (tall ? H * 0.49 : W * 0.3), M: calm() ? [0, 0, 0] : mouse, page, ink,
-        FA: PLACES[a.place ?? "lake"].focus, FB: PLACES[b.place ?? "lake"].focus, dA: a.light === "day" ? 1 : 0, dB: b.light === "day" ? 1 : 0,
+        FA: focus(a.place), FB: focus(b.place), dA: a.light === "day" ? 1 : 0, dB: b.light === "day" ? 1 : 0,
         A: 0, B: 1, hasA: bind(0, a, k < 1) ? 1 : 0, hasB: bind(1, b, k > 0) ? 1 : 0,
       };
       gl!.disable(gl!.BLEND);
@@ -226,7 +237,7 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
   const times: number[] = [];
   /** A weak device shows itself in its first second: then the films stop, and it draws half as often, at half the detail. */
   function judge(gap: number) {
-    if (weak || times.length >= 50 || !a.place || change || calm()) return;
+    if (weak || times.length >= 50 || !a.place || change || calm() || liveOn()) return;
     times.push(gap);
     if (times.length < 50) return;
     const middle = [...times].sort((x, y) => x - y)[25];
@@ -280,6 +291,12 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
       if (pair) filmsOn();
     },
     words(out, into) { if (leaving !== out || arriving !== into) { leaving = out; arriving = into; } reread = true; },
+    live(source) {
+      const old = source ? null : textures.get("live");
+      if (old) { g.drop(old.texture); textures.delete("live"); }
+      reel.live(source);
+      touched = true;
+    },
     light(to) {
       if (to === light) return;
       light = to; touched = true;

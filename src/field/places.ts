@@ -20,7 +20,11 @@ export const PLACES = {
   temple: { focus: [0.45, 0.56, 0.34, 0.35], film: true },
 } as const satisfies Record<string, Place>;
 
-export type PlaceId = keyof typeof PLACES;
+/** The places that come from files. */
+export type Filmed = keyof typeof PLACES;
+export const FILMED = Object.keys(PLACES) as Filmed[];
+/** `live` is whatever `Field.live` was given: the 3D body, drawn as it moves. */
+export type PlaceId = Filmed | "live";
 
-export const still = (place: PlaceId, light: Light) => `/places/${place}-${light}.avif`;
-export const film = (place: PlaceId, light: Light) => (PLACES[place].film ? `/places/${place}-${light}.mp4` : null);
+export const still = (place: Filmed, light: Light) => `/places/${place}-${light}.avif`;
+export const film = (place: Filmed, light: Light) => (PLACES[place].film ? `/places/${place}-${light}.mp4` : null);
