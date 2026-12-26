@@ -98,7 +98,10 @@ export class Session {
   arrived() { if (this.now_.step === "new") this.go("hello"); }
 
   // ---- the lesson
+  /** The body is showing an answer, not the lesson. The lesson's own lines would talk over it. */
+  private answers = false;
   private go(step: Step) {
+    this.answers = false;
     // A danger sign ends the lesson. Only a new start, asked for by hand, begins another.
     if (this.now_.danger || this.closed) return;
     // Someone with a yes to a health question is never counted in, whichever way the lesson got here.
@@ -121,7 +124,7 @@ export class Session {
     const f = this.needs.body.player!.frame, m = this.card.moments.find((x) => x.id === f.clock.moment)!, { step } = this.now_;
     if (t.tick === "moment") {
       this.show({ moment: m.id, breath: m.breath, rep: f.rep });
-      if (step === "demo") return void this.tell(this.card.say[m.id].action!, true);
+      if (step === "demo") return this.answers ? undefined : void this.tell(this.card.say[m.id].action!, true);
       if (step === "set" && !f.showing && countsRep(this.card, m.id)) return this.beat(repLine(f.rep, f.reps, this.l));
     }
     if (t.tick === "count" && step === "set" && !countsRep(this.card, m.id)) { const w = countWord(this.card, m.id, t.n, this.l); if (w) this.beat(w); }
@@ -259,7 +262,7 @@ export class Session {
     if (order.do === "explain") this.tried.push(`${order.moment}:${order.style}`);
     if (order.do === "show") this.tried.push(`${order.moment}:shown`);
     if (order.do === "change") { const next = this.needs.cards[this.language]?.[order.to]; if (!next) return; this.card = next; this.tried = []; this.put(); this.show({ card: next, moment: next.moments[0].id, rep: 1 }); }
-    else if (order.do !== "carry_on") body.obey(order);
+    else if (order.do !== "carry_on") { this.answers = true; body.obey(order); }
     this.show({ did: { order } });
   }
   /** After an answer: go on, teach the new movement, or wait. */
@@ -284,7 +287,7 @@ export class Session {
     switch (c) {
       case "stop": case "wait": this.show({ waiting: on, reply: on ? lineOf("ready", this.l) : "" }); return this.idle();
       case "carry_on": return this.carryOn();
-      case "again": if (step === "done") return this.restart(); p.again(); this.show({ waiting: step !== "free", state: "showing" }); return this.idle();
+      case "again": if (step === "done") return this.restart(); this.answers = false; p.again(); this.show({ waiting: step !== "free", state: "showing" }); return this.idle();
       case "slower": case "faster": p.pace(c); break;
       case "other_side": p.otherSide(); break;
       case "from_the_side": p.look("side"); break;

@@ -56,6 +56,14 @@ describe("a lesson", () => {
     expect(l.s.shown).toMatchObject({ step: "demo", did: { command: "from_the_side" } }); expect(l.player.frame).toMatchObject({ view: "side", phase: "moving", showing: true });
     await l.pass(60, () => l.s.shown.step === "set"); expect(l.said).toContain(cards.en.squat.say[cards.en.squat.moments.at(-1)!.id].action); expect(l.s.shown.step).toBe("set");
   });
+  it.each(["moment", "whole"] as const)("answers a question during the first showing without saying the lesson's own lines over it (%s)", async (loop) => {
+    const l = lesson({ turn: async function* () { yield heard("where do my knees go"); yield { is: "do", order: { do: "show", moment: "bottom", view: "front", loop } }; yield { is: "say", n: 0, words: "Over your toes." }; yield { is: "sound", n: 0, mime: "audio/pcm", base64: "AAAA" }; yield end; } });
+    l.s.begin(true); l.s.arrived(); await l.pass(60, () => l.s.shown.step === "demo" && l.s.shown.moment === "bottom"); const before = l.said.length;
+    l.ears.start(); l.ears.sure(); l.ears.end(new Float32Array(1600)); await l.pass(0.4);
+    expect(l.s.shown).toMatchObject({ reply: "Over your toes.", state: "speaking" }); expect(l.said.slice(before)).toEqual([]);
+    await l.pass(30); expect(l.said.slice(before)).toEqual([]); expect(l.s.shown).toMatchObject({ waiting: true, reply: "Over your toes." });
+    l.s.tap("carry_on"); await l.pass(60, () => l.s.shown.step === "set"); expect(l.s.shown.step).toBe("set");
+  });
   it("only shows and explains when the health question got a yes", async () => {
     const l = lesson({ gate: "gentle" }); l.s.begin(true); l.s.arrived(); await l.pass(90);
     expect(l.s.shown.step).toBe("free"); expect(l.said.join()).not.toMatch(/Now you|That's one|Down/); expect(l.player.frame.phase).toBe("moving");
