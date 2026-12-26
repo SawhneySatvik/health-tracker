@@ -1,4 +1,5 @@
 import { fromStatus, RouterError } from "./errors.ts";
+import { until } from "./watch.ts";
 
 export interface Call {
   method: "GET" | "POST" | "PUT";
@@ -6,12 +7,15 @@ export interface Call {
   json?: unknown;
   form?: FormData;
   headers?: Record<string, string>;
+  /** Fires with a RouterError that says why the call was stopped. */
   signal: AbortSignal;
 }
-/** Anything shaped like fetch. The fake provider and the tests put their own here. */
+/** Anything shaped like fetch. The stand-in and the tests put their own here. */
 export type Fetch = (url: string, init: { method: string; headers: Record<string, string>; body?: string | FormData; signal: AbortSignal }) => Promise<Response>;
 
 export const API = "https://api.sarvam.ai";
+/** The stand-in puts this on every answer, so it can never pass for Sarvam. */
+export const STAND_IN = "x-stand-in";
 
 /** "3" means seconds. It can also be a date. */
 export function retryAfter(value: string | null, now = Date.now()): number | undefined {
@@ -22,33 +26,50 @@ export function retryAfter(value: string | null, now = Date.now()): number | und
   return Number.isNaN(at) ? undefined : Math.max(0, at - now);
 }
 
-export interface Answer { res: Response; requestId?: string }
+export interface Answer { res: Response; signal: AbortSignal; requestId?: string; standIn: boolean }
 
 /** Sends one request once. Every way it can fail comes out as a RouterError. */
 export async function send(fetcher: Fetch, call: Call): Promise<Answer> {
   let res: Response;
   try {
-    res = await fetcher(call.url, {
+    res = await until(fetcher(call.url, {
       method: call.method,
       headers: { ...(call.json === undefined ? {} : { "Content-Type": "application/json" }), ...call.headers },
       body: call.form ?? (call.json === undefined ? undefined : JSON.stringify(call.json)),
       signal: call.signal,
-    });
+    }), call.signal);
   } catch (e) {
-    if (call.signal.aborted) throw new RouterError("timeout", "Sarvam took too long.");
+    if (call.signal.aborted) throw call.signal.reason;
     throw new RouterError("network", `Sarvam could not be reached (${(e as Error).name}).`);
   }
   const requestId = res.headers.get("x-request-id") ?? undefined;
-  if (res.ok) return { res, requestId };
-  const body = (await res.json().catch(() => ({}))) as { error?: { code?: string; request_id?: string } };
+  if (res.ok) return { res, signal: call.signal, requestId, standIn: res.headers.has(STAND_IN) };
+  const body = (await until(res.json().catch(() => ({})), call.signal)) as { error?: { code?: string; request_id?: string } } | null;
   // The message can quote the request, so only the code is kept.
-  throw fromStatus(res.status, body.error?.code, retryAfter(res.headers.get("retry-after")), body.error?.request_id ?? requestId);
+  throw fromStatus(res.status, body?.error?.code, retryAfter(res.headers.get("retry-after")), body?.error?.request_id ?? requestId);
 }
 
 export async function readJson<T>(a: Answer): Promise<T> {
-  try { return (await a.res.json()) as T; }
+  try { return (await until(a.res.json(), a.signal)) as T; }
   catch (e) {
-    if ((e as Error).name === "TimeoutError" || (e as Error).name === "AbortError") throw new RouterError("timeout", "Sarvam took too long.");
-    throw new RouterError("bad_answer", "Sarvam's answer could not be read.", { requestId: a.requestId });
+    if (a.signal.aborted) throw a.signal.reason;
+    if (e instanceof SyntaxError) throw new RouterError("bad_answer", "Sarvam's answer could not be read.", { requestId: a.requestId });
+    throw new RouterError("network", "The line to Sarvam broke.", { requestId: a.requestId });
   }
+}
+
+/** The body as it arrives. Leaving the loop early lets go of the connection. */
+export async function* readBytes(a: Answer): AsyncGenerator<Uint8Array> {
+  if (!a.res.body) return;
+  const reader = a.res.body.getReader();
+  try {
+    for (;;) {
+      const { done, value } = await until(reader.read(), a.signal);
+      if (done) return;
+      if (value.length) yield value;
+    }
+  } catch (e) {
+    if (a.signal.aborted) throw a.signal.reason;
+    throw e instanceof RouterError ? e : new RouterError("cut_off", "The answer stopped part way.", { requestId: a.requestId });
+  } finally { reader.cancel().catch(() => {}); }
 }

@@ -1,23 +1,35 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { createRouter, FileLedger, Ledger, type Caller, type Router } from "@taal/sarvam-router";
+import { capsFrom, createRouter, FileBudget, MemoryBudget, type Caller, type Options, type Router } from "@taal/sarvam-router";
 
-/** Kept across hot reloads, so that the limits and the ledger are not forgotten while we work. */
+type Env = Record<string, string | undefined>;
+const deployed = (env: Env) => Boolean(env.VERCEL);
+
+/** Kept across hot reloads, so that the limits and the money are not forgotten while we work. */
 const shared = globalThis as unknown as { taalRouter?: Router };
 
-export function router(): Router {
-  return (shared.taalRouter ??= createRouter({
-    apiKey: process.env.SARVAM_API_KEY,
-    // On Vercel several copies of the server can run, and none of them can see what the others spent.
-    // Until the ledger lives in a shared database, live calls there stay off, whatever the settings say.
-    mode: process.env.VERCEL || process.env.TAAL_MODE === "sample" ? "sample" : "live",
-    ledger: process.env.VERCEL ? new Ledger() : new FileLedger(".ledger/ledger.json"),
-    log: (line) => console.log(JSON.stringify({ at: "sarvam", ...line })),
-  }));
+export function settings(env: Env): Options {
+  const caps = capsFrom(env);
+  // On the live site several copies of the server can run, and none can see what the others spent.
+  // Until the budget and the rate limits live in the database, live talk rests there, whatever the settings say. It never turns into samples.
+  if (deployed(env)) return { mode: "resting", budget: new MemoryBudget(caps) };
+  const sample = !env.SARVAM_API_KEY || env.TAAL_MODE === "sample";
+  return {
+    apiKey: env.SARVAM_API_KEY,
+    mode: sample ? "sample" : "live",
+    budget: sample ? new MemoryBudget(caps) : new FileBudget(".ledger/ledger.json", caps),
+    // For whole-app tests in a browser, against the stand-in. Only works on our own machine, and only with samples.
+    allowFakeSafety: sample && env.TAAL_TEST_FAKE_SAFETY === "yes",
+  };
 }
 
-/** A visitor is a one-way mark made from the address, only to share out the daily credits. */
+export const router = (): Router => (shared.taalRouter ??= createRouter({ ...settings(process.env), log: (line) => console.log(JSON.stringify({ at: "sarvam", ...line })) }));
+
+/** For tests: puts another router in place. Called with nothing, the next `router()` is a fresh real one. */
+export function replaceRouter(other?: Router) { shared.taalRouter = other; }
+
+/** A visitor is a one-way mark made from the address, only to share out the daily limits. Our own machine spends from the building purse. */
 export function callerOf(req: Request): Caller {
   const address = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
-  return { visitor: createHash("sha256").update(`taal:${address}`).digest("hex").slice(0, 16) };
+  return { visitor: createHash("sha256").update(`taal:${address}`).digest("hex").slice(0, 16), purse: deployed(process.env) ? "public" : "building" };
 }

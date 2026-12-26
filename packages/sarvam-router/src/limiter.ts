@@ -3,11 +3,17 @@ import type { Limit } from "./types.ts";
 
 const SHARE = 0.8;
 
+/** Places in the queue for each of Sarvam's limits. They belong to the account, so every copy of the server has to share them. */
+export interface RateLimits {
+  /** Takes a place and says how long to wait before using it. Null, with nothing taken, if that is longer than allowed. */
+  take(limit: Limit, maxWaitMs: number): Promise<number | null>;
+}
+
 /**
  * One token bucket for each account limit. In any minute a bucket can let through what it holds plus what it refills,
  * so those two together, not the refill alone, are kept at 80% of the documented limit.
  */
-export class Limiter {
+export class MemoryLimits implements RateLimits {
   private buckets = new Map<Limit, { tokens: number; at: number }>();
   constructor(private now: () => number = Date.now, private limits: Record<Limit, number> = LIMITS) {}
 
@@ -17,8 +23,7 @@ export class Limiter {
     return { burst, perMinute: total - burst };
   }
 
-  /** Takes a token and returns how long to wait before using it. Returns null, and takes nothing, if that is longer than allowed. */
-  take(limit: Limit, maxWaitMs: number): number | null {
+  async take(limit: Limit, maxWaitMs: number): Promise<number | null> {
     const { burst, perMinute } = this.size(limit);
     const now = this.now();
     const b = this.buckets.get(limit) ?? { tokens: burst, at: now };
