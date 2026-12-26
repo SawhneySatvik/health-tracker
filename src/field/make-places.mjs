@@ -2,8 +2,10 @@
 //   node src/field/make-places.mjs            all of them
 //   node src/field/make-places.mjs gym        one place
 //   node src/field/make-places.mjs --stills   only the stills
+//   node src/field/make-places.mjs lake --from=/tmp/films    sources found there are used first (see film-lake.mjs)
 // The filmed sources stay out of git (research/looks/home). They already loop: the last frame leads into the first.
 import { execFile } from "node:child_process";
+import { existsSync } from "node:fs";
 import { mkdtemp, realpath, rm, stat, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
@@ -18,14 +20,16 @@ const sharp = createRequire(await realpath(join(root, "node_modules/next/package
 /** Our name, the source's name, and the film's size in KB (none for a place that is only a still). */
 const PLACES = [["lake", "squat2", 900], ["gym", "gym", 1000], ["bank", "mind", 800], ["temple", "yoga", 1000]];
 const STILL_KB = 60;
+const newer = process.argv.find((a) => a.startsWith("--from="))?.slice(7);
+const source = (file) => (newer && existsSync(join(newer, file)) ? join(newer, file) : join(from, file));
 const onlyStills = process.argv.includes("--stills");
 
 /** The best picture that fits. */
-async function still(source, out) {
+async function still(from, out) {
   let low = 15, high = 75, best = null;
   while (low <= high) {
     const quality = (low + high) >> 1;
-    const picture = await sharp(source).resize(960, 960).avif({ quality, effort: 5 }).toBuffer();
+    const picture = await sharp(from).resize(960, 960).avif({ quality, effort: 5 }).toBuffer();
     if (picture.length <= STILL_KB * 1024) { best = picture; low = quality + 1; } else high = quality - 1;
   }
   if (!best) throw new Error(`${out} can't be made small enough`);
@@ -44,12 +48,12 @@ async function film(source, out, kb, temp) {
   return (await stat(out)).size;
 }
 
-async function make([name, source, kb], light) {
+async function make([name, scene, kb], light) {
   const temp = await mkdtemp(join(tmpdir(), "places-"));
   const day = light === "day" ? "day-" : "", out = join(to, `${name}-${light}`);
-  let picture = join(from, `p-${day}${source}.jpg`), size = 0;
+  let picture = source(`p-${day}${scene}.jpg`), size = 0;
   if (kb) {
-    const video = join(from, `v-${day}${source}.mp4`);
+    const video = source(`v-${day}${scene}.mp4`);
     if (!onlyStills) size = await film(video, `${out}.mp4`, kb, temp);
     // The still is the film's own first frame, so nothing jumps when the film takes over.
     picture = join(temp, "first.png");
