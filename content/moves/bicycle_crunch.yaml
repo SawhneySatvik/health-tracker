@@ -1,0 +1,125 @@
+id: bicycle_crunch
+version: 1
+reviewed_by: null
+names: { en: Bicycle crunch, hi: बाइसिकल क्रंच }
+heard_as: [bicycle crunch, bicycle crunches, bicycles, cycling crunch, cycle crunch, elbow to knee crunch, बाइसिकल क्रंच, साइकिल क्रंच, लेटकर साइकिल चलाना]
+not_same_as: [crunch, dead_bug, leg_raise, russian_twist]
+goal: On your back, turn one shoulder towards the opposite knee, like slow cycling.
+group: gym
+base: face_up
+space: A mat, and room to stretch your legs out.
+kit: [mat]
+sides: alternate
+
+moments:
+  - id: set_up
+    pose: { root_pitch: -83, low_back_bend: 3, mid_back_bend: 10, chest_bend: 11, neck_bend: 22, hip_bend: 41, hip_out: 4, knee_bend: 45, arm_up: 108, arm_round: 43, arm_turn: 34, elbow_bend: 126, forearm_turn: 34, wrist_bend: -30 }
+    contacts: [{ part: hip, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [belly], help: [side_belly, neck, hips] }
+    feel: Your belly holding your shoulders and feet up.
+    stuck: Keep your heels on the mat for now.
+  - id: turn
+    pose: { root_pitch: -78, low_back_bend: 3, mid_back_bend: 10, chest_bend: 11, neck_bend: 22, back_twist: 32, hip_out: 4, hip_bend_r: 16, knee_bend_r: 6, ankle_up_r: -15, hip_bend_l: 80, knee_bend_l: 70, arm_up: 108, arm_round: 43, arm_turn: 34, elbow_bend: 126, forearm_turn: 34, wrist_bend: -30, root_roll: 0 }
+    range: { back_twist: [18, 36] }
+    contacts: [{ part: hip, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [side_belly, belly], help: [hips, thigh_front] }
+    feel: The side of your waist pulling your shoulder across.
+    stuck: Turn less, and keep the long leg higher.
+  - id: pause
+    pose: { root_pitch: -78, low_back_bend: 3, mid_back_bend: 10, chest_bend: 11, neck_bend: 22, back_twist: 32, hip_out: 4, hip_bend_r: 16, knee_bend_r: 6, ankle_up_r: -15, hip_bend_l: 80, knee_bend_l: 70, arm_up: 108, arm_round: 43, arm_turn: 34, elbow_bend: 126, forearm_turn: 34, wrist_bend: -30, root_roll: 0 }
+    range: { back_twist: [18, 36] }
+    contacts: [{ part: hip, "on": floor }]
+    hands: open
+    seconds: 1
+    breath: out
+    muscles: { main: [side_belly, belly], help: [hips, thigh_front] }
+    feel: One knee in, one leg long, everything still.
+    stuck: Skip the stop, and go slowly through.
+  - id: centre
+    pose: { root_pitch: -83, low_back_bend: 3, mid_back_bend: 10, chest_bend: 11, neck_bend: 22, hip_bend: 41, hip_out: 4, knee_bend: 45, arm_up: 108, arm_round: 43, arm_turn: 34, elbow_bend: 126, forearm_turn: 34, wrist_bend: -30 }
+    contacts: [{ part: hip, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [belly], help: [side_belly, neck, hips] }
+    feel: Your chest square again, shoulders still up.
+    stuck: Put your head and feet down, and take two breaths.
+
+keep: [Lower back close to the mat., "Elbows wide, hands light on the head.", The chest turns. The elbow only follows., Breath never held.]
+tempo: { usual: 2-1-2-0, learning: 3-1-3-0, count: "Out, two. Hold. In, two." }
+
+say:
+  set_up:
+    action: On your back, hands behind your head, lift shoulders and feet.
+    outside: Point your elbows at the two side walls.
+    inside: Belly firm, lower back close to the mat.
+    picture: Like sitting back in a hammock, feet off the ground.
+    feel: Feel your belly hold you, not your hands.
+  turn:
+    action: Bring one knee in, and turn the opposite shoulder to it.
+    outside: Reach the other foot long, just above the mat.
+    inside: Turn your ribs. Let the elbow stay wide.
+    picture: Like pushing a cycle pedal in very slow motion.
+    feel: Feel the side of your waist squeeze.
+  pause:
+    action: Stop for one, chest turned, one leg long.
+    outside: Keep the long foot off the mat.
+    inside: Waist close to the mat, chin off your chest.
+    picture: Like a cyclist stopped at a red light.
+    feel: Feel your waist work, and your neck rest.
+  centre:
+    action: Come back to the middle, both knees half bent.
+    outside: Bring both feet level with each other again.
+    inside: Shoulders stay up, belly stays firm.
+    picture: Like both pedals passing each other half way.
+    feel: Feel your chest face the ceiling before you change sides.
+
+checks:
+  - { id: chest_turns, ask: "Does your shoulder come across, or only your elbow?", no_means: chest_stays }
+  - { id: belly_or_neck, ask: "Where is the work: your belly, or your neck?", no_means: neck_pulls }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: chest_stays, looks: "The legs pedal and the chest never turns.", why: "Going too fast to turn.", fix: "Slow down, and turn your ribs first.", moment: turn, view: three_quarter, pose: { back_twist: 0 } }
+  - { id: neck_pulls, looks: "The hands drag the head up and the elbows close.", why: "The neck is doing the belly's work.", fix: "Open your elbows. Hold your head like an egg.", moment: turn, view: side, pose: { neck_bend: 50, arm_up: 78, arm_round: 4, arm_turn: -2, elbow_bend: 130, forearm_turn: -22, wrist_bend: 15 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Opposite ones: this knee, that shoulder. Then change.", show: { do: show, moment: turn, view: three_quarter } }
+  - { id: how_far, means: "How far do I go?", say: "Turn towards the knee. The elbow need not touch it.", show: { do: show, moment: pause, view: three_quarter, light: side_belly } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as you turn. Breathe in through the middle.", show: { do: show, moment: turn, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Your belly, and the sides of your waist.", show: { do: show, moment: turn, view: three_quarter, light: side_belly } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. One knee in, the other leg long.", show: { do: show, moment: turn, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "One knee in, turn the opposite shoulder to it, change. Watch once.", show: { do: show, moment: turn, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: shoulder across, or only elbow?", show: { do: ask, check: chest_turns } }
+  - { id: how_many, means: "How many should I do?", say: "Eight to each side, slowly. Slow is harder, and better.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then do the crunch, feet down. Add the legs later.", show: { do: change, to: crunch, why: "Both feet stay on the mat." } }
+  - { id: neck_hurts, means: "My neck hurts when I do this.", say: "Put your head down and only move your legs today.", show: { do: change, to: dead_bug, why: "The head stays down, so the neck can rest." } }
+  - { id: back_lifts, means: "My lower back comes off the mat.", say: "Keep the long leg higher. The lower it is, the harder.", show: { do: show, moment: pause, view: side, light: back } }
+  - { id: how_fast, means: "Should I do it fast?", say: "No. Fast ones swing. Take two counts for every turn.", show: { do: show, moment: turn, view: side, speed: slow, loop: whole } }
+
+views: { default: three_quarter, back: side, legs: side, neck: side, elbows: front }
+easier:
+  - { to: crunch, why: "Both feet stay on the mat." }
+  - { to: dead_bug, why: "The head stays down, so the neck can rest." }
+harder: []
+swap:
+  - { to: mountain_climber, why: "The same cycling legs, facing the floor." }
+caution:
+  - { who: pregnant, do: avoid, use: bird_dog }
+  - { who: just_gave_birth, do: avoid, use: bird_dog }
+  - { who: lower_back, do: easier, use: dead_bug }
+  - { who: neck, do: easier, use: dead_bug }
+  - { who: hip, do: easier, use: dead_bug }
+  - { who: high_blood_pressure, do: easier, use: dead_bug }
+  - { who: heart, do: easier, use: dead_bug }
+  - { who: eye_pressure, do: easier, use: dead_bug }
+not_today: [recent_operation]
+evidence: { tempo: ours, turn: ours, cues: ours }

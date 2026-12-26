@@ -103,6 +103,19 @@ asks:
   - { id: too_hard, means: "This is too hard for me.", say: "Put your knees down and carry on.", show: { do: change, to: knee_push_up, why: "Knees down takes some weight off." } }
   - { id: hands_where, means: "Where do my hands go?", say: "Under your shoulders, a little wider, fingers ahead.", show: { do: show, moment: set_up, view: above, light: hands } }
   - { id: wrists, means: "My wrists hurt on the floor.", say: "Rest them. On fists, or at a wall, they bend less.", show: { do: change, to: wall_push_up, why: "Less weight on the wrists." } }
+  - { id: elbows_where, means: "Where should my elbows point?", say: "Back and a little out, not straight to the sides.", show: { do: show, moment: go_down, view: above, light: elbows } }
+  - { id: feet_together, means: "Should my feet be together?", say: "Feet hip width apart is steadier. Together is harder.", show: { do: show, moment: set_up, view: above, light: feet } }
+  - { id: where_look, means: "Where do I look?", say: "At the floor, a hand ahead of your fingers.", show: { do: show, moment: go_down, view: side, light: head } }
+  - { id: on_knees, means: "Can I do it on my knees, or at a wall?", say: "Yes. Knees down is easier, and a wall is easier still.", show: { do: change, to: knee_push_up, why: "Knees down takes some weight off." } }
+  - { id: half_way, means: "I can only go half way down.", say: "Half way is fine today. Keep your body in one line.", show: { do: show, moment: go_down, view: side, light: chest } }
+  - { id: what_for, means: "What is this good for?", say: "Stronger chest, arms and belly. It doesn't melt belly fat.", show: { do: show, moment: push_up, view: three_quarter, light: chest } }
+  - { id: fists, means: "Can I do it on my fists?", say: "Yes, on a mat, with straight wrists. It bends the wrists less.", show: { do: show, moment: set_up, view: front, light: wrists } }
+  - { id: fast_slow, means: "Fast or slow?", say: "Three counts down, one push up. Slow is harder, and better.", show: { do: show, moment: go_down, view: side } }
+  - { id: neck_where, means: "How do I hold my neck?", say: "Long, in line with your back. Don't lift the chin.", show: { do: show, moment: go_down, view: side, light: neck } }
+  - { id: sofa, means: "Can I put my hands on a sofa or a bed?", say: "Something that doesn't sink: a wall, or a table that can't slide.", show: { do: change, to: wall_push_up, why: "Less weight on the arms." } }
+  - { id: no_way_up, means: "I can't push back up.", say: "Put your knees down, then push. That counts.", show: { do: change, to: knee_push_up, why: "Knees down takes some weight off." } }
+  - { id: hold_bottom, means: "How long do I stay at the bottom?", say: "One count, then push.", show: { do: show, moment: bottom, view: side, light: chest } }
+  - { id: only_arms, means: "I feel it only in my arms.", say: "Hands a little wider, and bring the chest between them.", show: { do: show, moment: go_down, view: above, light: chest } }
 
 views: { default: three_quarter, back: side, elbows: above, hands: above, head: side }
 easier:

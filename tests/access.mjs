@@ -18,7 +18,7 @@ const SCREENS = [
   ["first", "/", { guest: true }], ["home", "/home"], ["home-guest", "/home", { guest: true }], ["home-food", "/home", { go: tap("Food") }], ["home-health", "/home", { go: tap("Health") }],
   ["talk", "/home", { go: tap("Talk to the coach"), wait: 1200 }], ["try", "/try", { guest: true }], ["try-coach", "/try", { guest: true, go: tap("None of these"), wait: 3500 }],
   ["danger", "/home", { go: async (p) => { await tap("Talk to the coach")(p); await p.locator("[role=dialog] input").fill("I have chest pain and I can't breathe"); await p.keyboard.press("Enter"); }, wait: 1500 }], ["setup", "/setup", { guest: true }], ["week", "/week", { go: (p) => p.locator("main li button").nth(1).click() }], ["moves", "/move", { go: (p) => p.locator("main li button").nth(2).click() }],
-  ["workout", "/move/now"], ["meals", "/meals"], ["plate", "/plate"], ["progress", "/progress"], ["pain", "/pain"], ["calm", "/calm"], ["you", "/you"], ["doctor", "/doctor"], ["credits", "/credits"], ["missing", "/not-a-page"],
+  ["workout", "/move/now"], ["meals", "/meals"], ["plate", "/plate"], ["progress", "/progress"], ["pain", "/pain"], ["calm", "/calm"], ["you", "/you"], ["doctor", "/doctor"], ["catchup", "/home?catchup"], ["catchup-type", "/home?catchup", { go: tap("Type it instead") }], ["account", "/account"], ["voice", "/account/voice"], ["evening", "/evening"], ["paper", "/you#medicines", { go: (p) => p.locator("[aria-haspopup=dialog]").first().click(), wait: 1500 }], ["credits", "/credits"], ["missing", "/not-a-page"],
 ].filter(([name]) => !words.length || words.some((w) => name.includes(w)));
 
 /** What the Tab key is on now. */
@@ -33,7 +33,7 @@ const focus = () => {
 };
 /** Everything that can be pressed or filled in, and can be seen. */
 const reachable = () => {
-  const all = [...document.querySelectorAll("*")], open = document.querySelector("[role=dialog][aria-modal=true]");
+  const all = [...document.querySelectorAll("*")], open = document.querySelector("[role=dialog][aria-modal=true],dialog[open]");
   return all.filter((e) => e.matches("a[href],button,input,select,textarea,summary,[tabindex='0']") && !e.disabled && !e.closest("[inert],nextjs-portal,[hidden]") && e.checkVisibility({ visibilityProperty: true }) && e.tabIndex >= 0 && (!open || open.contains(e)))
     .filter((e) => !(e.type === "radio" && !e.checked)).map((e) => ({ /* the element itself, not its place: a script tag added to the page moves every place by one */ at: ((window.seenAs ??= new WeakMap()).get(e) ?? (window.seenAs.set(e, (window.seenLast = (window.seenLast ?? 0) + 1)), window.seenLast)), what: `${e.tagName.toLowerCase()} "${(e.ariaLabel ?? e.innerText ?? "").replace(/\s+/g, " ").slice(0, 34)}"` }));
 };

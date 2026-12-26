@@ -1,0 +1,142 @@
+id: curtsy_lunge
+version: 1
+reviewed_by: null
+names: { en: Curtsy lunge, hi: कर्ट्सी लंज }
+heard_as: [curtsy lunge, curtsey lunge, curtsy, cross back lunge, crossover lunge, कर्ट्सी लंज, कर्टसी लंज, तिरछा लंज]
+not_same_as: [reverse_lunge, side_lunge]
+goal: Step one foot back and across, dip into a curtsy, and stand up again.
+group: gym
+base: standing
+space: Two clear steps behind you. A wall or chair beside you if you wobble.
+kit: []
+sides: alternate
+
+moments:
+  - id: set_up
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 28, arm_round: 50, arm_turn: -66, elbow_bend: 114, forearm_turn: -21, wrist_bend: -74 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: easy
+    muscles: { main: [belly, buttocks], help: [thigh_front] }
+    feel: Both feet under your hips, body tall.
+    stuck: Stand beside a wall and rest one hand on it.
+  - id: step_across
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 28, arm_round: 50, arm_turn: -66, elbow_bend: 114, forearm_turn: -21, wrist_bend: -74, root_pitch: 10, hip_bend_l: 26, knee_bend_l: 24, ankle_up_l: 8, hip_out_l: 0, hip_bend_r: -2, knee_bend_r: 62, ankle_up_r: -10, hip_out_r: -10, hip_turn_r: 24, neck_bend: -4 }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }]
+    hands: open
+    seconds: 1
+    breath: in
+    muscles: { main: [buttocks, thigh_front], help: [belly] }
+    feel: All your weight on the leg that stays.
+    stuck: Take a shorter step, holding a chair.
+  - id: go_down
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 28, arm_round: 50, arm_turn: -66, elbow_bend: 114, forearm_turn: -21, wrist_bend: -74, root_pitch: 22, hip_bend_l: 92, knee_bend_l: 94, ankle_up_l: 24, hip_out_l: -8, hip_turn_l: 4, hip_bend_r: 22, knee_bend_r: 88, ankle_up_r: 10, toes_up_r: 64, hip_out_r: -19, hip_turn_r: 30, neck_bend: -10 }
+    range: { hip_bend_l: [52, 98], knee_bend_l: [48, 96], knee_bend_r: [46, 92] }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }, { part: ball, side: right, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [buttocks, thigh_front], help: [thigh_inner, calf, belly] }
+    feel: The outside of the front hip loading.
+    stuck: Go only half way down today.
+  - id: push_up
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 28, arm_round: 50, arm_turn: -66, elbow_bend: 114, forearm_turn: -21, wrist_bend: -74, root_pitch: 10, hip_bend_l: 26, knee_bend_l: 24, ankle_up_l: 8, hip_out_l: 0, hip_bend_r: -2, knee_bend_r: 62, ankle_up_r: -10, hip_out_r: -10, hip_turn_r: 24, neck_bend: -4 }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }]
+    hands: open
+    seconds: 1.5
+    breath: out
+    muscles: { main: [buttocks, thigh_front], help: [thigh_back, belly] }
+    feel: The front heel pushing you up.
+    stuck: Push on your front thigh with your hands.
+  - id: stand_tall
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 28, arm_round: 50, arm_turn: -66, elbow_bend: 114, forearm_turn: -21, wrist_bend: -74 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 1
+    breath: easy
+    muscles: { main: [buttocks], help: [thigh_front, belly] }
+    feel: Both feet down, steady again.
+    stuck: Wait until you feel steady.
+
+keep: [Hips face the front., Front knee follows the front toes., Chest stays tall., Breath never held.]
+tempo: { usual: 2-1-2-1, learning: 3-1-3-1, count: "Back. Down, two. Up, two. Stand." }
+
+say:
+  set_up:
+    action: Stand tall, feet under your hips, palms together at your chest.
+    outside: Point both feet straight at the wall ahead.
+    inside: Belly gently firm, both hip bones facing forward.
+    picture: Stand like you are greeting a guest at the door.
+    feel: Feel both feet carry the same weight.
+  step_across:
+    action: Lift one foot and take it back, behind the other leg.
+    outside: Reach your toes for the far corner behind you.
+    inside: Stand firm on the front leg, knee soft.
+    picture: Like stepping back to let someone pass.
+    feel: Feel the front foot take all your weight.
+  go_down:
+    action: Bend both knees and lower yourself for two.
+    outside: Keep your chest facing the wall ahead.
+    inside: Sink between both legs, hips square to the front.
+    picture: Like a dancer bowing at the end of a show.
+    feel: Feel the outside of your front hip work.
+  push_up:
+    action: Push through the front heel and rise.
+    outside: Push the floor down with your front foot.
+    inside: Squeeze the front buttock and straighten the knee.
+    picture: Like getting up after touching an elder's feet.
+    feel: Feel the front leg lift you, not the back one.
+  stand_tall:
+    action: Feet side by side again. Stand tall, then change legs.
+    outside: Put the foot back exactly where it started.
+    inside: Knees soft, shoulders down.
+    picture: Like two shoes placed neatly by the door.
+    feel: Feel steady before the other leg goes.
+
+checks:
+  - { id: hips_front, ask: "Are both hip bones still pointing ahead?", no_means: hips_twist }
+  - { id: front_heel, ask: "Is your front heel heavy on the floor?", no_means: weight_on_back_foot }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: knee_caves, looks: "The front knee falls inwards.", why: "The hip is not holding the thigh.", fix: "Point the front knee over your little toe.", moment: go_down, view: front, pose: { hip_out_l: -28, hip_turn_l: -22 } }
+  - { id: hips_twist, looks: "The hips and chest turn to follow the back leg.", why: "The back foot went too far across.", fix: "Take a smaller step across. Hips face the front.", moment: go_down, view: front, pose: { root_yaw: -34 } }
+  - { id: chest_falls, looks: "The chest tips forward over the thigh.", why: "Going lower than the hip allows today.", fix: "Go less deep, and lift your chest.", moment: go_down, view: side, pose: { root_pitch: 44, hip_bend_l: 118, hip_bend_r: 42 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "One leg goes back and across, then the other. Take turns.", show: { do: show, moment: go_down, view: front, light: knees } }
+  - { id: how_far, means: "How far do I go?", say: "Only as low as your front knee stays steady.", show: { do: show, moment: go_down, view: side, light: knees } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe in as you step and go down. Breathe out coming up.", show: { do: show, moment: go_down, view: three_quarter, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The front leg: outside of the hip, buttock and thigh.", show: { do: show, moment: go_down, view: front, light: buttocks } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Watch the front heel stay heavy.", show: { do: show, moment: go_down, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "One foot goes behind the other leg. Dip, then stand. Watch once.", show: { do: show, moment: step_across, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: do both hips point ahead?", show: { do: ask, check: hips_front } }
+  - { id: how_many, means: "How many should I do?", say: "Six on each leg is a good start.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then step straight back, not across. It is easier to balance.", show: { do: change, to: reverse_lunge, why: "The feet stay wide apart, so it is steadier." } }
+  - { id: how_far_across, means: "How far across does the back foot go?", say: "Just past the other heel. Further will twist your hips.", show: { do: show, moment: go_down, view: front, light: feet } }
+  - { id: knee_hurts, means: "I feel this in my knee.", say: "Then leave this one. Lying down is kinder to your knees.", show: { do: change, to: glute_bridge, why: "Same buttock muscles, nothing on the knees." } }
+  - { id: losing_balance, means: "I am losing my balance.", say: "Touch a wall with one hand, and take a smaller step.", show: { do: show, moment: step_across, view: front, light: feet } }
+
+views: { default: three_quarter, depth: side, knees: front, hips: front, back: side, balance: front }
+easier:
+  - { to: reverse_lunge, why: "The foot goes straight back, so it is steadier." }
+  - { to: split_squat, why: "The feet stay put, so there is less to balance." }
+harder:
+  - { to: dumbbell_reverse_lunge, why: "A lunge with a weight in each hand." }
+swap:
+  - { to: side_lunge, why: "Works the hips from side to side with both feet down." }
+  - { to: glute_bridge, why: "Same buttock muscles, nothing on the knees." }
+caution:
+  - { who: knee, do: easier, use: glute_bridge }
+  - { who: hip, do: easier, use: glute_bridge }
+  - { who: ankle, do: easier, use: glute_bridge }
+  - { who: lower_back, do: easier, use: glute_bridge }
+  - { who: balance, do: easier, use: sit_to_stand }
+  - { who: pregnant, do: ask_doctor }
+  - { who: just_gave_birth, do: ask_doctor }
+  - { who: high_blood_pressure, do: easier, use: sit_to_stand }
+not_today: [recent_operation]
+evidence: { depth: ours, tempo: ours, step_across: ours }

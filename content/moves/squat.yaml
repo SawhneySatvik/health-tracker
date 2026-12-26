@@ -119,10 +119,12 @@ asks:
   - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
   - { id: dont_understand, means: "I don't understand what to do.", say: "Sit back, then stand up. Watch me once.", show: { do: show, moment: go_down, view: three_quarter, speed: slow, loop: whole } }
   - { id: knees_past_toes, means: "Can my knees go past my toes?", say: "Yes, a little is fine. Keep your heels down.", show: { do: show, moment: bottom, view: side, light: knees } }
-  - { id: losing_balance, means: "I am losing my balance.", say: "Hold a table or a chair in front of you.", show: { do: change, to: sit_to_stand, why: "A chair behind you makes it steadier." } }
+  - { id: losing_balance, means: "I am losing my balance, or I feel I will fall, also backwards.", say: "Hold a table or a chair in front of you.", show: { do: change, to: sit_to_stand, why: "A chair behind you makes it steadier." } }
   - { id: where_look, means: "Where do I look?", say: "At the floor, a few steps ahead of you.", show: { do: show, moment: bottom, view: side, light: head } }
   - { id: hands_where, means: "What do I do with my hands?", say: "Let them float forward as you go down.", show: { do: show, moment: go_down, view: side, light: hands } }
   - { id: feet_wide, means: "How wide should my feet be?", say: "A little wider than your shoulders, toes slightly out.", show: { do: show, moment: set_up, view: front, light: feet } }
+  - { id: hold_on, means: "Can I hold on to a chair or a wall?", say: "Yes. Hold a steady chair in front of you, lightly.", show: { do: show, moment: go_down, view: side, light: hands } }
+  - { id: what_for, means: "What is this good for?", say: "Stronger thighs and buttocks, for stairs, chairs and lifting things.", show: { do: show, moment: drive_up, view: side, light: thigh_front } }
 
 views: { default: three_quarter, depth: side, heels: side, knees: front, back: side }
 easier:

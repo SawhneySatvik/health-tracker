@@ -107,6 +107,21 @@ asks:
   - { id: too_hard, means: "This is too hard for me.", say: "Sit on a chair, or use one lighter dumbbell in both hands.", show: { do: show, moment: press, view: front, speed: slow } }
   - { id: how_heavy, means: "How heavy should the weights be?", say: "Lighter than you think. Ten clean ones.", show: { do: hold } }
   - { id: sitting, means: "Can I do it sitting down?", say: "Yes. Sit tall, feet flat, same press.", show: { do: show, moment: set_up, view: front, light: hands } }
+  - { id: palms, means: "Which way do my palms face?", say: "Forward, wrists straight.", show: { do: show, moment: press, view: front, light: wrists } }
+  - { id: lock_elbows, means: "Do I lock my elbows at the top?", say: "Arms long, but don't snap the elbows straight.", show: { do: show, moment: top, view: front, light: elbows } }
+  - { id: bottles, means: "Can I use water bottles?", say: "Yes. Two full bottles of the same size are a good start.", show: { do: show, moment: set_up, view: front, light: hands } }
+  - { id: touch_top, means: "Do the weights touch at the top?", say: "No. Keep them apart, over your shoulders.", show: { do: show, moment: top, view: front, light: hands } }
+  - { id: start_where, means: "Where do the weights start?", say: "Beside your ears, elbows bent, palms forward.", show: { do: show, moment: set_up, view: front, light: hands } }
+  - { id: bend_knees, means: "Should I bend my knees?", say: "Keep them soft and still. The arms do the lifting.", show: { do: show, moment: press, view: side, light: knees } }
+  - { id: weaker_arm, means: "One arm is weaker.", say: "Use the same weight for both, and stop when the weaker arm stops.", show: { do: hold } }
+  - { id: click, means: "My shoulder clicks.", say: "A click with no pain is common. If it hurts, stop.", show: { do: hold } }
+  - { id: feet_width, means: "How wide do I stand?", say: "Feet hip width apart, weight even on both.", show: { do: show, moment: set_up, view: front, light: feet } }
+  - { id: one_dumbbell, means: "I have only one dumbbell.", say: "Hold it in both hands, and press it the same way.", show: { do: show, moment: press, view: front, light: hands } }
+  - { id: uneven, means: "One arm goes up faster.", say: "Wait for the slower arm. Both reach the top together.", show: { do: show, moment: press, view: front, light: hands } }
+  - { id: one_arm, means: "Can I press one arm at a time?", say: "Yes. Stay tall, and don't lean to the other side.", show: { do: show, moment: press, view: front, light: hands } }
+  - { id: half_up, means: "I can't get the last ones up.", say: "Then the set is over. Put the weights down and rest.", show: { do: hold } }
+  - { id: elbows_low, means: "How low do my elbows go?", say: "Until the weights are beside your ears, elbows under your hands.", show: { do: show, moment: lower, view: front, light: elbows } }
+  - { id: shoulders_up, means: "My shoulders climb to my ears.", say: "Pull them down before you press. A lighter weight helps.", show: { do: show, moment: press, view: front, light: shoulders } }
 
 views: { default: three_quarter, arms: front, back: side, hands: front }
 easier:

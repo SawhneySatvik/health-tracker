@@ -28,7 +28,7 @@ export const PlanAsk = z.strictObject({
   /** The one small food change of the week. */
   food: small.nullable(),
   /** What this person may do, and what suits how they eat. */
-  moves: z.array(move).max(80), breaths: z.array(move).max(10), small: z.array(small).max(40),
+  moves: z.array(move).max(120), breaths: z.array(move).max(10), small: z.array(small).max(40),
 });
 export type PlanAsk = z.infer<typeof PlanAsk>;
 

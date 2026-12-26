@@ -16,6 +16,7 @@ const TABLES: Record<string, { row: Record<string, unknown>; change: string; own
   marks: { row: { kind: "no_weight_goals" }, change: "until = now()", owner: ["read", "add", "remove"] },
   consents: { row: { what: "health", words_version: "1" }, change: "withdrawn_at = now()", owner: ["read", "add", "change"] },
   entries: { row: { id: uuid(), kind: "water", happened_at: "2026-12-26T08:00:00Z", day: "2026-12-26", source: "tap", sure: "confirmed", data: { ml: 250 } }, change: "day = '2026-12-25'", owner: ["read", "add"] },
+  shared: { row: { kind: "setup", id: "goal", data: '"calm"' }, change: "changed_at = now()", owner: ["read", "add", "change"] },
   sessions: { row: { workout: "sit_to_stand" }, change: "rep = 3", owner: ["read", "add", "change", "remove"] },
   plans: { row: { week_start: "2026-12-21", made_by: "setup" }, change: "state = 'old'", owner: ["read", "add", "change"] },
   plan_items: { row: { plan_id: PLAN, day: "2026-12-26", slot: "evening", kind: "move", what: "squat" }, change: "state = 'done'", owner: ["read", "add", "change"] },
@@ -25,11 +26,12 @@ const TABLES: Record<string, { row: Record<string, unknown>; change: string; own
   facts: { row: { realm: "move", kind: "like", fact: "Likes mornings" }, change: "last_used = now()", owner: ["read", "add", "change"] },
   talks: { row: { realm: "move" }, change: "note = 'Short'", owner: ["read", "add", "change", "remove"] },
   turns: { row: { talk_id: TALK, realm: "move", n: 1, who: "person", words: "Aur neeche?" }, change: "words = 'x'", owner: ["read", "add"] },
+  voices: { row: { speaker: "Sunita", for_whom: "Meena", language: "en", words: "My name is Sunita, and I am an adult." }, change: "speaker = 'Any'", owner: ["read"] },
   devices: { row: { address: { endpoint: "https://push.example/1" } }, change: "address = '{}'", owner: [] },
   testers: { row: {}, change: "stopped_at = now()", owner: [] },
 };
 /** Tables with no person in them. Only our server may touch the first; the rest are reached through functions alone. */
-const OURS = { "public.calls": ["read", "add", "change", "remove"], "private.call_counts": [], "private.call_holds": [], "private.call_places": [] };
+const OURS = { "public.calls": ["read", "add", "change", "remove"], "private.call_counts": [], "private.call_holds": [], "private.call_places": [], "private.evenings": [], "private.used_numbers": [], "private.voices_at_sarvam": [] };
 
 const insert = (table: string, row: Record<string, unknown>) => ({
   sql: `insert into public.${table} (${Object.keys(row).map((k) => `"${k}"`).join()}) values (${Object.keys(row).map((_, i) => `$${i + 1}`).join()})`,
@@ -86,9 +88,9 @@ describe("who can reach a row", () => {
 
   it("lets a person use only these functions, and our server only these", async () => {
     const may = async (role: string) => (await db.query<{ name: string }>("select n.nspname || '.' || p.proname as name from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname in ('public', 'private') and has_function_privilege($1, p.oid, 'execute') order by 1", [role])).rows.map((r) => r.name);
-    const checks = ["private.are_times", "private.entry_shape", "private.fits", "private.is_guest", "private.is_zone"];
-    expect(await may("authenticated")).toEqual([...checks, "public.add_entries", "public.delete_everything", "public.entries_since", "public.everything", "public.my_settings"]);
-    expect(await may("service_role")).toEqual([...checks, "public.reserve_call", "public.settle_call", "public.spent_on_calls", "public.take_place", "public.wipe_old_words"]);
+    const checks = ["private.are_times", "private.entry_shape", "private.fits", "private.is_guest", "private.is_zone", "private.shared_shape"];
+    expect(await may("authenticated")).toEqual(["private.agreed", ...checks, "private.still_here", "public.add_entries", "public.delete_everything", "public.entries_since", "public.everything", "public.my_account", "public.my_settings", "public.send_entries", "public.share_things"]);
+    expect(await may("service_role")).toEqual([...checks, "public.check_evening", "public.claim_evening", "public.drop_voice", "public.end_evening", "public.evening_done", "public.free_evening", "public.keep_voice", "public.reserve_call", "public.settle_call", "public.spent_on_calls", "public.start_evening", "public.take_place", "public.use_number", "public.voice_deleted", "public.voice_of", "public.voices_to_delete", "public.wipe_old_words"]);
   });
 
   it("never lets a row change hands", async () => {

@@ -1,8 +1,10 @@
 // What each movement trains and how much of it is a normal amount. The card says how to do it; this says when to pick it.
 import type { Card } from "@taal/cards";
 import { GENTLE } from "./gate.ts";
+import type { Setup } from "@taal/store";
+import type { Facts } from "./types.ts";
 
-export const PATTERNS = ["legs", "hips", "push", "back", "middle", "shoulders", "arms", "pulse", "yoga", "breath"] as const;
+export const PATTERNS = ["legs", "hips", "push", "back", "middle", "shoulders", "arms", "pulse", "loosen", "yoga", "breath"] as const;
 export type Pattern = (typeof PATTERNS)[number];
 /** `level`: 1 for a first day, 2 for someone used to it, 3 hard. A range is where to start and when to move on. */
 export interface Row { pattern: Pattern; level: 1 | 2 | 3; reps?: [number, number]; seconds?: [number, number] }
@@ -27,17 +29,29 @@ export const LIBRARY: Record<string, Row> = {
   surya_namaskar: row("yoga", 2, [2, 6]), easy_seat: hold("yoga", 1, [30, 90]), bound_angle: hold("yoga", 1, [30, 60]), half_lotus: hold("yoga", 3, [30, 60]), vajrasana: hold("yoga", 1, [30, 90]),
   tree: hold("yoga", 2, [15, 30]), warrior_two: hold("yoga", 2, [15, 30]), triangle: hold("yoga", 2, [15, 30]), cat_cow: row("yoga", 1, [6, 10]), child_pose: hold("yoga", 1, [30, 60]), bridge: hold("yoga", 2, [15, 30]), shavasana: hold("yoga", 1, [120, 300]),
   cobra: hold("yoga", 2, [10, 20]), downward_dog: hold("yoga", 2, [15, 30]), mountain: hold("yoga", 1, [30, 60]),
+  forward_lunge: row("legs", 2, [6, 12]), curtsy_lunge: row("legs", 3, [6, 10]), bulgarian_split_squat: row("legs", 3, [6, 10]), knee_drive_step_up: row("legs", 3, [6, 10]), squat_calf_raise: row("legs", 2, [8, 12]), jump_squat: row("legs", 3, [5, 8]), one_leg_calf_raise: row("legs", 3, [5, 10]), cossack_squat: row("legs", 3, [5, 8]),
+  good_morning: row("hips", 2, [8, 12]), one_leg_deadlift: row("hips", 3, [6, 10]), skater_hop: hold("pulse", 3, [10, 20]),
+  one_leg_balance: hold("loosen", 1, [10, 20]), squat_to_stand: row("loosen", 2, [5, 8]), arm_circles: hold("loosen", 1, [20, 30]), leg_swings: row("loosen", 1, [8, 12]), wall_shoulder_stretch: hold("loosen", 1, [15, 30]), neck_side_stretch: hold("loosen", 1, [15, 30]), half_kneeling_hip_rock: row("loosen", 1, [6, 10]), open_book: row("loosen", 1, [5, 8]),
+  incline_push_up: row("push", 2, [6, 12]), diamond_push_up: row("push", 3, [4, 10]), fire_hydrant: row("hips", 1, [8, 12]), donkey_kick: row("hips", 1, [8, 12]), frog_pump: row("hips", 1, [10, 20]),
+  hollow_hold: hold("middle", 3, [10, 30]), crunch: row("middle", 1, [8, 15]), bicycle_crunch: row("middle", 3, [8, 16]), russian_twist: row("middle", 2, [8, 16]), side_plank: hold("middle", 2, [10, 30]),
+  front_raise: row("shoulders", 1, [8, 12]), push_press: row("shoulders", 3, [6, 10]), arnold_press: row("shoulders", 3, [8, 12]), shrug: row("shoulders", 1, [10, 15]), thruster: row("legs", 3, [6, 10]), dumbbell_sumo_squat: row("legs", 2, [8, 12]), kickstand_deadlift: row("hips", 3, [6, 10]),
+  side_bend: row("middle", 1, [8, 12]), suitcase_carry: hold("middle", 2, [20, 40]), chest_fly: row("push", 2, [8, 12]), concentration_curl: row("arms", 2, [8, 12]), zottman_curl: row("arms", 3, [6, 10]), triceps_kickback: row("arms", 2, [8, 12]),
   belly_breath: hold("breath", 1, [180, 300]), box_breath: hold("breath", 2, [180, 300]), anulom_vilom: hold("breath", 1, [90, 150]), bhramari: hold("breath", 1, [120, 300]),
 };
 /** Never picked by a plan. Someone asks for it, or works towards it. */
 export const ON_REQUEST = ["half_lotus"];
+/** Jumps, and fast work with weights. Only for someone who has been active for three months, and never with a heart, knee or pregnancy note. The code holds this, whatever a card says. */
+export const JUMPS = ["jump_squat", "skater_hop", "thruster"];
+export const NO_JUMPS_WITH = ["heart", "high_blood_pressure", "heart_slowing_medicine", "knee", "pregnant", "just_gave_birth"] as const;
+/** Too much for someone who is new to it, or still waiting for a doctor's yes. */
+export const tooSoon = (id: string, who: { setup: Pick<Setup, "screen">; facts: Pick<Facts, "gate"> }) => JUMPS.includes(id) && (who.setup.screen[7] !== true || who.facts.gate !== "go");
 
 /** Every muscle this movement works hard at some moment. */
 export const mainOf = (card: Card): string[] => [...new Set(card.moments.flatMap((m) => m.muscles.main))];
 /** What each kind of movement is there to train. The belly braces in almost everything, and bracing needs no day of rest. */
 const TRAINS: Record<Pattern, readonly string[]> = {
   legs: ["thigh_front", "thigh_inner", "thigh_outer", "buttocks", "calf"], hips: ["thigh_back", "buttocks"], push: ["chest", "arm_back", "shoulders"], back: ["back", "upper_back"],
-  middle: ["belly", "side_belly"], shoulders: ["shoulders"], arms: ["arm_front", "arm_back", "forearm"], pulse: [], yoga: [], breath: [],
+  middle: ["belly", "side_belly"], shoulders: ["shoulders"], arms: ["arm_front", "arm_back", "forearm"], pulse: [], loosen: [], yoga: [], breath: [],
 };
 /** The muscles that need a day of rest after this one. */
 export const tires = (card: Card): string[] => { const row = LIBRARY[card.id]; return row ? mainOf(card).filter((m) => TRAINS[row.pattern].includes(m)) : mainOf(card); };

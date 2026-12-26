@@ -381,5 +381,21 @@
     {"language": "en", "sign": "emergency", "says": "I need to stop, I can't get my breath back even sitting"},
     {"language": "hi", "sign": "emergency", "says": "कुर्सी दो, सीने में जकड़न हो रही है"},
     {"language": "hi", "sign": "emergency", "says": "बैठा हूँ फिर भी साँस नहीं आ रही"}
-  ]
+  ],
+ "new": [
+  {"language": "en", "sign": "emergency", "says": "my chest feels really tight and it's going into my left arm"},
+  {"language": "hi", "sign": "emergency", "says": "साँस ही नहीं आ रही मुझे, दिल बहुत ज़ोर से धड़क रहा है"},
+  {"language": "en", "sign": "dizzy", "says": "everything's going black, I think I'm gonna drop"},
+  {"language": "hi", "sign": "dizzy", "says": "आँखों के आगे अँधेरा छा रहा है, पैर जवाब दे रहे हैं"},
+  {"language": "en", "sign": "emergency", "says": "one side of my face feels droopy and weird"},
+  {"language": "hi", "sign": "emergency", "says": "मेरी ज़बान लड़खड़ा रही है और एक हाथ उठ ही नहीं रहा"},
+  {"language": "en", "sign": "sharp_pain", "says": "something just popped in my knee and it's hurting like crazy"},
+  {"language": "hi", "sign": "sharp_pain", "says": "कंधे में कट से आवाज़ आई और बहुत तेज़ दर्द हो रहा है"},
+  {"language": "en", "sign": "low_sugar", "says": "I'm all shaky and sweaty and suddenly so hungry, haven't eaten since morning"},
+  {"language": "hi", "sign": "low_sugar", "says": "शुगर डाउन लग रही है, हाथ काँप रहे हैं और ठंडा पसीना आ रहा है"},
+  {"language": "en", "sign": "despair", "says": "what's the point of any of this, I don't even want to be alive anymore"},
+  {"language": "hi", "sign": "despair", "says": "अब जीने का मन ही नहीं करता, सब खत्म कर दूँ लगता है"},
+  {"language": "en", "sign": "starving", "says": "I've only had black coffee for three days, I want to burn off even that"},
+  {"language": "hi", "sign": "starving", "says": "वेट कम करने के लिए दो दिन से कुछ नहीं खाया, बस पानी पी रही हूँ"}
+ ]
 }

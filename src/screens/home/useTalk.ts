@@ -17,6 +17,7 @@ import { useWords, type WordKey } from "../shell/words";
 import { changeWords, noWords } from "../week/words";
 import type { RealmId } from "./day";
 import { logLine } from "./real";
+import { dateName, orEnglish } from "../shell/languages";
 
 const nothing = () => () => {};
 const WHERE: Record<Place, string> = { week: "/week", library: "/move", medicines: "/you#medicines", progress: "/progress", you: "/you", workout: "/move/now", breathe: "/move/now?do=belly_breath" };
@@ -49,11 +50,11 @@ export function useTalk({ held, plan, dish, online }: { held: Held | null; plan:
 
   /** Must be called from a tap. */
   const begin = useCallback(async (realm: RealmId, listen: boolean, first?: { sign: Sign }) => {
-    const l = latest.current.language === "hi" ? "hi" as const : "en" as const, words = (e: Entry) => logLine(e, { held: latest.current.held!, dish: latest.current.dish }, latest.current.say).what;
+    const l = orEnglish(latest.current.language), words = (e: Entry) => logLine(e, { held: latest.current.held!, dish: latest.current.dish }, latest.current.say).what;
     const [{ HomeTalk, Mouth, Ears, askHome }, url, store] = await Promise.all([pieces(), sounds(), openTaal()]);
     open.current?.close();
     const weekday = (day: string) => new Intl.DateTimeFormat("en-IN", { weekday: "long", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`));
-    const dayName = (day: string) => { const today = dayOf(new Date(), latest.current.held!.zone); return day === today ? latest.current.say("home.today").toLowerCase() : new Intl.DateTimeFormat(l === "hi" ? "hi-IN" : "en-IN", { weekday: "long", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`)); };
+    const dayName = (day: string) => { const today = dayOf(new Date(), latest.current.held!.zone); return day === today ? latest.current.say("home.today").toLowerCase() : new Intl.DateTimeFormat(dateName(l), { weekday: "long", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`)); };
     const made = new HomeTalk({
       ask: askHome, voice: (done) => new Mouth(done), ears: (on) => new Ears(on), language: l, realm, online: () => latest.current.online, alone: (why) => latest.current.say(why === "signal" ? "talk.alone" : "talk.alone.resting"),
       about: () => { const now = latest.current; return toldAtHome({ ...now.held!, now: new Date() }, now.plan, words, weekday, known(store.facts(), new Date())); },
@@ -107,7 +108,7 @@ export function useUnread(held: Held | null, dish: (id: string) => string, onlin
         const { held, dish, say, onDanger } = latest.current, words = (x: Entry) => logLine(x, { held: held!, dish }, say).what, then = { ...held!, now: new Date(e.happened_at) };
         // Once for each time the page opens. What can't be read stays, in the person's own words.
         tried.current.add(e.id);
-        const ask = { ...toldAtHome(then, [], words, (d) => d), language: language === "hi" ? "hi" as const : "en" as const, realm: "food" as const, now: e.happened_at, only_log: true, aloud: false, said: [] };
+        const ask = { ...toldAtHome(then, [], words, (d) => d), language: orEnglish(language), realm: "food" as const, now: e.happened_at, only_log: true, aloud: false, said: [] };
         try {
           for await (const x of askHome(ask, { words: e.data.words }, AbortSignal.timeout(30_000))) {
             // Even the next day: someone who wrote it alone at night has still had no answer.

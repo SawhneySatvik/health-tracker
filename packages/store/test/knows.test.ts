@@ -141,7 +141,9 @@ describe("your rights", () => {
       insert into reminders (person_id, what, at) values ('${person}', 'Walk', '18:00'); insert into days (person_id, day) values ('${person}', current_date);
       insert into facts (person_id, realm, kind, fact) values ('${person}', 'mind', 'habit', '${SECRET}'); insert into talks (id, person_id, realm) values ('${talk}', '${person}', 'mind');
       insert into turns (person_id, talk_id, realm, n, who, words) values ('${person}', '${talk}', 'mind', 1, 'person', 'x');
-      insert into devices (person_id, address) values ('${person}', '{}'); insert into testers (person_id) values ('${person}');`);
+      insert into devices (person_id, address) values ('${person}', '{}'); insert into testers (person_id) values ('${person}');
+      insert into shared (person_id, kind, id, data) values ('${person}', 'about', 'name', '"M"');
+      select keep_voice('${person}', 'svc-' || gen_random_uuid(), 'Sunita', 'Meena', 'en', 'My name is Sunita, and I am an adult.');`);
   }
 
   it("download gives every table, Mind too, and nobody else's rows", async () => {

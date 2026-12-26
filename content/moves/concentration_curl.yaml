@@ -1,0 +1,131 @@
+id: concentration_curl
+version: 1
+reviewed_by: null
+names: { en: Concentration curl, hi: कंसन्ट्रेशन कर्ल }
+heard_as: [concentration curl, seated one arm curl, sitting biceps curl, elbow on thigh curl, कंसन्ट्रेशन कर्ल, बैठकर बाइसेप्स कर्ल, जाँघ पर कोहनी वाला कर्ल]
+not_same_as: [biceps_curl, hammer_curl]
+goal: Sit, rest one upper arm on your inner thigh, and curl one dumbbell with nothing else moving.
+group: dumbbell
+base: seated
+space: A firm chair against a wall, with room for both knees to open.
+kit: [chair, dumbbell]
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { root_pitch: 48, hip_bend: 120, hip_out: 28, hip_turn: 0, knee_bend: 96, ankle_up: 8, low_back_bend: 3, mid_back_bend: 3, chest_bend: 3, neck_bend: -14, arm_up_r: 86, arm_round_r: 60, arm_turn_r: -80, elbow_bend_r: 132, forearm_turn_r: -80, arm_up_l: 54, arm_round_l: 4, elbow_bend_l: 10, forearm_turn_l: 60 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hip, "on": chair }]
+    hands: grip
+    seconds: 3
+    breath: easy
+    muscles: { main: [arm_front], help: [forearm, back] }
+    feel: Your upper arm resting on the thigh, the weight hanging.
+    stuck: Sit nearer the front edge of the chair.
+  - id: curl
+    pose: { root_pitch: 48, hip_bend: 120, hip_out: 28, hip_turn: 0, knee_bend: 96, ankle_up: 8, low_back_bend: 3, mid_back_bend: 3, chest_bend: 3, neck_bend: -14, arm_up_r: 86, arm_round_r: 60, arm_turn_r: -80, elbow_bend_r: 132, forearm_turn_r: -80, arm_up_l: 54, arm_round_l: 4, elbow_bend_l: 120, forearm_turn_l: 75 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hip, "on": chair }]
+    hands: grip
+    seconds: 2
+    breath: out
+    muscles: { main: [arm_front], help: [forearm] }
+    feel: The front of one arm doing all of the work.
+    stuck: Help with your free hand for the last bit.
+  - id: top
+    pose: { root_pitch: 48, hip_bend: 120, hip_out: 28, hip_turn: 0, knee_bend: 96, ankle_up: 8, low_back_bend: 3, mid_back_bend: 3, chest_bend: 3, neck_bend: -14, arm_up_r: 86, arm_round_r: 60, arm_turn_r: -80, elbow_bend_r: 132, forearm_turn_r: -80, arm_up_l: 54, arm_round_l: 4, elbow_bend_l: 120, forearm_turn_l: 75 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hip, "on": chair }]
+    hands: grip
+    seconds: 1
+    breath: out
+    muscles: { main: [arm_front], help: [forearm] }
+    feel: That muscle bunched up short and hard.
+    stuck: Stop a hand's width lower.
+  - id: lower
+    pose: { root_pitch: 48, hip_bend: 120, hip_out: 28, hip_turn: 0, knee_bend: 96, ankle_up: 8, low_back_bend: 3, mid_back_bend: 3, chest_bend: 3, neck_bend: -14, arm_up_r: 86, arm_round_r: 60, arm_turn_r: -80, elbow_bend_r: 132, forearm_turn_r: -80, arm_up_l: 54, arm_round_l: 4, elbow_bend_l: 10, forearm_turn_l: 60 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hip, "on": chair }]
+    hands: grip
+    seconds: 3
+    breath: in
+    muscles: { main: [arm_front], help: [forearm] }
+    feel: The same muscle braking the weight, slowly getting long.
+    stuck: Set the weight on the floor and shake your hand.
+
+keep: ["Upper arm stays on the thigh.", "Chest still, no rocking.", "Wrist straight, palm up.", Breath never held.]
+tempo: { usual: 2-1-3-0, learning: 3-1-4-0, count: "Up, two. Hold. Down, two, three." }
+load:
+  grip: grip
+  path: A quarter circle from beside your shin up towards your shoulder, elbow still.
+  put_down: Lower it until your arm is long, then set it on the floor by your foot.
+  let_go: Open your hand near the floor, with your toes out of the way.
+
+say:
+  set_up:
+    action: Sit with knees wide, one upper arm against the inner thigh.
+    outside: Hang the dumbbell between your knees, above the floor.
+    inside: Bow from the hips, back long, free hand on your thigh.
+    picture: Like leaning in to tie a child's shoe.
+    feel: Feel your thigh hold your arm steady.
+  curl:
+    action: Bend your elbow and bring the dumbbell towards your shoulder.
+    outside: Turn your palm up to the ceiling as it rises.
+    inside: Only the forearm moves. The upper arm stays put.
+    picture: Like a barrier lifting at a railway crossing.
+    feel: Feel the front of that arm bunch up.
+  top:
+    action: Hold for one, and squeeze.
+    outside: Keep the dumbbell still in the air.
+    inside: Tighten the front of your arm, wrist straight.
+    picture: Like squeezing the last juice from a lemon.
+    feel: Feel one small muscle working hard.
+  lower:
+    action: Lower for three until your arm is long again.
+    outside: Bring the dumbbell back between your knees.
+    inside: Open the elbow slowly, chest still.
+    picture: Like the same barrier coming down after the train.
+    feel: Feel the arm stretch all the way to your elbow.
+
+checks:
+  - { id: elbow_rests, ask: "Is your upper arm still resting on your thigh?", no_means: elbow_leaves }
+  - { id: body_still, ask: "Is your chest still when the weight goes up?", no_means: rocking }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: rocking, looks: "The chest swings up to throw the weight.", why: "The weight is too heavy.", fix: "Chest still. Take a lighter one.", moment: curl, view: side, pose: { root_pitch: 14, hip_bend: 88, low_back_bend: -4, arm_up_l: 40, arm_up_r: 60 } }
+  - { id: elbow_leaves, looks: "The elbow lifts off the thigh and swings forward.", why: "The shoulder is taking over.", fix: "Press your arm back on the thigh.", moment: curl, view: side, pose: { arm_up_l: 96, elbow_bend_l: 96 } }
+  - { id: half_way, looks: "The arm stops half way and never gets long.", why: "Rushing, or saving effort.", fix: "All the way down, slowly, each time.", moment: lower, view: side, pose: { elbow_bend_l: 74 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "One arm for the whole set, then the other.", show: { do: show, moment: curl, view: three_quarter, light: hands } }
+  - { id: how_far, means: "How far do I go?", say: "Up near your shoulder, then down until your arm is long.", show: { do: show, moment: top, view: side, light: hands } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as it goes up. Breathe in coming down.", show: { do: show, moment: curl, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Only the front of that upper arm.", show: { do: show, moment: top, view: three_quarter, light: arm_front } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Only the forearm moves.", show: { do: show, moment: curl, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Arm on the thigh, weight up, weight down slowly. Watch once.", show: { do: show, moment: curl, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: is your arm on your thigh?", show: { do: ask, check: elbow_rests } }
+  - { id: how_many, means: "How many should I do?", say: "Eight each arm, slowly. Then once more if it feels easy.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Take a lighter weight, or help with the free hand.", show: { do: show, moment: curl, view: side, speed: slow } }
+  - { id: back_tired, means: "My back gets tired from leaning.", say: "Then stand up tall and curl both arms.", show: { do: change, to: biceps_curl, why: "Standing tall, so the back does not lean." } }
+  - { id: other_hand, means: "What does my other hand do?", say: "It rests on the other thigh and props you up.", show: { do: show, moment: set_up, view: front, light: hands } }
+  - { id: weak_side, means: "One arm is weaker than the other.", say: "Start with the weaker arm. Match its number with the other.", show: { do: hold } }
+
+views: { default: three_quarter, elbows: side, back: side, hands: front, arm: three_quarter }
+easier:
+  - { to: biceps_curl, why: "Both arms share the work, and the back stands tall." }
+  - { to: hammer_curl, why: "Palms facing in is kinder to the wrists." }
+harder:
+  - { to: one_arm_row, why: "The arm and the back pull together." }
+swap:
+  - { to: hammer_curl, why: "Works the same arms, standing, with the forearms too." }
+caution:
+  - { who: elbow, do: avoid }
+  - { who: wrist, do: easier, use: hammer_curl }
+  - { who: lower_back, do: easier, use: biceps_curl }
+  - { who: eye_pressure, do: easier, use: biceps_curl }
+  - { who: pregnant, do: easier, use: biceps_curl }
+  - { who: hip, do: easier, use: biceps_curl }
+  - { who: shoulder, do: ask_doctor }
+  - { who: high_blood_pressure, do: ask_doctor }
+  - { who: heart, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { path: ours, tempo: ours, cues: ours }

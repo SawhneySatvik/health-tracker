@@ -118,6 +118,20 @@ asks:
   - { id: too_hard, means: "This is too hard for me.", say: "Then keep both feet still and only go down and up.", show: { do: change, to: split_squat, why: "The feet stay put, so balance is easier." } }
   - { id: losing_balance, means: "I am losing my balance.", say: "Keep your feet wider, and touch a wall with one hand.", show: { do: show, moment: set_up, view: front, light: feet } }
   - { id: knee_touch, means: "Should my knee touch the floor?", say: "Close to it, but don't drop onto it.", show: { do: show, moment: go_down, view: side, light: knees } }
+  - { id: hold_on, means: "Can I hold a wall or a chair?", say: "Yes. One hand on a wall or a steady chair beside you.", show: { do: show, moment: go_down, view: three_quarter, light: hands } }
+  - { id: hands_where, means: "Where do I put my hands?", say: "Let them hang, or rest them on your hips.", show: { do: show, moment: set_up, view: three_quarter, light: hands } }
+  - { id: where_look, means: "Where do I look?", say: "Straight ahead, not down at your feet.", show: { do: show, moment: step_back, view: side, light: head } }
+  - { id: why_back, means: "Why step back and not forward?", say: "Stepping back is easier to control, and kinder to the front knee.", show: { do: show, moment: step_back, view: side, light: knees } }
+  - { id: step_size, means: "How big should the step be?", say: "Big enough that your front heel stays down at the bottom.", show: { do: show, moment: go_down, view: side, light: feet } }
+  - { id: back_heel, means: "Is the back heel up or down?", say: "Up. Only the ball of that foot touches the floor.", show: { do: show, moment: go_down, view: side, light: feet } }
+  - { id: barefoot, means: "Which shoes should I wear?", say: "Bare feet or firm shoes. Nothing that slips, and no slippers.", show: { do: hold } }
+  - { id: what_for, means: "What is this good for?", say: "Stronger legs, one at a time, and steadier balance.", show: { do: show, moment: push_up, view: side, light: buttocks } }
+  - { id: half_down, means: "I can't go all the way down.", say: "Half way is fine today. Keep the front heel heavy.", show: { do: show, moment: go_down, view: side, light: knees } }
+  - { id: two_rails, means: "Do both feet go on one line?", say: "No. Hip width apart, like two rails, so you don't tip.", show: { do: show, moment: step_back, view: front, light: feet } }
+  - { id: small_room, means: "I have little room.", say: "A shorter step back is fine, if the front heel stays down.", show: { do: show, moment: step_back, view: side, light: feet } }
+  - { id: front_or_back, means: "Which leg holds the weight?", say: "The front one, mostly. The back foot is only for balance.", show: { do: show, moment: go_down, view: side, light: feet } }
+  - { id: past_toes, means: "Can the front knee go past the toes?", say: "A little is fine, if the front heel stays down.", show: { do: show, moment: go_down, view: side, light: knees } }
+  - { id: wobble, means: "I wobble when I step back.", say: "Step back and a little out, feet like two rails. Touch a wall.", show: { do: show, moment: step_back, view: front, light: feet } }
 
 views: { default: three_quarter, depth: side, knees: front, back: side, balance: front }
 easier:

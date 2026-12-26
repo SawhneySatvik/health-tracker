@@ -1,0 +1,161 @@
+id: squat_to_stand
+version: 1
+reviewed_by: null
+names: { en: Squat to stand, hi: स्क्वाट टू स्टैंड }
+heard_as: [squat to stand, squat to stand stretch, toe touch squat, toe touch to squat, sumo squat to stand, स्क्वाट टू स्टैंड, पंजे छूकर स्क्वाट, पंजे पकड़कर बैठना]
+not_same_as: [sit_to_stand, squat]
+goal: Fold to your toes, sink into a low squat, reach up, and stand.
+group: gym
+base: standing
+space: A flat floor, and room to stretch both arms overhead.
+kit: []
+sides: both
+
+moments:
+  - id: set_up
+    pose: { hip_out: 12, hip_turn: 16, arm_up: 8, arm_round: 60, elbow_bend: 8 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [belly], help: [thigh_front, buttocks] }
+    feel: Wide, easy feet, and your weight in the middle.
+    stuck: Stand near a wall if you wobble.
+  - id: fold
+    pose: { hip_out: 12, hip_turn: 16, root_pitch: 86, hip_bend: 116, knee_bend: 34, ankle_up: 4, low_back_bend: 16, mid_back_bend: 12, chest_bend: 8, neck_bend: 10, arm_up: 96, arm_round: 26, arm_turn: -20, elbow_bend: 48, forearm_turn: -45, wrist_bend: -31 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [thigh_back], help: [back, buttocks] }
+    feel: The backs of your thighs getting longer.
+    stuck: Bend your knees more, and stop at your shins.
+  - id: sink
+    pose: { hip_out: 22, hip_turn: 8, root_pitch: 40, hip_bend: 128, knee_bend: 124, ankle_up: 30, low_back_bend: 6, mid_back_bend: 2, neck_bend: -20, arm_up: 53, arm_round: 5, arm_turn: -28, elbow_bend: 6, forearm_turn: -50, wrist_bend: -44 }
+    range: { knee_bend: [70, 126], hip_bend: [80, 130] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [thigh_front, thigh_inner], help: [buttocks, hips, calf] }
+    feel: Your hips opening as you sit down between your knees.
+    stuck: Go half as low, or put a folded towel under your heels.
+  - id: reach_up
+    pose: { hip_out: 22, hip_turn: 8, root_pitch: 38, hip_bend: 126, knee_bend: 124, ankle_up: 30, mid_back_bend: -4, chest_bend: -6, neck_bend: -14, arm_up: 150, arm_round: 14, elbow_bend: 6 }
+    range: { knee_bend: [70, 126], hip_bend: [80, 130], arm_up: [90, 156] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [upper_back, back], help: [shoulders, thigh_front] }
+    feel: Your upper back working to lift the chest.
+    stuck: Lift one arm at a time, or only to your chin.
+  - id: stand
+    pose: { hip_out: 12, hip_turn: 16, arm_up: 165, arm_round: 20, elbow_bend: 6 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [thigh_front, buttocks], help: [upper_back, belly] }
+    feel: Your legs pushing the whole of you up.
+    stuck: Drop your arms and push your thighs with your hands.
+  - id: arms_down
+    pose: { hip_out: 12, hip_turn: 16, arm_up: 8, arm_round: 60, elbow_bend: 8 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 1
+    breath: easy
+    muscles: { main: [shoulders], help: [belly] }
+    feel: Shoulders dropping, the whole body a little looser.
+    stuck: Stand still for a breath if your head feels light.
+
+keep: [Heels heavy., Knees follow the toes., Go slowly when your head is low., Breath never held.]
+tempo: { usual: 2-2-2-0, learning: 3-3-3-0, count: "Down, two. In, two. Up, two. Stand, two. Down." }
+
+say:
+  set_up:
+    action: Stand with your feet wider than your shoulders, toes out a little.
+    outside: Spread your feet on the floor and grow tall.
+    inside: Let your knees be soft and your belly light.
+    picture: Like someone standing in a field, looking at the crop.
+    feel: Feel both feet wide and steady.
+  fold:
+    action: Fold down and reach for your toes, knees soft.
+    outside: Send your hands down to your feet, or your shins.
+    inside: Bend at the hips and let your head hang.
+    picture: Like picking up dropped coins with both hands.
+    feel: Feel the backs of your legs stretch.
+  sink:
+    action: Sit your hips down low, arms inside your knees.
+    outside: Bring your seat towards your heels.
+    inside: Open your knees and lift your chest.
+    picture: Like squatting by a stove to blow on the fire.
+    feel: Feel the insides of your thighs open.
+  reach_up:
+    action: Stay low and lift both arms up.
+    outside: Reach for the top of the wall in front.
+    inside: Lift from your upper back, heels heavy.
+    picture: Like putting a pot on a high shelf from below.
+    feel: Feel your chest rise away from your thighs.
+  stand:
+    action: Push the floor away and stand up, arms still high.
+    outside: Send your hands to the ceiling.
+    inside: Press through your whole foot and squeeze your buttocks.
+    picture: Like a plant coming up out of the soil.
+    feel: Feel your thighs do the lifting.
+  arms_down:
+    action: Lower your arms and take an easy breath.
+    outside: Bring your hands back beside your legs.
+    inside: Let your shoulders go loose.
+    picture: Like setting down two shopping bags.
+    feel: Feel your head clear before you go again.
+
+checks:
+  - { id: heels, ask: "Are your heels still on the floor when you're low?", no_means: heels_lift }
+  - { id: knees_open, ask: "Are your knees pointing where your toes point?", no_means: knees_cave }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: heels_lift, looks: "The heels come up and the weight goes to the toes.", why: "The ankles are stiff, so the body tips forward.", fix: "Go less low, or put a towel under your heels.", moment: sink, view: side, pose: { toes_up: 42, ankle_up: 0, knee_bend: 138, hip_bend: 118, root_pitch: 30, arm_up: 60, arm_round: 0 } }
+  - { id: knees_cave, looks: "The knees fall in towards each other.", why: "The hips have stopped holding the thighs open.", fix: "Push your knees out with your elbows.", moment: reach_up, view: front, pose: { hip_out: 2, hip_turn: -14 } }
+  - { id: chest_drops, looks: "The chest hangs over the thighs and the arms point at the floor ahead.", why: "The upper back has gone round.", fix: "Lift your chest first. Then lift your arms.", moment: reach_up, view: side, pose: { root_pitch: 46, hip_bend: 132, low_back_bend: 10, mid_back_bend: 10, chest_bend: 8, neck_bend: 4, arm_up: 118 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both sides together. Feet wide, arms the same.", show: { do: show, moment: set_up, view: front, light: feet } }
+  - { id: how_far, means: "How far do I go?", say: "As low as you can with your heels heavy. Half way is fine.", show: { do: show, moment: sink, view: side, light: hips } }
+  - { id: breathe, means: "When do I breathe?", say: "Out as you fold. In as you sink and reach. Out to stand.", show: { do: show, moment: fold, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Backs of the legs when you fold. Inner thighs when you're low.", show: { do: show, moment: sink, view: three_quarter, light: thigh_inner } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Fold, sink, reach, stand.", show: { do: show, moment: sink, view: side, loop: whole }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stand up slowly and stop. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Reach for your toes. Sit low. Lift your arms. Stand up. Watch.", show: { do: show, moment: fold, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: are your heels on the floor?", show: { do: ask, check: heels } }
+  - { id: how_many, means: "How many should I do?", say: "Five slow ones.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then use a chair. Sit down on it, and stand up again.", show: { do: change, to: sit_to_stand, why: "A chair catches you, and your head stays up." } }
+  - { id: cant_reach_toes, means: "I can't reach my toes.", say: "Then hold your shins, and bend your knees more. It works the same.", show: { do: show, moment: fold, view: side, light: hands } }
+  - { id: dizzy, means: "I feel dizzy when I come up.", say: "Stop and sit down now. Next time, use the chair.", show: { do: hold } }
+  - { id: heels_come_up, means: "My heels keep coming up.", say: "Put a folded towel under them, or don't go so low.", show: { do: show, moment: sink, view: side, light: feet } }
+
+views: { default: three_quarter, depth: side, heels: side, knees: front, back: side }
+easier:
+  - { to: sit_to_stand, why: "A chair catches you, and your head stays up." }
+  - { to: squat, why: "No fold, and no reaching for the toes." }
+harder:
+  - { to: goblet_squat, why: "The same low squat, with a weight at the chest." }
+swap:
+  - { to: hip_hinge, why: "Only the fold, for the backs of the legs." }
+  - { to: bound_angle, why: "Opens the inner thighs sitting down." }
+caution:
+  - { who: knee, do: easier, use: sit_to_stand }
+  - { who: hip, do: easier, use: sit_to_stand }
+  - { who: ankle, do: easier, use: sit_to_stand }
+  - { who: lower_back, do: easier, use: sit_to_stand }
+  - { who: balance, do: easier, use: sit_to_stand }
+  - { who: shoulder, do: easier, use: sit_to_stand }
+  - { who: heart, do: easier, use: sit_to_stand }
+  - { who: high_blood_pressure, do: easier, use: sit_to_stand }
+  - { who: eye_pressure, do: easier, use: sit_to_stand }
+  - { who: pregnant, do: ask_doctor }
+  - { who: just_gave_birth, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { depth: ours, tempo: ours, cues: ours }

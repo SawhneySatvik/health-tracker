@@ -39,10 +39,16 @@ function read(id: string, language: Language): Card | null {
   return done;
 }
 
-/** Every card in one language. While we work, one that is half written is left out; a build stops on it. */
+/** The words of a card are there in this language. */
+const spoken = (id: string, language: Language) => language === "en" || files().some((f) => f.name === `${id}.${language}.yaml`);
+/**
+ * Every card in one language. While we work, one that is half written is left out; a build stops on it.
+ * On the live site one without words in this language is left out too, so that nobody gets half a lesson in English.
+ */
 export function cards(language: Language = "en"): Card[] {
-  return ids().flatMap((id) => {
-    try { const c = card(id, language); return c ? [c] : []; }
+  const here = new Set(ids().filter((id) => !isLive() || spoken(id, language)));
+  return [...here].flatMap((id) => {
+    try { const c = card(id, language); return c ? [isLive() ? onlyTo(c, (x) => here.has(x)) : c] : []; }
     catch (e) { if (process.env.NODE_ENV === "production") throw e; console.warn(`Left out ${id}: ${(e as Error).message.slice(0, 120)}`); return []; }
   });
 }

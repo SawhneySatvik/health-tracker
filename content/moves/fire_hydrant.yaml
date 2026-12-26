@@ -1,0 +1,127 @@
+id: fire_hydrant
+version: 1
+reviewed_by: null
+names: { en: Fire hydrant, hi: फ़ायर हाइड्रेंट }
+heard_as: [fire hydrant, fire hydrants, side leg lift on all fours, kneeling side leg raise, hip abduction on hands and knees, फ़ायर हाइड्रेंट, फायर हाइड्रेंट, घुटनों पर साइड लेग लिफ़्ट]
+not_same_as: [bird_dog]
+goal: On hands and knees, lift one bent knee out to the side without rolling the hips.
+group: gym
+base: hands_and_knees
+space: A mat, and room for one leg to open out to the side.
+kit: [mat]
+# Drawn with the left knee lifting. The other side is its mirror.
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { root_pitch: 88, hip_bend: 88, knee_bend: 90, ankle_up: -45, arm_up: 88, arm_round: 8, forearm_turn: -70, wrist_bend: -84, neck_bend: -8 }
+    contacts: [{ part: shin, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [belly], help: [shoulders, back] }
+    feel: Hands and knees sharing the weight, back long.
+    stuck: Fold the mat under your knees.
+  - id: lift
+    pose: { root_pitch: 88, hip_bend: 88, knee_bend: 90, ankle_up: -45, arm_up: 88, arm_round: 8, forearm_turn: -70, wrist_bend: -84, neck_bend: -8, hip_out_l: 56, hip_bend_l: 74, ankle_up_l: -20 }
+    range: { hip_out_l: [24, 58] }
+    contacts: [{ part: shin, side: right, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [buttocks, thigh_outer], help: [belly, hips] }
+    feel: The side of the lifting hip getting warm.
+    stuck: Lift the knee half as high.
+  - id: top
+    pose: { root_pitch: 88, hip_bend: 88, knee_bend: 90, ankle_up: -45, arm_up: 88, arm_round: 8, forearm_turn: -70, wrist_bend: -84, neck_bend: -8, hip_out_l: 56, hip_bend_l: 74, ankle_up_l: -20 }
+    range: { hip_out_l: [24, 58] }
+    contacts: [{ part: shin, side: right, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: easy
+    muscles: { main: [buttocks, thigh_outer], help: [belly, shoulders] }
+    feel: One buttock working on its side, the back quiet.
+    stuck: Come down a little and hold it lower.
+  - id: lower
+    pose: { root_pitch: 88, hip_bend: 88, knee_bend: 90, ankle_up: -45, arm_up: 88, arm_round: 8, forearm_turn: -70, wrist_bend: -84, neck_bend: -8 }
+    contacts: [{ part: shin, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [buttocks, thigh_outer], help: [belly] }
+    feel: The same muscle letting the knee down slowly.
+    stuck: Rest both knees, then go on.
+
+keep: [Both hip bones face the floor., The knee stays bent., "Neck long, eyes on the mat.", Breath never held.]
+tempo: { usual: 2-2-2-0, learning: 3-2-3-0, count: "Up, two. Hold, two. Down, two." }
+
+say:
+  set_up:
+    action: Hands under your shoulders, knees under your hips.
+    outside: Push the mat away with both palms.
+    inside: Belly gently firm, back long.
+    picture: Like a low table standing on four legs.
+    feel: Feel even weight on hands and knees.
+  lift:
+    action: Open one bent knee out to the side.
+    outside: Point that knee at the wall beside you.
+    inside: Lift from the side of the hip, belly firm.
+    picture: Like opening a car door with your knee.
+    feel: Feel the side of that hip work.
+  top:
+    action: Stop where your hips want to roll, and hold.
+    outside: Keep the foot as high as the knee.
+    inside: Squeeze the side of the buttock.
+    picture: Like a door held open for someone.
+    feel: Feel the back stay out of it.
+  lower:
+    action: Lower the knee slowly, back beside the other one.
+    outside: Put it down in the same spot, quietly.
+    inside: Hold the hip firm until the knee lands.
+    picture: Like closing that door without waking anyone.
+    feel: Feel the weight spread over all four again.
+
+checks:
+  - { id: hips_flat, ask: "Would a cup of chai on your lower back stay up?", no_means: hips_roll }
+  - { id: side_of_hip, ask: "Do you feel it at the side of the hip that lifts?", no_means: back_sags }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: hips_roll, looks: "The whole body rolls open with the knee.", why: "The knee is going higher than the hip can take it alone.", fix: "Lift less, and point both hip bones at the floor.", moment: top, view: back, pose: { root_yaw: 67, root_pitch: 63, root_roll: -70, back_twist: -14, hip_out_l: 50, hip_out_r: 22 } }
+  - { id: back_sags, looks: "The belly hangs and the lower back dips.", why: "The belly has let go.", fix: "Draw your belly up, away from the floor.", moment: top, view: side, pose: { root_pitch: 100, hip_bend_r: 100, hip_bend_l: 86, low_back_bend: -20, mid_back_bend: -12, neck_bend: -24 } }
+  - { id: leg_unfolds, looks: "The knee opens and the foot swings away.", why: "The thigh is doing the lifting for the hip.", fix: "Keep the knee folded like a corner.", moment: top, view: back, pose: { knee_bend_l: 30, hip_out_l: 46, ankle_up_l: 0 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "One knee for all of them. Then rest, and do the other knee.", show: { do: show, moment: top, view: three_quarter, light: hips } }
+  - { id: how_far, means: "How far do I go?", say: "Up until your hips start to roll. Stop just before that.", show: { do: show, moment: top, view: back, light: knees } }
+  - { id: breathe, means: "When do I breathe?", say: "Out as the knee opens. In as it comes down.", show: { do: show, moment: lift, view: back, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The side of the buttock, on the leg that lifts.", show: { do: show, moment: top, view: back, light: buttocks } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The back stays long while the knee opens.", show: { do: show, moment: lift, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Put the knee down. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Hands and knees. Open one knee to the side, then bring it back.", show: { do: show, moment: lift, view: back, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: would a cup stay on your lower back?", show: { do: ask, check: hips_flat } }
+  - { id: how_many, means: "How many should I do?", say: "Eight on one side, then eight on the other.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then let's lift the hips lying down, with both feet on the floor.", show: { do: change, to: glute_bridge, why: "Lying down, both legs share the work." } }
+  - { id: wrists_sore, means: "My wrists hurt.", say: "Make fists, or come down onto your forearms. Same knee, same lift.", show: { do: show, moment: set_up, view: side, light: wrists } }
+  - { id: knees_sore, means: "My knees are sore on the floor.", say: "Fold the mat, or put a pillow under your knees.", show: { do: show, moment: set_up, view: side, light: knees } }
+  - { id: funny_name, means: "Why is it called a fire hydrant?", say: "Because of what street dogs do to them. The name stuck.", show: { do: show, moment: top, view: three_quarter } }
+
+views: { default: three_quarter, hips: back, knee: back, back: side }
+easier:
+  - { to: glute_bridge, why: "Lying down, both legs share the work." }
+harder:
+  - { to: one_leg_bridge, why: "One buttock lifts the whole body." }
+swap:
+  - { to: bird_dog, why: "The same start, with an arm and a leg reaching long." }
+  - { to: sumo_squat, why: "The sides of the hips again, standing up." }
+caution:
+  - { who: wrist, do: easier, use: glute_bridge }
+  - { who: shoulder, do: easier, use: glute_bridge }
+  - { who: knee, do: easier, use: glute_bridge }
+  - { who: hip, do: easier, use: glute_bridge }
+  - { who: lower_back, do: easier, use: glute_bridge }
+  - { who: pregnant, do: ask_doctor }
+  - { who: just_gave_birth, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { depth: ours, tempo: ours, cues: ours }

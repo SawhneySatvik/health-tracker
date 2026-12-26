@@ -1,0 +1,128 @@
+id: chest_fly
+version: 1
+reviewed_by: null
+names: { en: Dumbbell chest fly, hi: डंबल चेस्ट फ़्लाई }
+heard_as: [chest fly, chest flies, chest flyes, dumbbell fly, dumbbell flye, floor fly, pec fly, चेस्ट फ़्लाई, डंबल फ़्लाई, सीना खोलने वाली एक्सरसाइज़]
+not_same_as: [floor_press, bench_press, reverse_fly]
+goal: On your back, open your arms wide with light dumbbells, then bring them together.
+group: dumbbell
+base: face_up
+space: A mat, and room for both arms stretched out wide.
+kit: [mat, dumbbells]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { root_pitch: -90, hip_bend: 45, hip_out: 4, knee_bend: 105, arm_up: 86, arm_round: 4, arm_turn: -70, elbow_bend: 16, forearm_turn: 72 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: shoulders, "on": floor }, { part: back, "on": floor }, { part: head, "on": floor }, { part: hip, "on": floor }]
+    hands: grip
+    seconds: 3
+    breath: easy
+    muscles: { main: [chest], help: [shoulders, forearm] }
+    feel: Dumbbells steady above your chest, elbows soft.
+    stuck: Start with the dumbbells on your chest, then press them up.
+  - id: open
+    pose: { root_pitch: -90, hip_bend: 45, hip_out: 4, knee_bend: 105, arm_up: 78, arm_round: 102, elbow_bend: 26, forearm_turn: 72 }
+    range: { arm_round: [60, 103] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: shoulders, "on": floor }, { part: back, "on": floor }, { part: head, "on": floor }, { part: hip, "on": floor }]
+    hands: grip
+    seconds: 3
+    breath: in
+    muscles: { main: [chest], help: [shoulders, arm_front] }
+    feel: Your chest getting wide and long.
+    stuck: Bend your elbows more, and open only half way.
+  - id: wide
+    pose: { root_pitch: -90, hip_bend: 45, hip_out: 4, knee_bend: 105, arm_up: 78, arm_round: 102, elbow_bend: 26, forearm_turn: 72 }
+    range: { arm_round: [60, 103] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: shoulders, "on": floor }, { part: back, "on": floor }, { part: head, "on": floor }, { part: hip, "on": floor }]
+    hands: grip
+    seconds: 1
+    breath: in
+    muscles: { main: [chest], help: [shoulders, arm_front] }
+    feel: A stretch across the chest, easy in the shoulders.
+    stuck: Let your elbows rest on the mat for a breath.
+  - id: close
+    pose: { root_pitch: -90, hip_bend: 45, hip_out: 4, knee_bend: 105, arm_up: 86, arm_round: 4, arm_turn: -70, elbow_bend: 16, forearm_turn: 72 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: shoulders, "on": floor }, { part: back, "on": floor }, { part: head, "on": floor }, { part: hip, "on": floor }]
+    hands: grip
+    seconds: 2
+    breath: out
+    muscles: { main: [chest], help: [shoulders, arm_front] }
+    feel: Your chest squeezing the dumbbells together.
+    stuck: Bend your elbows and press them up instead.
+
+keep: ["Elbows soft, never locked.", "Palms facing each other at the top.", Shoulder blades heavy on the mat., Breath never held.]
+tempo: { usual: 3-1-2-0, learning: 4-1-3-0, count: "Out, two, three. Hold. In, two." }
+load:
+  grip: grip
+  path: A wide half circle, out to the sides and back over the chest.
+  put_down: Bend your elbows, bring them to your chest, roll to one side, and put them down one by one.
+  let_go: Lower your elbows to the mat and tip the weights out, away from you.
+
+say:
+  set_up:
+    action: Lie down, knees bent, dumbbells up over your chest.
+    outside: Turn your palms to look at each other.
+    inside: Shoulder blades back and down, elbows a little bent.
+    picture: Like holding a big matka above your chest.
+    feel: Feel your upper back heavy on the mat.
+  open:
+    action: Open your arms out to the sides, slowly.
+    outside: Draw a wide half circle with both dumbbells.
+    inside: Keep the same small bend in your elbows.
+    picture: Like opening both doors of a cupboard at once.
+    feel: Feel your chest stretch, slowly and evenly.
+  wide:
+    action: Stop when your elbows are just above the mat.
+    outside: Keep the dumbbells level with your chest.
+    inside: Shoulders low, away from your ears.
+    picture: Like arms open wide for a big hug.
+    feel: Feel it in your chest, not deep in the shoulder.
+  close:
+    action: Bring the dumbbells back together over your chest.
+    outside: Follow the same half circle back up.
+    inside: Squeeze your chest. Your elbows hardly move.
+    picture: Like putting your arms around a thick tree.
+    feel: Feel both sides of your chest meet in the middle.
+
+checks:
+  - { id: elbows_same, ask: "Did your elbows keep the same small bend?", no_means: turns_to_press }
+  - { id: chest_or_shoulder, ask: "Is the stretch in your chest, or deep in your shoulder?", no_means: hands_to_ears }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: turns_to_press, looks: "The elbows fold and it turns into a press.", why: "The dumbbells are too heavy for a fly.", fix: "Take lighter ones, and keep the arms wide.", moment: open, view: three_quarter, pose: { elbow_bend: 92, arm_up: 56, arm_round: 100, forearm_turn: 20 } }
+  - { id: hands_to_ears, looks: "The arms open up near the ears, not beside the chest.", why: "The path has drifted up.", fix: "Open them level with your chest.", moment: open, view: above, pose: { arm_up: 128, arm_round: 92 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both arms, together.", show: { do: show, moment: open, view: above } }
+  - { id: how_far, means: "How far do I go?", say: "Until your elbows are just above the mat. The mat is your stop.", show: { do: show, moment: wide, view: side, light: chest } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe in as you open. Breathe out as you close.", show: { do: show, moment: open, view: three_quarter, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Across your chest. Not deep in the shoulder joint.", show: { do: show, moment: wide, view: above, light: chest } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The arms open level with the chest.", show: { do: show, moment: open, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Rest your elbows on the mat. Is it sharp, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Dumbbells up, open wide, close again. Watch once.", show: { do: show, moment: open, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: same bend in the elbows?", show: { do: ask, check: elbows_same } }
+  - { id: how_many, means: "How many should I do?", say: "Eight to twelve slow ones. Stop if your shoulder complains.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then bend your elbows and press. It's kinder to the shoulders.", show: { do: change, to: floor_press, why: "Bent elbows make the weight feel lighter." } }
+  - { id: how_heavy, means: "How heavy should the weights be?", say: "Much lighter than for a press. About half is plenty.", show: { do: hold } }
+  - { id: need_bench, means: "Do I need a bench for this?", say: "No. The mat stops your arms before they go too deep.", show: { do: show, moment: wide, view: side } }
+
+views: { default: three_quarter, elbows: above, hands: above, back: side }
+easier:
+  - { to: floor_press, why: "Bent elbows make the weight feel lighter." }
+harder:
+  - { to: push_up, why: "Your own weight, and the belly works too." }
+swap:
+  - { to: knee_push_up, why: "Works the chest with no weights." }
+caution:
+  - { who: shoulder, do: easier, use: wall_push_up }
+  - { who: elbow, do: easier, use: wall_push_up }
+  - { who: wrist, do: easier, use: wall_push_up }
+  - { who: pregnant, do: easier, use: wall_push_up }
+  - { who: high_blood_pressure, do: ask_doctor }
+  - { who: heart, do: ask_doctor }
+  - { who: eye_pressure, do: easier, use: wall_push_up }
+not_today: [recent_operation]
+evidence: { floor_stop: ours, tempo: ours, cues: ours, weight: ours }

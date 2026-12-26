@@ -16,7 +16,7 @@ export function Medicines({ list, onChange, draft }: { list: readonly Medicine[]
   useImperativeHandle(draft, () => ({ take }));
   return (
     <>
-      {list.length > 0 && <ul className={css.list}>{list.map((m) => <li key={m.id}><b>{m.name}</b><span>{[m.times.join(", "), m.food !== "any" && say(`setup.medicines.food.${m.food}`)].filter(Boolean).join(", ")}</span><IconButton plain icon="close" name={say("setup.medicines.remove", { name: m.name })} onClick={() => onChange(list.filter((x) => x.id !== m.id))} /></li>)}</ul>}
+      {list.length > 0 && <ul className={css.list}>{list.map((m) => <li key={m.id}><b>{m.name}</b><span>{[m.strength, m.times.join(", "), m.food !== "any" && say(`setup.medicines.food.${m.food}`)].filter(Boolean).join(", ")}</span><IconButton plain icon="close" name={say("setup.medicines.remove", { name: m.name })} onClick={() => onChange(list.filter((x) => x.id !== m.id))} /></li>)}</ul>}
       <form className={css.medicine} onSubmit={(e) => { e.preventDefault(); add(); }}>
         <label className={css.field}><span>{say("setup.medicines.name")}</span><input value={name} maxLength={120} autoComplete="off" onChange={(e) => setName(e.target.value)} /></label>
         {name.trim() && <>

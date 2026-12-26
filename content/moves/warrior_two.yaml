@@ -101,6 +101,22 @@ asks:
   - { id: am_i_right, means: "Am I doing it right?", say: "You tell me. Does your knee point where your toes point?", show: { do: ask, check: knee_ok } }
   - { id: how_long, means: "How long should I stay?", say: "Fifteen seconds a side, then thirty when it feels easy.", show: { do: show, moment: stay, view: three_quarter } }
   - { id: too_hard, means: "This is too hard for me.", say: "Hands on your hips, and bend half as much. Or rest in mountain.", show: { do: change, to: mountain, why: "Standing tall, with nothing bent." } }
+  - { id: feet_apart, means: "How far apart are my feet?", say: "About one long step.", show: { do: show, moment: set_up, view: front, light: feet } }
+  - { id: feet_turn, means: "Which way do my feet turn?", say: "Front toes along the mat, back toes turned in a little.", show: { do: show, moment: set_up, view: front, light: feet } }
+  - { id: where_look, means: "Where do I look? Am I supposed to look at my hand?", say: "Past your front hand.", show: { do: show, moment: stay, view: front, light: head } }
+  - { id: back_leg, means: "Is the back leg straight?", say: "Yes, long and firm, with the whole foot down.", show: { do: show, moment: stay, view: front, light: feet } }
+  - { id: arms_tired, means: "My arms are tired.", say: "Rest your hands on your hips, and keep your legs.", show: { do: show, moment: stay, view: front, light: shoulders } }
+  - { id: thigh_burns, means: "My front thigh is burning.", say: "That is the muscle working. Bend a little less if you like.", show: { do: show, moment: stay, view: front, light: thigh_front } }
+  - { id: pregnant, means: "Can I do this if I am pregnant?", say: "Ask your doctor first. If they agree, stay short, near a wall.", show: { do: hold } }
+  - { id: what_for, means: "What is this good for?", say: "Stronger legs and steadier standing.", show: { do: show, moment: stay, view: front, light: thigh_front } }
+  - { id: arms_height, means: "How high should my arms be?", say: "Level with your shoulders, no higher, fingers long.", show: { do: show, moment: stay, view: front, light: shoulders } }
+  - { id: other_side, means: "Do I do the other side too?", say: "Yes. The same time on the other side.", show: { do: show, moment: stay, view: front } }
+  - { id: hold_on, means: "Can I hold a wall?", say: "Yes. Stand with your back near a wall, or touch it with one hand.", show: { do: show, moment: stay, view: front, light: hands } }
+  - { id: small_room, means: "My arms hit something.", say: "Hands on your hips, legs the same. Or turn the mat.", show: { do: show, moment: stay, view: front, light: shoulders } }
+  - { id: palms, means: "Which way do the palms face?", say: "Down, fingers long.", show: { do: show, moment: stay, view: front, light: hands } }
+  - { id: hips_face, means: "Which way do my hips face?", say: "To the side, the way your chest faces. Only the head turns.", show: { do: show, moment: stay, view: front, light: hips } }
+  - { id: on_a_chair, means: "Can I do it on a chair?", say: "Yes. Sit sideways on a steady one, one leg bent, one long, arms open.", show: { do: show, moment: stay, view: front, light: thigh_front } }
+  - { id: slipping, means: "My feet are slipping.", say: "Bare feet on a dry mat, and go less wide.", show: { do: show, moment: set_up, view: front, light: feet } }
 
 views: { default: front, chest: front, back: side }
 easier:

@@ -3,7 +3,7 @@ import NumberFlow from "@number-flow/react";
 import type { Card, Command, Language } from "@taal/cards";
 import { rowOf, type Gate, type Sign } from "@taal/rules";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { linesFor, taught, toRecord } from "@/coach/lines";
+import { linesFor, toRecord } from "@/coach/lines";
 import type { Asks } from "@/coach/ask";
 import type { Part } from "@/coach/parts";
 import { pieces } from "@/coach/pieces";
@@ -13,9 +13,11 @@ import type { LiveStage } from "@/stage";
 import { Coach, signTries, type CoachTry } from "../coach";
 import { didOf } from "../coach/did";
 import { Button, ButtonLink, LightSwitch, Mark } from "../parts";
+import { orEnglish, type Taught } from "../shell/languages";
 import { useLight } from "../shell/light";
 import { cardName } from "../shell/cardName";
 import { PREVIEW, TALK } from "../shell/preview";
+import { inLanguage } from "../shell/useLesson";
 import { finest, putUp, takeDown } from "../shell/useStage";
 import { usePieces } from "../shell/usePieces";
 import { useWords, type Say } from "../shell/words";
@@ -27,16 +29,19 @@ const nothing = () => () => {};
 /** One short set. A pose is held instead. */
 const partOf = (move: string): Part => { const long = rowOf(move)?.seconds?.[0]; return { move, sets: 1, rest: 0, talk: "full", ...(long ? { seconds: long } : { reps: REPS }) }; };
 /** The recorded lines one lesson may use, the first ones first. */
-const linesIn = (card: Card, l: "en" | "hi"): string[] => [...new Set([...toRecord([card], l, REPS), ...linesFor(card, partOf(card.id), l)])];
+const linesIn = (card: Card, l: Taught): string[] => [...new Set([...toRecord([card], l, REPS), ...linesFor(card, partOf(card.id), l)])];
+type Files = Partial<Record<Language, Record<string, string>>>;
+/** Which lines are recorded in one language, once. */
+const listed = async (into: Files, l: Taught) => { into[l] ??= await fetch(`/lines/${l}/index.json`).then((r) => (r.ok ? r.json() as Promise<Record<string, string>> : undefined)).catch(() => undefined); };
 /** Where nobody can talk to the coach yet, a question gets the same honest answer each time. Danger words and commands never come this far. */
 const notYet = (words: string): Asks => async function* () { yield { is: "lost", why: "unclear", words }; };
 
 /** One minute with the coach: one health question, then a squat by voice, or another movement. Nothing is saved. */
 export function TryPage({ cards, move = "squat" }: { cards: Partial<Record<Language, Record<string, Card>>>; move?: string }) {
   const field = useField(), light = useLight(), { say, language } = useWords();
-  const [who, setWho] = useState<Who>("woman"), [body, setBody] = useState<"loading" | "ready" | "missing">("loading"), [session, setSession] = useState<Session | null>(null), [signs, setSigns] = useState(false), [gate, setGate] = useState<Gate>("go");
+  const [who, setWho] = useState<Who>("woman"), [body, setBody] = useState<"loading" | "ready" | "missing">("loading"), [session, setSession] = useState<Session | null>(null), [signs, setSigns] = useState(false), [typing, setTyping] = useState(false), [gate, setGate] = useState<Gate>("go");
   const { stuck, begin: run } = usePieces();
-  const stage = useRef<LiveStage | null>(null), words = useRef<HTMLElement>(null), over = useRef<HTMLDivElement>(null), current = useRef<Session | null>(null), lines = useRef<Partial<Record<Language, Record<string, string>>>>({});
+  const stage = useRef<LiveStage | null>(null), words = useRef<HTMLElement>(null), over = useRef<HTMLDivElement>(null), current = useRef<Session | null>(null), lines = useRef<Files>({});
   const shown = useSyncExternalStore<Shown | null>(session?.watch ?? nothing, () => session?.shown ?? null, () => null);
   const talking = shown !== null && shown.state !== "away", ended = shown !== null && !talking;
   const first = useRef({ who, light, language }), main = cards.en![move], place = move === "squat" || main.group === "yoga" ? "lake" as const : "gym" as const;
@@ -45,7 +50,7 @@ export function TryPage({ cards, move = "squat" }: { cards: Partial<Record<Langu
   useEffect(() => {
     if (!field) return;
     let on = true;
-    const index = Promise.all((["en", "hi"] as const).map((l) => fetch(`/lines/${l}/index.json`).then((r) => r.json()).then((all) => { lines.current[l] = all; }).catch(() => {})));
+    const index = Promise.all([...new Set<Taught>(["en", "hi", orEnglish(first.current.language)])].map((l) => listed(lines.current, l)));
     void (async () => {
       const { FIRST, LiveStage } = await import("@/stage");
       if (!on) return;
@@ -58,8 +63,8 @@ export function TryPage({ cards, move = "squat" }: { cards: Partial<Record<Langu
       // Someone who answers fast needn't wait until the last grain has landed.
       void field.go("live"); setBody("ready");
       // The first thing the coach says is fetched while the question is being read, one line after the other.
-      const l = cards[first.current.language as Language] ? first.current.language : "en";
-      void index.then(async () => { for (const w of linesIn(cards[l as Language]?.[move] ?? main, l === "hi" ? "hi" : "en")) { const f = lines.current[l as Language]?.[w]; if (!on) return; if (f) await fetch(`/lines/${l}/${f}`).then((r) => r.blob()).catch(() => {}); } }).catch((e: unknown) => console.warn("The coach's lines weren't fetched early", e));
+      const l = orEnglish(first.current.language);
+      void index.then(async () => { const own = (await inLanguage(cards, l))[l]?.[move] ?? main; for (const w of linesIn(own, l)) { const f = lines.current[l]?.[w]; if (!on) return; if (f) await fetch(`/lines/${l}/${f}`).then((r) => r.blob()).catch(() => {}); } }).catch((e: unknown) => console.warn("The coach's lines weren't fetched early", e));
     })().catch(() => { if (on) setBody("missing"); });
     return () => {
       on = false; current.current?.close(); current.current = null;
@@ -91,17 +96,17 @@ export function TryPage({ cards, move = "squat" }: { cards: Partial<Record<Langu
   useEffect(() => { if (session) return field?.follow(() => session.look()); }, [field, session]);
 
   const begin = useCallback(async (gate: Gate, listen: boolean) => {
-    const { Session, Mouth, Ears, askCoach } = await pieces();
+    const [{ Session, Mouth, Ears, askCoach }, all] = await Promise.all([pieces(), inLanguage(cards, language), listed(lines.current, orEnglish(language))]);
     if (!stage.current) return;
     current.current?.close();
-    const l = cards[language as Language] ? (language as Language) : "en"; let mouth: InstanceType<typeof Mouth> | null = null;
+    const l = all[language as Language] ? orEnglish(language) : "en"; let mouth: InstanceType<typeof Mouth> | null = null;
     const made = new Session({
-      body: stage.current, cards, ask: TALK ? askCoach : notYet(say("preview.ask")), reps: REPS, gate, language: l,
+      body: stage.current, cards: all, ask: TALK ? askCoach : notYet(say("preview.ask")), reps: REPS, gate, language: l,
       voice: (done) => (mouth = new Mouth(done)), ears: (on) => new Ears(on), recorded: (w, l) => { const f = lines.current[l]?.[w]; return f ? `/lines/${l}/${f}` : null; },
     }, partOf(move));
     current.current = made; setSession(made); setGate(gate); setSigns(false);
     made.begin(listen && TALK);
-    if (taught(l)) for (const w of linesIn(cards[l]?.[move] ?? cards.en![move], l)) { const f = lines.current[l]?.[w]; if (f) void mouth!.ready(`/lines/${l}/${f}`); }
+    for (const w of linesIn(all[l]?.[move] ?? cards.en![move], l)) { const f = lines.current[l]?.[w]; if (f) void mouth!.ready(`/lines/${l}/${f}`); }
   }, [cards, language, move, say]);
 
   const tries = useMemo<CoachTry[]>(() => {
@@ -141,13 +146,13 @@ export function TryPage({ cards, move = "squat" }: { cards: Partial<Record<Langu
             <ul>{QUESTIONS.map((q) => <li key={q}><i aria-hidden="true" />{say(`try.q.${q}`)}</li>)}</ul>
             {body === "missing" ? <p role="alert">{say("try.missing")}</p> : (
               <div className={css.do}>
-                <Button main disabled={body !== "ready"} onClick={() => run(begin("go", true))}>{say("try.no")}</Button>
-                <Button disabled={body !== "ready"} onClick={() => run(begin("gentle", true))}>{say("try.yes")}</Button>
+                <Button main disabled={body !== "ready"} onClick={() => run(begin("go", !typing))}>{say("try.no")}</Button>
+                <Button disabled={body !== "ready"} onClick={() => run(begin("gentle", !typing))}>{say("try.yes")}</Button>
               </div>
             )}
             <p className={css.who} role="group" aria-label={say("try.who")}>{say("try.who")}
               {(["woman", "man"] as const).map((w) => <button key={w} type="button" aria-pressed={who === w} onClick={() => pick(w)}>{say(`try.${w}`)}</button>)}
-              {TALK && <button type="button" disabled={body !== "ready"} onClick={() => run(begin("go", false))}>{say("try.type")}</button>}
+              {/* Only how to talk. The question above still wants its answer. */}{TALK && <button type="button" aria-pressed={typing} onClick={() => setTyping(!typing)}>{say("try.type")}</button>}
             </p>
             <small role={body === "loading" || stuck ? "status" : undefined}>{say(body === "loading" ? "try.loading" : stuck ? "state.stuck" : TALK ? "try.small" : "preview.talk")}</small>
           </section>

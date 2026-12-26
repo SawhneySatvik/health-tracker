@@ -2,6 +2,7 @@
 import { readDose, type PlanChange } from "@taal/rules";
 import { addDays, dayOf, type PlanItem } from "@taal/store";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { emptyDays } from "@/device/catchup";
 import { useCouncil } from "@/device/council";
 import { changePlan, cycleStart, swapsFor } from "@/device/person";
 import { heldBy, openTaal, useCards, useFood, useMinute, usePlan, useTaal } from "@/device/taal";
@@ -15,6 +16,7 @@ import { Ideas } from "./Ideas";
 import { WeekList } from "./WeekList";
 import { cardName, noWords, withMinutes } from "./words";
 import css from "./page.module.css";
+import { dateName } from "../shell/languages";
 
 /** The seven days we are in. Every line that is still to come can be swapped, made lighter, moved or taken out, as far as the rules allow. */
 export function WeekPage() {
@@ -22,7 +24,7 @@ export function WeekPage() {
   const held = useMemo(() => heldBy(taal, cards, now), [taal, cards, now]), ready = Boolean(taal.profile?.ready_at);
   usePlan(ready ? held : null, taal);
   useCouncil(ready ? held : null, taal, language);
-  const today = held ? dayOf(held.now, held.zone) : "", start = held ? cycleStart(held) : "";
+  const today = held ? dayOf(held.now, held.zone) : "", start = held ? cycleStart(held) : "", missed = held && ready ? emptyDays(held.entries, dayOf(taal.profile!.ready_at!, held.zone), today) : [];
   const [day, setDay] = useState<string | null>(null), [asking, setAsking] = useState<{ id: string; what: "swap" | "shift" } | null>(null), [no, setNo] = useState<string | null>(null), [before, setBefore] = useState<PlanItem[] | null>(null);
 
   // the body does the first movement of the day that is open
@@ -39,7 +41,7 @@ export function WeekPage() {
     if (!r.verdict.ok) { setNo(noWords(withMinutes(r.verdict.rule, held!.profile.setup.minutes ?? 20), say)); return; }
     setNo(null); setBefore(taal.plan); void save(r.plan);
   };
-  const dayName = (d: string) => new Intl.DateTimeFormat(language === "hi" ? "hi-IN" : "en-IN", { weekday: "short", timeZone: "UTC" }).format(new Date(`${d}T12:00:00Z`));
+  const dayName = (d: string) => new Intl.DateTimeFormat(dateName(language), { weekday: "short", timeZone: "UTC" }).format(new Date(`${d}T12:00:00Z`));
   const edit = (i: { id?: string; kind: string; what: string; day: string }) => {
     const item = taal.plan.find((x) => x.id === i.id), id = readDose(i.what)?.id ?? i.what, on = i.kind as PlanChange["on"];
     if (!item || !held) return null;
@@ -66,7 +68,7 @@ export function WeekPage() {
               <h1>{say("week.title")}</h1>
               <p className={css.said} role="status">{no ? <span className={css.no}>{no}</span> : before ? <>{say("week.changed")} <button type="button" onClick={() => { void save(before); setBefore(null); }}>{say("week.undo")}</button></> : say("week.text")}</p>
               <WeekList items={taal.plan} start={start} today={today} cards={cards} small={food.words} open={today} edit={edit} onOpen={(d) => { setDay(d); setAsking(null); setNo(null); }}
-                foot={(d) => <><Ideas day={d} /><p className={css.add}><ButtonLink small href={`/move?day=${d}`}>{say("week.add")}</ButtonLink></p></>} />
+                foot={(d) => <><Ideas day={d} /><p className={css.add}><ButtonLink small href={`/move?day=${d}`}>{say("week.add")}</ButtonLink>{missed.includes(d) && <> <ButtonLink small href="/home?catchup">{say("catch.open")}</ButtonLink></>}</p></>} />
               <p className={css.more}><ButtonLink small href="/meals">{say("week.meals")}</ButtonLink></p>
             </>
           )}

@@ -10,6 +10,7 @@ import { markDanger } from "@/device/danger";
 import { openTaal } from "@/device/taal";
 import type { Asking } from "@/setup-turn";
 import { signTries, type CoachTry } from "../coach";
+import { orEnglish } from "../shell/languages";
 import { useWords, type WordKey } from "../shell/words";
 import { choices, nextAsk, PAGE, startAt, take, type Asked } from "./answers";
 import { FIRST_LOOK } from "./PersonStep";
@@ -26,7 +27,7 @@ export function useSetupTalk({ profile, step, onLeave }: { profile: Profile | nu
 
   /** Must be called from a tap. */
   const begin = useCallback(async (listen: boolean) => {
-    const l = language === "hi" ? "hi" as const : "en" as const;
+    const l = orEnglish(language);
     const [{ HomeTalk, Mouth, Ears, askSetup }, url, store] = await Promise.all([pieces(), sounds(), openTaal()]);
     open.current?.close();
     let asked: Asked = startAt(step && step !== "week" ? step : "goal", store.profile()), now = nextAsk(store.profile(), asked);

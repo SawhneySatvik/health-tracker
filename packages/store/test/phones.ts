@@ -45,7 +45,8 @@ export function record(db: PGlite, person = MEENA) {
     sender: null as unknown as Sender,
   };
   it.sender = {
-    send: (lines) => it.ask("select add_entries($1::jsonb) as out", [JSON.stringify(lines)]),
+    send: (lines) => it.ask("select send_entries($1::jsonb) as out", [JSON.stringify(lines)]),
+    share: (changes, mark) => it.ask("select share_things($1::jsonb, $2::text::timestamptz) as out", [JSON.stringify(changes), mark]),
     since: (mark) => it.ask("select entries_since($1::text::timestamptz) as out", [mark]),
     settings: (changed) => it.ask("select my_settings($1::jsonb) as out", [changed && JSON.stringify(changed)]),
     everything: () => it.ask("select everything() as out"),

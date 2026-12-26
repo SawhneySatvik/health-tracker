@@ -1,0 +1,158 @@
+id: squat_calf_raise
+version: 1
+reviewed_by: null
+names: { en: Squat to calf raise, hi: स्क्वाट और काफ़ रेज़ }
+heard_as: [squat to calf raise, squat calf raise, squat with calf raise, squat with heel raise, squat and heel lift, स्क्वाट काफ़ रेज़, स्क्वाट और काफ़ रेज़, बैठकर पंजों पर उठना]
+not_same_as: [squat, calf_raise]
+goal: Squat with heels heavy, stand up, then rise onto the balls of your feet.
+group: gym
+base: standing
+space: One clear step behind you, and a wall or chair back to touch.
+kit: []
+sides: both
+
+moments:
+  - id: set_up
+    pose: { hip_out: 6, hip_turn: 10, arm_up: 8, arm_round: 60, elbow_bend: 8 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [thigh_front], help: [buttocks, calf] }
+    feel: Your weight spread over your whole foot.
+    stuck: Stand behind a chair and hold its back.
+  - id: go_down
+    pose: { root_pitch: 34, hip_bend: 110, hip_out: 12, hip_turn: 8, knee_bend: 107, ankle_up: 31, low_back_bend: 3, neck_bend: -14, arm_up: 112, arm_round: 6, elbow_bend: 8 }
+    range: { knee_bend: [45, 112], hip_bend: [50, 116], ankle_up: [12, 32], root_pitch: [14, 38] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 3
+    first: [hip_bend]
+    breath: in
+    muscles: { main: [thigh_front, buttocks], help: [thigh_inner, back, calf] }
+    feel: Your thighs and buttocks slowly loading.
+    stuck: Stop at this height and stand up. This is your depth today.
+  - id: drive_up
+    pose: { hip_out: 6, hip_turn: 10, arm_up: 14, arm_round: 40, elbow_bend: 8 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 2
+    first: [hip_bend, knee_bend]
+    breath: out
+    muscles: { main: [buttocks, thigh_front], help: [thigh_back, back, calf] }
+    feel: The floor pushing back through your heels.
+    stuck: Push with your hands on your thighs, and breathe out.
+  - id: rise
+    pose: { hip_out: 6, hip_turn: 10, arm_up: 8, arm_round: 60, elbow_bend: 8, root_pitch: 1, ankle_up: -36, toes_up: 36 }
+    contacts: [{ part: ball, "on": floor }]
+    hands: open
+    seconds: 1
+    breath: out
+    muscles: { main: [calf], help: [feet, buttocks] }
+    feel: The backs of your lower legs getting hard.
+    stuck: Push down lightly on the chair back.
+  - id: top
+    pose: { hip_out: 6, hip_turn: 10, arm_up: 8, arm_round: 60, elbow_bend: 8, root_pitch: 1, ankle_up: -36, toes_up: 36 }
+    contacts: [{ part: ball, "on": floor }]
+    hands: open
+    seconds: 1
+    breath: pause
+    muscles: { main: [calf], help: [feet, belly] }
+    feel: Tall and still on the balls of your feet.
+    stuck: Touch the wall and come down a little.
+  - id: heels_down
+    pose: { hip_out: 6, hip_turn: 10, arm_up: 8, arm_round: 60, elbow_bend: 8 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 1
+    breath: in
+    muscles: { main: [calf], help: [feet, thigh_front] }
+    feel: Your heels landing softly.
+    stuck: Rest with both feet down for as long as you like.
+
+keep: [Heels heavy in the squat., Knees follow the toes., Weight over the big toes at the top., Breath never held.]
+tempo: { usual: 3-0-2-1, learning: 4-0-3-2, count: "Down, two, three. Up, two. Push. Hold. Down." }
+
+say:
+  set_up:
+    action: Feet as wide as your shoulders, toes slightly out.
+    outside: Press the floor with your heel, big toe and little toe.
+    inside: Keep your knees soft and your belly gently firm.
+    picture: Stand like a tree with wide roots.
+    feel: Feel your weight spread over both whole feet.
+  go_down:
+    action: Hips back, bend both knees, and go down for three.
+    outside: Reach your hips back towards a stool behind you.
+    inside: Bend at your hips and your knees together.
+    picture: Like sitting down slowly on a low stool.
+    feel: Feel your weight stay in your heels.
+  drive_up:
+    action: Push through your whole foot and stand all the way up.
+    outside: Push the floor away from you.
+    inside: Squeeze your buttocks and straighten both knees.
+    picture: Like getting up from the floor after a meal.
+    feel: Feel the front of your thighs push.
+  rise:
+    action: Now lift both heels, high onto the balls of your feet.
+    outside: Press your big toes into the floor.
+    inside: Squeeze the backs of your lower legs.
+    picture: Like reaching for the top shelf in the kitchen.
+    feel: Feel both calves get hard.
+  top:
+    action: Hold for one, tall and still.
+    outside: Reach the top of your head to the ceiling.
+    inside: Belly firm, ankles straight, not rolling outwards.
+    picture: Like looking over a tall gate.
+    feel: Feel your balance over your big toes.
+  heels_down:
+    action: Lower both heels slowly, then get ready again.
+    outside: Put your heels on the floor without a sound.
+    inside: Let your ankles bend, knees soft.
+    picture: Like walking past a sleeping baby.
+    feel: Feel both whole feet on the floor again.
+
+checks:
+  - { id: heels_touch, ask: "Did your heels stay on the floor until you stood up?", no_means: heels_early }
+  - { id: big_toe, ask: "At the top, is your weight on the big toe or the little toe?", no_means: ankles_roll_out }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: heels_early, looks: "The heels come up while the knees are still bent.", why: "Weight on the toes, or rushing to the top.", fix: "Stand fully up first. Then lift your heels.", moment: go_down, view: side, pose: { ankle_up: 6, toes_up: 28, root_pitch: 22 } }
+  - { id: knees_cave, looks: "The knees fall in towards each other.", why: "Tired hips, or hips that have not switched on.", fix: "Push your knees out over your little toes.", moment: go_down, view: front, pose: { hip_out: -4, hip_turn: -10 } }
+  - { id: leans_forward, looks: "The whole body tips forward at the top.", why: "Going up too fast to catch your balance.", fix: "Go up slower. Head straight over your toes.", moment: top, view: side, pose: { root_pitch: 16 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both legs, together.", show: { do: show, moment: go_down, view: front, light: knees } }
+  - { id: how_far, means: "How far do I go?", say: "Down to a height you control. Then heels as high as they go.", show: { do: show, moment: go_down, view: side, light: thigh_front } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe in going down. Breathe out as you stand and rise.", show: { do: show, moment: go_down, view: three_quarter, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "First your thighs and buttocks, then your calves.", show: { do: show, moment: top, view: side, light: calf } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Watch the heels lift only at the end.", show: { do: show, moment: rise, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Sit back, stand up, then go up on your toes. Watch me once.", show: { do: show, moment: go_down, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you. Did your heels stay put until you stood?", show: { do: ask, check: heels_touch } }
+  - { id: how_many, means: "How many should I do?", say: "Eight slow ones is a good start.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then use a chair. Sit, stand, and skip the heel lift.", show: { do: change, to: sit_to_stand, why: "A chair catches you, and your feet stay on the floor." } }
+  - { id: losing_balance, means: "I lose my balance on my toes.", say: "Touch a wall or a chair back, and look at one spot.", show: { do: show, moment: top, view: side, light: feet } }
+  - { id: when_heels, means: "When do my heels come up?", say: "Only after you stand fully up. In the squat, keep them heavy.", show: { do: show, moment: drive_up, view: side, light: feet } }
+
+views: { default: three_quarter, depth: side, heels: side, knees: front, back: side, balance: side }
+easier:
+  - { to: sit_to_stand, why: "A chair catches you, and your feet stay on the floor." }
+  - { to: calf_raise, why: "Only the second half, with a wall to touch." }
+harder:
+  - { to: goblet_squat, why: "One dumbbell at the chest." }
+  - { to: split_squat, why: "One foot ahead, so each leg works alone." }
+swap:
+  - { to: squat, why: "The same squat, with your heels on the floor all the time." }
+  - { to: glute_bridge, why: "Lying down, nothing on the knees." }
+caution:
+  - { who: knee, do: easier, use: sit_to_stand }
+  - { who: hip, do: easier, use: sit_to_stand }
+  - { who: lower_back, do: easier, use: sit_to_stand }
+  - { who: ankle, do: easier, use: sit_to_stand }
+  - { who: balance, do: easier, use: sit_to_stand }
+  - { who: pregnant, do: ask_doctor }
+  - { who: high_blood_pressure, do: easier, use: sit_to_stand }
+not_today: [recent_operation]
+evidence: { depth: ours, tempo: ours, heels_after_standing: ours }

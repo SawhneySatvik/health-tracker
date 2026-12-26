@@ -1,0 +1,130 @@
+id: triceps_kickback
+version: 1
+reviewed_by: null
+names: { en: Triceps kickback, hi: ट्राइसेप्स किकबैक }
+heard_as: [triceps kickback, tricep kickback, tricep kickbacks, dumbbell kickback, bent over kickback, ट्राइसेप्स किकबैक, ट्राइसेप किकबैक, डंबल किकबैक]
+not_same_as: [bent_over_row, overhead_triceps]
+goal: Lean forward with a flat back and straighten your elbows to send two light dumbbells behind you.
+group: dumbbell
+base: standing
+space: One arm's length clear behind you.
+kit: [dumbbells]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { root_pitch: 66, hip_bend: 84, hip_out: 5, hip_turn: 6, knee_bend: 24, ankle_up: 6, neck_bend: -14, arm_up: 27, arm_round: 134, elbow_bend: 88 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 3
+    breath: easy
+    muscles: { main: [arm_back, back], help: [thigh_back, belly] }
+    feel: Upper arms by your ribs, back long and flat.
+    stuck: Rest one hand on a chair and do one arm.
+  - id: kick_back
+    pose: { root_pitch: 66, hip_bend: 84, hip_out: 5, hip_turn: 6, knee_bend: 24, ankle_up: 6, neck_bend: -14, arm_up: 27, arm_round: 134, elbow_bend: 6 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 2
+    breath: out
+    muscles: { main: [arm_back], help: [shoulders, upper_back] }
+    feel: The back of your arms pushing the weights away.
+    stuck: Take a lighter weight, or a full water bottle.
+  - id: top
+    pose: { root_pitch: 66, hip_bend: 84, hip_out: 5, hip_turn: 6, knee_bend: 24, ankle_up: 6, neck_bend: -14, arm_up: 27, arm_round: 134, elbow_bend: 6 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 1
+    breath: out
+    muscles: { main: [arm_back], help: [shoulders, upper_back] }
+    feel: The back of your arms tight from elbow to armpit.
+    stuck: Stop a hand's width earlier.
+  - id: lower
+    pose: { root_pitch: 66, hip_bend: 84, hip_out: 5, hip_turn: 6, knee_bend: 24, ankle_up: 6, neck_bend: -14, arm_up: 27, arm_round: 134, elbow_bend: 88 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 2
+    breath: in
+    muscles: { main: [arm_back], help: [back] }
+    feel: The weights coming back slowly, elbows still high.
+    stuck: Stand up tall and rest for three breaths.
+
+keep: ["Back long, not rounded.", Upper arms stay by your ribs., Only the forearms move., Breath never held.]
+tempo: { usual: 2-1-2-0, learning: 3-1-3-0, count: "Back, two. Hold. Down, two." }
+load:
+  grip: grip
+  path: A quarter circle from under your elbows to behind your hips, and back.
+  put_down: Bend both knees and set the weights on the floor before you stand up.
+  let_go: If your back rounds or the weights swing, put them down and rest.
+
+say:
+  set_up:
+    action: Hips back, chest over the floor, elbows up by your ribs.
+    outside: Hang both dumbbells straight down under your elbows.
+    inside: Bow from the hips, back long, knees soft.
+    picture: Like bending to look into a low oven.
+    feel: Feel the back of your thighs hold you.
+  kick_back:
+    action: Straighten your elbows and send the dumbbells behind you.
+    outside: Push the dumbbells towards the wall behind.
+    inside: Only your forearms swing. The upper arms stay still.
+    picture: Like pushing on two ski poles.
+    feel: Feel the back of your arms wake up.
+  top:
+    action: Hold for one, arms long behind you.
+    outside: Reach the dumbbells back a little further.
+    inside: Squeeze the back of your arms, neck easy.
+    picture: Like a bird with its wings swept back.
+    feel: Feel the squeeze just above your elbows.
+  lower:
+    action: Bend for two until the dumbbells hang down again.
+    outside: Bring them back under your elbows, no swing.
+    inside: Elbows stay up. Only the forearms come down.
+    picture: Like closing two heavy gates gently.
+    feel: Feel your arms slow the dumbbells.
+
+checks:
+  - { id: elbows_high, ask: "Are your elbows still up by your ribs?", no_means: elbows_drop }
+  - { id: back_flat, ask: "Is your back flat, or is it rounding?", no_means: back_rounds }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: elbows_drop, looks: "The elbows drop and the whole arm swings.", why: "The weights are too heavy, or it is too fast.", fix: "Elbows up by your ribs. Go lighter.", moment: top, view: side, pose: { arm_up: 24, arm_round: 40, elbow_bend: 34 } }
+  - { id: back_rounds, looks: "The back rounds and the head hangs.", why: "The belly has gone soft, or the back is tired.", fix: "Chest forward, make your back long.", moment: set_up, view: side, pose: { root_pitch: 50, hip_bend: 66, low_back_bend: 20, mid_back_bend: 16, chest_bend: 12, neck_bend: 14 } }
+  - { id: stands_up, looks: "The chest comes up as the weights go back.", why: "The body is helping with a swing.", fix: "Keep your chest where it is.", moment: kick_back, view: side, pose: { root_pitch: 28, hip_bend: 42, neck_bend: -4 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both arms, together. One at a time is fine too.", show: { do: show, moment: kick_back, view: three_quarter, light: hands } }
+  - { id: how_far, means: "How far do I go?", say: "Back until your arms are long. Down until they hang.", show: { do: show, moment: top, view: side, light: hands } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as they go back. Breathe in as they return.", show: { do: show, moment: kick_back, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The back of your upper arms.", show: { do: show, moment: top, view: three_quarter, light: arm_back } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The elbows stay in one place.", show: { do: show, moment: kick_back, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Bow, elbows up, then open and close your elbows. Watch once.", show: { do: show, moment: kick_back, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: elbows up by your ribs?", show: { do: ask, check: elbows_high } }
+  - { id: how_many, means: "How many should I do?", say: "Ten, slowly. Rest, then once more.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then push away from a wall, elbows close to you.", show: { do: change, to: wall_push_up, why: "Works the same arms, standing up, with no weights." } }
+  - { id: how_heavy, means: "How heavy should the weights be?", say: "Very light. One litre bottles are enough to begin.", show: { do: hold } }
+  - { id: back_tired, means: "My lower back gets tired.", say: "Stand up and rest. Then train this muscle standing tall.", show: { do: change, to: overhead_triceps, why: "The same muscle with the back upright." } }
+  - { id: where_look, means: "Where should I look?", say: "At the floor, a step ahead of your toes.", show: { do: show, moment: set_up, view: side, light: neck } }
+
+views: { default: three_quarter, elbows: side, back: side, hands: side, arms: three_quarter }
+easier:
+  - { to: wall_push_up, why: "Works the same arms, standing up, with no weights." }
+harder:
+  - { to: push_up, why: "Elbows close, your own weight." }
+swap:
+  - { to: overhead_triceps, why: "The same muscle with the back upright." }
+caution:
+  - { who: elbow, do: avoid }
+  - { who: shoulder, do: ask_doctor }
+  - { who: wrist, do: ask_doctor }
+  - { who: lower_back, do: easier, use: wall_push_up }
+  - { who: high_blood_pressure, do: easier, use: wall_push_up }
+  - { who: heart, do: easier, use: wall_push_up }
+  - { who: eye_pressure, do: easier, use: wall_push_up }
+  - { who: balance, do: easier, use: wall_push_up }
+  - { who: pregnant, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { path: ours, tempo: ours, back_flat: ours }

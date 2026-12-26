@@ -6,6 +6,7 @@ export { DeviceStore, openStore, type Options } from "./device.ts";
 export type { Line } from "./line.ts";
 export { Council, KeptIdea, PlannedMeal, QUIET } from "./council.ts";
 export { PlanItem, type Today } from "./plan.ts";
-export type { Rows, Sender, Signal } from "./sender.ts";
+export type { Rows, Sender, Signal, Thing } from "./sender.ts";
+export type { News } from "./tables.ts";
 export { Body, Settings, USUAL } from "./settings.ts";
 export { Concern, Look, Mark, marksNow, Medicine, NOBODY, Profile, Setup, wholeSetup, type Screen } from "./profile.ts";

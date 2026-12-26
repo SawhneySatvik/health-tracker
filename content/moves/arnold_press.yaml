@@ -1,0 +1,162 @@
+id: arnold_press
+version: 1
+reviewed_by: null
+names: { en: Arnold press, hi: अर्नोल्ड प्रेस }
+heard_as: [arnold press, arnold shoulder press, turning shoulder press, twisting press, अर्नोल्ड प्रेस, आर्नोल्ड प्रेस, घुमाने वाला शोल्डर प्रेस]
+not_same_as: [shoulder_press, biceps_curl]
+goal: Start with palms facing you, open your elbows, and press overhead with palms forward.
+group: dumbbell
+base: standing
+space: Clear air above you. Check for a fan or a low roof.
+kit: [dumbbells]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { hip_out: 6, hip_turn: 8, arm_up: 34, arm_round: 35, arm_turn: 6, elbow_bend: 134, forearm_turn: 86 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 3
+    breath: easy
+    muscles: { main: [shoulders, arm_front], help: [belly, buttocks] }
+    feel: Weights close to your chest, ribs down.
+    stuck: Bring them up one at a time, as in a curl.
+  - id: open
+    pose: { hip_out: 6, hip_turn: 8, arm_up: 80, arm_round: 70, arm_turn: 70, elbow_bend: 112, forearm_turn: 0 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 1
+    breath: out
+    muscles: { main: [shoulders], help: [upper_back, arm_front] }
+    feel: Your elbows travelling out to the sides.
+    stuck: Do only this opening, without the press.
+  - id: press
+    pose: { hip_out: 6, hip_turn: 8, arm_up: 160, arm_round: 70, arm_turn: 60, elbow_bend: 14, forearm_turn: -40 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 2
+    breath: out
+    muscles: { main: [shoulders, arm_back], help: [upper_back, belly] }
+    feel: Your shoulders pushing, your back still.
+    stuck: Bring them back to your shoulders and rest.
+  - id: top
+    pose: { hip_out: 6, hip_turn: 8, arm_up: 160, arm_round: 70, arm_turn: 60, elbow_bend: 14, forearm_turn: -40 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 1
+    breath: out
+    muscles: { main: [shoulders, arm_back], help: [upper_back, belly] }
+    feel: Long from your heels to your hands.
+    stuck: Bend your elbows a little.
+  - id: lower
+    pose: { hip_out: 6, hip_turn: 8, arm_up: 80, arm_round: 70, arm_turn: 70, elbow_bend: 112, forearm_turn: 0 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 2
+    breath: in
+    muscles: { main: [shoulders], help: [arm_back, upper_back] }
+    feel: Your shoulders holding the weights back.
+    stuck: Come down in small steps.
+  - id: close
+    pose: { hip_out: 6, hip_turn: 8, arm_up: 34, arm_round: 35, arm_turn: 6, elbow_bend: 134, forearm_turn: 86 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 1
+    breath: in
+    muscles: { main: [shoulders], help: [arm_front, chest] }
+    feel: Back at your chest, ready again.
+    stuck: Rest your upper arms on your ribs and breathe.
+
+keep: ["Ribs down, no leaning back.", "Wrists straight, over the elbows.", "Turn and press as one smooth line.", Breath never held.]
+tempo: { usual: 3-1-3-0, learning: 4-1-4-0, count: "Up. Two, three. Hold. Down, two. Three." }
+load:
+  grip: grip
+  path: From in front of your chest, out past your shoulders, and up beside your ears.
+  put_down: Bring them to your chest, then your sides, bend your knees and set them down.
+  let_go: Step back and let them drop in front of you.
+
+say:
+  set_up:
+    action: Dumbbells in front of your shoulders, palms facing you.
+    outside: Point both dumbbells at the walls beside you.
+    inside: Elbows down, ribs down, belly and buttocks firm.
+    picture: Like reading a newspaper held close.
+    feel: Feel your weight in the middle of both feet.
+  open:
+    action: Open your elbows out to the sides, palms turning away.
+    outside: Turn your palms to the wall ahead as the elbows open.
+    inside: Lead with the elbows, shoulders low.
+    picture: Like opening two window shutters.
+    feel: Feel your chest get wide.
+  press:
+    action: Press up over your head, palms still facing forward.
+    outside: Push the roof up and away.
+    inside: Straighten your elbows, ribs still down.
+    picture: Like changing a bulb with both hands.
+    feel: Feel your shoulders do it, not your back.
+  top:
+    action: Hold for one, arms long beside your ears.
+    outside: Reach the dumbbells a little higher.
+    inside: Squeeze your buttocks, belly firm.
+    picture: Like holding up a wedding canopy.
+    feel: Feel the weight go down into your heels.
+  lower:
+    action: Lower for two until your hands are beside your ears.
+    outside: Bring them down along the same path.
+    inside: Bend your elbows and keep them wide.
+    picture: Like pulling down a shop shutter, slowly.
+    feel: Feel your shoulders slow the weight.
+  close:
+    action: Bring your elbows together in front, palms facing you again.
+    outside: Close the dumbbells in front of your chest.
+    inside: Turn from the shoulders, wrists straight.
+    picture: Like shutting those window shutters.
+    feel: Feel both weights close and quiet.
+
+checks:
+  - { id: back_arch, ask: "Is your lower back easy, with no pull there?", no_means: leans_back }
+  - { id: elbows_open, ask: "Do your elbows open to the sides before you press?", no_means: press_forward }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: leans_back, looks: "The body leans back and the ribs pop up.", why: "The weight is too heavy or the shoulders are stiff.", fix: "Ribs down, buttocks firm. Go lighter.", moment: top, view: side, pose: { low_back_bend: -20, mid_back_bend: -14, root_pitch: -3 } }
+  - { id: press_forward, looks: "The dumbbells go forward, not up.", why: "The elbows never opened to the sides.", fix: "Open your elbows first, then press up.", moment: press, view: side, pose: { arm_up: 118, arm_round: 22, arm_turn: 20 } }
+  - { id: wrists_bend, looks: "The hands fall back at the wrist.", why: "The grip is loose or the weight is heavy.", fix: "Knuckles to the ceiling, wrists straight.", moment: set_up, view: side, pose: { wrist_bend: -50 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both arms, together.", show: { do: show, moment: press, view: front, light: hands } }
+  - { id: how_far, means: "How far do I go?", say: "Up until your arms are long. Down to your chest.", show: { do: show, moment: top, view: front, light: hands } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as you open and press. Breathe in coming down.", show: { do: show, moment: press, view: front, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The front and sides of your shoulders, then behind your arms.", show: { do: show, moment: press, view: three_quarter, light: shoulders } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The elbows start in front, then open.", show: { do: show, moment: open, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Palms to you, open the elbows, press up. Watch me once.", show: { do: show, moment: open, view: front, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: is your lower back easy?", show: { do: ask, check: back_arch } }
+  - { id: how_many, means: "How many should I do?", say: "Eight, slowly. Rest, then once more.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then press without the turn. It is simpler.", show: { do: change, to: shoulder_press, why: "The same press with no turn." } }
+  - { id: when_turn, means: "When do my palms turn?", say: "Smoothly, as your elbows open. No quick twist at the top.", show: { do: show, moment: open, view: front, light: hands } }
+  - { id: how_heavy, means: "How heavy should the weights be?", say: "Lighter than for your shoulder press. The turn makes it harder.", show: { do: hold } }
+  - { id: why_name, means: "Why is it called the Arnold press?", say: "After Arnold Schwarzenegger, who made it popular. Light weights are fine.", show: { do: show, moment: press, view: three_quarter } }
+
+views: { default: three_quarter, arms: front, back: side, hands: front, elbows: front }
+easier:
+  - { to: shoulder_press, why: "The same press with no turn." }
+  - { to: wall_push_up, why: "A wall in place of weights, and nothing goes overhead." }
+harder:
+  - { to: dand, why: "Your own weight, and the whole body moves." }
+swap:
+  - { to: side_raise, why: "Works the shoulders without going overhead." }
+caution:
+  - { who: shoulder, do: avoid }
+  - { who: neck, do: easier, use: wall_push_up }
+  - { who: elbow, do: easier, use: wall_push_up }
+  - { who: wrist, do: easier, use: wall_push_up }
+  - { who: lower_back, do: easier, use: wall_push_up }
+  - { who: high_blood_pressure, do: easier, use: wall_push_up }
+  - { who: heart, do: easier, use: wall_push_up }
+  - { who: eye_pressure, do: easier, use: wall_push_up }
+  - { who: balance, do: easier, use: wall_push_up }
+  - { who: pregnant, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { path: ours, tempo: ours, cues: ours }

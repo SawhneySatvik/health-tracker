@@ -1,0 +1,138 @@
+id: hollow_hold
+version: 1
+reviewed_by: null
+names: { en: Hollow hold, hi: हॉलो होल्ड }
+heard_as: [hollow hold, hollow body hold, hollow body, hallow hold, banana hold, हॉलो होल्ड, हॉलो बॉडी, हैलो होल्ड]
+not_same_as: [leg_raise, dead_bug, plank]
+goal: On your back, lift your shoulders and legs and hold a shallow curve.
+group: gym
+base: face_up
+space: A mat, and room to stretch your legs out.
+kit: [mat]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { root_pitch: -90, hip_bend: 84, hip_out: 2, knee_bend: 92, arm_up: 14, arm_round: 100, forearm_turn: -80 }
+    contacts: [{ part: back, "on": floor }, { part: shoulders, "on": floor }, { part: hip, "on": floor }, { part: head, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [belly], help: [thigh_front] }
+    feel: Your lower back heavy on the mat.
+    stuck: Put your feet down and only press your back flat.
+  - id: head_up
+    pose: { root_pitch: -94, hip_bend: 80, hip_out: 1, knee_bend: 88, low_back_bend: 2, mid_back_bend: 2, chest_bend: 8, neck_bend: 28, arm_up: 16, arm_round: 40, elbow_bend: 4 }
+    contacts: [{ part: hip, "on": floor }, { part: back, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [belly], help: [neck, thigh_front] }
+    feel: Your belly tightening before your legs move.
+    stuck: Stay there, knees bent. That is a good hold too.
+  - id: stretch
+    pose: { root_pitch: -98, hip_bend: 14, hip_out: -1, knee_bend: 4, ankle_up: -25, low_back_bend: 9, mid_back_bend: 10, chest_bend: 12, neck_bend: 18, arm_up: 22, arm_round: 34, elbow_bend: 4 }
+    contacts: [{ part: hip, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [belly], help: [thigh_front, neck] }
+    feel: Your belly holding your back down as the legs leave.
+    stuck: Stretch one leg only, or keep both knees bent.
+  - id: hold
+    pose: { root_pitch: -98, hip_bend: 14, hip_out: -1, knee_bend: 4, ankle_up: -25, low_back_bend: 9, mid_back_bend: 10, chest_bend: 12, neck_bend: 18, arm_up: 22, arm_round: 34, elbow_bend: 4 }
+    contacts: [{ part: hip, "on": floor }]
+    hands: open
+    seconds: 15
+    breath: easy
+    muscles: { main: [belly], help: [thigh_front, neck] }
+    feel: Belly working, lower back quiet.
+    stuck: Bend your knees in. That still counts.
+  - id: lower
+    pose: { root_pitch: -90, hip_bend: 84, hip_out: 2, knee_bend: 92, arm_up: 14, arm_round: 100, forearm_turn: -80 }
+    contacts: [{ part: back, "on": floor }, { part: shoulders, "on": floor }, { part: hip, "on": floor }, { part: head, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: in
+    muscles: { main: [belly], help: [thigh_front] }
+    feel: Head and shoulders resting again.
+    stuck: Put both feet on the floor and breathe.
+
+keep: [Lower back stays on the mat., "Chin a little in, neck long.", Legs together., Breath never held.]
+tempo: { usual: 4-15-3-0, learning: 4-8-3-0, count: "Up, two. Out, two. Now breathe." }
+
+say:
+  set_up:
+    action: Lie on your back, knees above your hips, arms by your sides.
+    outside: Press your lower back into the mat until no gap is left.
+    inside: Pull your belly in and let your ribs drop.
+    picture: Like a beetle that has rolled onto its back.
+    feel: Feel your whole back touch the mat.
+  head_up:
+    action: Lift your head and reach your hands past your hips.
+    outside: Send your fingertips towards your heels.
+    inside: Tuck your chin a little and close your ribs.
+    picture: Like looking down to see who is at your feet.
+    feel: Feel your belly go firm under your ribs.
+  stretch:
+    action: Stretch both legs away. Stop before your back lifts.
+    outside: Push your toes to the far wall.
+    inside: Straighten your knees and squeeze your thighs together.
+    picture: Like a banana lying on its back.
+    feel: Feel the work grow as your legs get longer.
+  hold:
+    action: Stay in that shallow curve and keep breathing.
+    outside: Keep the mat pinned under your lower back.
+    inside: Belly in, shoulder blades up, neck long.
+    picture: Like a small boat sitting on still water.
+    feel: Feel your belly shake a little, not your back.
+  lower:
+    action: Bend your knees in, then rest your head and shoulders.
+    outside: Lay your shoulders down before your head.
+    inside: Keep your belly in until your head is down.
+    picture: Like folding a letter back into its envelope.
+    feel: Feel your belly let go.
+
+checks:
+  - { id: back_gap, ask: "Could a hand slide under your lower back?", no_means: back_lifts }
+  - { id: belly_or_neck, ask: "Where is the work: your belly, or your neck?", no_means: chin_jams }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: back_lifts, looks: "The lower back bends up off the mat.", why: "The legs are lower than the belly can hold.", fix: "Bring your legs higher, or bend your knees.", moment: hold, view: side, pose: { root_pitch: -80, low_back_bend: -18, mid_back_bend: -8, chest_bend: 14, hip_bend: 2, neck_bend: 30, arm_up: 12, arm_round: 100 } }
+  - { id: chin_jams, looks: "The chin is pressed hard into the chest.", why: "The neck is lifting, not the belly.", fix: "Leave room for a lemon under your chin.", moment: hold, view: side, pose: { neck_bend: 55, chest_bend: 26 } }
+  - { id: sits_up, looks: "The chest comes up high and the body folds like a V.", why: "The hips pull you up.", fix: "Sink your back down and lift only your shoulders.", moment: hold, view: side, pose: { root_pitch: -66, low_back_bend: 14, mid_back_bend: 10, hip_bend: 52, arm_up: 60, arm_round: 14 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both sides, the same.", show: { do: show, moment: hold, view: three_quarter } }
+  - { id: how_far, means: "How far do I go?", say: "Legs only as low as your back stays flat. Higher is fine.", show: { do: show, moment: hold, view: side, light: belly } }
+  - { id: breathe, means: "When do I breathe?", say: "Small, easy breaths all the time. Never hold it.", show: { do: show, moment: hold, view: side, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The whole front of your belly. Never your lower back.", show: { do: show, moment: hold, view: side, light: belly } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. One long, shallow curve.", show: { do: show, moment: hold, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Back flat, head up, legs long, and wait. Watch me once.", show: { do: show, moment: stretch, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: could a hand slide under your back?", show: { do: ask, check: back_gap } }
+  - { id: how_long, means: "How long do I stay?", say: "Ten seconds is a good start. Stop when your back lifts.", show: { do: hold } }
+  - { id: how_many, means: "How many should I do?", say: "Two or three holds, with a rest between.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then keep your head down and move one leg at a time.", show: { do: change, to: dead_bug, why: "Head down, and one leg at a time." } }
+  - { id: arms_where, means: "Should my arms go over my head?", say: "That is the harder way. Try it once this feels easy.", show: { do: show, moment: hold, view: side, light: hands } }
+  - { id: neck_tired, means: "My neck is getting tired.", say: "Rest your head on the mat and hold only the legs.", show: { do: show, moment: set_up, view: side, light: neck } }
+
+views: { default: three_quarter, back: side, legs: side, head: side }
+easier:
+  - { to: dead_bug, why: "Head down, and one leg at a time." }
+harder: []
+swap:
+  - { to: plank, why: "The same firm belly, with the neck at rest." }
+caution:
+  - { who: pregnant, do: avoid, use: bird_dog }
+  - { who: just_gave_birth, do: avoid, use: bird_dog }
+  - { who: lower_back, do: easier, use: dead_bug }
+  - { who: neck, do: easier, use: dead_bug }
+  - { who: hip, do: easier, use: dead_bug }
+  - { who: high_blood_pressure, do: easier, use: dead_bug }
+  - { who: heart, do: easier, use: dead_bug }
+  - { who: eye_pressure, do: easier, use: dead_bug }
+not_today: [recent_operation]
+evidence: { hold: ours, height: ours, cues: ours }

@@ -11,6 +11,7 @@ import { bonesOf, known } from "./parts";
 import { Pixels } from "./pixels";
 import { touched, type Skin, type Touched } from "./pick";
 import { BACK_F, BACK_V, FLOOR_F, FLOOR_V } from "./shaders";
+import { EVENED, Steady } from "./steady";
 import { mistaken, partsOf } from "./wrong";
 
 /** `flat` is for a device with no 3D: the same person and the same movement, in small pixels on a plain canvas. */
@@ -52,7 +53,7 @@ export class LiveStage implements Stage {
   private U: Uniforms; private B: Uniforms;
   private kit: Kit; private figure: Figure | null = null; private person: Person | null = null; private card: Card | null = null; private place: PlaceName = "lake"; private lightNow: Light = "night";
   private yaw = turnTo(0, TOWARDS + ROUND.three_quarter); private drag = 0; private above = 0; private crop = { x: 0, y: 0, size: 1 };
-  private shown: Skeleton | null = null; private from: Skeleton | null = null; private glide = 1; private last = ""; private lastThrough = 0; private breath = 0; private glow: Record<string, number> = {}; private echo = 0;
+  private shown: Skeleton | null = null; private readonly steady = new Steady(); private from: Skeleton | null = null; private glide = 1; private last = ""; private lastThrough = 0; private breath = 0; private glow: Record<string, number> = {}; private echo = 0;
   private listeners: Record<"moment" | "rep" | "set_done", Set<(m: BodyMoment) => void>> = { moment: new Set(), rep: new Set(), set_done: new Set() }; private ticks = new Set<(t: Tick) => void>();
   private pictures = new Map<string, Picture>(); private raf = 0; private was = 0; private stale = true; private closed = false; private spot: [number, number, number, number] = [0.5, 0.5, 0.4, 0.8];
   private touches: THREE.Vector4[] = Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 0.1, 0)); private lamps: Record<string, THREE.Vector3>; private lampsTo: Record<string, V3> = {}; private slow = { ms: 0, frames: 0 }; private cut = 0; private leaving = false;
@@ -96,7 +97,7 @@ export class LiveStage implements Stage {
   async wear(person: Person) { const source = await bodies(), size = SIZE[this.quality]; if (!this.closed) this.dress(makeFigure(source, person, size.grains, size.smooth, this.U)); }
   private dress(next: Figure) {
     if (this.figure) { this.world.remove(this.figure.solid, this.figure.grains, this.figure.mirror, this.figure.echo); this.casts.remove(this.figure.shade); this.figure.close(); }
-    this.figure = next; this.person = next.person; this.shown = this.from = null; this.glide = 1;
+    this.figure = next; this.person = next.person; this.shown = this.from = null; this.glide = 1; this.steady.forget();
     this.world.add(next.solid, next.grains, next.mirror, next.echo); this.casts.add(next.shade); this.stale = true;
   }
   /** Moves to another place or another time of day. */
@@ -188,9 +189,11 @@ export class LiveStage implements Stage {
     const target = poseAt(wrong ? mistaken(card, wrong) : card, clock, person, wrong ? undefined : range);
     const key = [card.id, wrong ?? "", clock.side, JSON.stringify(range)].join(), index = card.moments.findIndex((m) => m.id === clock.moment) + clock.through, jumped = key !== this.last || Math.abs(index - this.lastThrough) > 0.34;
     if (jumped && this.shown) { this.from = this.shown; this.glide = 0; }
+    if (jumped) this.steady.forget();
+    const even = EVENED.has(card.id) ? this.steady.next(target, dt) : target;
     this.last = key; this.lastThrough = index;
     this.glide = Math.min(1, this.glide + dt / GLIDE);
-    const now = this.from && this.glide < 1 ? between(this.from, target, soft(this.glide)) : target;
+    const now = this.from && this.glide < 1 ? between(this.from, even, soft(this.glide)) : even;
     this.shown = now;
     return { now, right: wrong ? poseAt(card, clock, person, range) : null };
   }

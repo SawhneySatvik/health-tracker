@@ -5,7 +5,7 @@ export type Product =
 export type Task =
   | "hear" | "converse" | "converse_json" | "speak_stream" | "catch_up" | "structure_log" | "coach_reply" | "coach_propose" | "check_safety" | "said_or_guessed"
   | "read_plate" | "embed" | "speak" | "translate" | "transliterate" | "detect_language" | "read_document"
-  | "make_voice" | "speak_as" | "dub_clip" | "call_checkin" | "weekly_review" | "cowork";
+  | "make_voice" | "speak_as" | "delete_voice" | "dub_clip" | "call_checkin" | "evening_talk" | "weekly_review" | "cowork";
 
 /** Limits belong to the account, not to a key or a visitor, so every task on the same limit shares one bucket. */
 export type Limit =

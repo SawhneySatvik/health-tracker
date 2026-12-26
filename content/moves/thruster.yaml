@@ -1,0 +1,171 @@
+id: thruster
+version: 1
+reviewed_by: null
+names: { en: Thruster, hi: थ्रस्टर }
+heard_as: [thruster, thrusters, dumbbell thruster, squat to press, squat and press, थ्रस्टर, डंबल थ्रस्टर, स्क्वाट और प्रेस]
+not_same_as: [push_press, goblet_squat, shoulder_press]
+goal: Squat with two dumbbells at your shoulders, then stand up and press them overhead in one go.
+group: dumbbell
+base: standing
+space: Two clear steps, firm ground, and clear air above you. Check for a fan.
+kit: [dumbbells]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { hip_out: 9, hip_turn: 14, arm_up: 44, arm_round: 46, arm_turn: 22, elbow_bend: 146 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 3
+    breath: easy
+    muscles: { main: [shoulders, belly], help: [arm_front, back] }
+    feel: Weights light on your shoulders, chest tall.
+    stuck: Bring them up one at a time, with a little knee bend.
+  - id: go_down
+    pose: { root_pitch: 23, hip_bend: 98, hip_out: 16, hip_turn: 13, knee_bend: 104, ankle_up: 29, neck_bend: -10, arm_up: 58, arm_round: 40, arm_turn: 18, elbow_bend: 146 }
+    range: { knee_bend: [50, 110], hip_bend: [48, 104], ankle_up: [14, 30], root_pitch: [12, 26] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 2
+    first: [hip_bend]
+    breath: in
+    muscles: { main: [thigh_front, buttocks], help: [back, belly, shoulders] }
+    feel: Thighs loading, elbows staying high.
+    stuck: Go only half way down.
+  - id: drive_up
+    pose: { hip_out: 9, hip_turn: 14, arm_up: 82, arm_round: 66, arm_turn: 56, elbow_bend: 118 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 1
+    first: [hip_bend, knee_bend]
+    breath: out
+    muscles: { main: [buttocks, thigh_front], help: [shoulders, thigh_back] }
+    feel: Your legs sending the weights up.
+    stuck: Stand up first, wait, and then press.
+  - id: press
+    pose: { hip_out: 9, hip_turn: 14, arm_up: 162, arm_round: 60, arm_turn: 40, elbow_bend: 12, forearm_turn: -15 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 0.9
+    breath: out
+    muscles: { main: [shoulders, arm_back], help: [upper_back, belly] }
+    feel: Your arms riding on the push from your legs.
+    stuck: Bring them back to your shoulders and rest.
+  - id: top
+    pose: { hip_out: 9, hip_turn: 14, arm_up: 162, arm_round: 60, arm_turn: 40, elbow_bend: 12, forearm_turn: -15 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 1
+    breath: easy
+    muscles: { main: [shoulders, belly], help: [arm_back, buttocks] }
+    feel: Steady under the weights before the next one.
+    stuck: Bend your elbows a little.
+  - id: lower
+    pose: { hip_out: 9, hip_turn: 14, arm_up: 44, arm_round: 46, arm_turn: 22, elbow_bend: 146 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 2
+    breath: in
+    muscles: { main: [shoulders], help: [arm_back, belly] }
+    feel: The weights landing softly on your shoulders.
+    stuck: Stop, stand easy, and take three breaths.
+
+keep: [Whole foot on the floor., "Elbows high, chest tall.", Knees follow the toes., Breathe out as you stand.]
+tempo: { usual: 2-0-2-1, learning: 3-1-2-1, count: "Down, two. Push. Up. Hold. Back, two." }
+load:
+  grip: grip
+  path: Down with your shoulders, then straight up beside the ears, and back.
+  put_down: Bring them to your shoulders, then your sides, bend your knees and set them down.
+  let_go: Step back and let them drop in front of you.
+
+say:
+  set_up:
+    action: Rest the dumbbells at your shoulders, elbows forward, feet shoulder width.
+    outside: Point your elbows at the wall ahead.
+    inside: Belly firm, chest tall, wrists straight.
+    picture: Like carrying two pots at your shoulders.
+    feel: Feel the weight in the middle of both feet.
+  go_down:
+    action: Sit back and down, keeping your elbows high.
+    outside: Sit towards a low stool behind you.
+    inside: Bend hips and knees together, chest tall.
+    picture: Like sitting down with a child on your shoulders.
+    feel: Feel both heels stay heavy.
+  drive_up:
+    action: Push the floor hard and stand all the way up.
+    outside: Push the ground away from you.
+    inside: Squeeze your buttocks, hips under you.
+    picture: Like a cork popping up out of water.
+    feel: Feel the weights get light on your shoulders.
+  press:
+    action: Keep going, and press both dumbbells overhead.
+    outside: Send the dumbbells to the ceiling.
+    inside: Straighten your elbows, ribs down.
+    picture: Like a fountain going straight up.
+    feel: Feel your legs and arms make one push.
+  top:
+    action: Hold for one, arms long, body still.
+    outside: Keep the dumbbells over the middle of your feet.
+    inside: Belly and buttocks firm, neck easy.
+    picture: Like a temple bell tower, tall and steady.
+    feel: Feel steady before you bring them down.
+  lower:
+    action: Lower for two until the dumbbells rest at your shoulders.
+    outside: Let the dumbbells land without a bump.
+    inside: Bend your elbows and bring them forward again.
+    picture: Like taking those pots down gently.
+    feel: Feel your breath come back.
+
+checks:
+  - { id: heels_touch, ask: "Were both heels still down at the bottom?", no_means: heels_lift }
+  - { id: elbows_high, ask: "Did your elbows stay high at the bottom?", no_means: elbows_drop }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: elbows_drop, looks: "The elbows drop, the weights slide forward and the chest falls.", why: "The back is tired, or the weights are too heavy.", fix: "Elbows high, chest tall. Go lighter.", moment: go_down, view: side, pose: { root_pitch: 40, hip_bend: 115, arm_up: 50, elbow_bend: 104, chest_bend: 8 } }
+  - { id: heels_lift, looks: "The heels come off the floor.", why: "Weight on the toes.", fix: "Sit back more. Heels heavy.", moment: go_down, view: side, pose: { ankle_up: 8, toes_up: 28 } }
+  - { id: leans_back, looks: "The body leans back and the ribs pop up.", why: "Rushing, or the weights are too heavy.", fix: "Ribs down, buttocks firm. Slow down.", moment: top, view: side, pose: { low_back_bend: -20, mid_back_bend: -14, root_pitch: -3 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both legs and both arms, together.", show: { do: show, moment: drive_up, view: front, light: knees } }
+  - { id: how_far, means: "How far do I go?", say: "Down as in a chair, up until your arms are long.", show: { do: show, moment: go_down, view: side, light: hips } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe in going down. Breathe out standing and pressing.", show: { do: show, moment: drive_up, view: three_quarter, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Thighs, buttocks and shoulders. You will breathe hard too.", show: { do: show, moment: go_down, view: three_quarter, light: thigh_front } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Down, up, and overhead in one line.", show: { do: show, moment: go_down, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Squat, stand, and press overhead, one after the other. Watch once.", show: { do: show, moment: go_down, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: were both heels down?", show: { do: ask, check: heels_touch } }
+  - { id: how_many, means: "How many should I do?", say: "Six, with a breath between each one.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Do only the squat, with one dumbbell at your chest.", show: { do: change, to: goblet_squat, why: "Only the squat, nothing overhead." } }
+  - { id: out_of_breath, means: "I am out of breath.", say: "Put them down and walk slowly until you can talk easily.", show: { do: hold } }
+  - { id: how_heavy, means: "How heavy should the weights be?", say: "Light. What you can press slowly ten times is enough.", show: { do: hold } }
+  - { id: how_fast, means: "Should I do it fast?", say: "Stand up fast. Go down and lower the weights slowly.", show: { do: show, moment: drive_up, view: side } }
+
+views: { default: three_quarter, depth: side, knees: front, back: side, arms: front, heels: side }
+easier:
+  - { to: goblet_squat, why: "Only the squat, nothing overhead." }
+  - { to: push_press, why: "A small dip in place of the squat." }
+harder:
+  - { to: dand, why: "The whole body moves, with your own weight on your arms." }
+swap:
+  - { to: high_knees, why: "Gets you breathing hard with no weights." }
+caution:
+  - { who: heart, do: avoid }
+  - { who: high_blood_pressure, do: avoid }
+  - { who: heart_slowing_medicine, do: avoid }
+  - { who: pregnant, do: avoid }
+  - { who: just_gave_birth, do: avoid }
+  - { who: knee, do: avoid }
+  - { who: shoulder, do: avoid }
+  - { who: lower_back, do: avoid }
+  - { who: eye_pressure, do: avoid }
+  - { who: hip, do: easier, use: sit_to_stand }
+  - { who: ankle, do: easier, use: sit_to_stand }
+  - { who: balance, do: easier, use: sit_to_stand }
+  - { who: neck, do: easier, use: squat }
+  - { who: elbow, do: easier, use: squat }
+  - { who: wrist, do: easier, use: squat }
+  - { who: sugar_lowering_medicine, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { depth: ours, tempo: ours, path: ours }

@@ -1,5 +1,7 @@
 packages:
   - "packages/*"
-# Its script only prints a note.
+# None of these is needed: one prints a note, the other two come with the voice agents' package and are for servers.
 allowBuilds:
+  node: false
   protobufjs: false
+  speaker: false

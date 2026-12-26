@@ -4,7 +4,7 @@ import { addDays } from "@taal/store";
 import { forHold, growth, MOST_GROWTH, nextDose, readDose, rowOf, timeOf, writeDose, type Dose, type Session, type Step } from "./dose.ts";
 import { dishAllowed, onSugarMedicine, type Holds } from "./food.ts";
 import { allowed, lowersSugar } from "./gate.ts";
-import { canDo, isGentle, LIBRARY, ON_REQUEST, tires, type Pattern } from "./library.ts";
+import { canDo, isGentle, LIBRARY, ON_REQUEST, tires, tooSoon, type Pattern } from "./library.ts";
 import { clockOf, minutesOf, placeMeals, USUAL_MEALS } from "./medicines.ts";
 import type { Person, Setup } from "./types.ts";
 
@@ -58,7 +58,7 @@ function choose(pattern: Pattern, who: Person, shelf: Shelf, used: string[], lig
     // Someone who has been doing a move keeps it: that is how it grows.
     return Math.abs(row.level - want) - (shelf.past(c.id).length ? 0.7 : 0) - (weights && c.group === "dumbbell" ? 0.8 : 0) + (row.level === 3 && !shelf.past(c.id).length ? 1 : 0);
   };
-  const open = shelf.cards.filter((c) => LIBRARY[c.id]?.pattern === pattern && !used.includes(c.id) && !ON_REQUEST.includes(c.id)).sort((a, b) => score(a) - score(b) || ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
+  const open = shelf.cards.filter((c) => LIBRARY[c.id]?.pattern === pattern && !used.includes(c.id) && !ON_REQUEST.includes(c.id) && !tooSoon(c.id, who)).sort((a, b) => score(a) - score(b) || ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
   for (const c of open) {
     const f = fit(c, who, shelf);
     // Hard yesterday or the day before: rest it, and look for another one.

@@ -1,0 +1,140 @@
+id: open_book
+version: 1
+reviewed_by: null
+names: { en: Open book, hi: ओपन बुक }
+heard_as: [open book, open book stretch, open book rotation, side lying twist, lying chest opener, thoracic rotation, upper back rotation lying down, ओपन बुक, किताब वाला स्ट्रेच, करवट लेकर पीठ घुमाना]
+not_same_as: [russian_twist]
+goal: Lie on your side and open the top arm like a page, turning your chest.
+group: gym
+base: side_lying
+space: A mat, a pillow for your head, and an arm's length clear behind you.
+kit: [mat]
+# Drawn lying on the right side along the mat, with the left arm opening. The app's side view looks at the chest. The other side is its mirror. The pillow is spoken, not drawn.
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { root_yaw: 90, root_roll: -80, root_pitch: -9, hip_bend: 80, knee_bend: 90, ankle_up: -3, hip_out_r: -6, hip_turn_r: -15, hip_out_l: -13, hip_turn_l: -3, back_side: 14, arm_up_r: 79, arm_up_l: 88, arm_round_r: 12, arm_round_l: -36, elbow_bend_r: 10, elbow_bend_l: 6, forearm_turn_r: -18, wrist_bend_r: 24, neck_side: -12 }
+    contacts: [{ part: hip, side: right, "on": floor }, { part: side, side: right, "on": floor }, { part: forearm, side: right, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [upper_back], help: [shoulders, hips] }
+    feel: The floor holding your whole side.
+    stuck: Put a pillow under your head and one between your knees.
+  - id: lift
+    pose: { root_yaw: 90, root_roll: -80, root_pitch: -9, hip_bend: 80, knee_bend: 90, ankle_up: -3, hip_out_r: -6, hip_turn_r: -15, hip_out_l: -13, hip_turn_l: -3, back_side: 14, arm_up_r: 79, arm_up_l: 88, arm_round_r: 26, arm_round_l: 60, elbow_bend_r: 10, elbow_bend_l: 6, forearm_turn_r: -18, wrist_bend_r: 24, neck_side: -12, back_twist: 32, neck_twist: 20 }
+    contacts: [{ part: hip, side: right, "on": floor }, { part: side, side: right, "on": floor }, { part: forearm, side: right, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [shoulders, upper_back], help: [side_belly] }
+    feel: The arm getting light as it points up.
+    stuck: Bend the elbow and lift only the elbow.
+  - id: open
+    pose: { root_yaw: 90, root_roll: -77, root_pitch: -9, hip_bend: 80, knee_bend: 90, ankle_up: -3, hip_out_r: -7, hip_turn_r: -15, hip_out_l: -13, hip_turn_l: -3, back_side: 13, arm_up_r: 79, arm_up_l: 88, arm_round_r: 40, arm_round_l: 96, elbow_bend_r: 10, elbow_bend_l: 6, forearm_turn_r: -18, wrist_bend_r: 24, neck_side: -12, back_twist: 40, neck_twist: 46 }
+    range: { back_twist: [16, 40], arm_round_l: [40, 96] }
+    contacts: [{ part: hip, side: right, "on": floor }, { part: side, side: right, "on": floor }, { part: forearm, side: right, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: out
+    muscles: { main: [upper_back, chest], help: [side_belly, shoulders] }
+    feel: The front of your chest opening wide.
+    stuck: Stop earlier and breathe out there. It loosens by itself.
+  - id: come_back
+    pose: { root_yaw: 90, root_roll: -80, root_pitch: -9, hip_bend: 80, knee_bend: 90, ankle_up: -3, hip_out_r: -6, hip_turn_r: -15, hip_out_l: -13, hip_turn_l: -3, back_side: 14, arm_up_r: 79, arm_up_l: 88, arm_round_r: 26, arm_round_l: 60, elbow_bend_r: 10, elbow_bend_l: 6, forearm_turn_r: -18, wrist_bend_r: 24, neck_side: -12, back_twist: 32, neck_twist: 20 }
+    contacts: [{ part: hip, side: right, "on": floor }, { part: side, side: right, "on": floor }, { part: forearm, side: right, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [side_belly, upper_back], help: [shoulders] }
+    feel: Your ribs turning back to the side.
+    stuck: Bend the elbow so the arm is lighter.
+  - id: close
+    pose: { root_yaw: 90, root_roll: -80, root_pitch: -9, hip_bend: 80, knee_bend: 90, ankle_up: -3, hip_out_r: -6, hip_turn_r: -15, hip_out_l: -13, hip_turn_l: -3, back_side: 14, arm_up_r: 79, arm_up_l: 88, arm_round_r: 12, arm_round_l: -36, elbow_bend_r: 10, elbow_bend_l: 6, forearm_turn_r: -18, wrist_bend_r: 24, neck_side: -12 }
+    contacts: [{ part: hip, side: right, "on": floor }, { part: side, side: right, "on": floor }, { part: forearm, side: right, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [chest, shoulders], help: [side_belly] }
+    feel: Your back resting between two turns.
+    stuck: Rest your hand on the floor and take a breath.
+
+keep: [Knees stay together and heavy., The head rests the whole time., The chest turns and the arm follows., Breath never held.]
+tempo: { usual: 2-3-2-2, learning: 3-3-3-3, count: "Up, two. Out, two, three. Back, two. Down, two." }
+
+say:
+  set_up:
+    action: Lie on your side, knees bent, a pillow under your head.
+    outside: Stretch both arms out in front, one above the other.
+    inside: Stack your hips and let your knees rest together.
+    picture: Like a closed book lying on a table.
+    feel: Feel the mat along your whole side.
+  lift:
+    action: Lift the top arm up to the ceiling.
+    outside: Draw a big half circle in the air with that hand.
+    inside: Let your shoulder blade slide and your ribs begin to turn.
+    picture: Like lifting the cover of the book.
+    feel: Feel the arm float over your shoulder.
+  open:
+    action: Turn your chest and open that arm behind you.
+    outside: Let your eyes follow your hand.
+    inside: Turn from your ribs and keep the knees together.
+    picture: Like laying the book open at the middle page.
+    feel: Feel your chest and upper back open.
+  come_back:
+    action: Bring the arm back up to the ceiling.
+    outside: Trace the same half circle back.
+    inside: Turn your ribs first, and let the arm come after.
+    picture: Like turning the page back.
+    feel: Feel your side bring you round.
+  close:
+    action: Lower the arm in front of you again.
+    outside: Set the hand down softly over the other one.
+    inside: Let your upper back go round and soft.
+    picture: Like closing the book quietly.
+    feel: Feel your shoulders get heavy.
+
+checks:
+  - { id: knees_down, ask: "Are your knees still together?", no_means: hips_roll }
+  - { id: chest_turns, ask: "Is your chest turning too, not only your arm?", no_means: only_the_arm }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: hips_roll, looks: "The hips roll back and the top knee lifts away.", why: "The whole body turns, so the upper back doesn't have to.", fix: "Press your knees together and open less.", moment: open, view: side, pose: { root_roll: -52, back_twist: 24, hip_out_l: 26 } }
+  - { id: only_the_arm, looks: "The arm goes back but the chest stays on its side.", why: "The shoulder is doing the turn for the back.", fix: "Turn your breastbone up first. Then let the arm go.", moment: open, view: side, pose: { back_twist: -14, arm_round_l: 134, arm_up_l: 96, arm_round_r: -6, neck_twist: -20 } }
+  - { id: head_lifts, looks: "The head comes up off the pillow.", why: "The neck is pulling to help the arm.", fix: "Let the head be heavy and roll it.", moment: open, view: side, pose: { neck_side: 38, neck_bend: 24, neck_twist: 14 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "The top arm opens. Do them all, then lie on the other side.", show: { do: show, moment: open, view: side, light: chest } }
+  - { id: how_far, means: "How far do I go?", say: "Until the knees want to come apart. Your hand needn't reach the floor.", show: { do: show, moment: open, view: side, light: knees } }
+  - { id: breathe, means: "When do I breathe?", say: "In as the arm goes up. A long breath out as you open.", show: { do: show, moment: lift, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Across the chest and in the upper back, between the shoulder blades.", show: { do: show, moment: open, view: side, light: chest } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The arm goes up and over, the knees don't move.", show: { do: show, moment: lift, view: side, loop: whole }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Close the arm and rest. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Lie on your side. Top arm up, then behind you. Then back. Watch.", show: { do: show, moment: lift, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: are your knees still together?", show: { do: ask, check: knees_down } }
+  - { id: how_many, means: "How many should I do?", say: "Five slow ones on each side.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then sit tall and let the shoulders go loose. That's enough today.", show: { do: change, to: easy_seat, why: "Sitting still, with nothing to turn." } }
+  - { id: shoulder_squashed, means: "The shoulder I'm lying on hurts.", say: "Slide it a little forward from under you, and use a thicker pillow.", show: { do: show, moment: set_up, view: side, light: shoulders } }
+  - { id: hand_not_down, means: "My hand doesn't reach the floor.", say: "It needn't. Mine doesn't either. The chest turning is the exercise.", show: { do: show, moment: open, view: side, light: chest } }
+  - { id: in_bed, means: "Can I do this in bed?", say: "Yes, if it's firm and wide. Lie in the middle, not near an edge.", show: { do: show, moment: set_up, view: side } }
+
+views: { default: side, chest: side, back: above, knees: side }
+easier:
+  - { to: easy_seat, why: "Sitting still, with nothing to turn." }
+harder:
+  - { to: triangle, why: "The chest opens standing up, with the legs working." }
+swap:
+  - { to: cat_cow, why: "Loosens the upper back on hands and knees." }
+  - { to: wall_shoulder_stretch, why: "Opens the chest standing at a wall." }
+caution:
+  - { who: shoulder, do: easier, use: easy_seat }
+  - { who: neck, do: easier, use: easy_seat }
+  - { who: lower_back, do: easier, use: cat_cow }
+  - { who: hip, do: easier, use: cat_cow }
+  - { who: pregnant, do: ask_doctor }
+  - { who: just_gave_birth, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { depth: ours, tempo: ours, cues: ours }

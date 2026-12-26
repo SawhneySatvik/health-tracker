@@ -1,0 +1,27 @@
+{
+  "about": "How people name a day that has passed. A star stands for any ending. The words for today, yesterday and the day before are in content/food/words.json.",
+  "weekdays": [
+    "sunday,sundays,रविवार*,इतवार*,संडे,सन्डे,ravivar,raviwar,itvar,itwar,রবিবার*,robibar,ஞாயிற்றுக்கிழமை*,ஞாயிறு,ஞாயித்துக்கிழமை*,சண்டே,ఆదివారం*,సండే,રવિવાર*,ભાનુવાર,ಭಾನುವಾರ*,ರವಿವಾರ*,ಸಂಡೇ,ഞായറാഴ്ച*,ഞായർ,ਐਤਵਾਰ*,ਸੰਡੇ,ରବିବାର*",
+    "monday,mondays,सोमवार*,मंडे,somvar,somwar,সোমবার*,sombar,திங்கட்கிழமை*,திங்கள்கிழமை*,திங்கக்கிழமை*,மண்டே,సోమవారం*,మండే,સોમવાર*,ಸೋಮವಾರ*,ಮಂಡೇ,തിങ്കളാഴ്ച*,ਸੋਮਵਾਰ*,ਮੰਡੇ,ସୋମବାର*,mon",
+    "tuesday,tuesdays,मंगलवार*,मंगळवार*,ट्यूज़डे,ट्यूजडे,mangalvar,mangalwar,মঙ্গলবার*,mongolbar,செவ்வாய்க்கிழமை*,செவ்வாய்கிழமை*,మంగళవారం*,ట్యూస్డే,મંગળવાર*,ಮಂಗಳವಾರ*,ചൊവ്വാഴ്ച*,ਮੰਗਲਵਾਰ*,ମଙ୍ଗଳବାର*,tue,tues",
+    "wednesday,wednesdays,बुधवार*,वेडनेसडे,वेन्सडे,budhvar,budhwar,বুধবার*,budhbar,புதன்கிழமை*,బుధవారం*,బుధవారం,વેન્સડે,બુધવાર*,ಬುಧವಾರ*,ബുധനാഴ്ച*,ਬੁੱਧਵਾਰ*,ਬੁਧਵਾਰ*,ବୁଧବାର*,wed",
+    "thursday,thursdays,गुरुवार*,गुरूवार*,बृहस्पतिवार*,वीरवार*,थर्सडे,guruvar,guruwar,veervar,brihaspativar,বৃহস্পতিবার*,brihospotibar,வியாழக்கிழமை*,గురువారం*,లక్ష్మివారం*,થર્સડે,ગુરુવાર*,ગુરૂવાર*,ಗುರುವಾರ*,വ്യാഴാഴ്ച*,ਵੀਰਵਾਰ*,ਗੁਰੂਵਾਰ*,ଗୁରୁବାର*,thu,thurs,thur",
+    "friday,fridays,शुक्रवार*,फ्राइडे,फ़्राइडे,shukravar,shukrawar,shukrvar,শুক্রবার*,shukrobar,வெள்ளிக்கிழமை*,வெள்ளிகிழமை*,ஃப்ரைடே,శుక్రవారం*,ఫ్రైడే,શુક્રવાર*,ફ્રાઇડે,ಶುಕ್ರವಾರ*,ಫ್ರೈಡೇ,വെള്ളിയാഴ്ച*,ਸ਼ੁੱਕਰਵਾਰ*,ਸ਼ੁਕਰਵਾਰ*,ਫਰਾਈਡੇ,ଶୁକ୍ରବାର*,fri",
+    "saturday,saturdays,शनिवार*,शनिचर,सैटरडे,सैटर्डे,shanivar,shaniwar,শনিবার*,shonibar,சனிக்கிழமை*,சாட்டர்டே,శనివారం*,సాటర్డే,શનિવાર*,ಶನಿವಾರ*,ശനിയാഴ്ച*,ਸ਼ਨੀਵਾਰ*,ਸ਼ਨਿਚਰਵਾਰ*,ଶନିବାର*"
+  ],
+  "days_ago": "days ago,day ago,days back,day back,din pehle,din pahle,दिन पहले,दिन पहिले,दिवसांपूर्वी,दिवसापूर्वी,दिवस आधी,দিন আগে,din age,நாள் முன்னாடி,நாளுக்கு முன்னாடி,நாளைக்கு முன்னாடி,நாள் முன்பு,நாட்களுக்கு முன்,நாட்களுக்கு முன்பு,రోజుల క్రితం,రోజు క్రితం,రోజుల ముందు,દિવસ પહેલાં,દિવસ પહેલા,ದಿನಗಳ ಹಿಂದೆ,ದಿನದ ಹಿಂದೆ,ദിവസം മുമ്പ്,ദിവസം മുൻപ്,ਦਿਨ ਪਹਿਲਾਂ,ଦିନ ପୂର୍ବରୁ,ଦିନ ତଳେ,ଦିନ ଆଗରୁ",
+  "today_too": "this morning,this afternoon,this evening",
+  "next": "next day,the next day,the day after,the day after that,the following day,अगले दिन,agle din,दूसरे दिन,उसके अगले दिन",
+  "before": "the day before,the day before that,day before that,previous day,the previous day,उससे पहले दिन,उसके एक दिन पहले,एक दिन पहले उससे",
+  "every": "every day,everyday,each day,daily,most days,all week,whole week,the whole week,all these days,these days,roz,rozana,har din,har roz,aajkal,रोज़,रोज,रोज़ाना,रोजाना,हर दिन,हर रोज़,हर रोज,पूरे हफ़्ते,पूरे हफ्ते,आजकल,इन दिनों,दररोज,প্রতিদিন,রোজ,தினமும்,தினந்தோறும்,ప్రతిరోజూ,ప్రతి రోజు,రోజూ,દરરોજ,ದಿನಾಲೂ,ಪ್ರತಿದಿನ,ദിവസവും,എല്ലാ ദിവസവും,ਹਰ ਰੋਜ਼,ਹਰ ਰੋਜ,ପ୍ରତିଦିନ,आज कल,aaj kal",
+  "some": "the other day,some day,one day,few days ago,a few days ago,couple of days,last few days,past few days,weekend,weekends,ek din,kuch din,kuchh din,कुछ दिन,एक दिन,वीकेंड,பல நாள்,কয়েকদিন,काही दिवस",
+  "future": "next,coming,अगले,agle,आने वाले,अगला,पुढच्या,আগামী,આવતા,அடுத்த,వచ్చే,ಮುಂದಿನ,അടുത്ത,ਅਗਲੇ,ଆସନ୍ତା",
+  "since_before": "since,from,till,until,upto,between,after,before",
+  "since_after": "से,se,तक,tak,onwards,onward,পর্যন্ত,থেকে,पासून,पर्यंत,સુધી,થી,ਤੋਂ,ਤੱਕ,ਤਕ,ରୁ,ଯାଏ,నుంచి,నుండి,వరకు,മുതൽ,വരെ,ವರೆಗೆ,வரை,வரைக்கும்",
+  "date": "tarikh,tareekh,तारीख,तारीख़,तारखेला,তারিখ,তারিখে,తేదీ,તારીખ,તારીખે,ತಾರೀಖು,തീയതി,ਤਾਰੀਖ,ତାରିଖ",
+  "lead": "on,and,so,then,well,um,umm,uh,ah,okay,ok,also,the,last,this,past,previous,in,for,but,just,hmm,yes,hi,hello,ko,to,aur,phir,fir,haan,toh,ke,din,pichle,is,को,तो,और,फिर,हाँ,हां,के,की,दिन,पिछले,इस,बीते,गेल्या,आणि,আর,এবং,তারপর,গত,அப்புறம்,அப்பறம்,பிறகு,போன,మరియు,తర్వాత,గత,અને,પછી,ગયા,ಮತ್ತು,ಆಮೇಲೆ,ಕಳೆದ,പിന്നെ,കഴിഞ്ഞ,ਅਤੇ,ਤੇ,ਫਿਰ,ਪਿਛਲੇ,ଏବଂ,ଆଉ,ତାପରେ,ଗତ",
+  "trail": "ko,को,के दिन,ke din,ला,रोजी,कडे,ਨੂੰ,ને,ના રોજ,ରେ,ದಂದು",
+  "empty": "it,was,that,i,we,is,it's,that's,here,goes,let,me,see,tell,you,about,how,went,day,maine,main,मैंने,मैं,हम,हमने,था,थी,है,यह,वह,ये,बात,बताता,बताती,हूँ",
+  "possessive": "ka,ki,का,की,चा,ची,चे,চে,নো,ની,નો,ਦਾ,ਦੀ",
+  "with_a_time": "में,पर,mein,par,समय,वक़्त,वक्त,time,वेळी,ਵਿੱਚ,ਵੇਲੇ,માં,વખતે,ସମୟରେ,সময়,সময়ে,వేళ,సమయంలో,நேரத்தில்,ಸಮಯದಲ್ಲಿ,സമയത്ത്"
+}

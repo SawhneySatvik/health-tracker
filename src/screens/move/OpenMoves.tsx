@@ -8,14 +8,15 @@ import { ButtonLink, LightSwitch, Mark } from "../parts";
 import { cardName } from "../shell/cardName";
 import { openHref } from "../shell/preview";
 import { show, useClear, useStage } from "../shell/useStage";
+import { useLesson } from "../shell/useLesson";
 import { useWords } from "../shell/words";
 import css from "./library.module.css";
 
 /** Whoever shows the movements when nobody has chosen yet. */
 const WHO: Person = { shape: "woman", height_cm: 162, build: 0.45, muscle: 0.6, curves: 0.5, skin: "brown", hair: "bun-black", wear: "clay" };
 /** The preview's list: the movements that are open, and one row for all that isn't. It knows nothing of plans or of the person. */
-export function OpenMoves({ cards, moves }: { cards: Lesson; moves: readonly string[] }) {
-  const { say, language } = useWords(), all = moves.map((id) => (cards[language as Language] ?? cards.en!)[id]).filter(Boolean);
+export function OpenMoves({ cards: some, moves }: { cards: Lesson; moves: readonly string[] }) {
+  const { say, language } = useWords(), cards = useLesson(some), all = moves.map((id) => (cards[language as Language] ?? cards.en!)[id]).filter(Boolean);
   const [open, setOpen] = useState<string>(moves[0]), first = all.find((c) => c.id === open) ?? all[0];
   const { stage, body } = useStage({ person: WHO, first, place: placeOf(first) }), column = useRef<HTMLElement>(null), playing = useRef("");
   useClear(stage, column);

@@ -11,9 +11,10 @@ export function Button({ main, small, className, ...rest }: Look & ButtonHTMLAtt
   return <button type="button" className={look({ main, small }, className)} {...rest} />;
 }
 
-/** The same button when it leads to another page. */
-export function ButtonLink({ main, small, href, className, children }: Look & { href: string; className?: string; children: ReactNode }) {
-  return <Link className={look({ main, small }, className)} href={href} prefetch={false}>{children}</Link>;
+/** The same button when it leads to another page. `whole`: that page is loaded anew, because it may reach other places than this one. */
+export function ButtonLink({ main, small, href, className, whole, children }: Look & { href: string; className?: string; whole?: boolean; children: ReactNode }) {
+  const classes = look({ main, small }, className);
+  return whole ? <a className={classes} href={href}>{children}</a> : <Link className={classes} href={href} prefetch={false}>{children}</Link>;
 }
 
 /** A square button with only an icon. `name` is what a screen reader says. `round` is for the coach's panel. */

@@ -1,0 +1,120 @@
+id: russian_twist
+version: 1
+reviewed_by: null
+names: { en: Russian twist, hi: रशियन ट्विस्ट }
+heard_as: [russian twist, russian twists, seated twist, sitting twist, waist twist, रशियन ट्विस्ट, रशन ट्विस्ट, बैठकर कमर घुमाना]
+not_same_as: [crunch, dead_bug]
+goal: Sit leaning back and turn your chest from side to side, hips still.
+group: gym
+base: seated
+space: A mat, and room for your legs in front of you.
+kit: [mat]
+sides: alternate
+
+moments:
+  - id: set_up
+    pose: { root_pitch: -36, hip_bend: 91, hip_out: 4, hip_turn: 3, knee_bend: 84, ankle_up: -44, low_back_bend: 3, mid_back_bend: 4, chest_bend: 4, neck_bend: 8, arm_up: 39, arm_round: 23, arm_turn: -51, elbow_bend: 80, forearm_turn: 13, wrist_bend: -52 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hip, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [belly], help: [side_belly, thigh_front] }
+    feel: Your belly holding you where you lean.
+    stuck: Sit up straighter. The less you lean, the easier it is.
+  - id: turn
+    pose: { root_pitch: -36, hip_bend: 91, hip_out: 4, hip_turn: 3, knee_bend: 84, ankle_up: -44, low_back_bend: 3, mid_back_bend: 4, chest_bend: 4, neck_bend: 8, back_twist: 42, neck_twist: 6, arm_up: 39, arm_round: 23, arm_turn: -51, elbow_bend: 80, forearm_turn: 13, wrist_bend: -52 }
+    range: { back_twist: [22, 46] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hip, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [side_belly, belly], help: [back, thigh_front] }
+    feel: The sides of your waist turning you.
+    stuck: Turn only half as far, and keep your back long.
+  - id: pause
+    pose: { root_pitch: -36, hip_bend: 91, hip_out: 4, hip_turn: 3, knee_bend: 84, ankle_up: -44, low_back_bend: 3, mid_back_bend: 4, chest_bend: 4, neck_bend: 8, back_twist: 42, neck_twist: 6, arm_up: 39, arm_round: 23, arm_turn: -51, elbow_bend: 80, forearm_turn: 13, wrist_bend: -52 }
+    range: { back_twist: [22, 46] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hip, "on": floor }]
+    hands: open
+    seconds: 1
+    breath: out
+    muscles: { main: [side_belly, belly], help: [back, thigh_front] }
+    feel: Chest turned, both hips still heavy.
+    stuck: Skip the stop, and come straight back.
+  - id: centre
+    pose: { root_pitch: -36, hip_bend: 91, hip_out: 4, hip_turn: 3, knee_bend: 84, ankle_up: -44, low_back_bend: 3, mid_back_bend: 4, chest_bend: 4, neck_bend: 8, arm_up: 39, arm_round: 23, arm_turn: -51, elbow_bend: 80, forearm_turn: 13, wrist_bend: -52 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hip, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [belly, side_belly], help: [back, thigh_front] }
+    feel: Your chest facing front again, back still long.
+    stuck: Hold your knees and rest for a breath.
+
+keep: ["Back long, never rounded.", "Feet flat, knees still.", Hands stay in front of the chest., Breath never held.]
+tempo: { usual: 2-1-2-0, learning: 3-1-3-0, count: "Out, two. Hold. Back, two." }
+
+say:
+  set_up:
+    action: Sit, feet flat, lean back a little, palms together.
+    outside: Lift the top of your head away from the mat.
+    inside: Belly firm, chest open, shoulders down.
+    picture: Like leaning back in a boat, before you row.
+    feel: Feel your belly stop you from falling back.
+  turn:
+    action: Turn your chest to one side, hands going with it.
+    outside: Point your breastbone at the side wall.
+    inside: Turn your ribs. Your hips and knees stay still.
+    picture: Like passing a plate to the person beside you.
+    feel: Feel one side of your waist tighten.
+  pause:
+    action: Stop for a moment, chest turned, back long.
+    outside: Keep both hips heavy on the mat.
+    inside: Shoulders low, ribs still turned.
+    picture: Like looking back over the seat of a bus.
+    feel: Feel your waist hold you, not your arms.
+  centre:
+    action: Turn back to the front, slowly, without dropping your chest.
+    outside: Bring your hands back over your belly button.
+    inside: Belly firm, spine tall, knees quiet.
+    picture: Like a swivel fan coming back to the middle.
+    feel: Feel tall again before you go the other way.
+
+checks:
+  - { id: chest_turns, ask: "Does your chest turn, or only your hands?", no_means: only_arms }
+  - { id: back_feel, ask: "Do you feel this in your waist, or your lower back?", no_means: back_rounds }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: only_arms, looks: "The hands go side to side and the chest stays in front.", why: "It feels faster when only the arms move.", fix: "Keep your hands in front of your breastbone.", moment: turn, view: front, pose: { back_twist: 2, neck_twist: 0, arm_up_l: 5, arm_round_l: 120, arm_turn_l: 25, elbow_bend_l: 87, forearm_turn_l: 8, wrist_bend_l: 17, arm_up_r: 46, arm_round_r: -55, arm_turn_r: -85, elbow_bend_r: 27, forearm_turn_r: 15, wrist_bend_r: -50 } }
+  - { id: back_rounds, looks: "The back is bent like a C and the chin pokes out.", why: "Leaning further than the belly can hold.", fix: "Sit up a little and lift your chest.", moment: turn, view: side, pose: { root_pitch: -60, low_back_bend: 26, mid_back_bend: 20, chest_bend: 16, neck_bend: -12, back_twist: 16, arm_up: 84 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "One side, then the other. They take turns.", show: { do: show, moment: turn, view: front } }
+  - { id: how_far, means: "How far do I go?", say: "Until your chest looks half way to the side wall.", show: { do: show, moment: turn, view: front, light: chest } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as you turn. Breathe in coming back.", show: { do: show, moment: turn, view: three_quarter, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The sides of your waist, and the front of your belly.", show: { do: show, moment: turn, view: three_quarter, light: side_belly } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The back leans, but it stays long.", show: { do: show, moment: turn, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Lean back a little, turn your chest, come back. Watch once.", show: { do: show, moment: turn, view: front, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: chest, or only hands?", show: { do: ask, check: chest_turns } }
+  - { id: how_many, means: "How many should I do?", say: "Eight to each side, slowly. Stop when your back rounds.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Sit up straighter. Or lie down and try the dead bug.", show: { do: change, to: dead_bug, why: "The floor holds your back." } }
+  - { id: feet_up, means: "Should my feet be off the floor?", say: "Not yet. Feet down lets you turn without rocking.", show: { do: show, moment: turn, view: side, light: feet } }
+  - { id: use_weight, means: "Should I hold a weight?", say: "Later. First do sixteen slow ones with a long back.", show: { do: show, moment: set_up, view: three_quarter, light: hands } }
+
+views: { default: three_quarter, back: side, chest: front, knees: front, hands: front }
+easier:
+  - { to: dead_bug, why: "The floor holds your back." }
+harder: []
+swap:
+  - { to: bird_dog, why: "The waist learns to stay still, and the back is not bent." }
+caution:
+  - { who: pregnant, do: avoid, use: bird_dog }
+  - { who: just_gave_birth, do: avoid, use: bird_dog }
+  - { who: lower_back, do: easier, use: dead_bug }
+  - { who: neck, do: easier, use: dead_bug }
+  - { who: hip, do: easier, use: dead_bug }
+not_today: [recent_operation]
+evidence: { lean: ours, tempo: ours, cues: ours }

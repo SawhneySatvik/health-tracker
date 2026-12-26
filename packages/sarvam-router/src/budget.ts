@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { closeSync, mkdirSync, openSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { RouterError, type LimitReached } from "./errors.ts";
 import type { Caller, Purse } from "./types.ts";
@@ -51,6 +51,8 @@ export class MemoryBudget implements Budget {
   constructor(readonly caps: Caps = CAPS, private now: () => Date = () => new Date()) {}
   protected load() {}
   protected save() {}
+  /** Reading the book, changing it and writing it again happen as one step. In memory they already do. */
+  protected alone<T>(change: () => T): T { return change(); }
 
   private begin() {
     this.load();
@@ -63,24 +65,25 @@ export class MemoryBudget implements Budget {
   async reserve({ visitor, purse = "public", signedIn }: Caller, { credits, seconds }: Cost): Promise<Hold> {
     // Nothing is larger than NaN, so a broken number would pass every cap below.
     if (!sound({ credits, seconds })) throw new RouterError("bad_request", "The cost of that call could not be worked out.");
-    const b = this.begin(), mine = b.visitors[visitor] ?? NONE;
-    if (b.total + credits > this.caps.total) throw full("all", "The credit limit for this project is reached.");
-    if (b.today[purse] + credits > this.caps.perDay[purse]) throw full("day", "Today's credit limit is reached.");
-    if (purse === "public") {
-      if (mine.credits + credits > this.caps.perVisitor) throw full("visitor", "You have used today's share of live calls.");
-      if (seconds > 0 && mine.seconds + seconds > (signedIn ? this.caps.talk.signedIn : this.caps.talk.guest)) throw full("visitor", "You have used today's minutes of live talk.");
-    }
-    const hold: Hold = { id: randomUUID(), purse, visitor, day: b.day, credits, seconds };
-    this.open.add(hold.id);
-    this.add(hold, { credits, seconds });
-    return hold;
+    return this.alone(() => {
+      const b = this.begin(), mine = b.visitors[visitor] ?? NONE;
+      if (b.total + credits > this.caps.total) throw full("all", "The credit limit for this project is reached.");
+      if (b.today[purse] + credits > this.caps.perDay[purse]) throw full("day", "Today's credit limit is reached.");
+      if (purse === "public") {
+        if (mine.credits + credits > this.caps.perVisitor) throw full("visitor", "You have used today's share of live calls.");
+        if (seconds > 0 && mine.seconds + seconds > (signedIn ? this.caps.talk.signedIn : this.caps.talk.guest)) throw full("visitor", "You have used today's minutes of live talk.");
+      }
+      const hold: Hold = { id: randomUUID(), purse, visitor, day: b.day, credits, seconds };
+      this.open.add(hold.id);
+      this.add(hold, { credits, seconds });
+      return hold;
+    });
   }
 
   async settle(hold: Hold, real: Cost) {
     // A number we can't trust leaves the hold as it is: too much counted, never too little.
     if (!sound(real) || !this.open.delete(hold.id)) return;
-    this.begin();
-    this.add(hold, { credits: real.credits - hold.credits, seconds: real.seconds - hold.seconds });
+    this.alone(() => { this.begin(); this.add(hold, { credits: real.credits - hold.credits, seconds: real.seconds - hold.seconds }); });
   }
   refund(hold: Hold) { return this.settle(hold, NONE); }
 
@@ -125,6 +128,18 @@ export class FileBudget extends MemoryBudget {
     const draft = `${this.path}.${process.pid}.tmp`;
     writeFileSync(draft, JSON.stringify(this.book));
     renameSync(draft, this.path);
+  }
+  /** Only one program at a time may change the book. A lock older than two seconds was left behind by one that stopped. */
+  protected override alone<T>(change: () => T): T {
+    const lock = `${this.path}.lock`; mkdirSync(dirname(this.path), { recursive: true });
+    for (;;) {
+      try { closeSync(openSync(lock, "wx")); break; } catch (e) {
+        if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
+        try { if (Date.now() - statSync(lock).mtimeMs > 2_000) rmSync(lock, { force: true }); } catch { /* it was just let go */ }
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5);
+      }
+    }
+    try { return change(); } finally { rmSync(lock, { force: true }); }
   }
 }
 

@@ -1,17 +1,20 @@
-import type { Card, Language } from "@taal/cards";
+import type { Card } from "@taal/cards";
 import { fixed, type Fixed } from "@taal/rules";
+import type { Taught } from "../screens/shell/languages.ts";
 import { isFlow, playOf } from "./parts.ts";
 import en from "../../content/words/lines.en.json" with { type: "json" };
 import hi from "../../content/words/lines.hi.json" with { type: "json" };
+import te from "../../content/words/lines.te.json" with { type: "json" };
+import bn from "../../content/words/lines.bn.json" with { type: "json" };
+
+export { taught, type Taught } from "../screens/shell/languages.ts";
 
 /** What the coach says without a model. Written by us, recorded once, and kept in `public/lines`. */
 export type LineKey = keyof typeof en.say;
 /** What it asks in setup. */
 export type SetupLine = keyof typeof en.setup;
-const LINES = { en, hi } satisfies Partial<Record<Language, { say: Record<LineKey, string>; setup: Record<SetupLine, string>; numbers: string[]; counts: Record<string, string> }>>;
 /** The languages the coach can count and teach in with no model. The live coach speaks all eleven. */
-export type Taught = keyof typeof LINES;
-export const taught = (l: Language): l is Taught => l in LINES;
+export const LINES: Record<Taught, { say: Record<LineKey, string>; setup: Record<SetupLine, string>; numbers: string[]; counts: Record<string, string> }> = { en, hi, te, bn };
 
 const upper = (s: string) => s.replace(/(^|[.!?] )([a-z])/g, (_, before: string, letter: string) => before + letter.toUpperCase());
 export const lineOf = (key: LineKey, l: Taught, blanks: Record<string, string | number> = {}) => upper(LINES[l].say[key].replace(/\{(\w+)\}/g, (all, k: string) => String(blanks[k] ?? all)));

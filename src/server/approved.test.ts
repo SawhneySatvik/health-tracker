@@ -19,6 +19,10 @@ describe("which movements the live site has", () => {
     live();
     const here = ids(); for (const c of cards()) expect([...c.easier, ...c.harder, ...c.swap].map((x) => x.to).concat(c.caution.flatMap((x) => x.use ?? [])).filter((id) => !here.includes(id)), c.id).toEqual([]);
   });
+  it("offers no movement in a language it has no words in, and no way to one", () => {
+    live(); expect(cards("te").map((c) => c.id)).toEqual(ids()); // Punjabi comes last
+    expect(cards("pa")).toEqual([]); vi.unstubAllEnvs(); expect(cards("pa").length).toBeGreaterThan(50);
+  });
   it("takes nothing from the site itself", () => { vi.stubEnv("VERCEL", "1"); const before = readFileSync("content/approved.json", "utf8"); expect(() => keepSaid(squat, "yes")).toThrow(); expect(readFileSync("content/approved.json", "utf8")).toBe(before); });
 });
 

@@ -1,0 +1,127 @@
+id: donkey_kick
+version: 1
+reviewed_by: null
+names: { en: Donkey kick, hi: डॉन्की किक }
+heard_as: [donkey kick, donkey kicks, bent knee kickback, glute kickback, kneeling leg press up, डॉन्की किक, डंकी किक, गधे वाली किक]
+not_same_as: [fire_hydrant, bird_dog]
+goal: On hands and knees, press one foot up towards the ceiling with the knee bent, back still.
+group: gym
+base: hands_and_knees
+space: A mat, and nothing behind you that a foot could hit.
+kit: [mat]
+# Drawn with the left leg lifting. The other side is its mirror.
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { root_pitch: 88, hip_bend: 88, knee_bend: 90, ankle_up: -45, arm_up: 88, arm_round: 8, forearm_turn: -70, wrist_bend: -84, neck_bend: -8 }
+    contacts: [{ part: shin, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [belly], help: [shoulders, back] }
+    feel: Four points on the mat, back long and quiet.
+    stuck: Fold the mat under your knees.
+  - id: press_up
+    pose: { root_pitch: 88, hip_bend: 88, knee_bend: 90, ankle_up: -45, arm_up: 88, arm_round: 8, forearm_turn: -70, wrist_bend: -84, neck_bend: -8, hip_bend_r: 82, hip_bend_l: -5, knee_bend_l: 95, ankle_up_l: -2 }
+    range: { hip_bend_l: [-10, 40] }
+    contacts: [{ part: shin, side: right, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [buttocks], help: [thigh_back, belly, back] }
+    feel: The buttock lifting the leg, not the back.
+    stuck: Stop when your thigh is half way up.
+  - id: top
+    pose: { root_pitch: 88, hip_bend: 88, knee_bend: 90, ankle_up: -45, arm_up: 88, arm_round: 8, forearm_turn: -70, wrist_bend: -84, neck_bend: -8, hip_bend_r: 82, hip_bend_l: -5, knee_bend_l: 95, ankle_up_l: -2 }
+    range: { hip_bend_l: [-10, 40] }
+    contacts: [{ part: shin, side: right, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: easy
+    muscles: { main: [buttocks], help: [thigh_back, belly, back] }
+    feel: One buttock squeezed hard, your back still flat.
+    stuck: Lower the knee a little and squeeze there.
+  - id: lower
+    pose: { root_pitch: 88, hip_bend: 88, knee_bend: 90, ankle_up: -45, arm_up: 88, arm_round: 8, forearm_turn: -70, wrist_bend: -84, neck_bend: -8 }
+    contacts: [{ part: shin, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [buttocks], help: [thigh_front, belly] }
+    feel: The leg coming down slowly, under control.
+    stuck: Rest the knee, take a breath, then go again.
+
+keep: [Lower back stays flat., The knee stays bent., "Neck long, eyes on the mat.", Breath never held.]
+tempo: { usual: 2-2-2-0, learning: 3-2-3-0, count: "Up, two. Hold, two. Down, two." }
+
+say:
+  set_up:
+    action: Come onto hands and knees, back long, eyes on the mat.
+    outside: Press the mat away with your whole palms.
+    inside: Draw your belly in, lightly.
+    picture: Like a patient donkey waiting for its load.
+    feel: Feel both knees and both hands on the mat.
+  press_up:
+    action: Press one foot up towards the ceiling, knee still bent.
+    outside: Push the ceiling away with the sole of that foot.
+    inside: Lift from the buttock and leave the back alone.
+    picture: Like stamping a footprint on the ceiling.
+    feel: Feel that buttock get hard.
+  top:
+    action: Stop when the thigh is in line with your back.
+    outside: Keep the sole of the foot facing up.
+    inside: Squeeze the buttock and keep your belly in.
+    picture: Like carrying a tray of glasses on that foot.
+    feel: Feel no pinch at all in your lower back.
+  lower:
+    action: Bring the knee down slowly, beside the other knee.
+    outside: Touch the mat as if it were made of glass.
+    inside: Let the hip fold, and keep the back flat.
+    picture: Like a lift coming gently to the ground floor.
+    feel: Feel the buttock slow the leg down.
+
+checks:
+  - { id: back_flat, ask: "Is your lower back quiet, with no pinch?", no_means: back_arches }
+  - { id: buttock_works, ask: "Is the buttock of the lifted leg hard?", no_means: leg_swings_up }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: back_arches, looks: "The foot goes very high and the lower back dips.", why: "The hip has finished, so the back bends to go higher.", fix: "Lift less. Stop when the thigh is level.", moment: top, view: side, pose: { root_pitch: 104, hip_bend_r: 98, hip_bend_l: -14, low_back_bend: -22, mid_back_bend: -14, neck_bend: -26 } }
+  - { id: leg_opens, looks: "The knee opens and the leg shoots out behind.", why: "The back of the thigh takes over from the buttock.", fix: "Keep the knee bent and the sole facing up.", moment: top, view: side, pose: { knee_bend_l: 18, ankle_up_l: -20 } }
+  - { id: hips_roll, looks: "The hip rolls open and the knee points out.", why: "The body turns to lift the leg higher.", fix: "Point both hip bones at the floor.", moment: top, view: back, pose: { root_yaw: 67, root_pitch: 63, root_roll: -70, back_twist: -14, hip_out_r: 22, hip_out_l: 34, hip_bend_l: 14 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "One leg for the whole set. Then rest, and do the other.", show: { do: show, moment: top, view: three_quarter, light: buttocks } }
+  - { id: how_far, means: "How far do I go?", say: "Until the thigh is in line with your back. Higher only bends your back.", show: { do: show, moment: top, view: side, light: back } }
+  - { id: breathe, means: "When do I breathe?", say: "Out as the foot presses up. In as the knee comes down.", show: { do: show, moment: press_up, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "In the buttock of the leg that lifts. Not in the lower back.", show: { do: show, moment: top, view: side, light: buttocks } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The leg lifts, and the back doesn't move.", show: { do: show, moment: press_up, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Bring the knee down. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Hands and knees. One foot up to the ceiling, knee bent, then down.", show: { do: show, moment: press_up, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: is your lower back quiet?", show: { do: ask, check: back_flat } }
+  - { id: how_many, means: "How many should I do?", say: "Eight on one leg, then eight on the other.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then do a glute bridge. Lying down, both legs help.", show: { do: change, to: glute_bridge, why: "The same buttocks, lying down, with both legs helping." } }
+  - { id: in_my_back, means: "I feel it in my lower back.", say: "Lift lower and draw your belly in. It should go quiet.", show: { do: show, moment: press_up, view: side, light: belly } }
+  - { id: wrists_sore, means: "My wrists hurt.", say: "Come down onto your forearms. The leg does the same thing.", show: { do: show, moment: set_up, view: side, light: wrists } }
+  - { id: cramp, means: "I get a cramp in the back of my thigh.", say: "Rest and lengthen that leg. Next time, squeeze the buttock first.", show: { do: hold } }
+
+views: { default: side, back: side, hips: back, knee: side }
+easier:
+  - { to: glute_bridge, why: "The same buttocks, lying down, with both legs helping." }
+harder:
+  - { to: one_leg_bridge, why: "One buttock lifts the whole body." }
+swap:
+  - { to: fire_hydrant, why: "The same start, with the knee going out to the side." }
+  - { to: bird_dog, why: "The same start, with an arm and a leg reaching long." }
+caution:
+  - { who: wrist, do: easier, use: glute_bridge }
+  - { who: shoulder, do: easier, use: glute_bridge }
+  - { who: knee, do: easier, use: glute_bridge }
+  - { who: hip, do: easier, use: glute_bridge }
+  - { who: lower_back, do: easier, use: glute_bridge }
+  - { who: pregnant, do: ask_doctor }
+  - { who: just_gave_birth, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { depth: ours, tempo: ours, cues: ours }

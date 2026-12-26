@@ -1,0 +1,2019 @@
+{
+ "about": "What people ask in the middle of six movements. `first` was used to put the cards right. `later` was written by the same hand. `fresh`, `unseen`, `unseen2` and `unseen3` were each written by someone who had not seen the cards, and each was counted once before anything was changed because of it. No native speaker has checked the Hindi yet.",
+ "first": {
+  "reverse_lunge": {
+   "at": "go_down",
+   "says": [
+    {
+     "en": "Which leg goes back first?",
+     "hi": "पहले कौन सा पैर पीछे जाएगा?"
+    },
+    {
+     "en": "How big should the step be?",
+     "hi": "कितना बड़ा क़दम लेना है?"
+    },
+    {
+     "en": "Does my knee touch the ground?",
+     "hi": "घुटना ज़मीन को छूना चाहिए क्या?"
+    },
+    {
+     "en": "My front knee hurts a little when I go down",
+     "hi": "नीचे जाते हुए आगे वाले घुटने में थोड़ा दर्द होता है"
+    },
+    {
+     "en": "I keep falling sideways",
+     "hi": "मैं बार-बार साइड में गिर रही हूँ"
+    },
+    {
+     "en": "Where do I put my hands?",
+     "hi": "हाथ कहाँ रखूँ?"
+    },
+    {
+     "en": "Should I look down at my feet?",
+     "hi": "नीचे पैरों को देखूँ क्या?"
+    },
+    {
+     "en": "When do I breathe out?",
+     "hi": "साँस कब छोड़नी है?"
+    },
+    {
+     "en": "Why step back and not forward?",
+     "hi": "पीछे क्यों, आगे क्यों नहीं?"
+    },
+    {
+     "en": "Can I hold the wall while doing this?",
+     "hi": "दीवार पकड़कर कर सकते हैं क्या?"
+    }
+   ]
+  },
+  "glute_bridge": {
+   "at": "lift",
+   "says": [
+    {
+     "en": "How high do I lift my hips?",
+     "hi": "कूल्हे कितने ऊपर उठाने हैं?"
+    },
+    {
+     "en": "Where should my feet be?",
+     "hi": "पैर कहाँ रखने हैं?"
+    },
+    {
+     "en": "I feel it in my lower back, not my bum",
+     "hi": "कमर में लग रहा है, कूल्हे में नहीं"
+    },
+    {
+     "en": "Do my shoulders come off the floor?",
+     "hi": "कंधे ज़मीन से उठेंगे क्या?"
+    },
+    {
+     "en": "How long do I hold it at the top?",
+     "hi": "ऊपर कितनी देर रुकना है?"
+    },
+    {
+     "en": "What do I do with my arms?",
+     "hi": "हाथों का क्या करूँ?"
+    },
+    {
+     "en": "My hamstring is cramping",
+     "hi": "जाँघ के पीछे नस चढ़ रही है"
+    },
+    {
+     "en": "Can I put a pillow under my head?",
+     "hi": "सिर के नीचे तकिया रख लूँ?"
+    },
+    {
+     "en": "What is this exercise good for?",
+     "hi": "इससे फ़ायदा क्या होता है?"
+    },
+    {
+     "en": "Can I do this on my bed?",
+     "hi": "बिस्तर पर कर सकते हैं?"
+    }
+   ]
+  },
+  "push_up": {
+   "at": "go_down",
+   "says": [
+    {
+     "en": "How far apart should my hands be?",
+     "hi": "हाथों के बीच कितनी जगह रखनी है?"
+    },
+    {
+     "en": "I can't do even one",
+     "hi": "मुझसे एक भी नहीं होता"
+    },
+    {
+     "en": "Should my chest touch the floor?",
+     "hi": "सीना ज़मीन से लगना चाहिए?"
+    },
+    {
+     "en": "My wrists hurt",
+     "hi": "कलाई में दर्द हो रहा है"
+    },
+    {
+     "en": "Where should my elbows point?",
+     "hi": "कोहनियाँ किस तरफ़ रहें?"
+    },
+    {
+     "en": "My hips keep sagging",
+     "hi": "कमर नीचे लटक जाती है"
+    },
+    {
+     "en": "Where do I look?",
+     "hi": "नज़र कहाँ रखूँ?"
+    },
+    {
+     "en": "When do I breathe in?",
+     "hi": "साँस अंदर कब लेनी है?"
+    },
+    {
+     "en": "Can I do it on my knees?",
+     "hi": "घुटनों पर कर सकता हूँ?"
+    },
+    {
+     "en": "Should my feet be together?",
+     "hi": "पैर मिलाकर रखूँ या दूर?"
+    }
+   ]
+  },
+  "shoulder_press": {
+   "at": "press",
+   "says": [
+    {
+     "en": "How heavy should the dumbbell be?",
+     "hi": "कितने किलो का डंबल लूँ?"
+    },
+    {
+     "en": "Do I lock my elbows at the top?",
+     "hi": "ऊपर कोहनी पूरी सीधी करनी है?"
+    },
+    {
+     "en": "My back is arching",
+     "hi": "मेरी कमर पीछे झुक रही है"
+    },
+    {
+     "en": "Can I sit and do it?",
+     "hi": "बैठकर कर सकते हैं?"
+    },
+    {
+     "en": "Which way should my palms face?",
+     "hi": "हथेली किस तरफ़ रहे?"
+    },
+    {
+     "en": "Can I use water bottles?",
+     "hi": "पानी की बोतल से कर लूँ?"
+    },
+    {
+     "en": "How low do I bring them?",
+     "hi": "कितना नीचे लाना है?"
+    },
+    {
+     "en": "My neck feels tight",
+     "hi": "गर्दन अकड़ रही है"
+    },
+    {
+     "en": "Both arms together or one by one?",
+     "hi": "दोनों हाथ साथ में या एक-एक करके?"
+    },
+    {
+     "en": "When do I breathe out?",
+     "hi": "साँस बाहर कब?"
+    }
+   ]
+  },
+  "warrior_two": {
+   "at": "stay",
+   "says": [
+    {
+     "en": "How far apart are my feet?",
+     "hi": "पैरों के बीच कितनी दूरी?"
+    },
+    {
+     "en": "Which foot turns out?",
+     "hi": "कौन सा पैर बाहर घुमाना है?"
+    },
+    {
+     "en": "How long do I stay here?",
+     "hi": "कितनी देर ऐसे रहना है?"
+    },
+    {
+     "en": "My front thigh is burning",
+     "hi": "आगे वाली जाँघ जल रही है"
+    },
+    {
+     "en": "Where should I look?",
+     "hi": "कहाँ देखना है?"
+    },
+    {
+     "en": "My arms are getting tired",
+     "hi": "हाथ थक रहे हैं"
+    },
+    {
+     "en": "Should my knee go past my toes?",
+     "hi": "घुटना पंजे से आगे जाए तो चलेगा?"
+    },
+    {
+     "en": "Am I leaning?",
+     "hi": "मैं झुक तो नहीं रहा?"
+    },
+    {
+     "en": "Do I keep the back leg straight?",
+     "hi": "पीछे वाला पैर सीधा रखना है?"
+    },
+    {
+     "en": "Can I do this if I am pregnant?",
+     "hi": "प्रेग्नेंसी में कर सकते हैं?"
+    }
+   ]
+  },
+  "tree": {
+   "at": "stay",
+   "says": [
+    {
+     "en": "Where do I put my foot?",
+     "hi": "पैर कहाँ लगाना है?"
+    },
+    {
+     "en": "I can't balance at all",
+     "hi": "बैलेंस ही नहीं बनता"
+    },
+    {
+     "en": "Can I put the foot on my knee?",
+     "hi": "पैर घुटने पर रख सकते हैं?"
+    },
+    {
+     "en": "What do I do with my hands?",
+     "hi": "हाथों का क्या करना है?"
+    },
+    {
+     "en": "Where should I look?",
+     "hi": "नज़र किधर रखें?"
+    },
+    {
+     "en": "My foot keeps slipping",
+     "hi": "पैर बार-बार फिसल जाता है"
+    },
+    {
+     "en": "How long should I hold?",
+     "hi": "कितनी देर रुकूँ?"
+    },
+    {
+     "en": "Can I hold a wall?",
+     "hi": "दीवार का सहारा ले लूँ?"
+    },
+    {
+     "en": "Is it ok to do this after eating?",
+     "hi": "खाना खाने के बाद कर सकते हैं?"
+    },
+    {
+     "en": "My standing leg is shaking",
+     "hi": "जिस पैर पर खड़ी हूँ वो काँप रहा है"
+    }
+   ]
+  }
+ },
+ "later": {
+  "reverse_lunge": {
+   "at": "go_down",
+   "says": [
+    {
+     "en": "Should my back heel be up or down?",
+     "hi": "पीछे वाली एड़ी ऊपर रहेगी या नीचे?"
+    },
+    {
+     "en": "Do I switch legs every time?",
+     "hi": "हर बार पैर बदलना है क्या?"
+    },
+    {
+     "en": "Is my body supposed to lean forward?",
+     "hi": "शरीर आगे झुकाना है क्या?"
+    },
+    {
+     "en": "My shoes are slippery, what should I do?",
+     "hi": "चप्पल पहनकर कर लूँ?"
+    },
+    {
+     "en": "I feel this only in my front thigh, is that fine?",
+     "hi": "सिर्फ़ आगे की जाँघ में लग रहा है, सही है?"
+    },
+    {
+     "en": "How is this different from a squat?",
+     "hi": "ये स्क्वाट से अलग कैसे है?"
+    }
+   ]
+  },
+  "glute_bridge": {
+   "at": "lift",
+   "says": [
+    {
+     "en": "Which part of the foot do I push with?",
+     "hi": "पैर के किस हिस्से से ज़ोर लगाऊँ?"
+    },
+    {
+     "en": "Should my knees touch each other?",
+     "hi": "घुटने आपस में मिलाने हैं?"
+    },
+    {
+     "en": "Do I come down slowly or fast?",
+     "hi": "नीचे धीरे आना है या जल्दी?"
+    },
+    {
+     "en": "I don't feel anything",
+     "hi": "कुछ महसूस ही नहीं हो रहा"
+    },
+    {
+     "en": "Is it ok during periods?",
+     "hi": "पीरियड्स में कर सकते हैं?"
+    },
+    {
+     "en": "Can I lift one leg?",
+     "hi": "एक पैर उठाकर करूँ?"
+    }
+   ]
+  },
+  "push_up": {
+   "at": "go_down",
+   "says": [
+    {
+     "en": "What if I can only go half way?",
+     "hi": "आधा ही नीचे जा पाता हूँ, चलेगा?"
+    },
+    {
+     "en": "My shoulders pinch when I go down",
+     "hi": "नीचे जाते समय कंधे में चुभता है"
+    },
+    {
+     "en": "Can I do it against the wall?",
+     "hi": "दीवार पर कर सकती हूँ?"
+    },
+    {
+     "en": "Should my fingers point forward?",
+     "hi": "उँगलियाँ सामने की तरफ़ रखूँ?"
+    },
+    {
+     "en": "How do I keep my body straight?",
+     "hi": "शरीर सीधा कैसे रखूँ?"
+    },
+    {
+     "en": "Will this reduce my belly?",
+     "hi": "इससे पेट कम होगा?"
+    }
+   ]
+  },
+  "shoulder_press": {
+   "at": "press",
+   "says": [
+    {
+     "en": "Where do the weights start?",
+     "hi": "डंबल कहाँ से शुरू करने हैं?"
+    },
+    {
+     "en": "Should I bend my knees?",
+     "hi": "घुटने मोड़ने हैं क्या?"
+    },
+    {
+     "en": "Do the dumbbells touch at the top?",
+     "hi": "ऊपर डंबल आपस में टकराने चाहिए?"
+    },
+    {
+     "en": "I hear a click in my shoulder",
+     "hi": "कंधे में टक-टक आवाज़ आती है"
+    },
+    {
+     "en": "How many should I do?",
+     "hi": "कितनी बार करना है?"
+    },
+    {
+     "en": "One arm is weaker than the other",
+     "hi": "एक हाथ कमज़ोर है"
+    }
+   ]
+  },
+  "warrior_two": {
+   "at": "stay",
+   "says": [
+    {
+     "en": "Are my arms at the right height?",
+     "hi": "हाथ सही ऊँचाई पर हैं?"
+    },
+    {
+     "en": "How much do I bend the front knee?",
+     "hi": "आगे का घुटना कितना मोड़ना है?"
+    },
+    {
+     "en": "My back foot is lifting",
+     "hi": "पीछे वाला पैर उठ रहा है"
+    },
+    {
+     "en": "What does this pose help with?",
+     "hi": "इस आसन से क्या फ़ायदा है?"
+    },
+    {
+     "en": "Do I do the other side also?",
+     "hi": "दूसरी तरफ़ भी करना है?"
+    },
+    {
+     "en": "Should I hold my breath?",
+     "hi": "साँस रोकनी है क्या?"
+    }
+   ]
+  },
+  "tree": {
+   "at": "stay",
+   "says": [
+    {
+     "en": "Can I keep my toes on the floor?",
+     "hi": "पंजा ज़मीन पर रख सकता हूँ?"
+    },
+    {
+     "en": "Should I close my eyes?",
+     "hi": "आँखें बंद कर लूँ?"
+    },
+    {
+     "en": "Which leg do I start with?",
+     "hi": "पहले कौन सा पैर?"
+    },
+    {
+     "en": "My hip hurts when I open the knee",
+     "hi": "घुटना खोलने पर कूल्हे में दर्द होता है"
+    },
+    {
+     "en": "Should I press the foot into the thigh?",
+     "hi": "पैर को जाँघ पर दबाना है?"
+    },
+    {
+     "en": "I am sixty five, is this safe?",
+     "hi": "मैं पैंसठ साल का हूँ, ठीक रहेगा?"
+    }
+   ]
+  }
+ },
+ "fresh": {
+  "reverse_lunge": {
+   "at": "go_down",
+   "says": [
+    {
+     "en": "how far back should my foot go"
+    },
+    {
+     "en": "back knee touching the floor, is that ok?"
+    },
+    {
+     "en": "my front knee is going past the toes, problem?"
+    },
+    {
+     "en": "I keep wobbling side to side, what to do"
+    },
+    {
+     "en": "where should I be looking"
+    },
+    {
+     "en": "can I hold the chair while doing this"
+    },
+    {
+     "en": "should my back heel be up or flat"
+    },
+    {
+     "en": "feeling it only in front thigh, not the bum"
+    },
+    {
+     "en": "knee is making a clicking sound, no pain though"
+    },
+    {
+     "en": "room is small, can I step less"
+    },
+    {
+     "hi": "आगे झुकना है या सीधा रहना है?"
+    },
+    {
+     "hi": "वज़न किस पैर पे रखूँ?"
+    },
+    {
+     "hi": "पीछे वाले घुटने में थोड़ा दर्द सा है"
+    },
+    {
+     "hi": "दोनों पैर एक लाइन में रखने हैं क्या?"
+    },
+    {
+     "hi": "नीचे जाते टाइम साँस लेनी है या छोड़नी?"
+    },
+    {
+     "hi": "हाथ कहाँ रखूँ अपने"
+    },
+    {
+     "hi": "चप्पल पहन के कर सकती हूँ?"
+    },
+    {
+     "hi": "पूरा नीचे तक नहीं जा पा रहा, चलेगा?"
+    },
+    {
+     "hi": "ये वाला करने से होता क्या है"
+    },
+    {
+     "hi": "एक तरफ़ आराम से होता है, दूसरी तरफ़ गिर जाता हूँ"
+    }
+   ]
+  },
+  "glute_bridge": {
+   "at": "lift",
+   "says": [
+    {
+     "en": "how high do I lift"
+    },
+    {
+     "en": "I'm feeling it in my lower back, is that right?"
+    },
+    {
+     "en": "feet close to my bum or far?"
+    },
+    {
+     "en": "my hamstring is cramping"
+    },
+    {
+     "en": "do I squeeze at the top"
+    },
+    {
+     "en": "can I do this on the bed"
+    },
+    {
+     "en": "what about my arms, where do they go"
+    },
+    {
+     "en": "neck feels a bit weird"
+    },
+    {
+     "en": "knees keep falling outwards"
+    },
+    {
+     "en": "can I put a water bottle on my tummy for weight"
+    },
+    {
+     "hi": "कमर उठाते वक़्त पेट अंदर खींचना है?"
+    },
+    {
+     "hi": "एड़ी से धक्का दूँ या पूरे पैर से?"
+    },
+    {
+     "hi": "जांघ में ज़्यादा लग रहा है, हिप में कुछ नहीं"
+    },
+    {
+     "hi": "ऊपर कितनी देर रुकना है"
+    },
+    {
+     "hi": "चटाई नहीं है, दरी पे चलेगा?"
+    },
+    {
+     "hi": "साड़ी में हो जाएगा ये?"
+    },
+    {
+     "hi": "सिर के नीचे तकिया रख लूँ?"
+    },
+    {
+     "hi": "दोनों घुटनों के बीच कितना गैप रखना है"
+    },
+    {
+     "hi": "इससे पीछे का फैट कम होगा क्या"
+    },
+    {
+     "hi": "थोड़ा आसान वाला तरीका है कोई?"
+    }
+   ]
+  },
+  "push_up": {
+   "at": "go_down",
+   "says": [
+    {
+     "en": "elbows out or close to the body?"
+    },
+    {
+     "en": "can I put my knees down"
+    },
+    {
+     "en": "my wrists are hurting a little"
+    },
+    {
+     "en": "how low should the chest go"
+    },
+    {
+     "en": "hands where exactly, under shoulders?"
+    },
+    {
+     "en": "my hips keep sagging, how to fix"
+    },
+    {
+     "en": "breathe in now or out?"
+    },
+    {
+     "en": "can I make a fist instead of flat palms"
+    },
+    {
+     "en": "arms are shaking, is that normal"
+    },
+    {
+     "en": "floor is slippery, any tip"
+    },
+    {
+     "hi": "नाक ज़मीन से लगानी है क्या?"
+    },
+    {
+     "hi": "पैर जोड़ के रखूँ या खोल के?"
+    },
+    {
+     "hi": "मुझसे एक भी पूरा नहीं हो रहा"
+    },
+    {
+     "hi": "गर्दन सीधी रखनी है या सामने देखूँ"
+    },
+    {
+     "hi": "दीवार पे कर लूँ क्या इसकी जगह?"
+    },
+    {
+     "hi": "कंधे में हल्का सा खिंचाव आ रहा है"
+    },
+    {
+     "hi": "धीरे जाना है या जल्दी जल्दी"
+    },
+    {
+     "hi": "इससे सीना बनेगा या बाज़ू?"
+    },
+    {
+     "hi": "उँगलियाँ किस तरफ़ होनी चाहिए"
+    },
+    {
+     "hi": "लड़कियों को भी ये वाला करना चाहिए?"
+    }
+   ]
+  },
+  "shoulder_press": {
+   "at": "press",
+   "says": [
+    {
+     "en": "do I lock my elbows at the top"
+    },
+    {
+     "en": "should the weights touch each other up there"
+    },
+    {
+     "en": "I don't have dumbbells, can I use water bottles"
+    },
+    {
+     "en": "my lower back is arching, is that bad"
+    },
+    {
+     "en": "palms facing front or facing each other?"
+    },
+    {
+     "en": "one arm is going up faster than the other"
+    },
+    {
+     "en": "how heavy should these be for me"
+    },
+    {
+     "en": "can I sit on a chair and do it"
+    },
+    {
+     "en": "the fan is right above me, what should I do"
+    },
+    {
+     "en": "shoulder is clicking a bit"
+    },
+    {
+     "hi": "डम्बल सिर के आगे जाएगा या बिल्कुल ऊपर?"
+    },
+    {
+     "hi": "नीचे कहाँ तक लाना है हाथ"
+    },
+    {
+     "hi": "घुटने थोड़े मोड़ के रखूँ?"
+    },
+    {
+     "hi": "हाथ थक गए, बीच में रुक जाऊँ?"
+    },
+    {
+     "hi": "कलाई टेढ़ी हो रही है मेरी"
+    },
+    {
+     "hi": "ऊपर करते हुए साँस कब छोड़ूँ"
+    },
+    {
+     "hi": "इससे कंधे चौड़े हो जाएँगे क्या, मुझे नहीं चाहिए"
+    },
+    {
+     "hi": "एक ही डम्बल है, उससे कैसे करूँ"
+    },
+    {
+     "hi": "गर्दन के पास अकड़न हो रही है"
+    },
+    {
+     "hi": "पैर कितने खोल के खड़े होना है"
+    }
+   ]
+  },
+  "warrior_two": {
+   "at": "stay",
+   "says": [
+    {
+     "en": "which way should my back foot point"
+    },
+    {
+     "en": "how bent should the front knee be"
+    },
+    {
+     "en": "my arms are getting tired, can I drop them"
+    },
+    {
+     "en": "do I look at the front hand?"
+    },
+    {
+     "en": "how long do I hold this"
+    },
+    {
+     "en": "my jeans are tight, is that a problem"
+    },
+    {
+     "en": "hips facing front or side?"
+    },
+    {
+     "en": "the mat isn't long enough for my legs"
+    },
+    {
+     "en": "shoulders keep going up to my ears"
+    },
+    {
+     "en": "what's this one actually good for"
+    },
+    {
+     "hi": "आगे वाला घुटना अंदर की तरफ़ जा रहा है"
+    },
+    {
+     "hi": "हथेली ऊपर रखनी है या नीचे?"
+    },
+    {
+     "hi": "टांगें कितनी चौड़ी करनी हैं"
+    },
+    {
+     "hi": "जांघ में बहुत जलन हो रही है"
+    },
+    {
+     "hi": "साँस रोक के रखनी है क्या?"
+    },
+    {
+     "hi": "पीछे वाला पैर फिसल रहा है"
+    },
+    {
+     "hi": "बॉडी आगे झुकाऊँ या बीच में रखूँ"
+    },
+    {
+     "hi": "दीवार का सहारा ले सकता हूँ?"
+    },
+    {
+     "hi": "दूसरी साइड कब करनी है"
+    },
+    {
+     "hi": "जगह कम है, हाथ अलमारी से टकरा रहा है"
+    }
+   ]
+  },
+  "tree": {
+   "at": "stay",
+   "says": [
+    {
+     "en": "I keep falling, any trick?"
+    },
+    {
+     "en": "can my foot go on the knee"
+    },
+    {
+     "en": "foot keeps sliding down my leg"
+    },
+    {
+     "en": "where do I put my hands"
+    },
+    {
+     "en": "should I close my eyes"
+    },
+    {
+     "en": "the standing foot is hurting a bit"
+    },
+    {
+     "en": "is it ok to keep my toe on the floor"
+    },
+    {
+     "en": "what should I stare at"
+    },
+    {
+     "en": "one side is so much worse, why"
+    },
+    {
+     "en": "socks on or off?"
+    },
+    {
+     "hi": "पैर जांघ तक नहीं पहुँच रहा मेरा"
+    },
+    {
+     "hi": "हाथ ऊपर जोड़ने ज़रूरी हैं?"
+    },
+    {
+     "hi": "कुर्सी पकड़ के खड़ी हो जाऊँ?"
+    },
+    {
+     "hi": "जिस पैर पे खड़ा हूँ वो काँप रहा है"
+    },
+    {
+     "hi": "कितनी गिनती तक रुकना है"
+    },
+    {
+     "hi": "घुटना बाहर की तरफ़ कितना खोलूँ"
+    },
+    {
+     "hi": "गद्दे पे खड़े होके कर सकते हैं?"
+    },
+    {
+     "hi": "इससे बैलेंस सच में अच्छा होता है?"
+    },
+    {
+     "hi": "सलवार की वजह से पैर फिसल रहा है"
+    },
+    {
+     "hi": "पेट टाइट रखना है क्या इसमें"
+    }
+   ]
+  }
+ },
+ "unseen": {
+  "reverse_lunge": {
+   "at": "go_down",
+   "says": [
+    {
+     "en": "how far back should my foot go?"
+    },
+    {
+     "en": "wait, which leg first, left or right?"
+    },
+    {
+     "en": "back knee... does it have to touch the floor?"
+    },
+    {
+     "en": "I keep wobbling when I step back, what to do"
+    },
+    {
+     "en": "is my front knee allowed to go ahead of the toes?"
+    },
+    {
+     "en": "breathe in now or when coming up?"
+    },
+    {
+     "en": "feeling it only in the front thigh, is that ok"
+    },
+    {
+     "en": "can I hold the chair, balance is very bad"
+    },
+    {
+     "en": "my back heel is up in the air, that's fine no?"
+    },
+    {
+     "en": "how many more on this leg yaar"
+    },
+    {
+     "hi": "नीचे जाते टाइम कमर सीधी रखूँ या थोड़ा आगे झुक सकती हूँ?"
+    },
+    {
+     "hi": "पीछे वाला पैर पंजे पे रहेगा क्या पूरा?"
+    },
+    {
+     "hi": "घुटने से कट कट आवाज़ आ रही है, चलता है?"
+    },
+    {
+     "hi": "हाथ कहाँ रखूँ, कमर पे?"
+    },
+    {
+     "hi": "दोनों पैर एक लाइन में हो जा रहे हैं, गिर रही हूँ"
+    },
+    {
+     "hi": "कितना नीचे जाना है, आधा भी चलेगा?"
+    },
+    {
+     "hi": "एक ही पैर से सारे करूँ या बारी बारी?"
+    },
+    {
+     "hi": "मैट फिसल रहा है, बिना मैट के कर लूँ?"
+    },
+    {
+     "hi": "जाँघ में बहुत जलन हो रही है, रुकूँ क्या?"
+    },
+    {
+     "hi": "अरे बेटा मेरे से इतना नहीं झुका जाता, कोई आसान वाला है?"
+    }
+   ]
+  },
+  "glute_bridge": {
+   "at": "lift",
+   "says": [
+    {
+     "en": "how high do I lift, till where?"
+    },
+    {
+     "en": "where should my feet be, near the bum?"
+    },
+    {
+     "en": "I'm feeling it in my lower back, am I doing it wrong?"
+    },
+    {
+     "en": "should I squeeze at the top or just hold"
+    },
+    {
+     "en": "hands stay on the floor or on my stomach?"
+    },
+    {
+     "en": "back of my thigh is cramping a bit, what now"
+    },
+    {
+     "en": "knees are going out on their own, is that ok"
+    },
+    {
+     "en": "can I do this on the bed only?"
+    },
+    {
+     "en": "push from heels or whole foot?"
+    },
+    {
+     "en": "this is too easy, anything harder?"
+    },
+    {
+     "hi": "ऊपर जाके कितनी देर रुकना है?"
+    },
+    {
+     "hi": "गर्दन पे ज़ोर पड़ रहा है, सिर के नीचे तकिया रख लूँ?"
+    },
+    {
+     "hi": "साँस कब छोड़नी है, उठते हुए?"
+    },
+    {
+     "hi": "पैर कितने खुले रखने हैं?"
+    },
+    {
+     "hi": "मुझे तो कूल्हे में कुछ फील ही नहीं हो रहा"
+    },
+    {
+     "hi": "पंजे उठा लूँ या ज़मीन पे ही रखूँ?"
+    },
+    {
+     "hi": "फ़र्श पे पीठ की हड्डी चुभ रही है, क्या करूँ"
+    },
+    {
+     "hi": "पेट अंदर खींच के रखना है क्या?"
+    },
+    {
+     "hi": "नीचे आते वक़्त पूरा टिका दूँ या थोड़ा ऊपर ही रोकूँ?"
+    },
+    {
+     "hi": "दो बच्चों के बाद पहली बार कर रही हूँ, धीरे धीरे करूँ तो चलेगा?"
+    }
+   ]
+  },
+  "push_up": {
+   "at": "go_down",
+   "says": [
+    {
+     "en": "how low, chest has to touch?"
+    },
+    {
+     "en": "where do I put my hands exactly"
+    },
+    {
+     "en": "elbows out or close to the body?"
+    },
+    {
+     "en": "I can't even do one properly, can I put knees down?"
+    },
+    {
+     "en": "my wrists are paining little bit"
+    },
+    {
+     "en": "look down or look in front?"
+    },
+    {
+     "en": "my hips keep sagging, how to fix"
+    },
+    {
+     "en": "breathe in while going down right?"
+    },
+    {
+     "en": "arms are shaking like anything, normal?"
+    },
+    {
+     "en": "can I do it against the wall instead?"
+    },
+    {
+     "hi": "उंगलियाँ आगे की तरफ़ रखूँ या थोड़ी बाहर?"
+    },
+    {
+     "hi": "पैर जोड़ के रखने हैं या फैला के?"
+    },
+    {
+     "hi": "कमर ऊपर उठ जा रही है, ये गलत है ना?"
+    },
+    {
+     "hi": "कितनी धीरे नीचे जाना है, गिनती बताओ"
+    },
+    {
+     "hi": "नीचे तो चला गया, अब उठा नहीं जा रहा, क्या करूँ"
+    },
+    {
+     "hi": "मेरी हथेली पसीने से फिसल रही है"
+    },
+    {
+     "hi": "ये चेस्ट के लिए है ना, पर मेरे तो कंधे दुख रहे हैं"
+    },
+    {
+     "hi": "मोज़े पहन के कर सकता हूँ?"
+    },
+    {
+     "hi": "पाँच के बाद ही थक गया, थोड़ा रेस्ट ले लूँ?"
+    },
+    {
+     "hi": "सोफ़े पे हाथ रख के करूँ तो आसान होगा क्या?"
+    }
+   ]
+  },
+  "shoulder_press": {
+   "at": "press",
+   "says": [
+    {
+     "en": "do I lock my elbows at the top?"
+    },
+    {
+     "en": "palms facing front or facing each other?"
+    },
+    {
+     "en": "I don't have dumbbells, water bottles will do?"
+    },
+    {
+     "en": "one arm is going up faster than the other"
+    },
+    {
+     "en": "my lower back is bending backwards, is that fine"
+    },
+    {
+     "en": "should the weights touch up there?"
+    },
+    {
+     "en": "how much down should I bring them, till ears?"
+    },
+    {
+     "en": "this is heavy, can I do one hand at a time?"
+    },
+    {
+     "en": "knees straight or little bent?"
+    },
+    {
+     "en": "can I sit on a chair and do this"
+    },
+    {
+     "hi": "ऊपर ले जाते टाइम साँस रोकनी है या छोड़नी है?"
+    },
+    {
+     "hi": "डम्बल सिर के ऊपर सीधे जाएँगे या थोड़ा आगे?"
+    },
+    {
+     "hi": "गर्दन के पास अकड़न सी हो रही है, नॉर्मल है?"
+    },
+    {
+     "hi": "कितने किलो का लेना चाहिए मुझे?"
+    },
+    {
+     "hi": "पैर कंधे जितने खोल के खड़े रहूँ?"
+    },
+    {
+     "hi": "आख़िरी वाले उठ ही नहीं रहे, आधे तक करूँ?"
+    },
+    {
+     "hi": "कलाई पीछे मुड़ रही है, कैसे पकड़ूँ"
+    },
+    {
+     "hi": "पंखा ऊपर है, थोड़ा साइड में हो जाऊँ क्या?"
+    },
+    {
+     "hi": "कोहनी कंधे से नीचे जानी चाहिए?"
+    },
+    {
+     "hi": "ये करने से हाथ मोटे तो नहीं हो जाएँगे?"
+    }
+   ]
+  },
+  "warrior_two": {
+   "at": "stay",
+   "says": [
+    {
+     "en": "how wide should my legs be?"
+    },
+    {
+     "en": "which way does the back foot point"
+    },
+    {
+     "en": "am I supposed to look at the front hand?"
+    },
+    {
+     "en": "arms are getting tired, can I drop them for a sec"
+    },
+    {
+     "en": "how long do I hold this"
+    },
+    {
+     "en": "front knee how much bend?"
+    },
+    {
+     "en": "my hips won't face the side fully, is it ok?"
+    },
+    {
+     "en": "inner thigh is stretching a lot, normal or not"
+    },
+    {
+     "en": "room is small, my hand is hitting the almirah"
+    },
+    {
+     "en": "shoulders are going up near my ears, what to do"
+    },
+    {
+     "hi": "आगे वाला घुटना अंदर की तरफ़ जा रहा है, ठीक है?"
+    },
+    {
+     "hi": "अभी दायाँ आगे है, बायाँ कब करना है?"
+    },
+    {
+     "hi": "साँस कैसे लेनी है इसमें, नॉर्मल?"
+    },
+    {
+     "hi": "हथेली नीचे रहेगी या ऊपर?"
+    },
+    {
+     "hi": "पीछे वाले पैर में तो कुछ लग ही नहीं रहा, कुछ गलत है?"
+    },
+    {
+     "hi": "टाँगें काँप रही हैं, थोड़ा ऊपर आ जाऊँ?"
+    },
+    {
+     "hi": "फ़र्श चिकना है, पैर सरक रहा है"
+    },
+    {
+     "hi": "बॉडी आगे झुक रही है क्या मेरी, कैसे पता करूँ?"
+    },
+    {
+     "hi": "साड़ी या सलवार में हो जाएगा ये, या ट्रैक पैंट पहनूँ?"
+    },
+    {
+     "hi": "मेरा पोज़ सही बन रहा है ना?"
+    }
+   ]
+  },
+  "tree": {
+   "at": "stay",
+   "says": [
+    {
+     "en": "where do I keep my foot, on the knee?"
+    },
+    {
+     "en": "I keep falling, can I touch the wall?"
+    },
+    {
+     "en": "what should I look at to balance"
+    },
+    {
+     "en": "hands up or in namaste?"
+    },
+    {
+     "en": "my foot keeps slipping down the leg"
+    },
+    {
+     "en": "how many seconds more?"
+    },
+    {
+     "en": "one side is easy, other side I can't, why?"
+    },
+    {
+     "en": "the standing foot is paining little, is it normal"
+    },
+    {
+     "en": "can I close my eyes now?"
+    },
+    {
+     "en": "should I do it barefoot or with shoes"
+    },
+    {
+     "hi": "पहले किस पैर पे खड़ा होना है?"
+    },
+    {
+     "hi": "पैर ऊपर तक नहीं आ रहा, टखने पे टिका लूँ?"
+    },
+    {
+     "hi": "खड़े वाले पैर का घुटना बिल्कुल सीधा रखूँ?"
+    },
+    {
+     "hi": "मुड़ा हुआ घुटना बाहर की तरफ़ कितना खोलना है?"
+    },
+    {
+     "hi": "हिल रही हूँ बहुत, ऐसे में गिनती चलती रहेगी या फिर से शुरू करूँ?"
+    },
+    {
+     "hi": "कारपेट पे कर सकते हैं या सख़्त ज़मीन चाहिए?"
+    },
+    {
+     "hi": "साँस रुक जाती है अपने आप बैलेंस के चक्कर में, कैसे लूँ?"
+    },
+    {
+     "hi": "हाथ ऊपर रखते रखते थक गए, नीचे जोड़ लूँ?"
+    },
+    {
+     "hi": "पेट टाइट रखना है क्या इसमें भी?"
+    },
+    {
+     "hi": "इससे फ़ायदा क्या होता है वैसे?"
+    }
+   ]
+  }
+ },
+ "unseen2": {
+  "reverse_lunge": {
+   "at": "go_down",
+   "says": [
+    {
+     "en": "how far back do I put my foot"
+    },
+    {
+     "en": "should my back knee touch the floor or no"
+    },
+    {
+     "en": "which leg now, I forgot"
+    },
+    {
+     "en": "my front knee is going past my toes, is that ok"
+    },
+    {
+     "en": "I keep losing balance, can I hold a chair"
+    },
+    {
+     "en": "back heel stays up or flat down?"
+    },
+    {
+     "en": "what do I do with my hands"
+    },
+    {
+     "en": "I'm feeling it only in the front thigh, correct?"
+    },
+    {
+     "en": "my knee is making some tak tak sound, no pain though"
+    },
+    {
+     "en": "can I go only half down, it's my first time"
+    },
+    {
+     "hi": "नीचे जाते टाइम साँस लेनी है या छोड़नी है?"
+    },
+    {
+     "hi": "कमर एकदम सीधी रखूँ या थोड़ा आगे झुक जाऊँ?"
+    },
+    {
+     "hi": "दोनों पैर बारी बारी से करने हैं या पहले एक पूरा कर लूँ?"
+    },
+    {
+     "hi": "पीछे वाला पैर फिसल रहा है, मोज़े उतार दूँ क्या?"
+    },
+    {
+     "hi": "जाँघ में जलन सी हो रही है, ये नॉर्मल है ना?"
+    },
+    {
+     "hi": "वापस ऊपर आते समय ज़ोर कौन से पैर पे दूँ?"
+    },
+    {
+     "hi": "नीचे ज़मीन को देखूँ या सामने?"
+    },
+    {
+     "hi": "सलवार सूट में कर रही हूँ, पैर ठीक से पीछे नहीं जा रहा"
+    },
+    {
+     "hi": "ये तो आसान लग रहा है, थोड़ा मुश्किल कैसे करूँ?"
+    },
+    {
+     "hi": "घुटने में हल्का सा दुख रहा है, कम नीचे जाऊँ क्या?"
+    }
+   ]
+  },
+  "glute_bridge": {
+   "at": "lift",
+   "says": [
+    {
+     "en": "how high should my hips go"
+    },
+    {
+     "en": "feet close to my bum or far?"
+    },
+    {
+     "en": "I'm feeling it in the back of my thighs, not in the bum"
+    },
+    {
+     "en": "do I hold at the top or come down straight away"
+    },
+    {
+     "en": "my lower back is paining a little, am I doing something wrong"
+    },
+    {
+     "en": "can I do this on the bed, the floor is too hard"
+    },
+    {
+     "en": "when do I breathe out, going up?"
+    },
+    {
+     "en": "arms where, by the side?"
+    },
+    {
+     "en": "my knees keep falling outside"
+    },
+    {
+     "en": "this is too easy yaar, can I do it with one leg"
+    },
+    {
+     "hi": "पंजे उठाने हैं या पूरा पैर ज़मीन पे रहेगा?"
+    },
+    {
+     "hi": "गर्दन पे ज़ोर आ रहा है, सिर के नीचे तकिया रख लूँ?"
+    },
+    {
+     "hi": "नीचे आके पूरा लेट जाना है या हवा में ही रोकना है?"
+    },
+    {
+     "hi": "दोनों पैरों के बीच में कितना गैप रखूँ?"
+    },
+    {
+     "hi": "जाँघ के पीछे नस चढ़ रही है, क्या करूँ?"
+    },
+    {
+     "hi": "जल्दी जल्दी करूँ या धीरे धीरे?"
+    },
+    {
+     "hi": "पेट अंदर खींच के रखना है क्या?"
+    },
+    {
+     "hi": "अभी थोड़ी देर पहले नाश्ता किया था, कर सकती हूँ ना?"
+    },
+    {
+     "hi": "इससे पेट कम होगा क्या?"
+    },
+    {
+     "hi": "कूल्हे टाइट करो मतलब क्या, समझ नहीं आया"
+    }
+   ]
+  },
+  "push_up": {
+   "at": "go_down",
+   "says": [
+    {
+     "en": "how low do I go, chest should touch the floor?"
+    },
+    {
+     "en": "my elbows are going out wide, is it fine"
+    },
+    {
+     "en": "wrists are hurting a bit"
+    },
+    {
+     "en": "I can't do even one, what should I do"
+    },
+    {
+     "en": "am I supposed to look down or in front"
+    },
+    {
+     "en": "my bum is going up in the air I think"
+    },
+    {
+     "en": "breathe in now or out"
+    },
+    {
+     "en": "can I put my knees down"
+    },
+    {
+     "en": "hands under the shoulders or more outside?"
+    },
+    {
+     "en": "my arms are shaking a lot, stop or carry on?"
+    },
+    {
+     "hi": "मेरा तो पेट पहले ज़मीन पे लग जाता है, छाती बाद में"
+    },
+    {
+     "hi": "दीवार पे कर सकती हूँ क्या ये वाला?"
+    },
+    {
+     "hi": "पैर जोड़ के रखूँ या खोल के?"
+    },
+    {
+     "hi": "नीचे जाके कितनी देर रुकना है?"
+    },
+    {
+     "hi": "पसीने से हथेली फिसल रही है, क्या करूँ?"
+    },
+    {
+     "hi": "नीचे तो चला जाता हूँ, ऊपर आया ही नहीं जाता"
+    },
+    {
+     "hi": "कंधे के आगे खिंचाव सा आ रहा है, सही है क्या?"
+    },
+    {
+     "hi": "उंगलियाँ सीधी आगे की तरफ़ रखनी हैं?"
+    },
+    {
+     "hi": "और कितने बचे हैं?"
+    },
+    {
+     "hi": "ये छाती का है ना? मुझे तो सिर्फ़ बाज़ू में लग रहा है"
+    }
+   ]
+  },
+  "shoulder_press": {
+   "at": "press",
+   "says": [
+    {
+     "en": "do I straighten my arms fully on top"
+    },
+    {
+     "en": "palms facing front or facing each other?"
+    },
+    {
+     "en": "my back is bending backward when I push"
+    },
+    {
+     "en": "one hand is going up slower than the other"
+    },
+    {
+     "en": "I don't have dumbbells, can I use water bottles"
+    },
+    {
+     "en": "how heavy should I take, I have two kilo ones"
+    },
+    {
+     "en": "should the dumbbells touch each other at the top"
+    },
+    {
+     "en": "coming down where do I stop, ears or shoulders?"
+    },
+    {
+     "en": "my neck is getting tight"
+    },
+    {
+     "en": "can I do it sitting on a chair instead"
+    },
+    {
+     "hi": "साँस कब छोड़नी है, ऊपर धकेलते टाइम?"
+    },
+    {
+     "hi": "घुटने एकदम सीधे रखूँ या थोड़े ढीले?"
+    },
+    {
+     "hi": "कोहनी साइड में रहेगी या थोड़ी आगे?"
+    },
+    {
+     "hi": "मेरे कंधे कान तक चढ़ जाते हैं, ठीक है क्या?"
+    },
+    {
+     "hi": "वज़न सिर के ठीक ऊपर जाएगा या थोड़ा आगे?"
+    },
+    {
+     "hi": "ऊपर पंखा है, हाथ लग जाएगा, थोड़ा हट जाऊँ?"
+    },
+    {
+     "hi": "एक एक हाथ से बारी बारी कर लूँ?"
+    },
+    {
+     "hi": "डम्बल पकड़ने में कलाई पीछे मुड़ रही है"
+    },
+    {
+     "hi": "इससे मेरे कंधे ज़्यादा चौड़े तो नहीं हो जाएँगे?"
+    },
+    {
+     "hi": "हाथ थक गए, वज़न कम करूँ या गिनती?"
+    }
+   ]
+  },
+  "warrior_two": {
+   "at": "stay",
+   "says": [
+    {
+     "en": "which foot turns out, front one or back one?"
+    },
+    {
+     "en": "how wide should my legs be"
+    },
+    {
+     "en": "my arms are getting so heavy, can I put them down"
+    },
+    {
+     "en": "how many more seconds"
+    },
+    {
+     "en": "front knee is falling inside, what to do"
+    },
+    {
+     "en": "am I supposed to look at my hand"
+    },
+    {
+     "en": "should my body lean to the front or stay in the middle"
+    },
+    {
+     "en": "how much should I bend the knee"
+    },
+    {
+     "en": "my feet are slipping on the tiles"
+    },
+    {
+     "en": "when do we change the side"
+    },
+    {
+     "hi": "पीछे वाला पैर सीधा रखना है या मोड़ सकते हैं?"
+    },
+    {
+     "hi": "साँस रोक के रखूँ या चलने दूँ?"
+    },
+    {
+     "hi": "हथेली नीचे की तरफ़ रहेगी या ऊपर?"
+    },
+    {
+     "hi": "पीछे वाली एड़ी बार बार उठ जा रही है"
+    },
+    {
+     "hi": "जाँघ काँप रही है, कोई बात नहीं ना?"
+    },
+    {
+     "hi": "कूल्हा सामने घुमाऊँ या साइड में ही रहने दूँ?"
+    },
+    {
+     "hi": "कंधे दुखने लगे, हाथ कमर पे रख लूँ?"
+    },
+    {
+     "hi": "अंदर वाली जाँघ खिंच रही है, यहीं लगना चाहिए?"
+    },
+    {
+     "hi": "कुर्सी पे बैठ के हो सकता है क्या ये?"
+    },
+    {
+     "hi": "हाथ कितने ऊपर, कंधे के बराबर?"
+    }
+   ]
+  },
+  "tree": {
+   "at": "stay",
+   "says": [
+    {
+     "en": "where do I put my foot, on the knee?"
+    },
+    {
+     "en": "I keep falling, what's the trick"
+    },
+    {
+     "en": "can I hold the wall"
+    },
+    {
+     "en": "where should I look"
+    },
+    {
+     "en": "my foot keeps sliding down my leg"
+    },
+    {
+     "en": "hands together in front or up above the head?"
+    },
+    {
+     "en": "standing leg fully straight or little bend?"
+    },
+    {
+     "en": "one side is easy, other side I can't do at all, why"
+    },
+    {
+     "en": "can I just keep my toes on the floor"
+    },
+    {
+     "en": "my ankle is wobbling so much, is that normal"
+    },
+    {
+     "hi": "कितनी देर खड़े रहना है ऐसे?"
+    },
+    {
+     "hi": "आँख बंद कर के करूँ क्या?"
+    },
+    {
+     "hi": "मुड़ा हुआ घुटना बाहर की तरफ़ रखना है या सामने?"
+    },
+    {
+     "hi": "चप्पल पहन के कर सकते हैं या नंगे पैर?"
+    },
+    {
+     "hi": "मेरा कूल्हा एक साइड निकल जा रहा है"
+    },
+    {
+     "hi": "जिस पैर पे खड़ी हूँ उसका तलवा दुख रहा है"
+    },
+    {
+     "hi": "पैर नीचे आ गया, फिर से शुरू करूँ या वहीं से?"
+    },
+    {
+     "hi": "पहले कौन सा पैर उठाऊँ, दायाँ कि बायाँ?"
+    },
+    {
+     "hi": "इस उमर में ये करना ठीक है ना, गिरूँगी तो नहीं?"
+    },
+    {
+     "hi": "साँस नॉर्मल लेते रहना है ना?"
+    }
+   ]
+  }
+ },
+ "unseen3": {
+  "reverse_lunge": {
+   "at": "go_down",
+   "says": [
+    {
+     "en": "how far back should i step, like how much?"
+    },
+    {
+     "en": "my knee is going past my toes, is that bad"
+    },
+    {
+     "en": "which leg do i start with"
+    },
+    {
+     "en": "i'm wobbling when i step back, why"
+    },
+    {
+     "en": "do i keep my back straight or lean forward a little"
+    },
+    {
+     "en": "how many on each side, can you count for me"
+    },
+    {
+     "en": "my front knee is shaking while going down"
+    },
+    {
+     "en": "should my back knee touch the floor"
+    },
+    {
+     "en": "hands on hips or let them hang, which is better"
+    },
+    {
+     "en": "going down, am i supposed to breathe in or out"
+    },
+    {
+     "hi": "पीछे कदम कितना लेना है, बहुत दूर जाना है क्या?"
+    },
+    {
+     "hi": "मेरा अगला घुटना नीचे जाते समय अंदर मुड़ रहा है"
+    },
+    {
+     "hi": "नीचे जाते वक्त बॉडी सीधी रखूं या थोड़ी आगे झुकूं?"
+    },
+    {
+     "hi": "हर पैर के लिए कितनी बार करना है, गिनती बता दो"
+    },
+    {
+     "hi": "मेरा पीछे वाला पैर उठ नहीं रहा, कमजोरी है क्या?"
+    },
+    {
+     "hi": "हाथ कमर पर रखूं या नीचे छोड़ दूं?"
+    },
+    {
+     "hi": "नीचे बैठते समय जांघ में खिंचाव आ रहा है, ये ठीक है?"
+    },
+    {
+     "hi": "स्टेप बैक करते वक्त पैर ज़ोर से ज़मीन पर पड़ता है, कैसे रोकूं?"
+    },
+    {
+     "hi": "मैं बहुत थक गई हूँ, एक और सेट कर लूं?"
+    },
+    {
+     "hi": "सांस अंदर लेते हुए नीचे जाऊं या बाहर छोड़ते हुए?"
+    }
+   ]
+  },
+  "glute_bridge": {
+   "at": "lift",
+   "says": [
+    {
+     "en": "my lower back is hurting when i lift up"
+    },
+    {
+     "en": "should i feel it in the butt or the back"
+    },
+    {
+     "en": "how high should the hips go"
+    },
+    {
+     "en": "my feet keep sliding, what do i do"
+    },
+    {
+     "en": "is it normal to feel my hamstrings burning"
+    },
+    {
+     "en": "i'm lifting but my tummy is pushing out, is that wrong"
+    },
+    {
+     "en": "do i push through heels or toes"
+    },
+    {
+     "en": "how long do i hold at the top"
+    },
+    {
+     "en": "knees should be together or apart"
+    },
+    {
+     "en": "the mat is hard, will my tailbone hurt"
+    },
+    {
+     "hi": "कूल्हे ऊपर उठाते वक्त पीठ के निचले हिस्से में ज़ोर पड़ रहा है"
+    },
+    {
+     "hi": "ऊपर रुकने का कितना टाइम है, कितने सेकंड?"
+    },
+    {
+     "hi": "एड़ी पर ज़ोर देना है या पंजों पर?"
+    },
+    {
+     "hi": "मेरी बेल्ट वाली जगह ऐंठ रही है, सही है क्या?"
+    },
+    {
+     "hi": "घुटने चौड़े रखूं या साथ में मिलाकर?"
+    },
+    {
+     "hi": "डिलीवरी के बाद पेट की मांसपेशियां ढीली हैं, इसमें क्या ध्यान रखूं?"
+    },
+    {
+     "hi": "उठते समय पेट अंदर खींचना है या ढीला छोड़ना है?"
+    },
+    {
+     "hi": "गिनती कितनी करूं, दस या बीस?"
+    },
+    {
+     "hi": "नीचे आते वक्त पीठ ज़मीन पर पूरी टिकाऊं या हल्का छोड़ूं?"
+    },
+    {
+     "hi": "चटाई पर मेरे पैर फिसल रहे हैं, क्या करूं?"
+    }
+   ]
+  },
+  "push_up": {
+   "at": "go_down",
+   "says": [
+    {
+     "en": "my elbows are flaring out, is that bad"
+    },
+    {
+     "en": "do i go all the way down to the floor"
+    },
+    {
+     "en": "my hips are sagging while i go down"
+    },
+    {
+     "en": "i can't even do one full, can i do on knees"
+    },
+    {
+     "en": "my wrists are hurting on the floor"
+    },
+    {
+     "en": "where should my hands be, wider than shoulders?"
+    },
+    {
+     "en": "head going forward while going down, should i look up"
+    },
+    {
+     "en": "how slow should i go down, can you count it"
+    },
+    {
+     "en": "my body feels shaky going down, is it the core"
+    },
+    {
+     "en": "is it ok to hold my breath or no"
+    },
+    {
+     "hi": "नीचे जाते वक्त कोहनी बाहर निकल रही है"
+    },
+    {
+     "hi": "छाती ज़मीन तक जानी चाहिए या आधा ही?"
+    },
+    {
+     "hi": "पहली बार है, घुटनों पर करूं तो गलत तो नहीं?"
+    },
+    {
+     "hi": "हाथ कंधे से ज़्यादा चौड़े रखने हैं क्या?"
+    },
+    {
+     "hi": "नीचे जाते समय सिर आगे झुक जाता है, गर्दन कहां देखूं?"
+    },
+    {
+     "hi": "कलाई में थोड़ा दर्द हो रहा है, क्या करूं?"
+    },
+    {
+     "hi": "पेट ढीला पड़ रहा है, कमर नीचे की तरफ झुक रही है"
+    },
+    {
+     "hi": "नीचे जाते वक्त सांस कब लूं?"
+    },
+    {
+     "hi": "हर बार पूरे दस करने ज़रूरी हैं क्या?"
+    },
+    {
+     "hi": "शरीर बीच में ढलक जाता है, इसे सीधा कैसे रखूं?"
+    }
+   ]
+  },
+  "shoulder_press": {
+   "at": "press",
+   "says": [
+    {
+     "en": "should i press straight up or a little forward"
+    },
+    {
+     "en": "my lower back arches when i press, why"
+    },
+    {
+     "en": "the dumbbells are too heavy, can i go lighter mid set"
+    },
+    {
+     "en": "my elbows go below shoulder level, is that ok"
+    },
+    {
+     "en": "do i breathe out when pushing up"
+    },
+    {
+     "en": "my neck feels tight, is it my shrugging"
+    },
+    {
+     "en": "press with both arms together or one at a time"
+    },
+    {
+     "en": "how far should i straighten my elbows at the top"
+    },
+    {
+     "en": "my wrist bends back when i push, what do i do"
+    },
+    {
+     "en": "is it fine if i swing the weights up with my legs"
+    },
+    {
+     "hi": "हाथ ऊपर उठाते वक्त कंधे में खिंचाव आ रहा है"
+    },
+    {
+     "hi": "वजन ऊपर ले जाते समय पीठ ज़्यादा झुक रही है"
+    },
+    {
+     "hi": "ऊपर पहुंचकर कोहनी पूरी सीधी करनी है या थोड़ी मुड़ी रखूं?"
+    },
+    {
+     "hi": "मेरे डम्बल एक तरफ भारी लग रहे हैं, ऐसा क्यों?"
+    },
+    {
+     "hi": "सेट के बीच में हाथ थक गए, कितना आराम लूं?"
+    },
+    {
+     "hi": "कान के पास से डम्बल ले जाऊं या सामने से?"
+    },
+    {
+     "hi": "मैं दिन भर ऑफिस में बैठता हूं, कंधे अकड़ जाते हैं, ये कसरत सही है?"
+    },
+    {
+     "hi": "एक हाथ से पहले करूं या दोनों एक साथ?"
+    },
+    {
+     "hi": "पैर थोड़े खुले रखूं या साथ में?"
+    },
+    {
+     "hi": "सांस रोककर दबाऊं तो चलेगा?"
+    }
+   ]
+  },
+  "warrior_two": {
+   "at": "stay",
+   "says": [
+    {
+     "en": "how wide should my legs be"
+    },
+    {
+     "en": "my front knee is going past my ankle, is that wrong"
+    },
+    {
+     "en": "which way should my back foot point"
+    },
+    {
+     "en": "how long do i stay in this hold"
+    },
+    {
+     "en": "my arms keep drooping, how do i keep them up"
+    },
+    {
+     "en": "should i look at my front hand or straight ahead"
+    },
+    {
+     "en": "my thigh is burning, should i come up"
+    },
+    {
+     "en": "is my back leg supposed to be straight"
+    },
+    {
+     "en": "i'm shaking a lot, is that good or bad"
+    },
+    {
+     "en": "should my hips face the side or the front"
+    },
+    {
+     "hi": "पैर कितने चौड़े रखूं, नापने का कोई तरीका है?"
+    },
+    {
+     "hi": "सामने वाला घुटना मुड़ते वक्त पंजे के आगे चला जाता है"
+    },
+    {
+     "hi": "पीछे वाला पैर सीधा रखना है या उसकी एड़ी उठानी है?"
+    },
+    {
+     "hi": "होल्ड कितनी देर रखूं, मुझसे ज़्यादा देर नहीं होती"
+    },
+    {
+     "hi": "हाथ ऊपर रखते-रखते कंधे गिर जाते हैं"
+    },
+    {
+     "hi": "सांस रोकनी है या चलती रखनी है?"
+    },
+    {
+     "hi": "कमर थोड़ी दुख रही है, बैठ जाऊं?"
+    },
+    {
+     "hi": "मेरी जांघें कांप रही हैं, ये आम बात है?"
+    },
+    {
+     "hi": "कमर आगे की तरफ मुड़नी चाहिए या सीधी?"
+    },
+    {
+     "hi": "ये पोज़ मेरे लिए मुश्किल है, कोई आसान तरीका है?"
+    }
+   ]
+  },
+  "tree": {
+   "at": "stay",
+   "says": [
+    {
+     "en": "where do i put my foot, on the knee or the thigh"
+    },
+    {
+     "en": "i keep wobbling, what am i doing wrong"
+    },
+    {
+     "en": "can i put my foot on the inside of the ankle, not the knee"
+    },
+    {
+     "en": "should i look at one point or close my eyes"
+    },
+    {
+     "en": "my standing leg knee is locked, is that ok"
+    },
+    {
+     "en": "which leg should i start with"
+    },
+    {
+     "en": "my hands keep falling off the prayer position"
+    },
+    {
+     "en": "how long do i hold, i'm already counting"
+    },
+    {
+     "en": "the floor is slippery, can i hold the wall"
+    },
+    {
+     "en": "one side is much harder than the other, is that normal"
+    },
+    {
+     "hi": "पैर घुटने पर रखूं या जांघ पर?"
+    },
+    {
+     "hi": "मेरा पैर ऊपर जाता ही नहीं, जांघ तक कैसे पहुंचाऊं?"
+    },
+    {
+     "hi": "दीवार का सहारा ले लूं तो गलत है क्या?"
+    },
+    {
+     "hi": "आंखें बंद करके करूं तो ज़्यादा मुश्किल होगा?"
+    },
+    {
+     "hi": "हाथ नमस्कार की मुद्रा में रखूं या ऊपर उठाऊं?"
+    },
+    {
+     "hi": "मेरा बायां पैर बहुत कांपता है, दायां उतना नहीं"
+    },
+    {
+     "hi": "पहले दाएं से शुरू करूं या बाएं से?"
+    },
+    {
+     "hi": "कमरे में बच्चे दौड़ रहे हैं, ध्यान टूट रहा है, क्या करूं?"
+    },
+    {
+     "hi": "कितनी देर खड़े रहना है, तीस सेकंड काफी है?"
+    },
+    {
+     "hi": "पैर नीचे लाते समय लड़खड़ा जाती हूं, ये ठीक होगा कैसे?"
+    }
+   ]
+  }
+ }
+}

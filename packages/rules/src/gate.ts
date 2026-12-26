@@ -1,5 +1,6 @@
 import type { Card, Condition } from "@taal/cards";
 import table from "../../../content/medicines/table.json" with { type: "json" };
+import { JUMPS, NO_JUMPS_WITH } from "./library.ts";
 import type { Concern, Facts, Gate, Medicine, Screen, Verdict } from "./types.ts";
 
 /** What someone may do until a doctor has agreed: easy, slow, and nothing held. */
@@ -40,6 +41,8 @@ export function allowed(card: Card, who: { facts: Facts; concerns: Concern[]; me
   if (who.facts.gate === "doctor" && !breath) return { ok: false, rule: "doctor_first" };
   if (who.facts.gate === "gentle" && !gentle) return { ok: false, rule: "gentle_only", use: card.easier.find((e) => GENTLE.includes(e.to))?.to };
   const has = conditionsOf(who);
+  const jump = JUMPS.includes(card.id) && NO_JUMPS_WITH.find((c) => has.has(c));
+  if (jump) return { ok: false, rule: `caution:${jump}` };
   const bar = card.not_today.find((c) => has.has(c));
   if (bar) return { ok: false, rule: `not_today:${bar}` };
   for (const c of card.caution) {

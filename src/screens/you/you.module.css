@@ -6,7 +6,7 @@
 .all { margin: auto 0; padding: 40px 0 0; animation: come .38s var(--settle) both; }
 @keyframes come { from { opacity: 0; translate: 0 8px; } }
 .all h1 { font-size: var(--title); letter-spacing: -.035em; line-height: 1.04; overflow-wrap: anywhere; }
-:global(:lang(hi)) .all h1 { letter-spacing: 0; line-height: 1.24; }
+:global(:not(:lang(en))) .all h1 { letter-spacing: 0; line-height: calc(1.24 + var(--tall)); }
 .said { font-size: 1.125rem; line-height: 1.45; color: var(--soft); margin: 10px 0 16px; max-width: 29em; min-height: 1.45em; }
 .rows > li { border-bottom: 1px solid var(--line); }
 .rows > li > button { width: 100%; min-height: 50px; display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 16px; align-items: center; text-align: left; font-size: 1.1875rem; line-height: 1.3; }

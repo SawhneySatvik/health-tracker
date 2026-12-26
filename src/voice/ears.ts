@@ -12,6 +12,8 @@ export interface EarEvents {
   /** It was nothing. The coach's voice comes back up. */
   nothing: () => void;
   level: (loud: number) => void;
+  /** All that the microphone hears, at its own rate, for a talk that goes on somewhere else. */
+  raw?: (samples: Float32Array, rate: number) => void;
   state: (s: EarState) => void;
 }
 const LONGEST = 25;
@@ -40,6 +42,7 @@ export class Ears {
     node.onaudioprocess = (e) => {
       const s = e.inputBuffer.getChannelData(0); let sum = 0; for (const v of s) sum += v * v;
       this.on.level(Math.min(1, Math.sqrt(sum / s.length) * 7));
+      if (this.context) this.on.raw?.(s, this.context.sampleRate); // a last piece can come after closing
       if (this.held && this.held.length * 2048 < LONGEST * this.context!.sampleRate) this.held.push(s.slice());
     };
     this.context.createMediaStreamSource(this.stream).connect(node); node.connect(quiet).connect(this.context.destination); this.tap = node;

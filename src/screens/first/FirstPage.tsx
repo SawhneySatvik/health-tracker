@@ -114,7 +114,7 @@ export function FirstPage() {
           <Mark />
           <LightSwitch />
           <span className={css.top} data-in={(now > 0 && now < LAST) || undefined}>{state !== "offline" && <ButtonLink main small href="/try">{tryLabel}</ButtonLink>}</span>
-          <ButtonLink small href={PREVIEW ? "/move" : "/home"} className={css.signin}>{say(PREVIEW ? "move.all" : "first.sign_in")}</ButtonLink>
+          <ButtonLink small href={PREVIEW ? "/move" : "/account"} className={css.signin}>{say(PREVIEW ? "move.all" : "first.sign_in")}</ButtonLink>
         </header>
         <main id="words">
           {SCENES.map(({ id, title, text, Demo }, i) => {

@@ -3,6 +3,7 @@ import type { BodyMoment } from "@taal/body";
 import type { Card, Command, Language, Order } from "@taal/cards";
 import { fixed, help, rowOf, SIGNS, sort, type Call, type Fixed, type Gate, type Sign } from "@taal/rules";
 import type { CoachMic, CoachState } from "@/screens/coach/types";
+import type { LentLine } from "@/lend-turn";
 import type { TurnAsk } from "@/turn";
 import type { EarEvents, EarState } from "@/voice/ears";
 import type { Player, Tick } from "@/voice/player";
@@ -21,10 +22,14 @@ export interface Body {
 }
 export interface Voice {
   open(): void; add(mime: string, bytes: Uint8Array): void; line(url: string, words?: string, now?: boolean): Promise<boolean>;
-  duck(on: boolean): void; louder(up: boolean): void; stop(): void; close(): void;
+  duck(on: boolean): void; louder(up: boolean): void; stop(): void; close(): void; /** Silences only the sounds whose name begins like this. */ hush?(like: string): void;
   readonly busy: boolean; readonly ahead: number; readonly level: number; saying: string;
 }
 export interface Hearing { open(): Promise<boolean>; listen(): Promise<boolean>; mute(): void; unmute(): void; press(): void; release(): void; close(): void }
+/** A voice someone at home has lent, once its sounds are on this device. `whose` is the coach, saying whose it is and that a machine made it. */
+export interface Home { speaker: string; language: string; sound(what: LentLine | "whose"): { url: string; words: string; seconds: number } | null }
+/** How the names of its sounds begin. */
+export const LENT = "lent:";
 export interface Needs {
   body: Body; cards: Partial<Record<Language, Record<string, Card>>>; ask: Asks;
   voice: (done: () => void) => Voice; ears: (on: EarEvents) => Hearing;
@@ -39,6 +44,8 @@ export interface Needs {
   /** How the last movement felt, for every set of it. */
   onFelt?: (move: string, felt: Felt) => void;
   onSwap?: (from: string, to: string) => void;
+  /** Null until its sounds are here. Nothing ever waits for them. */
+  home?: () => Home | null;
 }
 
 /** Where the lesson is. `free` is only watching and asking. */
@@ -59,6 +66,8 @@ export interface Shown {
   mistake: string | null;
   /** Live talk has reached its limit, or the room is too loud to listen all the time. */
   note: "resting" | "noisy" | null;
+  /** Whose lent voice is heard in this lesson, from the moment the coach has said so, and whether it is on. */
+  home: { speaker: string; on: boolean } | null;
 }
 
 /** One of these has come, so the danger check is over: nothing is sent before it. */
@@ -99,7 +108,7 @@ export class Session {
     const id = this.parts[0].move;
     this.language = needs.cards[needs.language]?.[id] ? needs.language : "en";
     this.card = needs.cards[this.language]![id];
-    this.now_ = { state: "away", step: "new", mic: "off", heard: "", reply: "", did: null, calls: [], danger: null, card: this.card, moment: this.card.moments[0].id, breath: this.card.moments[0].breath, rep: 1, reps: playOf(this.card, this.part).reps, waiting: false, mistake: null, note: null, part: 1, parts: this.parts.length, set: 1, sets: this.part.sets, rest: 0, hold: null, side: "both" };
+    this.now_ = { state: "away", step: "new", mic: "off", heard: "", reply: "", did: null, calls: [], danger: null, card: this.card, moment: this.card.moments[0].id, breath: this.card.moments[0].breath, rep: 1, reps: playOf(this.card, this.part).reps, waiting: false, mistake: null, note: null, home: null, part: 1, parts: this.parts.length, set: 1, sets: this.part.sets, rest: 0, hold: null, side: "both" };
     this.voice = needs.voice(() => this.quiet());
     this.ears = needs.ears({ start: this.maybe, sure: this.interrupted, nothing: () => this.voice.duck(false), end: (s) => void this.turn({ sound: wav(s) }), level: (l) => { this.loud = l; }, state: this.mic });
     this.put();
@@ -150,7 +159,7 @@ export class Session {
     this.between = this.at === 0 || part.talk === "full" ? null : { left: this.parts[this.at - 1].warm ? 8 : part.rest, at: Date.now() };
     this.show({ step: this.between ? "rest" : "demo", waiting: false, mistake: null, rest: this.between ? Math.ceil(this.between.left) : 0 });
     if (this.between) this.loop();
-    this.speak(warm ? "warm_up" : this.at === 0 ? "name_only" : "next_move", () => { if (mine !== this.run || this.closed) return; if (this.between) this.idle(); else this.go(part.talk === "counts" ? "set" : "demo"); }, { name });
+    this.speak(warm ? "warm_up" : this.at === 0 ? "name_only" : "next_move", () => { if (mine !== this.run || this.closed) return; if (this.between) this.idle(); else this.go(part.talk === "counts" ? "set" : "demo"); }, { name }, !this.between && part.talk === "counts" ? this.hello : "whose");
   }
   private nextPart() {
     clearTimeout(this.asking); this.voice.stop(); clearTimeout(this.timer); this.lines = 0; this.after = null;
@@ -188,20 +197,20 @@ export class Session {
     const mine = ++this.run;
     this.show({ step, waiting: false, mistake: null, ...(step !== this.now_.step && this.news() && { did: null }) });
     const then = (next: () => void) => () => { if (mine === this.run && !this.closed) next(); };
-    if (step === "hello" && this.whole) { const n = this.parts.filter((x) => !x.warm).length; return this.speak(n > 1 ? "hello_many" : "hello_one", then(() => this.startPart()), { n: numberOf(n, this.l) }); }
-    if (step === "hello") return this.speak("hello", then(() => this.go("demo")));
+    if (step === "hello" && this.whole) { const n = this.parts.filter((x) => !x.warm).length; return this.speak(n > 1 ? "hello_many" : "hello_one", then(() => this.startPart()), { n: numberOf(n, this.l) }, "whose"); }
+    if (step === "hello") return this.speak("hello", then(() => this.go("demo")), {}, "whose");
     if (step === "demo") { this.show({ state: "speaking" }); return this.needs.body.obey({ do: "show", moment: this.card.moments[0].id, loop: "whole" }); }
     if (step === "your_turn") {
       const { seconds } = this.part, { reps } = playOf(this.card, this.part);
-      return this.speak(this.heard(this.card.group === "breath" ? "your_turn_breath" : seconds ? "your_turn_time" : "your_turn"), then(() => this.go("set")), { n: numberOf(seconds ?? reps, this.l) });
+      return this.speak(this.heard(this.card.group === "breath" ? "your_turn_breath" : seconds ? "your_turn_time" : "your_turn"), then(() => this.go("set")), { n: numberOf(seconds ?? reps, this.l) }, this.hello);
     }
-    if (step === "rest") { const line = this.rested ? null : this.card.load ? "weights_down" as const : "rest" as const; this.rested = true; this.called = false; return line ? this.speak(line, then(() => this.idle())) : this.idle(); }
+    if (step === "rest") { const line = this.rested ? null : this.card.load ? "weights_down" as const : "rest" as const; this.rested = true; this.called = false; return line ? this.speak(line, then(() => this.idle()), {}, "whose") : this.idle(); }
     if (step === "felt") return this.speak("how_was", then(() => { this.idle(); this.waitForFelt(); }));
     if (step === "free") { this.speak(this.heard("watch"), then(() => this.idle())); return this.loop(); }
     if (step === "set") { this.needs.body.player!.carryOn(); return this.idle(); }
-    if (step === "done" && this.whole) return this.speak("workout_done", then(() => this.idle()));
+    if (step === "done" && this.whole) return this.speak("workout_done", then(() => this.idle()), {}, "well_done");
     if (step === "done" && !this.may) { this.show({ reply: "" }); return this.idle(); }
-    if (step === "done") return this.speak(this.part.seconds ? "hold_done" : rowOf(this.card.id)?.pattern === "legs" || !rowOf(this.card.id) ? "all_done" : "workout_done", then(() => this.idle()), { n: numberOf(this.part.reps ?? 1, this.l) });
+    if (step === "done") return this.speak(this.part.seconds ? "hold_done" : rowOf(this.card.id)?.pattern === "legs" || !rowOf(this.card.id) ? "all_done" : "workout_done", then(() => this.idle()), { n: numberOf(this.part.reps ?? 1, this.l) }, "well_done");
   }
   private idle() { this.show({ state: "listening" }); }
   /** Nobody is told to say "stop" to a microphone that is off. Then it is a button. */
@@ -219,7 +228,7 @@ export class Session {
       if (f.hold) return this.beat(lineOf("hold_start", this.l));
       if (this.card.group === "breath") { const key = `breathe_${m.breath}` as LineKey; return m.breath === "easy" ? undefined : this.beat(lineOf(key, this.l)); }
       if (isFlow(this.card)) return void this.tell(this.card.say[m.id].action!, true);
-      if (countsRep(this.card, m.id)) return this.beat(repLine(f.rep, f.reps, this.l));
+      if (countsRep(this.card, m.id)) return this.fromHome(f, m.seconds) ? undefined : this.beat(repLine(f.rep, f.reps, this.l));
     }
     if (t.tick === "count" && step === "set") {
       if (f.hold) { const left = Math.round(f.hold.of) - (t.n - 1); if (left === 5 && f.hold.of >= 15) this.beat(lineOf("last_five", this.l)); else if (left === Math.floor(f.hold.of / 2) && f.hold.of >= 20) this.beat(lineOf("half_way", this.l)); return; }
@@ -254,7 +263,7 @@ export class Session {
     const left = b ? b.left : f.restLeft, whole = Math.ceil(left);
     if (whole !== this.now_.rest) this.show({ rest: whole });
     if (still || this.talks) return;
-    if (!this.called && left <= CALL) { this.called = true; const line = lineOf(b ? "name_only" : f.set >= f.sets ? "last_set" : "set_next", this.l, { name: nameOf(this.card, this.l) }); return void this.tell(line, true); }
+    if (!this.called && left <= CALL) { this.called = true; const line = lineOf(b ? "name_only" : f.set >= f.sets ? "last_set" : "set_next", this.l, { name: nameOf(this.card, this.l) }); return void this.tell(line, true).then((said) => { if (said && this.met) void this.cheer(this.hello); }); }
     if (b && !left) { this.between = null; this.put(); this.go("set"); }
     // What is being shown between two movements goes round.
     else if (b && f.phase === "held") this.loop();
@@ -263,16 +272,20 @@ export class Session {
   private loop() { this.needs.body.obey({ do: "show", moment: this.card.moments[0].id, loop: "whole", speed: "slow" }); }
 
   // ---- speaking without a model
-  private speak(key: LineKey, then: () => void, blanks: Record<string, string | number> = {}) { this.after = then; this.show({ state: "speaking" }); void this.tell(lineOf(key, this.l, blanks), true); }
-  /** Shows a line and says it. With no recording it stays long enough to be read. */
-  private async tell(words: string, shown: boolean, url = this.needs.recorded(words, this.l)) {
+  private speak(key: LineKey, then: () => void, blanks: Record<string, string | number> = {}, home?: LentLine | "whose") {
+    this.after = then; this.show({ state: "speaking" }); const mine = this.run;
+    void this.tell(lineOf(key, this.l, blanks), true).then((said) => { if (said && home && mine === this.run) void this.cheer(home); });
+  }
+  /** Shows a line and says it. With no recording it stays long enough to be read, and the answer is false. */
+  private async tell(words: string, shown: boolean, url = this.needs.recorded(words, this.l)): Promise<boolean> {
     const mine = this.run; this.lines++;
     if (shown) this.show({ reply: words, ...(this.news() && { heard: "", did: null }) });
     this.remember(words);
     const played = url ? await this.voice.line(url, words) : false;
-    if (played) { this.lines--; return; }
+    if (played) { this.lines--; return true; }
     clearTimeout(this.timer);
     this.timer = setTimeout(() => { this.lines--; if (mine === this.run) this.quiet(); }, reading(words));
+    return false;
   }
   /** A word on the beat. Late is worse than never. */
   private beat(words: string) { const url = this.needs.recorded(words, this.l); if (!url || this.voice.ahead > 0.4) return; this.remember(words); void this.voice.line(url, words, true); }
@@ -280,6 +293,28 @@ export class Session {
   private saying() { return this.recent.filter((r) => r.until > Date.now()).map((r) => r.words).join(" ").slice(-1200) || undefined; }
   /** The last sound has ended. */
   private quiet() { if (this.closed || this.voice.busy || this.lines > 0 || this.stop) return; const then = this.after; this.after = null; then?.(); }
+
+  // ---- a voice from home
+  // It is only ever heard behind the coach's own words, or in the place of the same two words on the beat. What isn't on this device by then is skipped.
+  /** The coach has said whose voice it is. Broken off, it has to be said again. */
+  private met = false; private metBy = 0; private scared = false;
+  private get home() { const h = this.needs.home?.(); return h && h.language === this.l && this.may && !this.scared && this.now_.home?.on !== false ? h : null; }
+  /** Nobody is cheered into breathing calmly, or into lying still. */
+  private get hello(): LentLine | "whose" { return this.card.group === "breath" || this.card.id === "shavasana" ? "whose" : "hello"; }
+  private async lent(what: LentLine | "whose"): Promise<boolean> { const s = this.home?.sound(what); if (!s) return false; this.remember(s.words); return this.voice.line(s.url, s.words, true); }
+  private async cheer(what: LentLine | "whose") {
+    const mine = this.run, here = () => mine === this.run && !this.closed, h = this.home; if (!h) return;
+    if (!this.met) { if (!(await this.lent("whose")) || !here()) return; this.met = true; this.metBy = Date.now() + this.voice.ahead * 1000; this.show({ home: { speaker: h.speaker, on: true } }); }
+    if (what !== "whose") await this.lent(what);
+  }
+  /** The last two reps, called in the place of the coach's own words. One that would run into the next count is left to the coach. */
+  private fromHome(f: Player["frame"], seconds: number): boolean {
+    const left = f.reps - f.rep, what = left === 0 ? "last_one" : left === 1 && f.reps > 2 ? "one_more" : null, s = what && this.met ? this.home?.sound(what) : null;
+    if (!s || this.voice.ahead > 0.4 || (left > 0 && s.seconds > seconds / f.speed + 0.35)) return false;
+    void this.lent(what!); return true;
+  }
+  /** Turns the lent voice off, or on again, for this lesson. The coach goes on. */
+  toggleHome() { const { home } = this.now_; if (!home) return; this.show({ home: { ...home, on: !home.on } }); if (home.on) this.voice.hush?.(LENT); }
 
   // ---- hearing
   private mic = (s: EarState) => this.show({ mic: s === "on" ? "on" : s === "off" || s === "asking" ? "off" : s === "missing" ? "none" : "refused" });
@@ -293,6 +328,7 @@ export class Session {
   /** Everything stops where it is, so that a false alarm can go on from there. An answer nobody waits for any more is dropped, but never before its danger check is over. */
   private halt() {
     const p = this.needs.body.player!;
+    if (Date.now() < this.metBy) { this.met = false; this.metBy = 0; }
     this.fresh = 0; this.run++; if (this.checked) this.stop?.abort(); this.stop = null; this.voice.stop(); clearTimeout(this.timer); this.lines = 0; this.after = null;
     this.wasMoving = p.frame.phase === "moving" || (this.wasMoving && p.frame.phase === "held" && !this.now_.waiting);
     p.hold();
@@ -324,8 +360,8 @@ export class Session {
   /** "Something's wrong", and which. No model and no signal needed. The help stays on the screen until the person closes it, or something worse comes. */
   danger(sign: Sign, h: { words: string; call: readonly Call[] } = help(sign, this.language, this.needs.who?.lowersSugar ?? false)) {
     if (this.closed || !worse(sign, this.now_.danger)) return;
-    this.halt(); this.ears.mute();
-    this.show({ state: "danger", ...(this.now_.mic === "on" && { mic: "off" as const }), danger: sign, reply: h.words, calls: h.call, did: null, waiting: true, mistake: null });
+    this.scared = true; this.halt(); this.ears.mute();
+    this.show({ state: "danger", home: null, ...(this.now_.mic === "on" && { mic: "off" as const }), danger: sign, reply: h.words, calls: h.call, did: null, waiting: true, mistake: null });
     this.needs.body.player!.finish();
     // Said in a language we have no recording for: they read it in theirs, and hear it in the screen's.
     const own = this.needs.recorded(h.words, this.l), aloud = own ? h.words : help(sign, this.language, this.needs.who?.lowersSugar ?? false).words, url = own ?? this.needs.recorded(aloud, this.l);

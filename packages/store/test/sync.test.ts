@@ -8,7 +8,8 @@ import { Phone, record, settled } from "./phones.ts";
 // Real tables, real access rules and the real functions. Only the network between is made up.
 let db: PGlite;
 beforeAll(async () => { db = await database(); });
-beforeEach(async () => { await db.exec("delete from entries; delete from people; delete from facts"); });
+beforeEach(async () => { await db.exec("delete from entries; delete from shared; delete from people; delete from facts; delete from consents"); await agree(MEENA); await agree(ARJUN); });
+const agree = (person: string) => db.query("insert into consents (person_id, what, words_version) values ($1, 'health', '1')", [person]);
 const open: DeviceStore[] = [];
 afterEach(async () => { vi.useRealTimers(); await Promise.all(open.splice(0).map((s) => s.close().catch(() => {}))); });
 
@@ -38,7 +39,7 @@ describe("offline for a day", () => {
     expect((await kept()).map((k) => k.data!.ml)).toEqual([...Array.from({ length: 130 }, (_, i) => i + 1), 1000]);
     expect(s.waiting(DAY).size).toBe(0);
     expect(await s.sync()).toEqual({ sent: 0, got: 0, waiting: 0 });
-    expect(r.calls.filter((c) => c === "add_entries")).toHaveLength(3); // 50 at a time.
+    expect(r.calls.filter((c) => c === "send_entries")).toHaveLength(3); // 50 at a time.
   });
   it("waits longer after each failure, up to five minutes, and never gives up", async () => {
     clockAt(NOON);
@@ -356,7 +357,7 @@ describe("your rights", () => {
   it("delete clears the record and the device, or neither", async () => {
     clockAt(NOON);
     const other = newId();
-    await db.query("insert into auth.users (id) values ($1)", [other]);
+    await db.query("insert into auth.users (id) values ($1)", [other]); await agree(other);
     const phone = new Phone(), r = record(db, other), s = await start(phone, r.sender, other);
     await s.add(water(250)); await s.saveSettings({ language: "hi" }); await settled(s);
     r.lose = "call";

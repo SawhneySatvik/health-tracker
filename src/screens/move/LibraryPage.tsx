@@ -14,6 +14,7 @@ import { cardName, noWords, wordsOf } from "../week/words";
 import { findMoves, GROUPS, type Group } from "./find";
 import css from "./library.module.css";
 import { placeFor, usualDose } from "./workout";
+import { dateName } from "../shell/languages";
 
 const nothing = () => () => {};
 /** Every movement there is: by part of the body, by name, or by what is in the room. The body shows the one that is open. */
@@ -24,7 +25,7 @@ export function LibraryPage() {
   const found = useMemo(() => findMoves(cards, group, words), [cards, group, words]), here = cards.find((c) => c.id === open), first = here ?? found[0] ?? cards[0];
   // Someone who came from a day of their week can put the movement in that day.
   const router = useRouter(), day = useSyncExternalStore(nothing, () => new URLSearchParams(location.search).get("day"), () => null), [no, setNo] = useState<string | null>(null);
-  const into = day && who && taal.plan.some((i) => i.day === day) ? new Intl.DateTimeFormat(language === "hi" ? "hi-IN" : "en-IN", { weekday: "long", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`)) : null;
+  const into = day && who && taal.plan.some((i) => i.day === day) ? new Intl.DateTimeFormat(dateName(language), { weekday: "long", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`)) : null;
   const add = (card: Card) => {
     const r = changePlan(held!, taal.plan, { on: card.group === "breath" ? "breath" : "move", do: "add", what: card.id }, day!);
     if (r.verdict.ok) void openTaal().then((s) => s.savePlan(r.plan)).then(() => router.push("/week")); else setNo(noWords(r.verdict.rule, say));

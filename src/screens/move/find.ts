@@ -3,7 +3,7 @@ import { LIBRARY, PATTERNS, rowOf, worksOn, type Pattern } from "@taal/rules";
 import type { Card } from "@taal/cards";
 import words from "../../../content/words/find.json";
 
-export const GROUPS = ["all", "legs", "push", "back", "middle", "arms", "pulse", "yoga", "breath"] as const;
+export const GROUPS = ["all", "legs", "push", "back", "middle", "arms", "pulse", "loosen", "yoga", "breath"] as const;
 export type Group = (typeof GROUPS)[number];
 const HOLDS: Partial<Record<Group, readonly Pattern[]>> = { legs: ["legs", "hips"], arms: ["shoulders", "arms"] };
 

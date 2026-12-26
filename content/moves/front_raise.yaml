@@ -1,0 +1,131 @@
+id: front_raise
+version: 1
+reviewed_by: null
+names: { en: Front raise, hi: फ़्रंट रेज़ }
+heard_as: [front raise, dumbbell front raise, front shoulder raise, arms up in front, फ़्रंट रेज़, फ्रंट रेज, डंबल फ़्रंट रेज़, आगे से हाथ उठाना]
+not_same_as: [side_raise, shoulder_press]
+goal: Lift two light dumbbells straight out in front, up to shoulder height.
+group: dumbbell
+base: standing
+space: One arm's length free in front of you.
+kit: [dumbbells]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { hip_out: 5, hip_turn: 6, arm_up: 20, arm_round: 14, elbow_bend: 8, forearm_turn: -75 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 2
+    breath: easy
+    muscles: { main: [shoulders], help: [belly, forearm] }
+    feel: Arms heavy, neck long, belly gently firm.
+    stuck: Use two water bottles in place of dumbbells.
+  - id: raise
+    pose: { hip_out: 5, hip_turn: 6, arm_up: 88, arm_round: 4, arm_turn: -14, elbow_bend: 10, forearm_turn: -50 }
+    range: { arm_up: [58, 92] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 2
+    breath: out
+    muscles: { main: [shoulders], help: [chest, upper_back, belly] }
+    feel: The front of your shoulders lifting.
+    stuck: Lift one arm at a time.
+  - id: top
+    pose: { hip_out: 5, hip_turn: 6, arm_up: 88, arm_round: 4, arm_turn: -14, elbow_bend: 10, forearm_turn: -50 }
+    range: { arm_up: [58, 92] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 1
+    breath: out
+    muscles: { main: [shoulders], help: [chest, upper_back, belly] }
+    feel: Shoulders warm, body quite still.
+    stuck: Stop at chest height today.
+  - id: lower
+    pose: { hip_out: 5, hip_turn: 6, arm_up: 20, arm_round: 14, elbow_bend: 8, forearm_turn: -75 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 3
+    breath: in
+    muscles: { main: [shoulders], help: [chest, forearm] }
+    feel: The front of your shoulders braking the weight.
+    stuck: Let your arms hang and breathe.
+
+keep: ["Body still, no swinging.", "Shoulders low, away from the ears.", Elbows a little soft., Breath never held.]
+tempo: { usual: 2-1-3-0, learning: 3-1-4-0, count: "Up, two. Hold. Down, two, three." }
+load:
+  grip: grip
+  path: A smooth curve from the front of your thighs up to shoulder height.
+  put_down: Bring them to your thighs, bend your knees and set them down.
+  let_go: Let your arms come down in front of you, then step back.
+
+say:
+  set_up:
+    action: Stand tall, dumbbells in front of your thighs, palms facing you.
+    outside: Let both dumbbells hang towards the floor.
+    inside: Belly and buttocks firm, shoulders down.
+    picture: Like holding a towel in front of you.
+    feel: Feel your weight in the middle of both feet.
+  raise:
+    action: Lift both arms in front until your hands reach shoulder height.
+    outside: Reach the dumbbells for the wall ahead.
+    inside: Lift from your shoulders and keep your belly firm.
+    picture: Like handing a big tray across a table.
+    feel: Feel the front of your shoulders, not your back.
+  top:
+    action: Hold for one. Hands no higher than your shoulders.
+    outside: Turn your thumbs up a little, like holding two glasses.
+    inside: Neck long, elbows a little soft.
+    picture: Like a sleepwalker in an old film.
+    feel: Feel both feet press the floor.
+  lower:
+    action: Lower for three until the dumbbells reach your thighs.
+    outside: Bring them down slower than they went up.
+    inside: Keep your ribs down and your back still.
+    picture: Like putting a sleeping baby down.
+    feel: Feel your shoulders hold on all the way.
+
+checks:
+  - { id: body_still, ask: "Is your body still when the dumbbells go up?", no_means: swinging }
+  - { id: neck_tight, ask: "Is your neck soft, or is it tight?", no_means: shoulders_shrug }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: swinging, looks: "The body leans back to throw the weights up.", why: "The weights are too heavy.", fix: "Stand still, ribs down. Take lighter dumbbells.", moment: raise, view: side, pose: { root_pitch: -8, low_back_bend: -14, mid_back_bend: -8 } }
+  - { id: too_high, looks: "The hands fly far above the shoulders.", why: "Going fast, with no stop at the top.", fix: "Stop when your hands reach shoulder height.", moment: top, view: side, pose: { arm_up: 128 } }
+  - { id: shoulders_shrug, looks: "The shoulders climb up to the ears.", why: "The neck is helping because the shoulders are tired.", fix: "Drop your shoulders before you lift.", moment: top, view: back, pose: { shrug: 29 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both arms, together. One at a time is fine too.", show: { do: show, moment: raise, view: front, light: hands } }
+  - { id: how_far, means: "How far do I go?", say: "Up to your shoulders. Chest height is fine too.", show: { do: show, moment: top, view: side, light: hands } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as they go up. Breathe in coming down.", show: { do: show, moment: raise, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The front of your shoulders. Not your neck or back.", show: { do: show, moment: top, view: three_quarter, light: shoulders } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The arms move, the body doesn't.", show: { do: show, moment: raise, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Lift both arms in front to shoulder height, then lower. Watch once.", show: { do: show, moment: raise, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: is your body still?", show: { do: ask, check: body_still } }
+  - { id: how_many, means: "How many should I do?", say: "Eight to ten, light and slow.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Lift one arm at a time, or stop at chest height.", show: { do: show, moment: raise, view: side, speed: slow } }
+  - { id: how_heavy, means: "How heavy should the weights be?", say: "The lightest pair you have. A water bottle is enough to start.", show: { do: hold } }
+  - { id: palms_where, means: "Which way should my palms face?", say: "Down, with the thumbs turned up a little. That is easier on shoulders.", show: { do: show, moment: top, view: front, light: hands } }
+  - { id: front_or_side, means: "Is this better than lifting to the side?", say: "Neither. In front works the front of the shoulder, sideways the outside.", show: { do: show, moment: top, view: three_quarter, light: shoulders } }
+
+views: { default: three_quarter, arms: side, back: side, shoulders: front, hands: front }
+easier:
+  - { to: face_down_y_raise, why: "Lying down, with no weight at all." }
+harder:
+  - { to: shoulder_press, why: "Heavier weights, right up over your head." }
+swap:
+  - { to: side_raise, why: "The same light weights, for the outside of the shoulders." }
+caution:
+  - { who: shoulder, do: avoid }
+  - { who: neck, do: ask_doctor }
+  - { who: elbow, do: easier, use: face_down_y_raise }
+  - { who: wrist, do: easier, use: face_down_y_raise }
+  - { who: lower_back, do: easier, use: wall_push_up }
+  - { who: high_blood_pressure, do: ask_doctor }
+  - { who: heart, do: ask_doctor }
+  - { who: pregnant, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { height: ours, thumbs_up: ours, tempo: ours, cues: ours }

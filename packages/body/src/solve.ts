@@ -16,7 +16,7 @@ export interface Pull {
   /** Pulls only when outside these two, and then only back to the edge. `to` is ignored. */ between?: readonly [number, number];
   /** Points that aren't on the skin, such as the heavy ones. */ points?: readonly Mark[];
 }
-export interface Task { rest: Rest; local: Turned; root: Vec; pulls: Pull[]; limbs: readonly string[]; tilt: number; /** Feet that have to lie flat, which may tip sideways for it. */ flat: readonly string[]; /** Both sides do the same, so the body has no reason to go to one side. */ even: boolean }
+export interface Task { rest: Rest; local: Turned; root: Vec; pulls: Pull[]; limbs: readonly string[]; tilt: number; /** Feet that have to lie flat, which may tip sideways for it. */ flat: readonly string[]; /** Both sides do the same, so the body has no reason to go to one side. */ even: boolean; /** Parts on their way decide too when it is good enough. Without it only what already stands does, and after a jump nothing stands yet. */ landing?: boolean }
 
 /** One way the body may give a little so that what must touch, touches. `cost` is how unwilling it is. */
 interface Way { bone: string | null; axis: Vec; cost: number; hinge?: readonly [number, number]; used: number; /** The same joint on the other side, when both sides move as one. */ twin?: string }
@@ -89,7 +89,7 @@ export function solve(task: Task, rounds = 16): { bones: Placed; root: Vec; loca
         if (!edge.has(pull)) continue;
       }
       const miss = (edge.get(pull) ?? pull.to) - is;
-      if (!pull.firm) left = Math.max(left, Math.abs(miss));
+      if (!pull.firm || task.landing) left = Math.max(left, Math.abs(miss));
       all.forEach((w, k) => {
         if (!w.bone) { row[k] = dot(w.axis, pull.along); return; }
         for (const { with_, pivot, axis } of turns[k]) {

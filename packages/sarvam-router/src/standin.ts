@@ -1,10 +1,11 @@
 import { STAND_IN, type Fetch } from "./http.ts";
+import { readPage } from "./papers.ts";
 
 /**
  * Stands in for Sarvam: in sample mode, and in tests. It answers in Sarvam's own shapes, so the same code reads both,
  * and it can be told to fail in every way we know. Every answer carries a mark, so it can never pass for Sarvam.
  */
-export type Part = "hear" | "converse" | "think" | "safety" | "speak" | "other";
+export type Part = "hear" | "converse" | "think" | "safety" | "speak" | "paper" | "other";
 export interface Act {
   /** Waits this long before it answers. Infinity never answers. */
   slowMs?: number;
@@ -20,7 +21,7 @@ export interface Act {
   garbled?: boolean;
   /** Answers in the right shape, but with nothing in it that can be used. */
   wrong?: boolean;
-  /** What it heard, or what it says. */
+  /** What it heard, what it says, or what stands on a paper. */
   text?: string;
   /** What `hear` takes the language to be, as Sarvam writes it. */
   language?: string | null;
@@ -48,6 +49,17 @@ const lines: [RegExp, string][] = [
 ];
 const reply = (text: string) => lines.find(([r]) => r.test(text))?.[1] ?? "Tell me what you trained, what you ate or how you slept, and I will work from that.";
 
+/** What it takes a voice note to be about, one after another: a few days somebody missed. */
+const DAYS_TOLD = ["On Friday I walked for thirty minutes.", "Yesterday I slept for five hours, and for dinner I ate two rotis and dal.", "Today I had two idlis for breakfast."];
+const thing = (kind: string, what: string, amount = "", time = "") => ({ kind, what, amount, time, how: "done" });
+/** The only log it can read is the one it told itself. Any other sentence comes back empty, as always. */
+const MARKS: [string, ReturnType<typeof thing>][] = [
+  ["walked for thirty minutes", thing("workout", "walked", "thirty minutes")], ["slept for five hours", thing("sleep", "slept", "five hours")],
+  ["for dinner I ate two rotis", thing("meal", "rotis", "two", "for dinner")], ["two rotis and dal", thing("meal", "dal")], ["two idlis for breakfast", thing("meal", "idlis", "two", "for breakfast")],
+];
+/** Each language by its own name. A stand-in translation is the same words with this in front, so nobody takes it for a real one. */
+const OWN_NAME: Record<string, string> = { hi: "हिन्दी", bn: "বাংলা", ta: "தமிழ்", te: "తెలుగు", mr: "मराठी", gu: "ગુજરાતી", kn: "ಕನ್ನಡ", ml: "മലയാളം", pa: "ਪੰਜਾਬੀ", od: "ଓଡ଼ିଆ", en: "English" };
+
 /** The smallest value that fits a JSON schema. */
 interface Schema { type?: string | string[]; enum?: unknown[]; properties?: Record<string, Schema> }
 function blank(s: Schema): unknown {
@@ -59,10 +71,17 @@ function blank(s: Schema): unknown {
 
 interface Asked {
   model?: string; stream?: boolean; text?: string; pace?: number; input?: string | string[]; speech_sample_rate?: number;
+  target_language_code?: string; voice_id?: string;
   messages?: { role: string; content: unknown }[]; tools?: { function: { name: string; parameters?: Schema } }[];
   response_format?: { json_schema: { schema: Schema } }; questions?: Record<string, { type: string; criteria?: object }>;
 }
-const SILENCE = "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+const HEAD = "UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+/** A WAV file with nothing to hear in it, about as long as saying these words takes. One byte a sample, 8,000 a second, and 128 is the middle, which is silence. */
+function silence(words = ""): string {
+  const size = Math.round((words.length / 14) * 8_000), head = Uint8Array.from(atob(HEAD), (c) => c.charCodeAt(0)), all = new Uint8Array(44 + size).fill(128), n = new DataView(all.buffer);
+  all.set(head); n.setUint32(4, 36 + size, true); n.setUint32(40, size, true);
+  let text = ""; for (const byte of all) text += String.fromCharCode(byte); return btoa(text);
+}
 const marks = { "x-request-id": "sample", [STAND_IN]: "1" };
 const ok = (body: unknown, status = 200) => new Response(typeof body === "string" ? body : JSON.stringify(body), { status, headers: marks });
 
@@ -110,7 +129,8 @@ const lastSaid = (b: Asked) => { const said = b.messages?.findLast((m) => m.role
 function think(b: Asked, act: Act) {
   const schema = b.response_format?.json_schema.schema;
   const oneObject = schema?.properties?.calls && schema.properties.say;
-  const content = act.wrong ? "" : oneObject ? JSON.stringify({ calls: act.calls ?? [], say: act.text ?? lastSaid(b) }) : schema ? act.text ?? JSON.stringify(blank(schema)) : act.text ?? lastSaid(b);
+  const told = JSON.stringify(b.messages ?? []), things = schema?.properties?.things ? MARKS.filter(([words]) => told.includes(words)).map(([, t]) => t) : [];
+  const content = act.wrong ? "" : !act.text && things.length ? JSON.stringify({ things }) : oneObject ? JSON.stringify({ calls: act.calls ?? [], say: act.text ?? lastSaid(b) }) : schema ? act.text ?? JSON.stringify(blank(schema)) : act.text ?? lastSaid(b);
   return ok({ id: "sample", choices: [{ finish_reason: "stop", message: { content } }], usage: { prompt_tokens: 100, completion_tokens: 20 } });
 }
 function judge(b: Asked, act: Act) {
@@ -125,32 +145,40 @@ function sound(b: Asked, act: Act, signal: AbortSignal) {
   return stream(pieces, act, signal, "audio/pcm", 4_801);
 }
 
-function others(path: string, b: Asked): Response {
-  if (path === "/v2/dictate") return ok({ request_id: "sample", transcript: "um bench forty, no fifty kilos", text: "Bench press, 50 kilos.", usage: { audio_duration_s: 0 }, output: { text: null } });
+/** Lent voices: it knows the ones it made, and the ones that were deleted. A voice it never heard of may still speak, since tests bring their own. */
+function voices(path: string, b: Asked, made: Map<string, "here" | "gone">): Response {
+  if (path === "/voices/create") { const id = `svc-sample-${crypto.randomUUID()}`; made.set(id, "here"); return ok({ status: "success", data: { voice_id: id, status: "saved", reference_text: null } }, 201); }
+  const none = () => ok({ error: { code: "not_found_error" } }, 404);
+  if (path === "/voices/clone") return made.get(b.voice_id ?? "") === "gone" ? none() : ok({ request_id: "sample", audio_b64: silence(b.text) });
+  const id = decodeURIComponent(path.slice("/voices/delete/".length)), here = made.get(id) !== "gone"; made.set(id, "gone");
+  return here ? new Response(null, { status: 204, headers: marks }) : none();
+}
+
+export const TALK_STAND_IN = "ws://127.0.0.1:3325/talk";
+/** `n` is how many calls there were before this one. `wrong` gives a translation that has lost its first mark, or a voice note with nothing in it. */
+function others(path: string, b: Asked, act: Act, n: number): Response {
+  if (path === "/v2/dictate") { const text = act.wrong ? "" : act.text ?? DAYS_TOLD[n % DAYS_TOLD.length]!; return ok({ request_id: "sample", transcript: text && !act.text ? `um, ${text.toLowerCase()}` : text, text, usage: { audio_duration_s: 0 }, output: { text: null } }); }
   if (path === "/v2/embeddings") return ok({ data: [b.input].flat().map((_, index) => ({ index, embedding: Array.from({ length: 768 }, (_, i) => (i === index ? 1 : 0)) })), usage: { prompt_tokens: 0 } });
-  if (path === "/voices/clone") return ok({ request_id: "sample", audio_b64: SILENCE });
-  if (path === "/voices/create") return ok({ status: "ok", data: { voice_id: "sample", status: "ready" } }, 201);
-  if (path === "/translate") return ok({ request_id: "sample", translated_text: String(b.input), source_language_code: "en-IN" });
+  if (path === "/translate") return ok({ request_id: "sample", translated_text: act.text ?? `${OWN_NAME[b.target_language_code?.slice(0, 2) ?? ""] ?? ""}: ${act.wrong ? String(b.input).replace(/<[A-Z]>/, "") : b.input}`, source_language_code: "en-IN" });
   if (path === "/transliterate") return ok({ request_id: "sample", transliterated_text: String(b.input), source_language_code: "en-IN" });
   if (path === "/text-lid") return ok({ request_id: "sample", language_code: "hi-IN", script_code: "Deva" });
-  if (path === "/doc-ai/v1/job/parse") return ok({ job_id: "sample", status: "queued", run_id: "sample" }, 201);
-  if (/^\/doc-ai\/v1\/job\/[^/]+\/status$/.test(path)) return ok({ job_id: "sample", status: "completed", usage: { pages_processed: 1, pages_total: 1 } });
-  if (/^\/doc-ai\/v1\/job\/[^/]+\/results$/.test(path)) return ok({ job_id: "sample", status: "completed", documents: [] });
   if (path === "/dubbing/jobs") return ok({ status: "ok", message: "", data: { job_id: "sample", upload_url: null } });
   if (/^\/dubbing\/jobs\/[^/]+\/start$/.test(path)) return ok({ status: "ok", data: { job_id: "sample", status: "queued" } });
   if (/^\/dubbing\/jobs\/[^/]+\/live-status$/.test(path)) return ok({ status: "ok", data: { job_id: "sample", status: "completed", progress: 100 } });
   if (path.endsWith("/outbounds")) return ok({ attempt_id: "sample" });
+  // The agent that stands in listens on this computer, when someone has started it: node tests/evening.agent.mjs
+  if (/\/apps\/[^/]+\/url$/.test(path)) return ok(act.wrong ? { url: null } : { url: act.text ?? `${TALK_STAND_IN}?token=sample-${crypto.randomUUID()}`, reference_id: "sample" });
   if (path === "/v1/conversations") return ok({ id: "sample" });
   if (path === "/v1/responses") return ok('data: {"type":"text-delta","delta":"Sample review: "}\n\ndata: {"type":"text-delta","delta":"three workouts this week."}\n\n');
   return ok({ error: { code: "not_found_error" } }, 404);
 }
 
 export function standIn(script: Script = {}): StandIn {
-  const sent: StandIn["sent"] = [], turn = new Map<Part, number>();
+  const sent: StandIn["sent"] = [], turn = new Map<Part, number>(), papers = new Map<string, number>(), made = new Map<string, "here" | "gone">();
   const answer: Fetch = async (url, init) => {
     const path = new URL(url).pathname;
     const b = (typeof init.body === "string" ? JSON.parse(init.body) : Object.fromEntries(init.body ?? [])) as Asked;
-    const part: Part = path === "/speech-to-text" ? "hear" : path === "/v2/chat/completions" ? (b.stream ? "converse" : "think") : path === "/v2/systemone" ? "safety" : path.startsWith("/text-to-speech") ? "speak" : "other";
+    const part: Part = path === "/speech-to-text" ? "hear" : path === "/v2/chat/completions" ? (b.stream ? "converse" : "think") : path === "/v2/systemone" ? "safety" : path.startsWith("/text-to-speech") ? "speak" : path.startsWith("/doc-ai/") ? "paper" : "other";
     sent.push({ part, path, body: b as Record<string, unknown> });
     const list = [script[part] ?? "fine"].flat(), n = turn.get(part) ?? 0;
     turn.set(part, n + 1);
@@ -166,8 +194,10 @@ export function standIn(script: Script = {}): StandIn {
     if (part === "hear") return ok({ request_id: "sample", transcript: act.wrong ? "" : act.text ?? "Aaj bench press kiya, chalis kilo, teen set das das ke.", language_code: act.wrong ? null : act.language === undefined ? "hi-IN" : act.language });
     if (part === "think") return think(b, act);
     if (part === "safety") return judge(b, act);
-    if (part === "speak") return ok({ request_id: "sample", audios: act.wrong ? [] : [SILENCE] });
-    return others(path, b);
+    if (part === "speak") return ok({ request_id: "sample", audios: act.wrong ? [] : [silence(b.text)] });
+    if (part === "paper") { const { body, status } = readPage(path, act, papers); return ok(body, status); }
+    if (path.startsWith("/voices/")) return voices(path, b, made);
+    return others(path, b, act, sent.filter((x) => x.path === path).length - 1);
   };
   return Object.assign(answer, { sent });
 }

@@ -6,12 +6,12 @@ import { join } from "node:path";
 
 const VOICE = { hi: "Lekha", en: "Rishi", te: "Geeta" }, spoken = new Map();
 /** The Mac's own voice, as sound for the page. No credits are used to make it. */
-function sound(words, language) {
+export function sound(words, language) {
   const key = `${language} ${words}`;
   if (!spoken.has(key)) { const file = join(mkdtempSync(join(tmpdir(), "day-")), "said.wav"); execFileSync("say", ["-v", VOICE[language], "-o", file, "--data-format=LEI16@48000", words]); spoken.set(key, readFileSync(file).toString("base64")); }
   return spoken.get(key);
 }
-const microphone = () => {
+export const microphone = () => {
   let mix, out; const get = () => { if (!mix) { mix = new AudioContext(); out = mix.createMediaStreamDestination(); const hush = mix.createGain(), tone = mix.createOscillator(); hush.gain.value = 0; tone.connect(hush).connect(out); tone.start(); } return mix; };
   navigator.mediaDevices.getUserMedia = async () => { get(); return out.stream.clone(); };
   window.speakUp = async (base64) => { get(); await mix.resume(); const bytes = Uint8Array.from(atob(base64), (x) => x.charCodeAt(0)), s = mix.createBufferSource(); s.buffer = await mix.decodeAudioData(bytes.buffer); s.connect(out); s.start(); await new Promise((ok) => { s.onended = ok; }); };

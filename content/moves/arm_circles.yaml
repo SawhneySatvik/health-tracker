@@ -1,0 +1,143 @@
+id: arm_circles
+version: 1
+reviewed_by: null
+names: { en: Arm circles, hi: आर्म सर्कल }
+heard_as: [arm circles, arm circle, circle my arms, shoulder circles, haath ghumana, आर्म सर्कल, हाथ घुमाना, बाँहें घुमाना]
+not_same_as: [side_raise]
+goal: Hold your arms out to the sides and draw slow, even circles to warm the shoulders.
+group: gym
+base: standing
+space: An arm's length of clear air on both sides. Mind the fan and the door.
+kit: []
+# Drawn going backwards: up, back, down and to the front. Half way through, people turn the circle round.
+sides: both
+
+moments:
+  - id: set_up
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 90, arm_round: 69, elbow_bend: 4, forearm_turn: -80 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [shoulders], help: [upper_back, belly] }
+    feel: Long arms, shoulders low, feet steady.
+    stuck: Let your arms down, shake them, and start again.
+  - id: up
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 108, arm_round: 86, elbow_bend: 4, forearm_turn: -80 }
+    range: { arm_up: [96, 125] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 0.8
+    first: [arm_up]
+    breath: in
+    muscles: { main: [shoulders], help: [upper_back] }
+    feel: The tops of your shoulders lifting the arms.
+    stuck: Draw a smaller circle, like a saucer.
+  - id: back
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 90, arm_round: 103, elbow_bend: 4, forearm_turn: -80 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 0.8
+    first: [arm_round]
+    breath: in
+    muscles: { main: [shoulders, upper_back], help: [back] }
+    feel: The front of your chest opening a little.
+    stuck: Go back only as far as it feels easy.
+  - id: down
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 72, arm_round: 86, elbow_bend: 4, forearm_turn: -80 }
+    range: { arm_up: [55, 84] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 0.8
+    first: [arm_up]
+    breath: out
+    muscles: { main: [shoulders], help: [upper_back, back] }
+    feel: The arms coming down slowly, not dropping.
+    stuck: Slow down, and let the breath set the speed.
+  - id: front
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 90, arm_round: 69, elbow_bend: 4, forearm_turn: -80 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 0.8
+    first: [arm_round]
+    breath: out
+    muscles: { main: [shoulders], help: [chest, belly] }
+    feel: Warm shoulders, and an easy neck.
+    stuck: Rest your arms for two breaths, then go on.
+
+keep: ["Shoulders low, away from the ears.", Long arms with soft elbows., "Body still, only the arms move.", Breath never held.]
+tempo: { usual: "One slow circle in about three seconds", learning: "Smaller circles, just as slow", count: "Up. Back. Down." }
+
+say:
+  set_up:
+    action: Stand tall and lift both arms out to the sides.
+    outside: Point your fingertips at the walls beside you.
+    inside: Shoulders low, belly gently firm.
+    picture: Like a scarecrow in a field.
+    feel: Feel both arms equally long.
+  up:
+    action: Lift both hands a little higher than your shoulders.
+    outside: Draw the top of a circle with your fingertips.
+    inside: Lift from the shoulder and leave the neck alone.
+    picture: Like a wheel starting to turn.
+    feel: Feel the tops of your shoulders wake up.
+  back:
+    action: Take both hands a little behind you.
+    outside: Draw the back edge of the circle.
+    inside: Bring your shoulder blades a little closer together.
+    picture: Like opening both doors of a cupboard.
+    feel: Feel your chest open.
+  down:
+    action: Let both hands go a little lower than your shoulders.
+    outside: Draw the bottom of the circle, slowly.
+    inside: Hold the weight of your arms all the way.
+    picture: Like stirring a big pot of dal with each hand.
+    feel: Feel your shoulders slow the arms down.
+  front:
+    action: Bring both hands round to the front and go again.
+    outside: Close the circle where it started.
+    inside: Keep your ribs down as the arms come round.
+    picture: Like a giant wheel at the mela, never stopping.
+    feel: Feel the shoulders get warmer with every circle.
+
+checks:
+  - { id: shoulders_low, ask: "Is there space between your shoulders and your ears?", no_means: shoulders_up }
+  - { id: body_still, ask: "Is your body still, with only your arms moving?", no_means: back_arches }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: shoulders_up, looks: "The shoulders climb up to the ears.", why: "The neck is doing the lifting.", fix: "Drop your shoulders, then make a smaller circle.", moment: front, view: front, pose: { shrug: 28, neck_bend: 10 } }
+  - { id: back_arches, looks: "The belly pushes forward and the lower back bends in.", why: "The circle is too big for the shoulders today.", fix: "Pull your ribs down and make the circle smaller.", moment: back, view: side, pose: { root_pitch: -5, hip_bend: -5, low_back_bend: -13, mid_back_bend: -9, chest_bend: -4, neck_bend: 12, arm_round: 120 } }
+  - { id: elbows_bend, looks: "The elbows fold and the hands come close to the face.", why: "The arms are tired, or the circle is too quick.", fix: "Reach your fingertips long, or rest for a moment.", moment: front, view: front, pose: { elbow_bend: 95, arm_up: 74, forearm_turn: -40 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both arms together, the same size on each side.", show: { do: show, moment: up, view: front, light: hands } }
+  - { id: how_far, means: "How far do I go?", say: "Draw a circle about as big as a steel thali.", show: { do: show, moment: up, view: side, loop: whole, light: hands } }
+  - { id: breathe, means: "When do I breathe?", say: "Slowly, all the time. In as the arms rise, out as they lower.", show: { do: show, moment: up, view: front, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Around the shoulders, warm and a little tired. Not in the neck.", show: { do: show, moment: up, view: front, light: shoulders } }
+  - { id: slower, means: "Go slower.", say: "Slower. Let each circle take a full breath.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The hands draw a small, round wheel.", show: { do: show, moment: up, view: side, loop: whole }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Let your arms down. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Arms out to the sides. Draw circles in the air. Watch me once.", show: { do: show, moment: up, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: are your shoulders away from your ears?", show: { do: ask, check: shoulders_low } }
+  - { id: how_many, means: "How many should I do?", say: "Twenty seconds in all. Half one way, half the other way.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then rest your arms, stand tall, and just breathe.", show: { do: change, to: mountain, why: "Standing tall, arms resting by your sides." } }
+  - { id: other_way, means: "Do I circle forwards or backwards?", say: "Both. Backwards first. Half way through, turn the circle round.", show: { do: show, moment: back, view: side, loop: whole, light: hands } }
+  - { id: shoulder_clicks, means: "My shoulder clicks when I do this.", say: "A click with no pain is common. Make the circle smaller and slower.", show: { do: show, moment: up, view: front, speed: slow, light: shoulders } }
+
+views: { default: three_quarter, circle: side, shoulders: front, back: side }
+easier:
+  - { to: mountain, why: "Standing tall, arms resting by your sides." }
+harder:
+  - { to: side_raise, why: "The same lift to the sides, with a weight in each hand." }
+swap:
+  - { to: cat_cow, why: "Loosens the upper back and shoulders on hands and knees." }
+  - { to: wall_push_up, why: "Wakes the shoulders with a wall to lean on." }
+caution:
+  - { who: shoulder, do: easier, use: mountain }
+  - { who: neck, do: easier, use: mountain }
+  - { who: high_blood_pressure, do: short_hold }
+  - { who: heart, do: short_hold }
+  - { who: pregnant, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { circle_size: ours, pace: ours, cues: ours }

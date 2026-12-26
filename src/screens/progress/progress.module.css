@@ -5,7 +5,7 @@
 .all { margin: auto 0; padding: 44px 0 0; animation: come .38s var(--settle) both; }
 @keyframes come { from { opacity: 0; translate: 0 8px; } }
 .all h1 { font-size: var(--title); letter-spacing: -.035em; line-height: 1.04; }
-:global(:lang(hi)) .all h1 { letter-spacing: 0; line-height: 1.24; }
+:global(:not(:lang(en))) .all h1 { letter-spacing: 0; line-height: calc(1.24 + var(--tall)); }
 .all > p { font-size: 1.1875rem; line-height: 1.45; color: var(--soft); max-width: 29em; margin: 12px 0 20px; text-wrap: pretty; }
 .weeks li { display: grid; grid-template-columns: 118px 1fr auto; align-items: center; gap: 18px; min-height: 40px; color: var(--soft); font-size: 1.0625rem; }
 .weeks li[data-now] { min-height: 58px; color: var(--ink); font-size: 1.1875rem; }

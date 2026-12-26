@@ -2,28 +2,30 @@
 import { dayOf, forget, type Medicine, type Profile } from "@taal/store";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { deleteAll, downloadAll, Refused, useAccount } from "@/device/account";
 import { calendar, giveFile } from "@/device/calendar";
 import { heldBy, tellTaal, useCards, useMinute, useTaal, zoneHere } from "@/device/taal";
+import { MedicineNews } from "../account/News";
 import { Button, ButtonLink, LightSwitch, Mark } from "../parts";
 import { FIRST_LOOK } from "../setup/PersonStep";
 import { StepForm } from "../setup/StepForm";
 import { answerHealth, needsDoctor, screenOf, stepsFor, type Step } from "../setup/steps";
 import form from "../setup/setup.module.css";
-import { LANGUAGES } from "../shell/languages";
+import { byModels, LANGUAGES, webName } from "../shell/languages";
 import { show, useClear, useStage } from "../shell/useStage";
 import { Unopened } from "../shell/Unopened";
 import { chooseLanguage, useWords, type WordKey } from "../shell/words";
 import { bodyName } from "../week/words";
 import css from "./you.module.css";
 
-type Row = "about" | "person" | "goal" | "time" | "place" | "food" | "health" | "medicines" | "coach" | "remind" | "remembered" | "language" | "data";
+type Row = "about" | "person" | "goal" | "time" | "place" | "food" | "health" | "medicines" | "coach" | "remind" | "remembered" | "language" | "account" | "data";
 const hash = () => location.hash.slice(1), noHash = () => "", onHash = (tell: () => void) => { addEventListener("hashchange", tell); return () => removeEventListener("hashchange", tell); };
 const TALK = ["full", "less", "counts"] as const;
 
 /** Everything Taal knows about someone, one line each. A line opens to be changed, and "/you#medicines" opens that one. */
 export function YouPage() {
   const { say, language } = useWords(), router = useRouter(), taal = useTaal(), cards = useCards(), now = useMinute();
-  const { profile: p, store } = taal, held = useMemo(() => heldBy(taal, cards, now), [taal, cards, now]), ready = Boolean(p?.ready_at);
+  const { profile: p, store } = taal, { owner } = useAccount(), signed = Boolean(owner || (store && !store.person().local)), sent = store?.connected() ?? false, held = useMemo(() => heldBy(taal, cards, now), [taal, cards, now]), ready = Boolean(p?.ready_at);
   const linked = useSyncExternalStore(onHash, hash, noHash), [picked, setPicked] = useState<Row | "" | null>(null), open = picked ?? linked;
   const [ticked, setTicked] = useState<number[] | null>(null), [note, setNote] = useState<WordKey | null>(null), [sure, setSure] = useState(false);
 
@@ -67,11 +69,12 @@ export function YouPage() {
       ...(facts.length ? [{ id: "remembered" as const, name: say("you.remembered"), value: String(facts.length), inside: () => <ul className={form.list}>{facts.map((f) => <li key={f.id}><span>{f.fact}</span><button type="button" className={form.skip} aria-label={say("you.forget", { fact: f.fact! })} onClick={() => void store!.saveFacts(forget(store!.facts(), f.id))}>{say("you.forget.do")}</button></li>)}</ul> }] : []),
     ] : []),
     ...(p ? [
-      { id: "language" as const, name: say("app.language"), value: LANGUAGES.find((l) => l.id === language)!.name, inside: () => <div className={form.chips} role="group" aria-label={say("app.language")}>{LANGUAGES.filter((l) => l.ready).map((l) => <button key={l.id} type="button" lang={l.id} aria-pressed={language === l.id} onClick={() => void chooseLanguage(l.id)}>{l.name}</button>)}</div> },
+      { id: "language" as const, name: say("app.language"), value: LANGUAGES.find((l) => l.id === language)!.name, inside: () => <><div className={form.chips} role="group" aria-label={say("app.language")}>{LANGUAGES.filter((l) => l.ready).map((l) => <button key={l.id} type="button" lang={webName(l.id)} aria-pressed={language === l.id} onClick={() => void chooseLanguage(l.id)}>{l.name}</button>)}</div>{byModels(language) && <small>{say("app.language.checked")}</small>}</> },
+      { id: "account" as const, name: say("account.row"), value: owner ?? say("account.row.none"), inside: () => <><p>{say(sent ? "account.row.on" : signed ? "account.row.off" : "account.row.text")}</p><div className={css.do}><ButtonLink small href="/account">{say(signed ? "account.row.open" : "first.sign_in")}</ButtonLink></div></> },
       { id: "data" as const, name: say("you.data"), value: say("you.data.sum", { n: taal.entries.length }), inside: () => <>
-        <p>{say("you.data.text")}</p>
-        {!sure ? <div className={css.do}><Button small onClick={() => void store!.download().then((f) => giveFile(f.name, f.type, f.text), () => setNote("you.failed"))}>{say("you.download")}</Button><Button small onClick={() => setSure(true)}>{say("you.delete")}</Button></div>
-          : <div role="alert"><p className={css.stop}>{say("you.delete.sure")}</p><div className={css.do}><Button small main onClick={() => setSure(false)}>{say("you.delete.no")}</Button><Button small onClick={() => void store!.deleteEverything().then(() => router.push("/"), () => setNote("you.failed"))}>{say("you.delete.yes")}</Button></div></div>}
+        <p>{say(signed ? "account.data.text" : "you.data.text")}</p>
+        {!sure ? <div className={css.do}><Button small onClick={() => void downloadAll().then((f) => { giveFile(f.name, f.type, f.text); if (!f.whole) setNote("account.part"); }, () => setNote("you.failed"))}>{say("you.download")}</Button><Button small onClick={() => setSure(true)}>{say("you.delete")}</Button></div>
+          : <div role="alert"><p className={css.stop}>{say(signed ? "account.delete.sure" : "you.delete.sure")}</p><div className={css.do}><Button small main onClick={() => setSure(false)}>{say("you.delete.no")}</Button><Button small onClick={() => void deleteAll().then(() => router.push("/"), (e) => setNote(e instanceof Refused ? (e.why === "out" ? "account.ended" : "account.away") : "you.failed"))}>{say("you.delete.yes")}</Button></div></div>}
       </> },
     ] : []),
   ];
@@ -83,7 +86,8 @@ export function YouPage() {
         <header className={css.header}><Mark href="/home" /><LightSwitch /></header>
         <section className={css.all}>
           {p ? <h1>{p.name || say("you.title")}</h1> : <Unopened failed={taal.failed} />}
-          {p && <p className={css.said} role="status">{say(note ?? "you.text")}</p>}
+          {p && <p className={css.said} role="status">{say(note ?? (sent ? "account.you.text" : "you.text"))}</p>}
+          {store && held && <MedicineNews store={store} putBack={(m) => tell((q) => ({ medicines: [...q.medicines.filter((x) => x.id !== m.id), m] }))} />}
           <ul className={css.rows}>{lines.map((l) => (
             <li key={l.id} id={`row-${l.id}`} data-open={open === l.id || undefined}>
               <button type="button" aria-expanded={open === l.id} onClick={() => flip(l.id)}><b>{l.name}</b><span>{l.value ?? value[l.id]}</span></button>

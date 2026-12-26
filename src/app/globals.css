@@ -28,6 +28,7 @@
   --coach: clamp(1.5625rem, 2.05vw, 1.9375rem);
   --realm: clamp(56px, min(11.4svh, 7.2vw), 104px);
   --headline: clamp(64px, 6.9vw, 104px);
+  --tall: 0;
   --title: clamp(46px, 4.35vw, 66px);
 
   /* the words' column, which starts at --side and is --column wide */
@@ -37,6 +38,8 @@
   --tap: 52px;
   --settle: cubic-bezier(.22, 1, .36, 1);
 }
+/* Scripts that hang letters under letters need taller lines. */
+:root:is(:lang(te), :lang(kn), :lang(ml), :lang(or)) { --tall: .2; }
 :root[data-light="day"] {
   --page: #edf0ee;
   --ink: #14181b;

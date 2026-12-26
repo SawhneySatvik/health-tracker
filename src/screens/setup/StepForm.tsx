@@ -3,6 +3,7 @@ import { cautions, placeMeals } from "@taal/rules";
 import type { Medicine, Profile } from "@taal/store";
 import { useRef, useState, type Ref } from "react";
 import { useWords, type WordKey } from "../shell/words";
+import { PaperPhoto } from "../paper/PaperPhoto";
 import { Medicines, type Draft } from "./Medicines";
 import { FIRST_LOOK, PersonStep } from "./PersonStep";
 import css from "./setup.module.css";
@@ -68,6 +69,7 @@ export function StepForm({ step, profile, save, ticks, onTicks, draft, light }: 
       {step === "medicines" && <>
         <p>{say("setup.medicines.text")}</p>
         <Medicines draft={draft} list={profile.medicines} onChange={(m: Medicine[]) => save((now) => answerMedicines(now, m))} />
+        <PaperPhoto profile={profile} save={save} />
         <Cautions medicines={profile.medicines} />
       </>}
 

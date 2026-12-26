@@ -1,0 +1,151 @@
+id: dumbbell_sumo_squat
+version: 1
+reviewed_by: null
+names: { en: Dumbbell sumo squat, hi: डंबल सूमो स्क्वाट }
+heard_as: [dumbbell sumo squat, sumo squat with dumbbell, weighted sumo squat, dumbbell plie squat, wide dumbbell squat, डंबल सूमो स्क्वाट, वज़न वाला सूमो स्क्वाट, डंबल वाला चौड़ा स्क्वाट]
+not_same_as: [sumo_squat, goblet_squat]
+goal: Hang one dumbbell between wide legs, sit down between your feet, and stand up.
+group: dumbbell
+base: standing
+space: Room to stand with your feet wide, on a floor that is not slippery.
+kit: [dumbbell]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { hip_out: 24, hip_turn: 32, arm_up: 26, arm_round: -27, elbow_bend: 6, forearm_turn: -20 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 3
+    breath: easy
+    muscles: { main: [thigh_inner], help: [buttocks, forearm] }
+    feel: The weight hanging still in the middle.
+    stuck: Bring your feet a little closer together.
+  - id: go_down
+    pose: { root_pitch: 22, hip_bend: 96, hip_out: 38, hip_turn: 30, knee_bend: 98, ankle_up: 24, neck_bend: -10, arm_up: 42, arm_round: -17, elbow_bend: 6, forearm_turn: -20 }
+    range: { knee_bend: [45, 98], hip_bend: [44, 96], ankle_up: [10, 24], root_pitch: [12, 24], hip_out: [30, 42] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 3
+    first: [hip_bend]
+    breath: in
+    muscles: { main: [buttocks, thigh_inner, thigh_front], help: [back, forearm] }
+    feel: Your inner thighs getting long as the weight sinks.
+    stuck: Stop half way. That is your depth today.
+  - id: bottom
+    pose: { root_pitch: 22, hip_bend: 96, hip_out: 38, hip_turn: 30, knee_bend: 98, ankle_up: 24, neck_bend: -10, arm_up: 42, arm_round: -17, elbow_bend: 6, forearm_turn: -20 }
+    range: { knee_bend: [45, 98], hip_bend: [44, 96], ankle_up: [10, 24], root_pitch: [12, 24], hip_out: [30, 42] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 1
+    breath: pause
+    muscles: { main: [buttocks, thigh_inner, thigh_front], help: [back, forearm] }
+    feel: Inner thighs and buttocks holding you and the weight.
+    stuck: Set the dumbbell on the floor and stand up.
+  - id: drive_up
+    pose: { hip_out: 24, hip_turn: 32, arm_up: 26, arm_round: -27, elbow_bend: 6, forearm_turn: -20 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 2
+    breath: out
+    muscles: { main: [buttocks, thigh_inner, thigh_front], help: [thigh_back] }
+    feel: Your legs lifting, your arms only holding on.
+    stuck: Breathe out and push through both heels.
+  - id: stand_tall
+    pose: { hip_out: 24, hip_turn: 32, arm_up: 26, arm_round: -27, elbow_bend: 6, forearm_turn: -20 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 1
+    breath: easy
+    muscles: { main: [buttocks], help: [thigh_inner, forearm] }
+    feel: Tall again, feet still wide.
+    stuck: Rest the dumbbell on a chair and breathe.
+
+keep: [Dumbbell hangs in the middle., Whole foot on the floor., Knees follow the toes., Breath never held.]
+tempo: { usual: 3-1-2-1, learning: 4-2-3-1, count: "Down, two, three. Hold. Up, two." }
+load:
+  grip: grip
+  path: Straight down and up between the knees, like a bucket in a well.
+  put_down: Sit down low, set it on the floor between your feet, then stand.
+  let_go: If it pulls you forward, let it drop between your feet and stand up.
+
+say:
+  set_up:
+    action: Feet wide, toes out, one dumbbell hanging in both hands.
+    outside: Point the dumbbell at the floor between your feet.
+    inside: Shoulders down, belly firm, arms long and loose.
+    picture: Like holding a full bucket in front of you.
+    feel: Feel the same weight on both feet.
+  go_down:
+    action: Bend your knees out wide and sit straight down.
+    outside: Lower the dumbbell towards the spot between your heels.
+    inside: Open your hips and keep your chest tall.
+    picture: Like letting a bucket down into a well.
+    feel: Feel the stretch inside both thighs.
+  bottom:
+    action: Pause low, knees open, dumbbell off the floor.
+    outside: Press the floor apart with both heels.
+    inside: Knees over your toes, back long.
+    picture: Like a wrestler ready to grab.
+    feel: Feel your inner thighs and buttocks hold you.
+  drive_up:
+    action: Push through both heels and stand up.
+    outside: Pull the bucket straight up out of the well.
+    inside: Squeeze your buttocks and inner thighs together.
+    picture: Like a jack lifting a car, slow and strong.
+    feel: Feel your legs lift it, not your arms.
+  stand_tall:
+    action: Stand tall and breathe, feet still wide.
+    outside: Grow up towards the ceiling.
+    inside: Hips under you, knees soft. Do not lean back.
+    picture: Like a tall gate with its doors open.
+    feel: Feel both feet flat before the next one.
+
+checks:
+  - { id: knees_out, ask: "Are your knees pointing the same way as your toes?", no_means: knees_cave }
+  - { id: arms_loose, ask: "Are your arms just hanging, or are they lifting?", no_means: arms_lift }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: knees_cave, looks: "The knees fall in behind the big toes.", why: "The weight is too heavy for the inner thighs and hips.", fix: "Push your knees out over your little toes.", moment: bottom, view: front, pose: { hip_out: 8, hip_turn: -10 } }
+  - { id: chest_drops, looks: "The dumbbell pulls the chest down.", why: "The hips went back, not straight down.", fix: "Chest up. Sit straight down between your feet.", moment: bottom, view: side, pose: { root_pitch: 50, hip_bend: 116, neck_bend: -26, arm_up: 66 } }
+  - { id: arms_lift, looks: "The elbows bend and the arms pull the weight up.", why: "The arms are doing the job of the legs.", fix: "Arms long and loose. Let the legs push.", moment: drive_up, view: side, pose: { elbow_bend: 74, arm_up: 14, arm_round: 30, arm_turn: -30 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both hands on one dumbbell, both legs together.", show: { do: show, moment: set_up, view: front, light: hands } }
+  - { id: how_far, means: "How far do I go?", say: "Until your hips are a little higher than your knees.", show: { do: show, moment: bottom, view: front, light: hips } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe in going down. Breathe out as you stand.", show: { do: show, moment: go_down, view: three_quarter, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Inside your thighs, and your buttocks. Not your knees.", show: { do: show, moment: bottom, view: front, light: thigh_inner } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The dumbbell goes straight down.", show: { do: show, moment: go_down, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Feet wide, weight in the middle, sit down, stand up. Watch once.", show: { do: show, moment: go_down, view: front, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: do knees and toes point together?", show: { do: ask, check: knees_out } }
+  - { id: how_many, means: "How many should I do?", say: "Eight to ten, slowly.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Put the dumbbell down and do it with empty hands.", show: { do: change, to: sumo_squat, why: "The same move with no weight." } }
+  - { id: how_heavy, means: "How heavy should the weight be?", say: "One you could lift twelve times, with the last two hard.", show: { do: hold } }
+  - { id: how_to_hold, means: "How do I hold the dumbbell?", say: "Hang it on end. Both hands round the top.", show: { do: show, moment: set_up, view: front, light: hands } }
+  - { id: feet_wide, means: "How wide should my feet be?", say: "Wide enough that your shins stay nearly upright at the bottom.", show: { do: show, moment: bottom, view: front, light: feet } }
+
+views: { default: three_quarter, depth: side, knees: front, back: side, hands: front }
+easier:
+  - { to: sumo_squat, why: "The same move with no weight." }
+  - { to: sit_to_stand, why: "A chair catches you." }
+harder:
+  - { to: dumbbell_reverse_lunge, why: "A weight in each hand, and one leg does most of the work." }
+swap:
+  - { to: goblet_squat, why: "One dumbbell at the chest, feet closer together." }
+  - { to: glute_bridge, why: "Lying down, nothing on the knees." }
+caution:
+  - { who: knee, do: easier, use: sit_to_stand }
+  - { who: hip, do: easier, use: sit_to_stand }
+  - { who: lower_back, do: easier, use: sit_to_stand }
+  - { who: balance, do: easier, use: sit_to_stand }
+  - { who: ankle, do: easier, use: sit_to_stand }
+  - { who: high_blood_pressure, do: easier, use: sit_to_stand }
+  - { who: eye_pressure, do: easier, use: sit_to_stand }
+  - { who: wrist, do: easier, use: sumo_squat }
+  - { who: heart, do: ask_doctor }
+  - { who: pregnant, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { depth: ours, tempo: ours, stance: ours }

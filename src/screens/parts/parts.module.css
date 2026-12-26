@@ -66,7 +66,7 @@
 .realms button[aria-pressed="true"]:not([data-forming]) { --fill: 100%; }
 /* a mask would hide the ring round a focused word, so the word itself fills */
 .realms button:focus-visible { outline-offset: 2px; --fill: 100%; color: var(--lit); }
-:lang(hi) .realms button { letter-spacing: 0; font-weight: 600; line-height: 1.18; font-size: calc(var(--realm) * .88); }
+:not(:lang(en)) .realms button { letter-spacing: 0; font-weight: 600; line-height: calc(1.18 + var(--tall)); font-size: calc(var(--realm) * (.88 - .6 * var(--tall))); }
 
 .tabrow { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .tabs { position: relative; display: inline-flex; padding: 4px; border-radius: var(--corner); background: var(--lift); box-shadow: inset 0 0 0 1px var(--line); }

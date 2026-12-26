@@ -1,0 +1,125 @@
+id: half_kneeling_hip_rock
+version: 1
+reviewed_by: null
+names: { en: Half-kneeling hip rock, hi: हाफ़-नीलिंग हिप रॉक }
+heard_as: [half kneeling hip rock, hip flexor rock, hip flexor stretch, kneeling hip stretch, tight hips stretch, low lunge rock, हाफ़ नीलिंग हिप रॉक, कूल्हे का स्ट्रेच, एक घुटने पर स्ट्रेच]
+not_same_as: [forward_lunge, split_squat]
+goal: Kneel on one knee, tuck your tail under, and rock forward to open the front of the hip.
+group: gym
+base: kneeling
+space: A mat or a folded blanket under the knee, and one long step of room.
+kit: [mat]
+# Drawn with the left foot in front, opening the right hip. The other side is its mirror. The hands rest lightly over the front knee.
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { hip_out: 5, hip_turn: 5, hip_bend_l: 90, knee_bend_l: 90, ankle_up_l: 0, hip_bend_r: 0, knee_bend_r: 90, ankle_up_r: -45, arm_up_l: 31, arm_round_l: 64, arm_turn_l: -28, elbow_bend_l: 73, forearm_turn_l: -58, wrist_bend_l: -16, arm_up_r: 26, arm_round_r: -24, arm_turn_r: -43, elbow_bend_r: 54, forearm_turn_r: -84, wrist_bend_r: -16 }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }, { part: shin, side: right, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [buttocks, belly], help: [thigh_front] }
+    feel: One knee and one foot sharing your weight.
+    stuck: Fold a blanket under the knee and hold a chair.
+  - id: tuck
+    pose: { hip_out: 5, hip_turn: 5, root_pitch: -7, low_back_bend: 7, hip_bend_l: 83, knee_bend_l: 90, ankle_up_l: 0, hip_bend_r: -7, knee_bend_r: 90, ankle_up_r: -45, arm_up_l: 31, arm_round_l: 64, arm_turn_l: -28, elbow_bend_l: 73, forearm_turn_l: -58, wrist_bend_l: -16, arm_up_r: 26, arm_round_r: -24, arm_turn_r: -43, elbow_bend_r: 54, forearm_turn_r: -84, wrist_bend_r: -16 }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }, { part: shin, side: right, "on": floor }]
+    hands: open
+    seconds: 1.5
+    breath: in
+    muscles: { main: [buttocks, belly], help: [hips] }
+    feel: The buttock above the kneeling knee getting firm.
+    stuck: Squeeze only that buttock. The hips follow by themselves.
+  - id: rock
+    pose: { hip_out: 5, hip_turn: 5, root_pitch: -4, low_back_bend: 4, hip_bend_l: 89, knee_bend_l: 112, ankle_up_l: 20, hip_bend_r: -24, knee_bend_r: 74, ankle_up_r: -45, arm_up_l: 31, arm_round_l: 64, arm_turn_l: -28, elbow_bend_l: 73, forearm_turn_l: -58, wrist_bend_l: -16, arm_up_r: 26, arm_round_r: -24, arm_turn_r: -43, elbow_bend_r: 54, forearm_turn_r: -84, wrist_bend_r: -16 }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }, { part: shin, side: right, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [hips, buttocks], help: [thigh_front, belly] }
+    feel: A stretch at the front of the hip you kneel on.
+    stuck: Rock half as far, and keep the buttock tight.
+  - id: rock_back
+    pose: { hip_out: 5, hip_turn: 5, hip_bend_l: 90, knee_bend_l: 90, ankle_up_l: 0, hip_bend_r: 0, knee_bend_r: 90, ankle_up_r: -45, arm_up_l: 31, arm_round_l: 64, arm_turn_l: -28, elbow_bend_l: 73, forearm_turn_l: -58, wrist_bend_l: -16, arm_up_r: 26, arm_round_r: -24, arm_turn_r: -43, elbow_bend_r: 54, forearm_turn_r: -84, wrist_bend_r: -16 }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }, { part: shin, side: right, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [buttocks, thigh_front], help: [belly] }
+    feel: The stretch letting go as your hips move back.
+    stuck: Rest there for a breath before the next one.
+
+keep: ["Tail tucked, ribs down.", Front heel heavy., Front knee follows the front toes., Breath never held.]
+tempo: { usual: 2-2-2-0, learning: 3-3-3-0, count: "In, two. Lean, two. Back, two." }
+
+say:
+  set_up:
+    action: Kneel on one knee, the other foot flat in front.
+    outside: Put the front foot far enough for a square corner.
+    inside: Grow tall through your chest, hands light on the knee.
+    picture: Like someone tying a child's shoelace, but sitting taller.
+    feel: Feel the knee and the front foot share your weight.
+  tuck:
+    action: Squeeze the buttock on the kneeling side and tuck your tail.
+    outside: Point your belt buckle up a little.
+    inside: Draw your ribs down towards your hips.
+    picture: Like a dog tucking its tail under.
+    feel: Feel your lower back get long.
+  rock:
+    action: Rock your whole body forward and keep the tail tucked.
+    outside: Move your belt towards the front foot, chest upright.
+    inside: Let the front knee bend and that heel stay heavy.
+    picture: Like a boat sliding slowly away from the bank.
+    feel: Feel the front of the back hip stretch.
+  rock_back:
+    action: Push the front foot into the floor and rock back.
+    outside: Bring your hips back over the kneeling knee.
+    inside: Belly gently firm, tall all the way.
+    picture: Like a jhoola coming home.
+    feel: Feel the stretch fade before you go again.
+
+checks:
+  - { id: front_of_hip, ask: "Do you feel it at the front of the hip, not in your back?", no_means: back_arches }
+  - { id: heel_heavy, ask: "Is your front heel still heavy on the floor?", no_means: too_far }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: back_arches, looks: "The belly drops forward and the lower back bends in.", why: "The tail came untucked, so the back moves and the hip doesn't.", fix: "Squeeze the buttock again and rock less far.", moment: rock, view: side, pose: { root_pitch: 16, hip_bend_l: 107, hip_bend_r: -6, low_back_bend: -22, mid_back_bend: -14, neck_bend: 10, arm_up_l: 14, arm_up_r: 8, elbow_bend_l: 58, elbow_bend_r: 42 } }
+  - { id: chest_falls, looks: "The chest leans down over the front thigh.", why: "The body folds at the hip that should be opening.", fix: "Lift your chest and move your belt forward.", moment: rock, view: side, pose: { root_pitch: 32, hip_bend_l: 122, hip_bend_r: 12, low_back_bend: 8, neck_bend: -14, arm_up_l: 62, arm_up_r: 56 } }
+  - { id: knee_caves, looks: "The front knee falls inwards.", why: "The front hip isn't holding the thigh.", fix: "Point the front knee over your little toe.", moment: rock, view: front, pose: { hip_out_l: -14, hip_turn_l: -10 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "All of them with one knee down. Then change, and do the same.", show: { do: show, moment: rock, view: three_quarter, light: hips } }
+  - { id: how_far, means: "How far do I go?", say: "Until the front of the hip pulls a little. A hand's length is plenty.", show: { do: show, moment: rock, view: side, light: hips } }
+  - { id: breathe, means: "When do I breathe?", say: "In as you tuck. Out as you rock forward. In coming back.", show: { do: show, moment: rock, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The front of the hip on the kneeling side, down into that thigh.", show: { do: show, moment: rock, view: side, light: hips } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The hips slide forward, the chest stays tall.", show: { do: show, moment: rock, view: side, loop: whole }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Rock back and stop. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "One knee down. Squeeze that buttock. Slide forward, then back. Watch.", show: { do: show, moment: tuck, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: do you feel it in front of the hip?", show: { do: ask, check: front_of_hip } }
+  - { id: how_many, means: "How many should I do?", say: "Six slow rocks on each side.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then open the hips lying down, with both feet on the floor.", show: { do: change, to: glute_bridge, why: "Lying down, nothing on the knee." } }
+  - { id: knee_sore, means: "My knee hurts on the floor.", say: "Fold a blanket under it. Rest just below the kneecap, not on it.", show: { do: show, moment: set_up, view: side, light: knees } }
+  - { id: no_stretch, means: "I don't feel any stretch.", say: "Squeeze the buttock harder before you move. Then rock again.", show: { do: show, moment: tuck, view: side, light: buttocks } }
+  - { id: wobbling, means: "I keep wobbling.", say: "Move the front foot out to the side a little, or hold a chair.", show: { do: show, moment: set_up, view: front, light: feet } }
+
+views: { default: three_quarter, hip: side, back: side, knees: front }
+easier:
+  - { to: glute_bridge, why: "Lying down, nothing on the knee." }
+harder:
+  - { to: split_squat, why: "The same long hip, with the back knee off the floor." }
+swap:
+  - { to: leg_swings, why: "Opens the front of the hip standing up." }
+  - { to: cobra, why: "Opens the front of the hips lying on your belly." }
+caution:
+  - { who: knee, do: easier, use: glute_bridge }
+  - { who: hip, do: easier, use: glute_bridge }
+  - { who: ankle, do: easier, use: glute_bridge }
+  - { who: lower_back, do: easier, use: cat_cow }
+  - { who: balance, do: easier, use: glute_bridge }
+  - { who: pregnant, do: ask_doctor }
+  - { who: just_gave_birth, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { depth: ours, tempo: ours, cues: ours }

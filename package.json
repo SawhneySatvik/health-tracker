@@ -17,6 +17,7 @@
     "smoke": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.env scripts/smoke.ts",
     "measure": "node --experimental-transform-types --disable-warning=ExperimentalWarning --conditions react-server --import ./scripts/at.mjs --env-file-if-exists=.env scripts/measure.ts",
     "lines": "node --experimental-transform-types --disable-warning=ExperimentalWarning --conditions react-server --import ./scripts/at.mjs --env-file-if-exists=.env scripts/lines.ts",
+    "languages": "node --experimental-transform-types --disable-warning=ExperimentalWarning --conditions react-server --import ./scripts/at.mjs --env-file-if-exists=.env scripts/languages.ts",
     "preview": "node --experimental-transform-types --disable-warning=ExperimentalWarning --conditions react-server --import ./scripts/at.mjs scripts/preview.ts",
     "scan": "node scripts/scan-keys.mjs",
     "check": "node scripts/check.mjs",
@@ -27,6 +28,9 @@
   "dependencies": {
     "@number-flow/react": "^0.6.2",
     "@ricky0123/vad-web": "0.0.31",
+    "@sarvam/voice-agents-sdk": "^0.0.42",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
     "@taal/body": "workspace:*",
     "@taal/cards": "workspace:*",
     "@taal/rules": "workspace:*",

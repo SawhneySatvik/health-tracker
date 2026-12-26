@@ -1,6 +1,7 @@
 import "server-only";
 import type { BodyMoment } from "@taal/body";
 import type { Card, Order, Style, View } from "@taal/cards";
+import { sort } from "@taal/rules";
 
 export interface Step { order: Order; words: string; tried?: string }
 /** Shortest first, then what helps most people: pictures and things outside the body. */
@@ -48,6 +49,26 @@ export function showFor(words: string, card: Card): Order | null {
   return best.how >= 0.7 ? best.order : null;
 }
 
+/**
+ * An answer with a check hung on its end, "Both legs, together. Can you wiggle your toes?": the answer is enough, and the body shows it.
+ * When the answer isn't a line of the card, only for a question that was asked: someone who tells of trouble may well be asked to feel something.
+ */
+export function unpad(order: Record<string, unknown>, words: string, card: Card, asked = ""): { order: Record<string, unknown> | null; words: string } {
+  const parts = words.match(/[^.!?।]+[.!?।]+\s*/gu) ?? [];
+  if (order.do !== "ask" || parts.length < 2 || !/\?\s*$/.test(words)) return { order, words };
+  const rest = parts.slice(0, -1).join("").trim(), own = showFor(rest, card);
+  if (own && own.do !== "ask" && own.do !== "hold") return { order: { ...own }, words: rest };
+  return /\?\s*$/.test(asked) && !own && !/can.?t see|नहीं (देख|दिख)|பார்க்க முடிய|కనిపించ|చూడలే/iu.test(rest) ? { order: null, words: rest } : { order, words };
+}
+
+/** "Hold on, someone is at the door" and "I'm back, let's go on": two halves, and one of them is a command. The body obeys it, whatever the coach made of the rest. */
+export function obey(order: Record<string, unknown> | null, asked: string): Record<string, unknown> | null {
+  const halves = asked.split(/[,.!।;]+/u).map((x) => x.trim()).filter(Boolean); if (halves.length < 2 || asked.includes("?") || order?.do === "stop_for_safety") return order;
+  const is = (half: string, want: string) => { const s = sort(half); return s.is === "command" && s.command === want; };
+  if (is(halves[0], "wait") && !order) return { do: "hold" };
+  return is(halves.at(-1)!, "carry_on") && order?.do !== "hold" ? { do: "carry_on" } : order;
+}
+
 const VIEWS: [View, RegExp][] = [
   ["side", /\b(from|on) the side\b|\bside se\b|साइड से|बगल से/i], ["front", /\bfrom the front\b|\b(saamne|samne) se\b|सामने से/i], ["back", /\bfrom (behind|the back)\b|\b(peeche|piche) se\b|पीछे से/i], ["above", /\bfrom above\b|\bupar se\b|ऊपर से/i],
 ];
@@ -58,6 +79,8 @@ const WRONG = /\b(the )?wrong (way|one)\b|\bgalat\b|ग़लत|गलत/i, SH
  */
 export function agree(order: Record<string, unknown>, words: string, card: Card, asked = ""): Record<string, unknown> {
   if (order.view === "behind") order = { ...order, view: "back" };
+  // "Yes, sit tall, same press" beside a change to a wall push-up: the line that was said knows what the body should do. Never over a hold, a question or a stop.
+  if (["nudge", "change", "pace", "carry_on"].includes(order.do as string)) { const own = showFor(words, card); if (own && own.do !== order.do) return { ...own }; }
   if (order.do === "show" && WRONG.test(words)) {
     const said = marks(words), here = (m: Card["mistakes"][number]) => Math.max(share(m.looks, said), share(m.fix, said)) + (m.moment === order.moment ? 0.05 : 0);
     const best = card.mistakes.reduce((a, b) => (here(b) > here(a) ? b : a));

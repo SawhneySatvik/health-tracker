@@ -48,6 +48,8 @@ export interface Job<T> {
   credits: (step: Step) => number;
   /** The most talk it will use, in seconds. */
   seconds?: number;
+  /** For something that goes on after the answer. Takes over what was set aside: whoever asked puts the real cost in its place later. */
+  keep?: (hold: Hold) => void;
   /** For a step that can't do this one. */
   skip?: (step: Step) => boolean;
   /** Hands over each piece as it arrives. A plain answer is one piece. */
@@ -190,6 +192,7 @@ export class Core {
         give(piece);
         watch.allow(Math.min(ends, this.now() + GAP), goneQuiet(), false);
       });
+      if (hold && job.keep) { job.keep(hold); return { bill, sample, held: true }; }
       return { bill, sample, held: await this.settle(hold, bill) };
     } catch (error) {
       const e = error instanceof RouterError ? error : new RouterError("bad_answer", `Sarvam's answer had an unexpected shape (${(error as Error)?.name}).`, { requestId: bill.requestId });

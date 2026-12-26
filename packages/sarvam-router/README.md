@@ -29,6 +29,8 @@ Everything else:
 - `speak`: a whole MP3 at once, for lines that are kept.
 - `translate`, `transliterate`, `detectLanguage`.
 - `makeVoice`, `speakAs`, `dubClip`, `startDub`, `dubStatus`, `callCheckIn`: these need the person's consent.
+- `deleteVoice(voiceId)`: removes a lent voice from Sarvam. One that isn't there any more counts as gone. Needs no consent.
+- `openTalk(agent, seconds, caller)`: the address a browser talks to a voice agent at, good for one talk. The credits for `seconds` are set aside and stay so until `closeTalk(hold, seconds)`, since the talk itself goes straight from the browser to Sarvam. A talk nobody closes is counted in full.
 - `weeklyReview`: the weekly agent. `cowork`: always refuses, since there is no public API.
 - `status()`: what is ready or resting. `spent(visitor?)`: credits and talk so far.
 

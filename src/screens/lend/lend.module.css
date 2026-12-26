@@ -1,0 +1,76 @@
+.main { width: 100%; }
+.main h1[data-look="small"] { font-size: var(--small); font-weight: 400; letter-spacing: 0; line-height: 1.4; color: var(--soft); }
+.main h1[data-look="stop"]::before { content: ""; display: block; width: 12px; height: 12px; margin-bottom: 16px; background: var(--stop); }
+.main h1[data-look="stop"] { font-size: clamp(1.75rem, 2.6vw, 2.375rem); line-height: 1.24; letter-spacing: -.015em; }
+
+.form { display: grid; gap: 16px; margin-bottom: 30px; max-width: 27em; }
+.form label { display: grid; gap: 8px; font-size: 1.0625rem; color: var(--soft); }
+.form input { min-height: 52px; padding: 2px 16px 0; font-size: 1.25rem; color: var(--ink); border-radius: var(--corner); background: var(--lift); box-shadow: inset 0 0 0 1px var(--line); width: 100%; }
+.form input::placeholder { color: var(--soft); }
+.form input:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--lit); }
+.main .small { font-size: var(--small); line-height: 1.5; margin: 0; }
+
+.says { font-size: var(--small); font-weight: 400; color: var(--soft); padding-top: 14px; border-top: 1px solid var(--line); }
+.lines { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 10px 0 18px; font-size: 1.1875rem; line-height: 1.45; }
+.main .rests { color: var(--ink); }
+.main .only { font-size: var(--small); line-height: 1.45; margin: 12px 0 22px; }
+.more { margin-top: 18px; }
+.more[data-gone] { visibility: hidden; }
+.more button, .more a { min-height: 44px; display: inline-flex; align-items: center; color: var(--soft); font-size: 1.0625rem; text-decoration: underline 1px var(--open); text-underline-offset: 5px; }
+.more button:hover, .more a:hover { color: var(--ink); }
+
+/* Read by somebody who may hold the phone at arm's length. */
+.main .who { font-size: 1.1875rem; line-height: 1.4; color: var(--soft); margin: 6px 0 14px; }
+.sentence { margin: 0; font-size: clamp(1.5rem, 2.1vw, 2rem); line-height: 1.36; font-weight: 500; letter-spacing: -.01em; text-wrap: pretty; }
+:global(:not(:lang(en))) .sentence { letter-spacing: 0; line-height: calc(1.5 + var(--tall)); }
+.sentence b { font-weight: 500; color: var(--lit); white-space: nowrap; }
+.number { display: flex; align-items: center; gap: 18px; margin: 24px 0; }
+.number span { display: flex; gap: 6px; }
+.number i { width: 48px; height: 56px; display: grid; place-items: center; padding-top: 4px; font-style: normal; font-size: 2.125rem; font-weight: 500; line-height: 1; font-variant-numeric: tabular-nums; background: var(--lift); box-shadow: inset 0 0 0 1px var(--line); }
+.number small { font-size: var(--small); line-height: 1.4; color: var(--soft); }
+.record { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 22px; min-height: 52px; }
+.record button { min-width: 218px; gap: 12px; }
+.record button u { width: 12px; height: 12px; background: var(--lit); }
+.meter { display: flex; gap: 4px; --loud: 0; }
+.meter i { width: 9px; height: 9px; box-shadow: inset 0 0 0 1.5px var(--open); transition: background .2s steps(3); }
+.meter [data-on] { background: var(--lit); box-shadow: none; }
+.meter [data-on="now"] { scale: calc(1 + var(--loud) * 1.1); }
+.main .note { font-size: var(--small); line-height: 1.45; min-height: 2.9em; margin: 14px 0 0; }
+
+.busy { display: flex; gap: 7px; }
+.busy i { width: 13px; height: 13px; background: var(--lit); animation: beat 1.26s steps(4) infinite; }
+@keyframes beat { 0%, 60%, 100% { opacity: .18; } 20% { opacity: 1; } }
+
+.plays { margin: 0 0 4px; border-top: 1px solid var(--line); }
+.plays li { border-bottom: 1px solid var(--line); }
+.plays button { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 16px; text-align: left; font-size: 1.25rem; line-height: 1.3; transition: color .2s; }
+.plays button:hover { color: var(--lit); }
+.plays i { flex: none; width: 14px; height: 16px; background: var(--ink); clip-path: polygon(0 0, 29% 0, 29% 12%, 57% 12%, 57% 25%, 86% 25%, 86% 38%, 100% 38%, 100% 62%, 86% 62%, 86% 75%, 57% 75%, 57% 88%, 29% 88%, 29% 100%, 0 100%); transition: background .2s; }
+.plays button:hover i { background: var(--lit); }
+.plays i[data-on] { background: var(--lit); clip-path: polygon(0 6%, 36% 6%, 36% 94%, 64% 94%, 64% 6%, 100% 6%, 100% 94%, 0 94%); }
+.last { margin-top: 24px; }
+
+.calls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; }
+.calls a[href^="tel:"] { font-size: 1.1875rem; min-height: 52px; display: inline-flex; align-items: center; gap: 10px; padding: 0 22px; border-radius: var(--corner); background: var(--ink); color: var(--page); }
+.calls a[href^="tel:"] b { font-size: 1.5rem; }
+
+/* In the lesson: whose voice it is, and that a machine made it. On its own ground, because it must be read whatever stands behind it, and never in front of the body, which is the lesson. */
+.machine {
+  display: inline-flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 0 14px; max-width: 270px; margin: 8px -12px 0 0; padding: 6px 12px 0;
+  border-radius: var(--corner); background: color-mix(in srgb, var(--page) 90%, transparent); font-size: var(--small); line-height: 1.4; text-shadow: none; text-wrap: balance; pointer-events: auto;
+}
+.machine button { min-height: 44px; text-decoration: underline 1px var(--open); text-underline-offset: 5px; }
+/* On a phone it stands under the feet, just above the coach. */
+@media (max-width: 34em), (max-aspect-ratio: 9/10) { .machine { position: fixed; left: 20px; right: 20px; bottom: 55svh; width: fit-content; max-width: none; margin: 0 auto; padding: 0 12px; justify-content: center; text-align: center; } }
+@media (max-width: 34em) and (max-height: 43.75em) { .machine { bottom: 57svh; } }
+.home { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 20px; padding: 14px 0; border-top: 1px solid var(--line); }
+.home p { font-size: 1.0625rem; line-height: 1.45; color: var(--soft); }
+
+@media (max-width: 34em), (max-aspect-ratio: 9/10) {
+  .number { margin: 18px 0; gap: 14px; }
+  .record button { width: 100%; }
+  .meter i { width: 10px; height: 10px; }
+  .lines { font-size: 1.0625rem; margin: 8px 0 14px; }
+  .plays button { font-size: 1.1875rem; }
+}
+@media (prefers-reduced-motion: reduce) { .busy i { animation: none; } .meter [data-on="now"] { scale: 1; } }

@@ -1,0 +1,128 @@
+id: knee_drive_step_up
+version: 1
+reviewed_by: null
+names: { en: Knee-drive step-up, hi: नी ड्राइव स्टेप-अप }
+heard_as: [knee drive step up, step up with knee drive, step up with knee raise, step up knee lift, high step up, नी ड्राइव स्टेप-अप, घुटना उठाकर स्टेप-अप, सीढ़ी पर घुटना उठाना]
+not_same_as: [step_up, high_knees]
+goal: Step up on one leg, lift the other knee high, and come down slowly.
+group: gym
+base: standing
+space: A step that does not move, about as high as a stair, and a wall to touch.
+kit: [step]
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 14, arm_round: 40, elbow_bend: 80, root_pitch: 8, hip_bend_l: 56, knee_bend_l: 58, ankle_up_l: 10, hip_bend_r: 4 }
+    contacts: [{ part: heel, side: left, "on": step }, { part: ball, side: left, "on": step }, { part: heel, side: right, "on": floor }, { part: ball, side: right, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [belly, buttocks], help: [thigh_front] }
+    feel: One whole foot on the step.
+    stuck: Use a lower step, beside a wall.
+  - id: step_up
+    pose: { hip_out: 2, hip_turn: 4, root_pitch: 2, knee_bend_l: 4, hip_bend_l: 2, ankle_up_l: 2, hip_bend_r: 88, knee_bend_r: 94, ankle_up_r: 2, arm_up_l: 34, arm_round_l: 6, elbow_bend_l: 90, arm_up_r: 28, arm_round_r: 130, elbow_bend_r: 85 }
+    contacts: [{ part: heel, side: left, "on": step }, { part: ball, side: left, "on": step }]
+    hands: open
+    seconds: 1.5
+    breath: out
+    muscles: { main: [thigh_front, buttocks], help: [thigh_back, calf, belly] }
+    feel: The leg on the step lifting all of you.
+    stuck: Leave the knee low, and just stand on the step.
+  - id: hold
+    pose: { hip_out: 2, hip_turn: 4, root_pitch: 2, knee_bend_l: 4, hip_bend_l: 2, ankle_up_l: 2, hip_bend_r: 88, knee_bend_r: 94, ankle_up_r: 2, arm_up_l: 34, arm_round_l: 6, elbow_bend_l: 90, arm_up_r: 28, arm_round_r: 130, elbow_bend_r: 85 }
+    contacts: [{ part: heel, side: left, "on": step }, { part: ball, side: left, "on": step }]
+    hands: open
+    seconds: 1
+    breath: in
+    muscles: { main: [buttocks, thigh_front], help: [belly, calf, feet] }
+    feel: Tall and still on one leg.
+    stuck: Touch the wall with a fingertip.
+  - id: step_down
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 14, arm_round: 40, elbow_bend: 80, root_pitch: 8, hip_bend_l: 56, knee_bend_l: 58, ankle_up_l: 10, hip_bend_r: 4 }
+    contacts: [{ part: heel, side: left, "on": step }, { part: ball, side: left, "on": step }, { part: heel, side: right, "on": floor }, { part: ball, side: right, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: in
+    muscles: { main: [thigh_front, buttocks], help: [thigh_back, calf] }
+    feel: The top leg lowering you, with no drop.
+    stuck: Hold a wall and come down in one easy step.
+
+keep: [Whole foot on the step., The knee on the step follows its toes., "Chest tall, never leaning back.", Breath never held.]
+tempo: { usual: 2-1-3-0, learning: 3-1-4-0, count: "Up, two. Hold. Down, two, three." }
+
+say:
+  set_up:
+    action: One whole foot on the step, the other foot on the floor.
+    outside: Keep the heel on the step, not hanging off.
+    inside: Lean forward a little from the hips, chest tall.
+    picture: Like one foot already on the bus.
+    feel: Feel your weight move to the foot on the step.
+  step_up:
+    action: Push through the top heel, rise, and lift the other knee.
+    outside: Push the step down, and send the knee to the wall ahead.
+    inside: Straighten the top leg first, then lift the other knee.
+    picture: Like climbing a stair and stepping over a sleeping dog.
+    feel: Feel the leg on the step do the lifting.
+  hold:
+    action: Stop for one. Knee as high as your hip.
+    outside: Reach the top of your head to the ceiling.
+    inside: Squeeze the standing buttock, hips level, belly firm.
+    picture: Like a heron waiting in a pond.
+    feel: Feel the whole standing foot press down.
+  step_down:
+    action: Lower the same foot back to the floor for three.
+    outside: Touch the floor without a sound.
+    inside: Bend the top knee slowly, over its toes.
+    picture: Like getting into a cold river, one foot first.
+    feel: Feel the leg on the step hold you back.
+
+checks:
+  - { id: which_leg, ask: "Which leg works: the one on the step, or the lower one?", no_means: pushing_off_floor }
+  - { id: still_at_top, ask: "Can you stop still at the top for one count?", no_means: rushing }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: leans_back, looks: "The body leans back as the knee comes up.", why: "The knee is thrown up, not lifted.", fix: "Lift the knee slower. Ribs down, chest over hips.", moment: hold, view: side, pose: { root_pitch: -14, low_back_bend: -14, hip_bend_l: -14, hip_bend_r: 84 } }
+  - { id: knee_caves, looks: "The knee on the step falls inwards.", why: "The hip is not holding the thigh.", fix: "Point that knee over your little toe.", moment: set_up, view: front, pose: { hip_out_l: -16, hip_turn_l: -12 } }
+  - { id: top_knee_soft, looks: "The leg on the step stays bent at the top.", why: "The other knee lifts before you have stood up.", fix: "Stand up fully first. Then lift the knee.", moment: hold, view: side, pose: { knee_bend_l: 44, hip_bend_l: 40, ankle_up_l: 18, root_pitch: 14, hip_bend_r: 96 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Same leg on the step for the whole set, then change.", show: { do: show, moment: step_up, view: three_quarter, light: feet } }
+  - { id: how_far, means: "How far do I go?", say: "Stand fully up, and lift the other knee to hip height.", show: { do: show, moment: hold, view: side, light: knees } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out going up. Breathe in coming down.", show: { do: show, moment: step_up, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The thigh and buttock of the leg on the step.", show: { do: show, moment: step_up, view: side, light: thigh_front } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Watch the top leg push, then the knee lift.", show: { do: show, moment: step_up, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "One foot stays on the step. Stand up, lift the other knee, come down.", show: { do: show, moment: step_up, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: can you stop still at the top?", show: { do: ask, check: still_at_top } }
+  - { id: how_many, means: "How many should I do?", say: "Six on each leg is a good start.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then sit and stand from a chair first. Both legs share it.", show: { do: change, to: sit_to_stand, why: "Both legs share the work, and a chair catches you." } }
+  - { id: losing_balance, means: "I am losing my balance at the top.", say: "Touch a wall, and lift the knee only half way.", show: { do: show, moment: hold, view: front, light: feet } }
+  - { id: how_high, means: "How high should the step be?", say: "Stair height. If you must swing to get up, go lower.", show: { do: show, moment: set_up, view: side, light: feet } }
+  - { id: what_step, means: "What can I use as a step?", say: "The bottom stair is best. Not a stool or a chair.", show: { do: show, moment: set_up, view: side, light: feet } }
+
+views: { default: three_quarter, depth: side, knees: front, feet: side, back: side, balance: front }
+easier:
+  - { to: sit_to_stand, why: "Both legs share the work, and a chair catches you." }
+  - { to: step_up, why: "Both feet land on the step. Leave the weights out at first." }
+  - { to: high_knees, why: "The same knee lift, with no step to climb." }
+harder:
+  - { to: bulgarian_split_squat, why: "One leg goes deeper, with the back foot on a chair." }
+  - { to: dumbbell_reverse_lunge, why: "A step back each time, with a weight in each hand." }
+swap:
+  - { to: split_squat, why: "One leg at a time, with both feet on the floor." }
+  - { to: reverse_lunge, why: "One leg leads, and no step is needed." }
+caution:
+  - { who: knee, do: easier, use: sit_to_stand }
+  - { who: hip, do: easier, use: sit_to_stand }
+  - { who: ankle, do: easier, use: sit_to_stand }
+  - { who: balance, do: easier, use: sit_to_stand }
+  - { who: pregnant, do: ask_doctor }
+  - { who: just_gave_birth, do: easier, use: sit_to_stand }
+  - { who: high_blood_pressure, do: easier, use: sit_to_stand }
+  - { who: heart, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { step_height: ours, tempo: ours, knee_height: ours }

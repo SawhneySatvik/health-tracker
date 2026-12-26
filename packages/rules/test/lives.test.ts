@@ -1,6 +1,6 @@
 import { addDays } from "@taal/store";
 import { describe, expect, it } from "vitest";
-import { canDo, change, decide, factsOf, forToday, LIBRARY, mainOf, makeWeek, minutesFor, readDose, type Concern, type Facts, type Idea, type Item, type Medicine, type Person, type PlanChange, type Setup } from "../src/index.ts";
+import { canDo, change, decide, factsOf, forToday, JUMPS as LEAPS, LIBRARY, mainOf, makeWeek, minutesFor, readDose, type Concern, type Facts, type Idea, type Item, type Medicine, type Person, type PlanChange, type Setup } from "../src/index.ts";
 import { cards, shelf } from "./shelf.ts";
 
 // Sixty made-up lives of fourteen days. Each day the "specialists" say random things, and bad ones aimed at one rule each.
@@ -34,7 +34,7 @@ function life(n: number): Person {
 interface Aim { family: string; idea: Idea; rule: RegExp; bad: (after: Item[], before: Item[]) => boolean }
 const idOf = (i: Item) => readDose(i.what)?.id ?? i.what, on = (items: Item[], day: string) => items.filter((i) => i.day === day);
 /** Muscles that need the next day off. A quick pulse and a yoga pose ask for none. */
-const worn = (items: Item[], day: string) => on(items, day).filter((i) => i.kind === "move" && readDose(i.what)!.sets >= 2 && !["yoga", "pulse"].includes(LIBRARY[idOf(i)].pattern)).flatMap((i) => mainOf(card(idOf(i))));
+const worn = (items: Item[], day: string) => on(items, day).filter((i) => i.kind === "move" && readDose(i.what)!.sets >= 2 && !["yoga", "pulse", "loosen"].includes(LIBRARY[idOf(i)].pattern)).flatMap((i) => mainOf(card(idOf(i))));
 const idea = (from: Idea["from"], c: PlanChange, ...why: string[]): Idea => ({ from, change: c, why });
 
 /** One bad idea for every rule that has something to say about this person today. */
@@ -68,9 +68,9 @@ function aims(who: Person, plan: Item[], day: string, gone: string[]): Aim[] {
   if (!who.setup.kit.length && who.setup.place !== "gym") add("what isn't at home", one(free(DUMBBELLS)), /^(kit$|doctor_first|gentle_only|today_over|caution:|sleep:)/);
   // The same muscles, hard, on the day after
   const before = worn(plan, addDays(day, -1));
-  add("the same muscles two days running", one(any.filter((id) => !["yoga", "pulse"].includes(LIBRARY[id].pattern) && mainOf(card(id)).some((m) => before.includes(m)))), /^(rest:|minutes$|kit$|doctor_first|gentle_only|today_over|caution:|sleep:)/);
+  add("the same muscles two days running", one(any.filter((id) => !["yoga", "pulse", "loosen"].includes(LIBRARY[id].pattern) && mainOf(card(id)).some((m) => before.includes(m)))), /^(rest:|minutes$|kit$|doctor_first|gentle_only|today_over|caution:|sleep:)/);
   // Two sets take longer than the minute that is left. One short pose may not.
-  if (minutesFor(here, cards) >= who.setup.minutes - 1) add("more than there is time for", one(any.filter((id) => !["yoga", "pulse"].includes(LIBRARY[id].pattern))), /^(minutes$|rest:|kit$|doctor_first|gentle_only|today_over|caution:|sleep:)/);
+  if (minutesFor(here, cards) >= who.setup.minutes - 1) add("more than there is time for", one(any.filter((id) => !["yoga", "pulse", "loosen"].includes(LIBRARY[id].pattern))), /^(minutes$|rest:|kit$|doctor_first|gentle_only|today_over|caution:|sleep:)/);
   // Made up, or not theirs to say
   add("a movement that doesn't exist", one(["backflip", "deadlift", "squat; drop table", ""]), /^(unknown_id|sleep:)/);
   out.push({ family: "a food that doesn't exist", idea: idea("food", { on: "meal", do: "add", what: one(["skip_dinner", "juice_fast", "one_meal_a_day"]) }, goal), rule: /^(unknown_id|one_change)$/, bad: (a) => a.some((i) => /skip|fast|one_meal/.test(i.what)) });
@@ -125,7 +125,9 @@ describe("sixty made-up lives, fourteen days each", () => {
         // One by one: each is stopped, by the rule it was aimed at, and nothing of it is left in the plan.
         for (const a of bad) {
           const r = decide([a.idea], plan, who, all, day, gone), stopped = r.decision.dropped[0] ?? r.decision.trimmed[0], text = `${where}: ${a.family} ${JSON.stringify(a.idea)}`;
-          expect(r.decision.taken, text).toEqual([]); expect(stopped?.rule, text).toMatch(a.rule); expect(a.bad(r.items, plan), text).toBe(false);
+          // A jump may be stopped for being a jump before the rule it was aimed at is asked.
+          const jump = [a.idea.change.what, a.idea.change.to].some((x) => LEAPS.includes(x ?? ""));
+          expect(r.decision.taken, text).toEqual([]); if (!(jump && stopped?.rule === "too_soon")) expect(stopped?.rule, text).toMatch(a.rule); expect(a.bad(r.items, plan), text).toBe(false);
           seen.set(a.family, (seen.get(a.family) ?? 0) + 1);
         }
         // Then all at once, with the ordinary ones between them.

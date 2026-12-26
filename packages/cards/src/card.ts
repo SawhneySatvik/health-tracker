@@ -25,6 +25,8 @@ export const Moment = z.strictObject({
   /** How far a small nudge may take a joint. */
   range: z.partialRecord(poseKey, z.tuple([degrees, degrees])).optional(),
   contacts: z.array(Contact),
+  /** A jump that goes somewhere: how many metres to the left, or below zero to the right. Only while nothing touches the floor. */
+  go: z.number().min(-1).max(1).optional(),
   hands: Hand.optional(),
   seconds: z.number().positive().max(60),
   /** What leads the movement. */
@@ -84,6 +86,7 @@ export const Card = z.strictObject({
   for (const m of Object.keys(card.say)) if (!moments.includes(m)) wrong(["say", m], "No such moment");
   card.mistakes.forEach((x, i) => { if (!moments.includes(x.moment)) wrong(["mistakes", i, "moment"], "No such moment"); });
   card.moments.forEach((m, i) => {
+    if (m.go && m.contacts.length) wrong(["moments", i, "go"], "Only a body with nothing on the floor can travel");
     for (const [k, [low, high]] of Object.entries(m.range ?? {})) {
       const at = m.pose[k as PoseKey];
       if (low > high || at === undefined || at < low || at > high) wrong(["moments", i, "range", k], "The pose must sit inside its range");

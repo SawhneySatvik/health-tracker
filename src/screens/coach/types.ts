@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { Box } from "@/field";
 
 /** The coach as the person sees it. The page that holds it decides which, and when. */
@@ -27,6 +28,8 @@ export interface CoachProps {
   mic?: CoachMic;
   /** People to call. Shown large in `danger`. */
   calls?: readonly CoachCall[];
+  /** For a talk of another kind: its own word for what is going on, its own buttons in place of the mic and the box, and what stands between. None of it is there in `danger`. */
+  own?: { label: string; bar: ReactNode; more?: ReactNode };
   /** Small type at the top, such as "Sample talk". */
   note?: string;
   /** The words on the page that break up and gather into the orb. Asked when it arrives, while they are still in view. */

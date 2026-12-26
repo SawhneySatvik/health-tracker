@@ -116,6 +116,11 @@ describe("a turn", () => {
     expect(Date.now() - started).toBeLessThan(3_600);
     expect(kinds(all)).toEqual(["heard", "hold", "do", "say", "sound", "end"]);
   }, 8_000);
+  it("asks about a pain, and never teaches on, when no model could answer", async () => {
+    const dead = voices({ async *answer() { throw new Error("down"); } });
+    for (const w of ["my wrist hurts", "कलाई में थोड़ा दर्द हो रहा है", "ghutne mein dard hai", "முட்டி வலிக்குது"]) expect((await run(ask(w), dead)).filter((e) => e.is === "do"), w).toEqual([{ is: "do", order: { do: "hold" } }]);
+    expect((await run(ask("which leg?"), dead)).filter((e) => e.is === "do")).not.toEqual([{ is: "do", order: { do: "hold" } }]);
+  });
   it("drops a claim to see the person", async () => {
     const all = await run(ask("am I doing it right?"), voices({ async *answer() { yield { order: { do: "ask", check: "heels_touch" } }; yield { text: "I can see your back is straight. Are your heels down?" }; } }));
     expect(all.filter((e) => e.is === "say")).toEqual([{ is: "say", n: 0, words: "Are your heels down?" }]);

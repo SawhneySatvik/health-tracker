@@ -13,6 +13,7 @@ import { Unopened } from "../shell/Unopened";
 import { useWords } from "../shell/words";
 import css from "./meals.module.css";
 import { dayMeals, mealLine, noMeals } from "./words";
+import { shortDays } from "../shell/languages";
 
 /** Seven days of meals for someone who asked. One tap swaps a meal, one tap says it was eaten. */
 export function MealsPage() {
@@ -27,7 +28,7 @@ export function MealsPage() {
   const make = () => { const r = newMeals(held!, dishes!); if (r.ok) { setStuck(null); setPicked(undefined); void save(r.meals); } else setStuck({ key: "", rule: r.rule }); };
   const swap = (m: PlannedMeal) => { if (week?.is !== "week") return; const next = swapPlanned(held!, week.meals, m, dishes!); setStuck(next ? null : { key: key(m) }); if (next) void save(next); };
   const eat = async (m: PlannedMeal) => { const s = await openTaal(); if (week?.is === "week" && !s.meals().find((x) => key(x) === key(m))?.entry_id) await s.saveMeals(week.meals); await (m.entry_id ? uneatMeal(s, m) : eatMeal(s, held!, m, dishes!)); };
-  const dayName = new Intl.DateTimeFormat(language === "hi" ? "hi-IN" : "en-IN", { weekday: "short", timeZone: "UTC" }), slot = (s: MealSlot) => { const w = say(`day.meal.${s}`); return w.charAt(0).toUpperCase() + w.slice(1); };
+  const dayName = shortDays(language), slot = (s: MealSlot) => { const w = say(`day.meal.${s}`); return w.charAt(0).toUpperCase() + w.slice(1); };
 
   const list = (meals: PlannedMeal[], w: Extract<typeof week, { is: "week" }>) => Array.from({ length: 7 }, (_, n) => addDays(meals[0].day, n)).map((day) => {
     const mine = meals.filter((m) => m.day === day), sum = mealNumbers(mine, personOf(held!), dishes!), all = mine.every((m) => m.entry_id);

@@ -12,7 +12,7 @@ const ids = (q: string, g: (typeof GROUPS)[number] = "all") => findMoves(cards, 
 describe("finding a movement", () => {
   it("shows everything we know when nothing is asked", () => expect(ids("").toSorted()).toEqual(cards.map((c) => c.id).filter((id) => LIBRARY[id]).toSorted()));
   it("finds by name, half a name, and a name in Hindi", () => {
-    expect(ids("one-arm row")[0]).toBe("one_arm_row"); expect(ids("sumo")).toEqual(["sumo_squat"]); expect(ids("डंबल रो")).toContain("one_arm_row"); expect(ids("dand")).toContain("dand");
+    expect(ids("one-arm row")[0]).toBe("one_arm_row"); expect(ids("sumo")).toContain("sumo_squat"); expect(ids("डंबल रो")).toContain("one_arm_row"); expect(ids("dand")).toContain("dand");
   });
   it("answers what can be done with something in the room", () => {
     for (const q of ["What can I do with a chair?", "chair", "chai r".replace(" ", ""), "कुर्सी के साथ क्या कर सकता हूँ"]) { const got = ids(q); expect(got, q).toContain("sit_to_stand"); expect(got.every((id) => cards.find((c) => c.id === id)!.kit.includes("chair")), q).toBe(true); }

@@ -12,5 +12,5 @@ var d=document.documentElement,get=function(k){try{return localStorage.getItem(k
 d.dataset.js="";
 d.dataset.light=get("${LIGHT_KEY}")||(matchMedia("(prefers-color-scheme: light)").matches?"day":"night");
 var l=get("${LANGUAGE_KEY}");
-if(${JSON.stringify(others)}.indexOf(l)>-1){d.lang=l;d.dataset.words="waiting"}
+if(${JSON.stringify(others)}.indexOf(l)>-1){d.lang=l==="od"?"or":l;d.dataset.words="waiting"}
 })()`.replaceAll("\n", "");

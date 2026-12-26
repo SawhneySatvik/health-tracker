@@ -2,6 +2,7 @@
 import { useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
 import { useField } from "@/field";
 import { dayOf } from "@taal/store";
+import { emptyDays } from "@/device/catchup";
 import { arrived, heldBy, useCards, useMinute, useTaal } from "@/device/taal";
 import { hours } from "../home/real";
 import { ButtonLink, LightSwitch, Mark, Week } from "../parts";
@@ -29,6 +30,7 @@ export function ProgressPage() {
   useLayoutEffect(() => { if (field && filmed) void field.go("reeds"); }, [field, filmed]);
 
   const date = (d: string) => dayWords(d, language), most = Math.max(12, ...(past?.weeks.map((w) => w.sets) ?? [])), some = past && (past.weeks.some((w) => w.count > 0) || past.measured.length > 0 || past.weight);
+  const missed = held && begun ? emptyDays(held.entries, dayOf(taal.profile!.ready_at!, held.zone), dayOf(held.now, held.zone)) : [];
   const slept = past?.nights.some((n) => n.hours !== null), felt = past?.moods.some((m) => m.is), worked = past?.weeks.some((w) => w.sets > 0);
   return (
     <div className={css.page}>
@@ -63,7 +65,7 @@ export function ProgressPage() {
               {past.weight && <p>{say("progress.weight.kept")}</p>}
             </section>}
           </>}
-          {past && <div className={css.do}><ButtonLink href="/doctor">{say("progress.doctor")}</ButtonLink></div>}
+          {past && <div className={css.do}>{missed.length > 0 && <ButtonLink href="/home?catchup">{say("catch.open")}</ButtonLink>}<ButtonLink href="/doctor">{say("progress.doctor")}</ButtonLink></div>}
         </section>
       </main>
     </div>

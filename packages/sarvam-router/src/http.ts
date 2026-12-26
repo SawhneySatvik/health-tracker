@@ -2,7 +2,7 @@ import { fromStatus, RouterError } from "./errors.ts";
 import { until } from "./watch.ts";
 
 export interface Call {
-  method: "GET" | "POST" | "PUT";
+  method: "GET" | "POST" | "PUT" | "DELETE";
   url: string;
   json?: unknown;
   form?: FormData;

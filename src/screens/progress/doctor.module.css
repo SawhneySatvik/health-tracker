@@ -1,25 +1,72 @@
 .page { min-height: 100svh; padding: 28px var(--side) 56px; position: relative; z-index: 1; background: var(--page); }
 .header { display: flex; align-items: center; gap: 24px; }
 .header > button { margin-left: auto; }
-.sheet { max-width: 720px; margin: 44px auto 0; }
+
+.reads { max-width: 720px; margin: 36px auto 0; }
+.reads h2 { font-size: var(--text); font-weight: 400; color: var(--soft); }
+.reads p { font-size: var(--small); line-height: 1.45; color: var(--soft); max-width: 34em; }
+.languages { margin: 4px 0 8px; }
+.languages button { font: 400 1.125rem/1.5 var(--names); color: var(--soft); min-height: 44px; margin-right: 22px; white-space: nowrap; transition: color .2s; }
+.languages button:hover, .languages button[aria-pressed="true"] { color: var(--ink); }
+.languages button[aria-pressed="true"] { box-shadow: inset 0 -2px 0 var(--lit); }
+.now { margin-top: 10px; padding-left: 22px; position: relative; }
+.now::before { content: ""; position: absolute; left: 0; top: .42em; width: 10px; height: 10px; box-shadow: inset 0 0 0 2px var(--soft); }
+.now[data-busy]::before { box-shadow: none; background: var(--soft); animation: blink 1.2s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+.now button, .machine button { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; min-height: 44px; }
+
+.sheet { max-width: 720px; margin: 32px auto 0; padding-top: 28px; border-top: 1px solid var(--line); }
 .sheet h1 { font-size: calc(var(--title) * .8); letter-spacing: -.03em; line-height: 1.1; }
+.sheet:not(:lang(en)) h1 { letter-spacing: 0; line-height: 1.3; }
 .sheet p { font-size: 1.125rem; line-height: 1.5; color: var(--soft); margin: 8px 0 0; }
-.sheet section { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); break-inside: avoid; }
+.machine { margin-bottom: 18px; }
+.machine p { margin: 0; }
+.machine b { font-weight: 500; color: var(--ink); }
+.sheet section { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); }
 .sheet h2 { font-size: 1.25rem; margin-bottom: 8px; }
-.sheet li { font-size: 1.125rem; line-height: 1.45; padding: 4px 0; }
+.sheet p + h2 { margin-top: 24px; }
+.sheet li { font-size: 1.125rem; line-height: 1.45; padding: 4px 0; overflow-wrap: break-word; }
 .sheet li small { display: block; color: var(--soft); font-size: var(--small); }
 .sheet h3 { font-size: 1.0625rem; margin-bottom: 10px; }
-.drawn { display: flex; flex-wrap: wrap; gap: 22px 40px; margin: 12px 0 20px; }
-.drawn > div { flex: 0 1 300px; min-width: 0; break-inside: avoid; }
-.sheet table { border-collapse: collapse; width: 100%; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
-.sheet th { text-align: left; font-weight: 400; color: var(--soft); width: 110px; padding: 5px 0; }
+.kinds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 28px 36px; margin-top: 14px; }
+.drawn { margin-bottom: 12px; }
+.drawn > small { display: block; font-size: 0.875rem; color: var(--soft); margin-top: 4px; }
+.list li { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); font-variant-numeric: tabular-nums; }
+.list span:first-child { color: var(--soft); }
+/* two numbers are short enough to stand in two rows */
+.list[data-short] { columns: 9em; column-gap: 1.5em; }
+.list li { break-inside: avoid; }
+
+@media (max-width: 34em) { .header { gap: 16px; } .header > button { padding: 2px 14px 0; } }
+@media (prefers-reduced-motion: reduce) { .now[data-busy]::before { animation: none; } }
+
+/* One sheet of A4, in any script: some of them need half as much room again as English. */
+@page { size: A4; margin: 11mm 12mm; }
 @media print {
-  .page { --page: #fff; --ink: #000; --soft: #333; --line: #bbb; color: #000; padding: 0; }
-  .header { display: none; }
-  .sheet { margin: 0; max-width: none; }
-  /* a long list may run over to the next sheet of paper, but a heading never stands alone at the foot of one */
-  .sheet section, .sheet table { break-inside: auto; }
-  .sheet h2, .sheet h3 { break-after: avoid; }
-  .sheet tr { break-inside: avoid; }
+  .page { --page: #fff; --ink: #000; --soft: #333; --line: #bbb; color: #000; padding: 0; min-height: 0; }
+  .header, .reads, .machine button { display: none; }
+  .sheet { margin: 0; padding: 0; border: 0; max-width: none; }
+  .sheet h1, .sheet:not(:lang(en)) h1 { font-size: 17pt; letter-spacing: 0; line-height: 1.25; }
+  .sheet p { font-size: 9pt; line-height: 1.4; margin: 1mm 0 0; }
+  .machine { margin: 0 0 2mm; }
+  .machine p { border: 1px solid #000; padding: 1mm 2mm 0; margin: 0; }
+  .parts { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
+  .sheet section { margin-top: 3mm; padding-top: 2mm; }
+  .sheet .wide { grid-column: 1 / -1; }
+  .sheet h2 { font-size: 11pt; line-height: 1.3; margin-bottom: 1mm; break-after: avoid; }
+  .sheet p + h2 { margin-top: 3mm; }
+  .sheet h3 { font-size: 9.5pt; margin-bottom: 1.5mm; break-after: avoid; }
+  .sheet li { font-size: 9.5pt; line-height: 1.35; padding: .5mm 0; break-inside: avoid; }
+  .sheet li small { font-size: 8pt; }
+  .kinds { display: flex; gap: 2mm 7mm; margin-top: 1mm; }
+  .kinds > div { flex: 1 1 0; min-width: 0; }
+  .sheet .list li { grid-template-columns: 13mm minmax(0, 1fr); font-size: 9pt; line-height: 1.3; padding: .2mm 0; }
+  .sheet .list[data-short] { columns: 25mm; column-gap: 4mm; }
+  .drawn { margin-bottom: 1.5mm; }
+  .drawn small, .drawn > small { font-size: 7.5pt; margin: 0; }
+  .drawn span { font-size: 8pt; }
+  /* paper stays white under the last line too */
+  :global(html):has(.page) { background: #fff; }
+  :global(body):has(.page) :global(canvas) { display: none; }
   :global(.skip):has(~ :global(.page) .sheet) { display: none; }
 }

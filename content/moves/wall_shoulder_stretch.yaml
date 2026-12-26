@@ -1,0 +1,127 @@
+id: wall_shoulder_stretch
+version: 1
+reviewed_by: null
+names: { en: Wall shoulder stretch, hi: दीवार पर कंधे का स्ट्रेच }
+heard_as: [wall shoulder stretch, wall chest stretch, chest stretch, shoulder opening stretch, pec stretch, doorway stretch, wall stretch, दीवार पर कंधे का स्ट्रेच, सीने का स्ट्रेच, दीवार वाला स्ट्रेच]
+not_same_as: [wall_push_up]
+goal: Rest one palm on a wall at shoulder height and turn away, to open the chest and shoulder.
+group: gym
+base: standing
+space: A bare wall, and one clear step beside it.
+kit: [wall]
+# Drawn with the left hand on the wall. The other side is its mirror. The feet stay turned from the wall the whole time, and only the chest turns.
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { hip_out: 4, hip_turn: 5, root_yaw: -55, back_twist: 22, arm_up: 8, arm_round: 60, elbow_bend: 8, arm_up_l: 86, arm_round_l: 97, elbow_bend_l: 8, arm_turn_l: 46, forearm_turn_l: 50, wrist_bend_l: -25 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hand, side: left, "on": wall }]
+    hands: open
+    seconds: 4
+    breath: easy
+    muscles: { main: [shoulders], help: [upper_back] }
+    feel: A whole palm on the wall, the shoulder low.
+    stuck: Stand closer, so the elbow can stay soft.
+  - id: turn
+    pose: { hip_out: 4, hip_turn: 5, root_yaw: -55, back_twist: -4, neck_twist: -8, arm_up: 8, arm_round: 60, elbow_bend: 8, arm_up_l: 86, arm_round_l: 123, elbow_bend_l: 8, arm_turn_l: 50, forearm_turn_l: 58, wrist_bend_l: -25 }
+    range: { back_twist: [-10, 16] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hand, side: left, "on": wall }]
+    hands: open
+    seconds: 3
+    breath: out
+    muscles: { main: [chest, shoulders], help: [arm_front] }
+    feel: The front of that shoulder starting to open.
+    stuck: Turn only a little. The first pull is enough.
+  - id: stay
+    pose: { hip_out: 4, hip_turn: 5, root_yaw: -55, back_twist: -6, neck_twist: -8, arm_up: 8, arm_round: 60, elbow_bend: 8, arm_up_l: 86, arm_round_l: 125, elbow_bend_l: 8, arm_turn_l: 50, forearm_turn_l: 58, wrist_bend_l: -25 }
+    range: { back_twist: [-10, 16] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hand, side: left, "on": wall }]
+    hands: open
+    seconds: 10
+    breath: easy
+    muscles: { main: [chest, shoulders], help: [arm_front, upper_back] }
+    feel: A mild stretch across the chest and down the arm.
+    stuck: Turn back a little towards the wall.
+  - id: come_back
+    pose: { hip_out: 4, hip_turn: 5, root_yaw: -55, back_twist: 22, arm_up: 8, arm_round: 60, elbow_bend: 8, arm_up_l: 86, arm_round_l: 97, elbow_bend_l: 8, arm_turn_l: 46, forearm_turn_l: 50, wrist_bend_l: -25 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hand, side: left, "on": wall }]
+    hands: open
+    seconds: 3
+    breath: in
+    muscles: { main: [shoulders], help: [chest, upper_back] }
+    feel: The pull letting go, the shoulder a little lighter.
+    stuck: Bend the elbow first, then let the hand down.
+
+keep: ["Shoulder low, away from the ear.", Whole palm on the wall., "Mild pull, never pain.", Breath slow and steady.]
+tempo: { usual: "Fifteen to thirty seconds a side", learning: "Ten seconds a side", count: "In, and out. In, and out." }
+
+say:
+  set_up:
+    action: Put one palm on the wall, at the height of your shoulder.
+    outside: Turn your feet away from the wall, hand still behind.
+    inside: Elbow soft, shoulder low.
+    picture: Like stopping a lift door with one hand.
+    feel: Feel your whole palm on the wall.
+  turn:
+    action: Breathe out and turn your chest slowly away from that hand.
+    outside: Point your breastbone at the far side of the room.
+    inside: Turn from the ribs, and leave the shoulder down.
+    picture: Like looking away from the person whose hand you hold.
+    feel: Feel the front of the shoulder open.
+  stay:
+    action: Stop at the first mild pull and breathe slowly.
+    outside: Press the wall lightly with your whole palm.
+    inside: Let the shoulder blade slide down your back.
+    picture: Like a curtain drawn open to let light in.
+    feel: Feel a mild stretch from chest to upper arm.
+  come_back:
+    action: Breathe in and turn your chest back towards the wall.
+    outside: Bring your breastbone round until your arm feels loose.
+    inside: Let the chest soften before you lift the hand.
+    picture: Like closing a book gently.
+    feel: Feel that shoulder sit lighter than the other.
+
+checks:
+  - { id: shoulder_low, ask: "Is that shoulder down, away from your ear?", no_means: shoulder_up }
+  - { id: mild, ask: "Is the pull mild, with no pinch on top of the shoulder?", no_means: too_far }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: shoulder_up, looks: "The shoulder by the wall climbs to the ear.", why: "The hand is too high, or the turn is too big.", fix: "Slide the hand lower and drop the shoulder.", moment: stay, view: front, pose: { shrug_l: 30, neck_side: 8 } }
+  - { id: only_head_turns, looks: "The head turns away, but the chest still faces the wall.", why: "It feels like turning, but nothing opens.", fix: "Turn your breastbone, and let the head follow.", moment: stay, view: front, pose: { back_twist: 24, arm_round_l: 97, arm_turn_l: 46, forearm_turn_l: 50, neck_twist: -66 } }
+  - { id: back_arches, looks: "The belly pushes out and the lower back bends in.", why: "The back is bending in place of the shoulder opening.", fix: "Pull your ribs down and turn a little less.", moment: stay, view: front, pose: { root_pitch: -4, hip_bend: -6, low_back_bend: -20, mid_back_bend: -12, neck_bend: 8 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "One arm first. Then turn round and give the other the same time.", show: { do: show, moment: stay, view: front, light: hands } }
+  - { id: how_far, means: "How far do I go?", say: "Turn until you feel the first mild pull. Then stop there.", show: { do: show, moment: stay, view: front, light: chest } }
+  - { id: breathe, means: "When do I breathe?", say: "Out as you turn away. Then slow breaths, all the way through.", show: { do: show, moment: turn, view: front, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Across the chest and the front of the shoulder. Never on top.", show: { do: show, moment: stay, view: front, light: chest } }
+  - { id: slower, means: "Go slower.", say: "Slower. Take one long breath for the turn.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The palm stays on the wall and the chest turns.", show: { do: show, moment: stay, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Turn back to the wall. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Palm on the wall. Leave it there, and turn your chest away.", show: { do: show, moment: turn, view: front, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: is that shoulder down and quiet?", show: { do: ask, check: shoulder_low } }
+  - { id: how_many, means: "How long should I stay, and how many times?", say: "Fifteen seconds on each arm. Do it twice if it feels good.", show: { do: hold } }
+  - { id: too_hard, means: "This is too much for my shoulder.", say: "Then let the arm rest and just stand tall today.", show: { do: change, to: mountain, why: "Standing tall, both arms resting." } }
+  - { id: how_high_hand, means: "How high should my hand be?", say: "Level with your shoulder, or a little lower. Not higher.", show: { do: show, moment: set_up, view: side, light: hands } }
+  - { id: no_wall, means: "I don't have a free wall. What else can I use?", say: "A door frame or a heavy cupboard is fine. Not an open door.", show: { do: show, moment: set_up, view: side } }
+  - { id: hand_tingles, means: "My fingers tingle in this stretch.", say: "Turn back until the tingling stops. If it stays, end it for today.", show: { do: hold } }
+
+views: { default: front, chest: front, shoulders: front, wall: side }
+easier:
+  - { to: mountain, why: "Standing tall, both arms resting." }
+harder:
+  - { to: face_down_y_raise, why: "The upper back does the opening, lying on your front." }
+swap:
+  - { to: cat_cow, why: "Opens the chest a little with each breath in." }
+  - { to: cobra, why: "Opens the front of the chest, lying down." }
+caution:
+  - { who: shoulder, do: ask_doctor }
+  - { who: wrist, do: easier, use: mountain }
+  - { who: elbow, do: easier, use: mountain }
+  - { who: neck, do: easier, use: mountain }
+  - { who: high_blood_pressure, do: short_hold }
+  - { who: heart, do: short_hold }
+  - { who: pregnant, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { hold: ours, angles: ours, cues: ours }

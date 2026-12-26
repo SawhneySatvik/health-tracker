@@ -4,11 +4,16 @@ import type { Drift } from "./day.ts";
 import type { Line } from "./line.ts";
 import type { Fact } from "./facts.ts";
 import type { PlanItem } from "./plan.ts";
-import type { Profile } from "./profile.ts";
+import type { Medicine, Profile } from "./profile.ts";
+import type { Thing } from "./sender.ts";
 import type { Settings } from "./settings.ts";
 
 /** A log not yet in the record. `n` is the order they were made in. `why` is set when the record refused it. */
 export interface Waiting { n?: number; id: string; why?: string }
+/** When a thing changed (see items.ts). `waiting`: the record hasn't heard. `why`: it refused. A stamp with no thing beside it is one that was taken away. */
+export interface Stamp { at: string; waiting?: true; why?: string }
+/** What another device did to a medicine that was on this one. Shown until the person has seen it. */
+export interface News { id: string; what: "gone" | "changed" | "twice"; medicine: Medicine }
 export interface Kept {
   /** `local`: made up on this device, and no record knows it yet. */
   person: { id: string; local: boolean };
@@ -26,6 +31,14 @@ export interface Kept {
   /** How far into the record this device has read. */
   mark: string | null;
   drift: Drift;
+  /** One for each thing that isn't a log, by its key. */
+  stamps: Record<string, Stamp>;
+  thingsMark: string | null;
+  /** Things from a newer app, for after an update. */
+  unread: Record<string, Thing>;
+  news: News[];
+  /** Someone is signed in here. Whether they said yes to keeping anything is asked of the record. `gone`: the account was deleted from another device. */
+  account: { name: string | null; gone?: true };
 }
 
 export interface Step { version: number; stores: Record<string, string>; change?: (tx: Transaction) => PromiseLike<unknown> | void }

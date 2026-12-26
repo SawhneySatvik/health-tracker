@@ -1,0 +1,126 @@
+id: leg_swings
+version: 1
+reviewed_by: null
+names: { en: Leg swings, hi: लेग स्विंग }
+heard_as: [leg swings, leg swing, front to back leg swings, forward leg swing, pair jhulana, लेग स्विंग, लेग स्विंग्स, पैर झुलाना, टाँग झुलाना]
+not_same_as: [high_knees]
+goal: Stand by a wall and swing one leg forwards and back, to loosen the hip.
+group: gym
+base: standing
+space: Stand with a wall at your side, and a long step clear in front and behind.
+kit: [wall]
+# Drawn with the left leg swinging and the right hand on the wall. The other side is its mirror. The wall itself is only spoken.
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { hip_out: 3, hip_turn: 5, hip_bend: 2, knee_bend: 5, ankle_up: 3, arm_up: 8, arm_round: 60, elbow_bend: 8, hip_out_r: 0, arm_up_r: 72, arm_round_r: 76, elbow_bend_r: 16, forearm_turn_r: -80, wrist_bend_r: -62 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [buttocks, belly], help: [feet] }
+    feel: One hand on the wall, tall and steady.
+    stuck: Stand closer, and put your whole palm on the wall.
+  - id: swing_front
+    pose: { hip_out: 3, hip_turn: 5, hip_bend: 2, knee_bend: 5, ankle_up: 3, arm_up: 8, arm_round: 60, elbow_bend: 8, root_pitch: -2, hip_out_r: -3, arm_up_r: 72, arm_round_r: 76, elbow_bend_r: 16, forearm_turn_r: -80, wrist_bend_r: -62, hip_bend_l: 50, knee_bend_l: 14, ankle_up_l: 0, arm_up_l: 22, arm_round_l: 120 }
+    range: { hip_bend_l: [20, 70] }
+    contacts: [{ part: heel, side: right, "on": floor }, { part: ball, side: right, "on": floor }]
+    hands: open
+    seconds: 1
+    breath: out
+    muscles: { main: [thigh_front, hips], help: [belly, buttocks] }
+    feel: A light pull behind the thigh that swings.
+    stuck: Swing only as high as your other shin.
+  - id: swing_back
+    pose: { hip_out: 3, hip_turn: 5, hip_bend: 2, knee_bend: 5, ankle_up: 3, arm_up: 8, arm_round: 60, elbow_bend: 8, root_pitch: 5, hip_out_r: -3, hip_bend_r: 7, arm_up_r: 72, arm_round_r: 76, elbow_bend_r: 16, forearm_turn_r: -80, wrist_bend_r: -62, hip_bend_l: -18, knee_bend_l: 26, ankle_up_l: -10, arm_up_l: 26, arm_round_l: 20, elbow_bend_l: 14 }
+    range: { hip_bend_l: [-24, 0] }
+    contacts: [{ part: heel, side: right, "on": floor }, { part: ball, side: right, "on": floor }]
+    hands: open
+    seconds: 1
+    breath: in
+    muscles: { main: [buttocks, thigh_back], help: [belly, hips] }
+    feel: The front of that hip opening.
+    stuck: Make the back swing half as long.
+  - id: foot_down
+    pose: { hip_out: 3, hip_turn: 5, hip_bend: 2, knee_bend: 5, ankle_up: 3, arm_up: 8, arm_round: 60, elbow_bend: 8, hip_out_r: 0, arm_up_r: 72, arm_round_r: 76, elbow_bend_r: 16, forearm_turn_r: -80, wrist_bend_r: -62 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 1
+    breath: easy
+    muscles: { main: [buttocks], help: [belly, feet] }
+    feel: Both feet under you, steady before the next one.
+    stuck: Stay on two feet for a full breath.
+
+keep: ["Chest tall, only the leg swings.", One hand on the wall., "Swing loose, never kick.", Breath never held.]
+tempo: { usual: "One swing forwards, one back, then the foot down", learning: "Smaller swings, same speed", count: "Out. Back. Down." }
+
+say:
+  set_up:
+    action: Stand beside a wall and put your near hand on it.
+    outside: Feet under your hips, toes pointing straight ahead.
+    inside: Belly gently firm, standing knee soft.
+    picture: Like holding the pole on a moving bus.
+    feel: Feel the leg nearest the wall take your weight.
+  swing_front:
+    action: Swing your outside leg forwards, loose and easy.
+    outside: Send your foot towards the wall ahead of you.
+    inside: Let the hip bend and keep your back long.
+    picture: Like the pendulum of an old clock.
+    feel: Feel a light pull behind that thigh.
+  swing_back:
+    action: Let the same leg swing down and behind you.
+    outside: Reach your heel for the wall behind you.
+    inside: Squeeze the buttock, and keep your ribs down.
+    picture: Like a swing coming back past its post.
+    feel: Feel the front of the hip open.
+  foot_down:
+    action: Bring the foot down next to the other one.
+    outside: Set it on the floor without a sound.
+    inside: Stand level on both hips.
+    picture: Like a bell going quiet after it rings.
+    feel: Feel steady before the next swing.
+
+checks:
+  - { id: chest_still, ask: "Is your chest still while the leg swings?", no_means: chest_rocks }
+  - { id: loose_leg, ask: "Does the leg feel loose, like it swings by itself?", no_means: kicking }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: leaning_back, looks: "The chest falls backwards as the leg goes up.", why: "The leg is swinging higher than the hip allows.", fix: "Swing lower, and keep your chest over your hips.", moment: swing_front, view: side, pose: { root_pitch: -20, hip_bend_r: -18, hip_bend_l: 58, low_back_bend: -10, chest_bend: 4, neck_bend: 16 } }
+  - { id: chest_rocks, looks: "The chest tips forward and the lower back bends in.", why: "The leg is trying to go too far behind.", fix: "Make the back swing smaller and stay tall.", moment: swing_back, view: side, pose: { root_pitch: 30, hip_bend_r: 32, hip_bend_l: -20, low_back_bend: -16, neck_bend: -10 } }
+  - { id: leg_flies_out, looks: "The leg swings out to the side, not straight ahead.", why: "The hip is turning to find an easier way.", fix: "Swing along one straight line, like a train track.", moment: swing_front, view: front, pose: { hip_out_l: 32, hip_turn_l: 24, back_side: -8 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "The leg away from the wall. Then turn round and do the other.", show: { do: show, moment: swing_front, view: three_quarter, light: feet } }
+  - { id: how_far, means: "How far do I go?", say: "As far as the leg goes while your chest stays still.", show: { do: show, moment: swing_front, view: side, loop: whole } }
+  - { id: breathe, means: "When do I breathe?", say: "Out as the leg goes forwards. In as it goes back.", show: { do: show, moment: swing_front, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Behind the thigh going forwards, the front of the hip going back.", show: { do: show, moment: swing_back, view: side, light: hips } }
+  - { id: slower, means: "Go slower.", say: "Slower. Let the foot rest on the floor for longer.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The chest stays put, only the leg moves.", show: { do: show, moment: swing_front, view: side, loop: whole }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Put the foot down. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "One hand on the wall. Swing the other side's leg, front, then back.", show: { do: show, moment: swing_front, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: is your chest still as it swings?", show: { do: ask, check: chest_still } }
+  - { id: how_many, means: "How many should I do?", say: "Eight swings on each leg, then stop and shake it out.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then loosen your back and hips on hands and knees.", show: { do: change, to: cat_cow, why: "On hands and knees there is nothing to balance." } }
+  - { id: losing_balance, means: "I am losing my balance.", say: "Keep your whole palm on the wall and make the swing smaller.", show: { do: show, moment: set_up, view: front, light: hands } }
+  - { id: knee_bend_ok, means: "Should the swinging knee be straight?", say: "Let it bend a little. A soft knee keeps the swing loose.", show: { do: show, moment: swing_back, view: side, light: knees } }
+
+views: { default: three_quarter, swing: side, back: side, balance: front }
+easier:
+  - { to: cat_cow, why: "On hands and knees there is nothing to balance." }
+harder:
+  - { to: high_knees, why: "One leg after the other, with no wall to hold." }
+swap:
+  - { to: hip_hinge, why: "Wakes the back of the thighs with both feet down." }
+  - { to: glute_bridge, why: "Opens the front of the hips, lying down." }
+caution:
+  - { who: balance, do: easier, use: cat_cow }
+  - { who: hip, do: easier, use: glute_bridge }
+  - { who: knee, do: easier, use: glute_bridge }
+  - { who: ankle, do: easier, use: glute_bridge }
+  - { who: lower_back, do: easier, use: cat_cow }
+  - { who: pregnant, do: ask_doctor }
+  - { who: just_gave_birth, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { swing_size: ours, pace: ours, cues: ours }

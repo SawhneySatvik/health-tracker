@@ -30,8 +30,8 @@
 
 .title { font-size: var(--title-size); line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; --title-size: clamp(46px, 4.35vw, 66px); }
 h1.title { --title-size: var(--headline); line-height: .98; max-width: 6.2em; }
-:global(:lang(hi)) .title { letter-spacing: 0; line-height: 1.2; --title-size: clamp(38px, 3.6vw, 56px); }
-:global(:lang(hi)) h1.title { line-height: 1.16; max-width: 7em; --title-size: calc(var(--headline) * .84); }
+:global(:not(:lang(en))) .title { letter-spacing: 0; line-height: calc(1.2 + var(--tall)); --title-size: clamp(38px, 3.6vw, 56px); }
+:global(:not(:lang(en))) h1.title { line-height: calc(1.16 + var(--tall)); padding-bottom: calc(var(--tall) * .8em); max-width: 7em; --title-size: calc(var(--headline) * (.84 - .5 * var(--tall))); }
 .text { font-size: 1.25rem; line-height: 1.5; color: var(--soft); max-width: 27em; margin: 24px 0 32px; text-wrap: pretty; }
 .soft { color: var(--soft); }
 .actions { display: flex; gap: 12px; }
@@ -94,15 +94,18 @@ h1.title { --title-size: var(--headline); line-height: .98; max-width: 6.2em; }
   :global(:root[data-js]) .header { inset: 14px 20px auto 24px; gap: 8px; }
   .top { display: none; }
   .signin { background: color-mix(in srgb, var(--page) 60%, transparent); }
-  :global(:root[data-js]) .scene { right: var(--side); width: auto; top: 49%; bottom: 14px; justify-content: flex-start; }
+  :global(:root[data-js]) .scene { right: var(--side); width: auto; top: calc(49% - var(--tall) * 24%); bottom: 14px; justify-content: flex-start; }
   .text { font-size: 1.0625rem; line-height: 1.42; margin: 12px 0 18px; }
   .title { --title-size: max(1.625rem, min(39px, 4.9svh)); }
-  :global(:lang(hi)) .title { --title-size: max(1.5rem, min(32px, 4svh)); }
+  :global(:not(:lang(en))) .title { --title-size: max(1.5rem, min(32px, 4svh)); }
   .actions { width: 100%; }
   .actions { gap: 10px; }
   .actions > * { flex: 1 1 auto; padding-inline: 8px; }
   :global(:root[data-js]) .scene[data-note] { top: 44%; }
   :global(:root[data-js]) .languages { position: static; margin-top: auto; max-width: none; width: 100%; }
+  /* The line that says who checked the words needs room, and must not touch the buttons above it. */
+  :global(:root[data-js]) .scene:has(.languages p:not(:empty)) { top: calc(43% - var(--tall) * 10%); }
+  .languages p:not(:empty) { padding-top: 12px; }
   .languages > div { text-wrap: wrap; }
   .languages button { margin-right: 15px; }
   .note { margin: -6px 0 14px; font-size: 1rem; }
@@ -115,22 +118,25 @@ h1.title { --title-size: var(--headline); line-height: .98; max-width: 6.2em; }
   .small { margin-top: 14px; }
   :global(:root[data-js]) .dots { right: 2px; top: 26%; }
 }
+@media (max-width: 34em) and (max-height: 52em) {
+  :global(:root[data-js]) .scene:has(.languages p:not(:empty)) { top: calc(40% - var(--tall) * 5%); bottom: 8px; }
+  .languages > div { display: flex; overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--side) * -1); padding-right: 24px; }
+  .languages button { flex: none; }
+}
 @media (max-width: 34em) and (max-height: 43.75em) {
   :global(:root[data-js]) .scene { top: 47%; bottom: 8px; }
   :global(:root[data-js]) .scene[data-note] { top: 39%; }
   .text { font-size: 1rem; line-height: 1.38; margin: 8px 0 12px; }
   .actions > * { font-size: 1.0625rem; }
   .languages p { display: none; }
-  .languages > div { display: flex; overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--side) * -1); padding-right: 24px; }
-  .languages button { flex: none; }
   .demo { padding-top: 10px; }
   .plate li { min-height: 32px; }
 }
 @media (min-width: 37.5em) and (max-aspect-ratio: 9/10) {
   .title { --title-size: max(1.625rem, min(56px, 5svh)); }
   h1.title { --title-size: max(1.75rem, min(78px, 6.8svh)); }
-  :global(:lang(hi)) .title { --title-size: max(1.5rem, min(50px, 4.4svh)); }
-  :global(:lang(hi)) h1.title { --title-size: max(1.625rem, min(68px, 5.8svh)); }
+  :global(:not(:lang(en))) .title { --title-size: max(1.5rem, min(50px, 4.4svh)); }
+  :global(:not(:lang(en))) h1.title { --title-size: max(1.625rem, min(68px, 5.8svh)); }
   .text { font-size: 1.25rem; margin: 18px 0 26px; }
   .actions { width: auto; }
   .actions > * { padding-inline: 24px; }
@@ -140,8 +146,8 @@ h1.title { --title-size: var(--headline); line-height: .98; max-width: 6.2em; }
 @media (min-aspect-ratio: 9/10) and (max-height: 35em) {
   :global(:root[data-js]) .header { top: 10px; }
   :global(:root[data-js]) .scene { top: 60px; bottom: 8px; justify-content: flex-start; }
-  .title, :global(:lang(hi)) .title { --title-size: 2rem; }
-  h1.title, :global(:lang(hi)) h1.title { --title-size: 2.375rem; }
+  .title, :global(:not(:lang(en))) .title { --title-size: 2rem; }
+  h1.title, :global(:not(:lang(en))) h1.title { --title-size: 2.375rem; }
   .text { font-size: 1rem; line-height: 1.38; margin: 8px 0 12px; }
   .note { font-size: 1rem; margin: -4px 0 10px; }
   :global(:root[data-js]) .languages { position: static; margin-top: auto; max-width: 100%; }

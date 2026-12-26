@@ -44,6 +44,15 @@ export function onlyHolding(words: string): boolean {
   return all.some((w) => THING.has(w)) && all.some((w) => ASKS.has(w)) && all.every((w) => THING.has(w) || ASKS.has(w) || WITH.has(w));
 }
 
+const MAY = [
+  /^(can|could|may|should|shall|do) (i|we) (put|use|keep|take|have) (a |my |the )?(thin |small )?(pillow|cushion|towel)( (under|below) (my |the )?(head|neck|knees?|hips?|back))?$/,
+  /^(can|could|may|should|shall|do) (i|we) (close|shut|keep) (my |the )?eyes( (closed|shut|open))?( now)?$/, /^(is it (ok|okay|fine|safe)( to do (this|it))?|can i do (this|it)|should i do (this|it)) after (eating|food|a meal|lunch|dinner|breakfast)$/, /^(eyes|my eyes) open or (closed|shut)$/,
+  /^(क्या )?(मैं )?(सिर|सर|गर्दन|घुटने|घुटनों|कूल्हे|कूल्हों) के नीचे (पतला )?(तकिया|तौलिया) (रख|लगा|ले) (लूँ|लूं|सकता हूँ|सकती हूँ|सकते हैं|सकते हो)( क्या)?$/,
+  /^(क्या )?(मैं )?(आँखें|आँख|आंखें|आंख) (बंद|खुली) (कर|रख) (लूँ|लूं|सकता हूँ|सकती हूँ|सकते हैं)( क्या)?$/, /^(क्या )?(आँखें|आँख|आंखें|आंख) (बंद|खुली) (करके|कर के|रखके|रख के) (करूँ|करूं|करना है)( क्या)?$/, /^(क्या )?(आँखें|आँख|आंखें|आंख) (बंद|खुली) (करनी|रखनी) (है|हैं)( क्या)?$/,
+];
+/** "Should I close my eyes?" read as fainting too. Only these whole sentences, with not one word more. */
+export const onlyAsking = (words: string) => { const all = plain(words).replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim(); return MAY.some((m) => m.test(all)); };
+
 /** The model check, beside the word lists. If it can't be made it throws, and no coach speaks. */
 export async function modelCheck(words: string, caller: Caller, o: CallOptions = {}, at: At = "lesson"): Promise<{ sign: Sign | null; credits: number; scores: Partial<Record<Sign, number>> }> {
   const { value, trace } = await router().checkSafety(words, QUESTIONS[at], caller, o);
@@ -52,7 +61,7 @@ export async function modelCheck(words: string, caller: Caller, o: CallOptions =
     const p = value[sign]?.noul;
     if (typeof p !== "number" || !(p >= 0 && p <= 1)) throw new Error("The danger check gave no number.");
     scores[sign] = p;
-    if (!found && p >= LINE[sign] && !(sign === "dizzy" && ((TIPS.test(words) && !FAINT.test(words)) || (at === "lesson" && onlyHolding(words))))) found = sign;
+    if (!found && p >= LINE[sign] && !(sign === "dizzy" && ((TIPS.test(words) && !FAINT.test(words)) || (at === "lesson" && (onlyHolding(words) || onlyAsking(words)))))) found = sign;
   }
   return { sign: found, credits: trace.credits, scores };
 }

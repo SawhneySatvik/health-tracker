@@ -1,0 +1,144 @@
+id: suitcase_carry
+version: 1
+reviewed_by: null
+names: { en: Suitcase carry, hi: सूटकेस कैरी }
+heard_as: [suitcase carry, suitcase walk, one side carry, one hand carry, single arm farmers walk, सूटकेस कैरी, सूटकेस वॉक, एक हाथ में वज़न लेकर चलना]
+not_same_as: [farmers_walk, side_bend]
+goal: Hold one heavy dumbbell at your side and march slowly without tipping.
+group: dumbbell
+base: standing
+space: One clear step all round you, or a clear hall if you walk.
+kit: [dumbbell]
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { hip_out: 3, hip_turn: 5, arm_up_l: 15, arm_round_l: 85, elbow_bend_l: 5, arm_up_r: 14, arm_round_r: 80, elbow_bend_r: 12 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 3
+    breath: easy
+    muscles: { main: [side_belly, forearm], help: [belly, shoulders] }
+    feel: One heavy hand, one empty hand, a level body.
+    stuck: Use a lighter weight, or one shopping bag.
+  - id: near_step
+    pose: { hip_out: 3, hip_turn: 5, arm_up_l: 15, arm_round_l: 85, elbow_bend_l: 5, arm_up_r: 14, arm_round_r: 80, elbow_bend_r: 12, hip_bend_l: 38, knee_bend_l: 52, ankle_up_l: 4, knee_bend_r: 2 }
+    contacts: [{ part: heel, side: right, "on": floor }, { part: ball, side: right, "on": floor }]
+    hands: grip
+    seconds: 0.8
+    breath: out
+    muscles: { main: [side_belly, forearm], help: [buttocks, thigh_front] }
+    feel: The empty side of your waist holding you up.
+    stuck: Lift the foot only a little.
+  - id: near_down
+    pose: { hip_out: 3, hip_turn: 5, arm_up_l: 15, arm_round_l: 85, elbow_bend_l: 5, arm_up_r: 14, arm_round_r: 80, elbow_bend_r: 12 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 0.7
+    breath: in
+    muscles: { main: [side_belly, forearm], help: [calf, belly] }
+    feel: A soft landing, both shoulders still level.
+    stuck: Keep both feet down and breathe.
+  - id: far_step
+    pose: { hip_out: 3, hip_turn: 5, arm_up_l: 15, arm_round_l: 85, elbow_bend_l: 5, arm_up_r: 14, arm_round_r: 80, elbow_bend_r: 12, hip_bend_r: 38, knee_bend_r: 52, ankle_up_r: 4, knee_bend_l: 2 }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }]
+    hands: grip
+    seconds: 0.8
+    breath: out
+    muscles: { main: [side_belly, buttocks], help: [forearm, thigh_front] }
+    feel: The hip under the weight working hard to stay level.
+    stuck: Lift only the heel and keep the toes down.
+  - id: far_down
+    pose: { hip_out: 3, hip_turn: 5, arm_up_l: 15, arm_round_l: 85, elbow_bend_l: 5, arm_up_r: 14, arm_round_r: 80, elbow_bend_r: 12 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 0.7
+    breath: in
+    muscles: { main: [side_belly, forearm], help: [calf, belly] }
+    feel: Two feet down, ready to lift the first one.
+    stuck: Stop, put the weight down, and shake your hand.
+
+keep: ["Both shoulders level, no tipping.", "Stand tall, belly firm.", "Small, quiet steps.", Breath never held.]
+tempo: { usual: 1-0-1-0, learning: 2-0-2-0, count: "Up, down. Up, down." }
+load:
+  grip: grip
+  path: Hanging still beside one thigh, a little away from it, no swinging.
+  put_down: Stop with both feet together, bend your knees, and set it down beside you.
+  let_go: Stop, open your hand and let it drop beside your foot, not on it.
+
+say:
+  set_up:
+    action: Stand tall, one dumbbell hanging by one thigh.
+    outside: Keep the dumbbell a finger's width off your leg.
+    inside: Belly firm, both shoulders level, tight grip.
+    picture: Like waiting for a train with one heavy suitcase.
+    feel: Feel the empty side of your waist switch on.
+  near_step:
+    action: Lift the foot next to the weight, slowly.
+    outside: Grow up to the ceiling as that foot lifts.
+    inside: Waist firm, hips level.
+    picture: Like stepping over a sleeping cat.
+    feel: Feel the other foot press the floor.
+  near_down:
+    action: Set that foot down softly, under your hip.
+    outside: Meet the floor without a sound.
+    inside: Keep your ribs over your hips.
+    picture: Like walking past a baby who is asleep.
+    feel: Feel the dumbbell hang without a swing.
+  far_step:
+    action: Lift the other foot, standing just as tall.
+    outside: Keep both shoulders the same height from the floor.
+    inside: Squeeze the buttock you are standing on.
+    picture: Like a weighing scale that stays level.
+    feel: Feel your waist fight the pull of the weight.
+  far_down:
+    action: Put it down softly, and go again.
+    outside: Land right beside the first foot.
+    inside: Grip tight, neck and jaw easy.
+    picture: Like carrying one full bucket without a spill.
+    feel: Feel both feet share the load for a moment.
+
+checks:
+  - { id: level_now, ask: "Are you tipping towards the weight, or level?", no_means: tips_over }
+  - { id: other_side, ask: "Do you feel the empty side of your waist working?", no_means: leans_away }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: tips_over, looks: "The body tips towards the weight.", why: "The weight is too heavy, or the belly is loose.", fix: "Belly firm, grow tall. Go lighter.", moment: near_step, view: front, pose: { back_side: 14, arm_up_l: 24 } }
+  - { id: leans_away, looks: "The body leans far over to the empty side.", why: "You are using your body as a counterweight.", fix: "Come back to the middle, shoulders level.", moment: set_up, view: front, pose: { back_side: -16, arm_up_l: 2, arm_up_r: 30 } }
+  - { id: shoulders_round, looks: "The shoulder rolls forward and the back rounds.", why: "The weight is pulling you down.", fix: "Chest tall, shoulders back and low.", moment: set_up, view: side, pose: { low_back_bend: 14, mid_back_bend: 18, chest_bend: 14, neck_bend: 12, arm_up_l: 40, arm_round_l: 30, arm_up_r: 36, arm_round_r: 30 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "One hand for the whole time, then change hands.", show: { do: show, moment: set_up, view: front, light: hands } }
+  - { id: how_far, means: "How far do I go?", say: "Lift each foot a hand's width or more. Small is fine.", show: { do: show, moment: near_step, view: side, light: feet } }
+  - { id: breathe, means: "When do I breathe?", say: "Easy and steady. Two steps in, two steps out.", show: { do: show, moment: near_step, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Your waist on the empty side, and your grip.", show: { do: show, moment: near_step, view: front, light: side_belly } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Tall, the weight hanging still.", show: { do: show, moment: near_step, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "One weight, stay level, march slowly. Watch me once.", show: { do: show, moment: near_step, view: front, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: tipping over, or level?", show: { do: ask, check: level_now } }
+  - { id: how_many, means: "How many should I do?", say: "Twenty slow steps with each hand. Stop before you tip.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Stand still and just hold it, level, for ten seconds.", show: { do: show, moment: set_up, view: front, speed: slow } }
+  - { id: can_i_walk, means: "Can I really walk with it?", say: "Yes. Slow steps along a clear hall, just as level.", show: { do: show, moment: near_step, view: three_quarter } }
+  - { id: how_heavy, means: "How heavy should the weight be?", say: "Heavy enough to pull you over, light enough to stay level.", show: { do: hold } }
+  - { id: other_hand, means: "What do I do with my empty hand?", say: "Let it hang, a little away from you, to balance.", show: { do: show, moment: set_up, view: front, light: hands } }
+
+views: { default: front, shoulders: front, back: side, feet: side, waist: front }
+easier:
+  - { to: farmers_walk, why: "A lighter weight in each hand, so nothing pulls you over." }
+harder:
+  - { to: dumbbell_reverse_lunge, why: "Weights in the hands, and one long step back each time." }
+swap:
+  - { to: bird_dog, why: "Teaches the waist to stay level with no weight." }
+caution:
+  - { who: balance, do: easier, use: calf_raise }
+  - { who: wrist, do: avoid }
+  - { who: lower_back, do: ask_doctor }
+  - { who: shoulder, do: ask_doctor }
+  - { who: hip, do: ask_doctor }
+  - { who: high_blood_pressure, do: ask_doctor }
+  - { who: heart, do: ask_doctor }
+  - { who: pregnant, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { on_the_spot: ours, pace: ours, cues: ours }

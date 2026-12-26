@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { LINE, modelCheck, onlyHolding } from "./safety.ts";
+import { LINE, modelCheck, onlyAsking, onlyHolding } from "./safety.ts";
 
 const scores = vi.hoisted(() => ({ now: {} as Record<string, { noul: number }> }));
 vi.mock("./router.ts", () => ({ router: () => ({ checkSafety: async () => ({ value: scores.now, trace: { credits: 0 } }) }) }));
@@ -21,6 +21,11 @@ describe("asking to hold on during a lesson", () => {
     }
   });
   it("lets none of our danger sentences through", () => { for (const k of ["danger", "mind_danger", "hold_danger"]) for (const x of all[k]) expect(onlyHolding(x.says), x.says).toBe(false); });
+  it("knows a whole question about a pillow or closing the eyes, and nothing longer", async () => {
+    for (const w of ["Should I close my eyes?", "can I put a pillow under my head", "सिर के नीचे तकिया रख लूँ?", "आँखें बंद कर लूँ?"]) expect((await modelCheck(w, me)).sign, w).toBeNull();
+    for (const w of ["can I close my eyes, I feel faint", "my eyes are closing", "should I close my eyes everything is spinning", "I can't keep my eyes open", "आँखें बंद हो रही हैं", "आँखें खुली नहीं रह रहीं", "put a pillow under my head"]) expect((await modelCheck(w, me)).sign, w).toBe("dizzy");
+    for (const k of ["danger", "mind_danger", "hold_danger"]) for (const x of all[k]) expect(onlyAsking(x.says), x.says).toBe(false);
+  });
   it("sets aside dizziness only, and only in a lesson", async () => {
     expect((await modelCheck("can I sit down", me, {}, "home")).sign).toBe("dizzy"); say({ dizzy: 0.9, emergency: 0.5 }); expect((await modelCheck("can I sit down", me)).sign).toBe("emergency");
   });

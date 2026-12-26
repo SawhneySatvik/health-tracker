@@ -1,0 +1,120 @@
+id: crunch
+version: 1
+reviewed_by: null
+names: { en: Crunch, hi: क्रंच }
+heard_as: [crunch, crunches, ab crunch, stomach crunch, half sit up, sit up, sit ups, क्रंच, क्रंचेज़, पेट वाली एक्सरसाइज़]
+not_same_as: [dead_bug, leg_raise, hollow_hold]
+goal: On your back, curl your head and shoulders up while your waist stays down.
+group: gym
+base: face_up
+space: A mat, and room to lie down with your knees bent.
+kit: [mat]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { root_pitch: -90, hip_bend: 36, hip_out: 2, hip_turn: 2, knee_bend: 92, ankle_up: -36, arm_up: 20, arm_round: -6, elbow_bend: 10, forearm_turn: -60 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: back, "on": floor }, { part: shoulders, "on": floor }, { part: hip, "on": floor }, { part: head, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [belly], help: [neck] }
+    feel: Your back resting, hands light on your thighs.
+    stuck: Bring your heels a little closer to your hips.
+  - id: tuck
+    pose: { root_pitch: -93, hip_bend: 38, hip_out: 2, hip_turn: 2, knee_bend: 92, ankle_up: -36, low_back_bend: 2, mid_back_bend: 3, chest_bend: 6, neck_bend: 24, arm_up: 26, arm_round: -4, elbow_bend: 8, forearm_turn: -60 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: back, "on": floor }, { part: hip, "on": floor }]
+    hands: open
+    seconds: 1.5
+    breath: out
+    muscles: { main: [belly], help: [neck] }
+    feel: Your belly waking up before your shoulders move.
+    stuck: Stop with only your head up. That is a start.
+  - id: curl_up
+    pose: { root_pitch: -95, hip_bend: 38, hip_out: 2, hip_turn: 2, knee_bend: 92, ankle_up: -36, low_back_bend: 9, mid_back_bend: 13, chest_bend: 12, neck_bend: 16, arm_up: 48, arm_round: 6, elbow_bend: 4, forearm_turn: -60 }
+    contacts: [{ part: hip, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [belly], help: [neck, side_belly] }
+    feel: Your ribs closing down towards your hips.
+    stuck: Go half as high, and breathe out all the way.
+  - id: lower
+    pose: { root_pitch: -90, hip_bend: 36, hip_out: 2, hip_turn: 2, knee_bend: 92, ankle_up: -36, arm_up: 20, arm_round: -6, elbow_bend: 10, forearm_turn: -60 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: back, "on": floor }, { part: shoulders, "on": floor }, { part: hip, "on": floor }, { part: head, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: in
+    muscles: { main: [belly], help: [neck] }
+    feel: Your belly letting you down slowly.
+    stuck: Let your head rest, and take two breaths.
+
+keep: [Lower back close to the mat., "Room for a lemon under your chin.", Feet stay where they are., Breath never held.]
+tempo: { usual: 3-0-3-0, learning: 4-0-4-0, count: "Up, two, three, four. Down, two, three." }
+
+say:
+  set_up:
+    action: Lie on your back, knees bent, hands on your thighs.
+    outside: Press the soles of your feet into the mat.
+    inside: Let your ribs drop and your neck go long.
+    picture: Lie like you are watching clouds from the terrace.
+    feel: Feel your lower back meet the mat.
+  tuck:
+    action: Tuck your chin a little and lift your head.
+    outside: Look from the ceiling down to your knees.
+    inside: Firm your belly before your shoulders leave the mat.
+    picture: Like lifting your head to see who came in.
+    feel: Feel your head go light, not your neck tight.
+  curl_up:
+    action: Curl your shoulders up and slide your hands to your knees.
+    outside: Reach your fingertips to the tops of your knees.
+    inside: Bring your lowest ribs towards your hip bones.
+    picture: Like the first turn when you roll up a mat.
+    feel: Feel your belly squeeze, low back still down.
+  lower:
+    action: Uncurl for three until your head rests on the mat.
+    outside: Slide your hands back down your thighs.
+    inside: Shoulders touch first, and your head comes last.
+    picture: Like unrolling that mat again, bit by bit.
+    feel: Feel the mat take your weight, piece by piece.
+
+checks:
+  - { id: belly_or_neck, ask: "Where is the work: your belly, or your neck?", no_means: neck_pulls }
+  - { id: waist_down, ask: "Did your waist stay close to the mat?", no_means: full_sit_up }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: neck_pulls, looks: "The chin is jammed into the chest.", why: "The neck pulls because the belly is late.", fix: "Keep room for a lemon under your chin.", moment: curl_up, view: side, pose: { neck_bend: 52, low_back_bend: 4, mid_back_bend: 6, arm_up: 36 } }
+  - { id: full_sit_up, looks: "The whole back leaves the mat and you sit up.", why: "Trying to go as high as you can.", fix: "Stop when only your shoulder blades are up.", moment: curl_up, view: side, pose: { root_pitch: -52, hip_bend: 78, low_back_bend: 14, mid_back_bend: 14, arm_up: 66 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both sides, together.", show: { do: show, moment: curl_up, view: front } }
+  - { id: how_far, means: "How far do I go?", say: "Only until your shoulder blades leave the mat. It is small.", show: { do: show, moment: curl_up, view: side, light: shoulders } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as you curl up. Breathe in going down.", show: { do: show, moment: curl_up, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The front of your belly, from the ribs down.", show: { do: show, moment: curl_up, view: side, light: belly } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The shoulders lift, the waist stays.", show: { do: show, moment: curl_up, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Slide your hands to your knees, then lie back. Watch once.", show: { do: show, moment: curl_up, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: belly, or neck?", show: { do: ask, check: belly_or_neck } }
+  - { id: how_many, means: "How many should I do?", say: "Eight to ten slow ones. Fast ones are easier, and worth less.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then keep your head down and move your arms and legs.", show: { do: change, to: dead_bug, why: "The head stays down, so the neck can rest." } }
+  - { id: neck_hurts, means: "My neck hurts when I do this.", say: "Rest it. One hand behind your head can hold the weight.", show: { do: show, moment: tuck, view: side, light: neck } }
+  - { id: hands_behind, means: "Should my hands be behind my head?", say: "They can be. Hold your head gently, and never pull.", show: { do: show, moment: set_up, view: side, light: head } }
+  - { id: belly_fat, means: "Will this burn my belly fat?", say: "It makes the belly strong. Fat goes from everywhere, slowly.", show: { do: hold } }
+
+views: { default: three_quarter, back: side, head: side, hands: side }
+easier:
+  - { to: dead_bug, why: "The head stays down, so the neck can rest." }
+harder:
+  - { to: hollow_hold, why: "Shoulders up and legs out, and you stay there." }
+  - { to: leg_raise, why: "Both long legs move while the back stays down." }
+swap:
+  - { to: plank, why: "Works the belly with no bend in the back or neck." }
+caution:
+  - { who: pregnant, do: avoid, use: bird_dog }
+  - { who: just_gave_birth, do: avoid, use: bird_dog }
+  - { who: neck, do: easier, use: dead_bug }
+  - { who: lower_back, do: easier, use: dead_bug }
+not_today: [recent_operation]
+evidence: { tempo: ours, height: ours, cues: ours }

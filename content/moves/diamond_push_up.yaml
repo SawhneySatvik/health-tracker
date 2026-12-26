@@ -1,0 +1,128 @@
+id: diamond_push_up
+version: 1
+reviewed_by: null
+names: { en: Diamond push-up, hi: डायमंड पुश-अप }
+heard_as: [diamond push up, diamond pushup, diamond push ups, diamond press up, triangle push up, close hand push up, narrow push up, डायमंड पुश अप, डायमंड पुशअप, हाथ मिलाकर पुश अप]
+not_same_as: [push_up, dand, incline_push_up]
+goal: A push-up with both hands together under your chest, for the backs of your arms.
+group: gym
+base: face_down
+space: A mat, one body length long.
+kit: [mat]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { root_pitch: 72, toes_up: 80, neck_bend: -8, arm_up: 67, arm_round: -7, arm_turn: -68, elbow_bend: 8, forearm_turn: -60, wrist_bend: -84 }
+    contacts: [{ part: ball, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [chest, arm_back, belly], help: [shoulders, buttocks, thigh_front] }
+    feel: Both hands close together, the whole body firm.
+    stuck: Put your knees down first, then make the shape.
+  - id: go_down
+    pose: { root_pitch: 78, hip_bend: 0, ankle_up: 8, toes_up: 86, neck_bend: -8, arm_up: 50, arm_round: 60, arm_turn: -26, elbow_bend: 117, forearm_turn: -60, wrist_bend: -40 }
+    range: { elbow_bend: [60, 122] }
+    contacts: [{ part: ball, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: in
+    muscles: { main: [arm_back, chest], help: [shoulders, belly, upper_back] }
+    feel: The backs of your arms slowing you down.
+    stuck: Put your knees down and lower only half way.
+  - id: bottom
+    pose: { root_pitch: 78, hip_bend: 0, ankle_up: 8, toes_up: 86, neck_bend: -8, arm_up: 50, arm_round: 60, arm_turn: -26, elbow_bend: 117, forearm_turn: -60, wrist_bend: -40 }
+    range: { elbow_bend: [60, 122] }
+    contacts: [{ part: ball, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 1
+    breath: in
+    muscles: { main: [arm_back, chest, belly], help: [shoulders, buttocks] }
+    feel: Your chest close above your hands.
+    stuck: Drop your knees and push up from there.
+  - id: push_up
+    pose: { root_pitch: 72, toes_up: 80, neck_bend: -8, arm_up: 67, arm_round: -7, arm_turn: -68, elbow_bend: 8, forearm_turn: -60, wrist_bend: -84 }
+    contacts: [{ part: ball, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [arm_back, chest], help: [shoulders, belly, buttocks] }
+    feel: The backs of your arms doing the push.
+    stuck: Move your hands a little apart, or drop your knees.
+
+keep: ["One line from head to heels.", "Hands under the chest, not under the face.", "Elbows slant back, not straight out.", Breath never held.]
+tempo: { usual: 3-1-2-0, learning: 4-1-2-1, count: "Down, two, three. Hold. Up, two." }
+
+say:
+  set_up:
+    action: Hands together under your chest, legs long, toes tucked.
+    outside: Make a diamond on the mat with thumbs and first fingers.
+    inside: Belly and buttocks firm, neck long.
+    picture: The gap is shaped like a piece of kaju katli.
+    feel: Feel your weight spread over both whole palms.
+  go_down:
+    action: Bend your elbows and lower your chest for three.
+    outside: Bring your breastbone down towards the diamond.
+    inside: Let your elbows slant back towards your hips.
+    picture: Like a lift coming down slowly, all in one piece.
+    feel: Feel the backs of your arms take the weight.
+  bottom:
+    action: Stop above your hands for one count.
+    outside: Press both palms flat into the mat.
+    inside: Belly firm, hips in line, eyes on the floor.
+    picture: Like a lid held just above the pot.
+    feel: Feel your arms, chest and belly all switched on.
+  push_up:
+    action: Push the floor away until you are up again.
+    outside: Push the diamond down, away from your chest.
+    inside: Open your elbows with the backs of your arms.
+    picture: Like a car jack lifting the whole car.
+    feel: Feel your hips and chest rise together.
+
+checks:
+  - { id: line_holds, ask: "Do your hips and chest rise together?", no_means: hips_sag }
+  - { id: wrists_ok, ask: "Do your wrists feel fine, or do they hurt?", no_means: hands_far }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: hips_sag, looks: "The hips hang low and the lower back bends.", why: "The belly has let go.", fix: "Firm your belly, or put your knees down.", moment: set_up, view: side, pose: { root_pitch: 66, low_back_bend: -18, mid_back_bend: -10, hip_bend: -18, arm_up: 54 } }
+  - { id: elbows_wide, looks: "The elbows go straight out to the sides.", why: "The hands pull the arms round with them.", fix: "Point your elbows back, half way to your hips.", moment: bottom, view: above, pose: { arm_up: 84, arm_round: 78, arm_turn: -70 } }
+  - { id: hands_far, looks: "The hands are in front of the face, not under the chest.", why: "The hands were set down too far ahead.", fix: "Walk your hands back, under your breastbone.", moment: set_up, view: side, pose: { arm_up: 118, root_pitch: 80 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both hands, together.", show: { do: show, moment: go_down, view: front } }
+  - { id: how_far, means: "How far do I go?", say: "Until your chest is a hand's length above your hands.", show: { do: show, moment: bottom, view: side, light: chest } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe in going down. Breathe out as you push.", show: { do: show, moment: go_down, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The backs of your arms first, then your chest and belly.", show: { do: show, moment: push_up, view: three_quarter, light: arm_back } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. One line, hands under the chest.", show: { do: show, moment: bottom, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Hands together under your chest. Down as one, up as one.", show: { do: show, moment: go_down, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so notice: hips and chest rising together?", show: { do: ask, check: line_holds } }
+  - { id: how_many, means: "How many should I do?", say: "Four to eight good ones. Stop before the line breaks.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "It's a hard one. Hands apart, knees down, and keep going.", show: { do: change, to: knee_push_up, why: "Knees down takes some weight off." } }
+  - { id: wrists, means: "My wrists hurt when I do this.", say: "Move your hands apart. This shape bends the wrists more.", show: { do: show, moment: set_up, view: side, light: hands } }
+  - { id: fingers_touch, means: "Do my fingers have to touch?", say: "No. A small gap is fine, and kinder to the wrists.", show: { do: show, moment: set_up, view: front, light: hands } }
+  - { id: when_ready, means: "Am I ready for this one?", say: "First do ten good push-ups. Then try three of these.", show: { do: hold } }
+
+views: { default: three_quarter, back: side, elbows: above, hands: front, head: side }
+easier:
+  - { to: push_up, why: "Hands wider, so the chest shares more of the work." }
+  - { to: knee_push_up, why: "Knees down takes some weight off." }
+harder: []
+swap:
+  - { to: overhead_triceps, why: "Works the backs of the arms, with one dumbbell." }
+  - { to: floor_press, why: "Lying on your back with weights, wrists straight." }
+caution:
+  - { who: wrist, do: avoid, use: floor_press }
+  - { who: elbow, do: avoid, use: wall_push_up }
+  - { who: shoulder, do: easier, use: wall_push_up }
+  - { who: lower_back, do: easier, use: knee_push_up }
+  - { who: pregnant, do: easier, use: wall_push_up }
+  - { who: just_gave_birth, do: easier, use: wall_push_up }
+  - { who: high_blood_pressure, do: easier, use: wall_push_up }
+  - { who: heart, do: easier, use: wall_push_up }
+  - { who: eye_pressure, do: easier, use: wall_push_up }
+not_today: [recent_operation]
+evidence: { hands: ours, depth: ours, tempo: ours, cues: ours }

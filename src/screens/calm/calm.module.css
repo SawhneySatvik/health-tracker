@@ -8,7 +8,7 @@
 @keyframes come { from { opacity: 0; translate: 0 8px; } }
 .ask h1 { font-size: var(--title); letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
 .ask h1:focus-visible { outline: none; }
-:global(:lang(hi)) .ask h1 { letter-spacing: 0; line-height: 1.24; }
+:global(:not(:lang(en))) .ask h1 { letter-spacing: 0; line-height: calc(1.24 + var(--tall)); }
 .ask > p { font-size: 1.1875rem; line-height: 1.45; color: var(--soft); max-width: 27em; margin-top: 14px; text-wrap: pretty; }
 .ask > small { display: block; margin-top: 16px; font-size: var(--small); line-height: 1.45; color: var(--soft); }
 .do { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }

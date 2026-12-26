@@ -2,7 +2,7 @@
 import { forHold, readDose, rowOf, writeDose } from "./dose.ts";
 import { onSugarMedicine } from "./food.ts";
 import { allowed } from "./gate.ts";
-import { canDo, isGentle } from "./library.ts";
+import { canDo, isGentle, tooSoon } from "./library.ts";
 import { fit, minutesFor, notRested, smallFits, type Item, type Shelf } from "./week.ts";
 import type { Decision, Idea, Person, PlanChange, Verdict } from "./types.ts";
 
@@ -12,7 +12,7 @@ export const SHORT_SLEEP = 6, VERY_SHORT_SLEEP = 5;
 export function forToday(items: Item[], who: Person, shelf: Shelf): { items: Item[]; why: string[] } {
   const { facts } = who, why = new Set<string>(), out: Item[] = [];
   const slept = facts.sleep_hours, veryShort = slept !== null && slept < VERY_SHORT_SLEEP, short = slept !== null && slept < SHORT_SLEEP;
-  // A pain we can't place on the body: nothing hard, because we can't tell what it touches.
+  // A pain we can't place on the body: nothing hard, because we can't tell what it touches. So a card must not name a part, such as the upper back, unless every card it matters to names it too.
   const lost = facts.pain.some((p) => !shelf.cards.some((c) => c.not_today.includes(p.part as never) || c.caution.some((x) => x.who === p.part)));
   for (const item of items) {
     if (item.day !== facts.day || (item.kind !== "move" && item.kind !== "walk" && item.kind !== "breath")) { out.push(item); continue; }
@@ -65,6 +65,7 @@ export function change(items: Item[], c: PlanChange, day: string, who: Person, s
     if (!card || !row || (c.on !== "move" && c.on !== "breath") || (c.on === "breath") !== (card.group === "breath")) return no("unknown_id");
     const v = allowed(card, who);
     if (!v.ok) return { verdict: v, items };
+    if (tooSoon(card.id, who)) return no("too_soon");
     if (!canDo(card, who.setup.place, who.setup.kit)) return no("kit");
     if (here) return no("already_there");
     const slot = items.find((i) => i.day === day && i.kind === "move")?.slot ?? "18:00";
@@ -93,6 +94,7 @@ export function change(items: Item[], c: PlanChange, day: string, who: Person, s
   if ((to.group === "breath") !== (here.kind === "breath")) return no("cant_change");
   const v = allowed(to, who);
   if (!v.ok) return { verdict: v, items };
+  if (tooSoon(to.id, who)) return no("too_soon");
   if (!canDo(to, who.setup.place, who.setup.kit)) return no("kit");
   if (items.some((i) => i.day === day && same(i, to.id))) return no("already_there");
   const swapped = { ...here, what: writeDose(to.id, { sets: d.sets, ...(row.seconds ? { seconds: row.seconds[0] } : { reps: row.reps![0] }) }), why: [...new Set([...here.why.filter((w) => !["went_well", "was_hard", "first_time"].includes(w)), "you_asked"])] };

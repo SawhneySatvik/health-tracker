@@ -1,5 +1,5 @@
 // What the four specialists are told about someone, and what the rules make of what they say. Runs on the device.
-import { allowed, canDo, decide, isTrue, mealStop, minutesFor, ON_REQUEST, readDose, rowOf, smallFits, tires, VERY_SHORT_SLEEP, type Idea, type Person } from "@taal/rules";
+import { allowed, canDo, decide, isTrue, mealStop, minutesFor, ON_REQUEST, readDose, rowOf, smallFits, tires, tooSoon, VERY_SHORT_SLEEP, type Idea, type Person } from "@taal/rules";
 import { addDays, newId, type Council, type KeptIdea, type PlanItem } from "@taal/store";
 import { MUSCLES, PARTS, PlanAsk, WHO, type PlanIdea, type Reason } from "@/plan-turn.ts";
 import { cycleStart, personOf, planToday, shelfOf, toItem, toPlan, type Held } from "./person.ts";
@@ -32,7 +32,7 @@ export const seenNow = (held: Held, seen: readonly string[], plan: readonly Plan
 /** Everything the specialists are told, made of what code worked out. No name, no words, no medicine, no illness. */
 export function askOf(held: Held, plan: readonly PlanItem[], kept: Pick<Council, "seen">, about: "day" | "week", language: "en" | "hi"): PlanAsk {
   const who = personOf(held), { setup, facts: f } = who, start = cycleStart(held), last = addDays(start, 6), today = planToday(held, plan).items, saved = new Set(plan.map((i) => `${i.id} ${i.what}`));
-  const can = held.cards.filter((c) => rowOf(c.id) && !within(ON_REQUEST, c.id) && allowed(c, who).ok && canDo(c, setup.place, setup.kit)), meal = plan.find((i) => i.kind === "meal" && i.day >= start);
+  const can = held.cards.filter((c) => rowOf(c.id) && !within(ON_REQUEST, c.id) && allowed(c, who).ok && canDo(c, setup.place, setup.kit) && !tooSoon(c.id, who)), meal = plan.find((i) => i.kind === "meal" && i.day >= start);
   // One a week. Whoever has done it, chosen it or taken it out isn't given another. Where food is for a doctor to plan, Food says nothing.
   const small = (held.small ?? []).filter((s) => smallFits(s, who)).map((s) => s.id), enough = mealStop(who) || meal?.why.includes("you_asked") || meal?.state === "done" || goneOn(kept.seen, plan, start, last).some((g) => held.small?.some((s) => s.id === g));
   const days = Array.from({ length: 7 }, (_, n) => addDays(f.day, n)).filter((d) => d <= last).map((day) => ({

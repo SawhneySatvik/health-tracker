@@ -14,8 +14,10 @@ import { heldBy, openTaal, useCards, useMinute, usePlan, useTaal } from "@/devic
 import { useField } from "@/field";
 import { Coach, signTries, type CoachTry } from "../coach";
 import { didOf } from "../coach/did";
+import { Machine } from "../lend/Machine";
 import { Button, ButtonLink, LightSwitch, Mark, WhyThis } from "../parts";
 import { FIRST_LOOK } from "../setup/PersonStep";
+import { orEnglish } from "../shell/languages";
 import { useAwake } from "../shell/useAwake";
 import { usePieces } from "../shell/usePieces";
 import { show, useClear, useStage } from "../shell/useStage";
@@ -53,7 +55,7 @@ export function WorkoutPage() {
   const { stuck, begin: run } = usePieces();
   const begin = async (listen: boolean) => {
     if (!w || !held || !stage.current) return;
-    const parts = w.parts.map((p) => ({ ...p, ...(kilos[p.move] && { kg: kilos[p.move] }) })), who = personOf(held), store = await openTaal(), l = (language === "hi" ? "hi" : "en") as Language, both = await bothLanguages(cards, l);
+    const parts = w.parts.map((p) => ({ ...p, ...(kilos[p.move] && { kg: kilos[p.move] }) })), who = personOf(held), store = await openTaal(), l = orEnglish(language) as Language, both = await bothLanguages(cards, l);
     const { live } = await import("@/coach/live"), saves: Promise<Entry>[][] = parts.map(() => []), item = [...w.items];
     const at = () => made.session.shown.part - 1, tick = async (n: number) => { const id = item[n], log = await saves[n].at(-1); if (id) { item[n] = null; await store.setPlanItem(id, "done", log?.id ?? null); } };
     closing.current?.session.close(); setBegun({ ...w, parts }); setDone([]); setSigns(false);
@@ -137,7 +139,7 @@ export function WorkoutPage() {
           </section>
         )}
       </main>
-      {talking && shown && !danger && <Beside shown={shown} say={say} language={language} next={begun?.parts[shown.part] ? find(begun.parts[shown.part].move) : undefined} />}
+      {talking && shown && !danger && <Beside shown={signs ? { ...shown, home: null } : shown} say={say} language={language} next={begun?.parts[shown.part] ? find(begun.parts[shown.part].move) : undefined} onHome={() => session?.toggleHome()} />}
       {talking && shown?.mistake && <p className={css.wrong} role="status"><i aria-hidden="true" /><b>{say("try.wrong")}</b><span>{shown.card.mistakes.find((m) => m.id === shown.mistake)?.looks}</span></p>}
       <div ref={over}>
         <Coach
@@ -164,7 +166,7 @@ function Line({ card, part, on, cards, kg, say, onShow, onKg, n }: { card: Card;
 }
 
 /** What stands beside the body: which movement, which set, and the one number that matters now. */
-function Beside({ shown, say, language, next }: { shown: Shown; say: Say; language: string; next?: Card }) {
+function Beside({ shown, say, language, next, onHome }: { shown: Shown; say: Say; language: string; next?: Card; onHome: () => void }) {
   const { step, card, hold } = shown, breath = card.group === "breath", counting = step === "set" && !shown.mistake, rest = step === "rest";
   return (
     <>
@@ -172,6 +174,7 @@ function Beside({ shown, say, language, next }: { shown: Shown; say: Say; langua
         <b>{cardName(card, language)}</b>
         <span>{[shown.sets > 1 && say("move.set", { n: shown.set, of: shown.sets }), shown.side !== "both" && step === "set" && say(`move.side.${shown.side}`)].filter(Boolean).join(", ")}</span>
         <i className={css.squares} role="img" aria-label={say("move.part", { n: shown.part, of: shown.parts })}>{Array.from({ length: shown.parts }, (_, i) => <u key={i} data-on={i + 1 < shown.part ? "done" : i + 1 === shown.part ? "now" : undefined} />)}</i>
+        {shown.home && <Machine home={shown.home} say={say} onTap={onHome} />}
       </div>
       {(counting || rest) && (
         <div className={css.count} data-breath={(breath && counting) || undefined} aria-hidden="true">
@@ -197,9 +200,9 @@ function After({ shown, done, find, say }: { shown: Shown; done: Done[]; find: (
   );
 }
 
-/** The coach can follow someone into the other language, so both sets of cards go along. */
+/** The coach can follow someone into English or Hindi, so those cards go along with the ones in the language on screen. */
 async function bothLanguages(cards: readonly Card[], l: Language): Promise<Partial<Record<Language, Record<string, Card>>>> {
-  const map = (all: readonly Card[]) => Object.fromEntries(all.map((c) => [c.id, c])), other = l === "hi" ? "en" : "hi";
-  const rest = await fetch(`/api/cards/${other}`).then((r) => (r.ok ? (r.json() as Promise<Card[]>) : null)).catch(() => null);
-  return { [l]: map(cards), ...(rest ? { [other]: map(rest) } : l === "hi" ? { en: map(cards) } : {}) };
+  const map = (all: readonly Card[]) => Object.fromEntries(all.map((c) => [c.id, c]));
+  const rest = await Promise.all((["en", "hi"] as const).filter((x) => x !== l).map((x) => fetch(`/api/cards/${x}`).then(async (r) => (r.ok ? [[x, map(await r.json() as Card[])] as const] : [])).catch(() => [])));
+  return { en: map(cards), ...Object.fromEntries(rest.flat()), [l]: map(cards) };
 }

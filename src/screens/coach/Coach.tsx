@@ -40,7 +40,7 @@ export function Coach(props: CoachProps) {
   const latest = useRef(props);
   useEffect(() => { latest.current = props; });
   const [formed, setFormed] = useState(false), [text, setText] = useState("");
-  const here = HERE.includes(state), danger = state === "danger", canTalk = mic === "on" || mic === "off";
+  const own = state === "danger" ? undefined : props.own, here = HERE.includes(state), danger = state === "danger", canTalk = mic === "on" || mic === "off";
 
   // where the orb is drawn. It lets go of the panel at the moment the panel leaves the page, before the next frame asks
   useLayoutEffect(() => {
@@ -58,13 +58,14 @@ export function Coach(props: CoachProps) {
     return () => { stop(); field.orb.place(null); };
   }, [field]);
 
-  // it comes, and it goes
+  // It comes, and it goes. It may be sent away before it has moved at all, when a talk ends at once: `called` remembers that it was on its way.
+  const called = useRef(false);
   useEffect(() => {
     if (!field) return;
-    let on = true;
+    let on = true; const coming = called.current; called.current = here;
     const { orb } = field;
     if (here && orb.here === 0) { const words = latest.current.from?.() ?? []; if (words.length) orb.gather(field.pixels(words)); }
-    if (here || orb.here > 0) void orb.show(here).then(() => { if (on) (here ? latest.current.onArrived : latest.current.onLeft)?.(); });
+    if (here || coming || orb.here > 0) void orb.show(here).then(() => { if (on) (here ? latest.current.onArrived : latest.current.onLeft)?.(); });
     return () => { on = false; };
   }, [field, here]);
   useEffect(() => () => { void field?.orb.show(false); }, [field]);
@@ -113,7 +114,7 @@ export function Coach(props: CoachProps) {
     <section ref={panel} className={css.coach} role="dialog" aria-modal={open || undefined} aria-label={say("coach.name")} tabIndex={-1} inert={!open} data-in={open || undefined} data-danger={danger || undefined}>
       <div ref={spot} className={css.spot} />
       <div className={css.words}>
-        <p className={css.state}>{danger && <i aria-hidden="true" />}{say(label(state, mic))}{note && !danger && <small>{note}</small>}</p>
+        <p className={css.state}>{danger && <i aria-hidden="true" />}{own?.label ?? say(label(state, mic))}{note && !danger && <small>{note}</small>}</p>
         {!danger && <p className={css.heard}>{heard || (canTalk || reply ? "" : say(why(mic)))}</p>}
         <p className={css.reply} data-long={reply.length > 150 || undefined}>{words.map((word, i) => <span key={`${i}${words[0]}`}>{word}</span>)}</p>
         {did && !danger && <p className={css.did}><i aria-hidden="true" />{did}</p>}
@@ -126,14 +127,15 @@ export function Coach(props: CoachProps) {
         </div>
       )}
       {!danger && tries.length > 0 && <div key={props.allTries ? tries.map((t) => t.id).join() : "few"} className={css.tries} data-all={props.allTries ? (props.allTries === "list" ? "list" : "signs") : undefined}>{tries.map((t) => <button key={t.id} type="button" onClick={() => props.onTry?.(t.id)}>{t.name}</button>)}</div>}
-      <form className={css.bar} onSubmit={send}>
+      {own?.more}
+      {own ? <div className={css.bar} data-own="">{own.bar}</div> : <form className={css.bar} onSubmit={send}>
         <IconButton icon="mic" round live={mic === "on"} disabled={!canTalk} name={say(why(mic))} onClick={props.onMic} />
         <span className={css.type}>
           <input ref={input} value={text} maxLength={2000} onChange={(e) => setText(e.target.value)} aria-label={say("coach.type.label")} placeholder={say(canTalk ? "coach.type" : "coach.type.only")} enterKeyHint="send" autoComplete="off" />
           {text.trim() && <button type="submit" aria-label={say("coach.send")}><Icon name="send" size={18} /></button>}
         </span>
         <Button onClick={props.onClose}>{say("coach.done")}</Button>
-      </form>
+      </form>}
     </section>
   );
 }

@@ -1,15 +1,16 @@
 import { dayOf, newId, realTime, type Drift } from "./day.ts";
 import { DATA, Entry, type DataOf, type Kind, type Store } from "./entry.ts";
-import { fetchNew, letGo, sendWaiting, shareSettings, Stopped, type Exchange } from "./exchange.ts";
+import { after, fetchNew, isLine, keepKnown, knownIn, letGo, sendWaiting, shareSettings, shareThings, Stopped, take, toSend, type Exchange } from "./exchange.ts";
+import { changesBetween, itemsOf, NOTHING, withChanges, type Items, type Known } from "./items.ts";
 import { current, emptied, entryIn, newest, type Line } from "./line.ts";
 import { Fact } from "./facts.ts";
-import { Council, PlannedMeal, QUIET } from "./council.ts";
+import { Council, PlannedMeal } from "./council.ts";
 import { PlanItem, type Today } from "./plan.ts";
-import { NOBODY, Profile } from "./profile.ts";
+import { Profile } from "./profile.ts";
 import { browserSignal, type Sender, type Signal } from "./sender.ts";
 import { Settings, USUAL } from "./settings.ts";
 import { toSheet } from "./sheet.ts";
-import { STEPS, Tables, type Engine, type Step } from "./tables.ts";
+import { STEPS, Tables, type Engine, type Kept, type News, type Step } from "./tables.ts";
 
 export interface Options {
   /** What the tables are called on the device. */
@@ -30,6 +31,8 @@ export interface Options {
 const flat = ({ setup, look, concerns: _c, medicines: _m, marks, ...me }: Profile) => ({ ...me, ...setup, look: look ? `${look.shape} ${look.height_cm} cm ${look.skin} ${look.hair} ${look.wear}` : null, marks: marks.map((m) => m.kind).join(" ") });
 const FIRST_PAUSE = 2_000, LONGEST_PAUSE = 5 * 60_000, PATIENCE = 30_000;
 interface Day { entries: Entry[]; waiting: ReadonlySet<string>; key: string }
+/** For things written down by an app that kept no times yet. */
+const LONG_AGO = "2026-12-01T00:00:00.000Z";
 const EMPTY: Day = { entries: [], waiting: new Set(), key: "" };
 
 /** Opens the logs on this device. Works at once and for ever with no account, no server and no signal. */
@@ -49,13 +52,13 @@ export class DeviceStore implements Store {
   private lines = new Map<string, Line[]>();
   private unsent = new Set<string>();
   private days = new Map<string, Day>();
-  private plan: PlanItem[] = [];
+  /** Setup, medicines, plan, memories and the rest: everything that isn't a log. */
+  private known: Known = NOTHING;
   private set: Settings = USUAL;
-  private who: Profile = NOBODY;
-  private known: Fact[] = [];
-  private said: Council = QUIET;
-  private askedOnce: Record<string, string[]> = {};
-  private eats: PlannedMeal[] = [];
+  private whose: Kept["person"] = { id: "", local: true };
+  private signed: Kept["account"] | null = null;
+  private told: News[] = [];
+  private open = 0;
   private everything: Entry[] = [];
   private today_: Today | null = null;
   private drift: Drift | undefined;
@@ -84,6 +87,12 @@ export class DeviceStore implements Store {
       if (!(await this.db.look("person"))) await this.db.keep("person", { id: newId(), local: true });
       // A log the record refused gets another chance each time the app opens: the app or the record may be newer now.
       await this.db.waiting.filter((w) => Boolean(w.why)).modify({ why: undefined });
+      const was = await knownIn(this.db), before = await this.db.look("stamps"), stamps = Object.fromEntries(Object.entries(before ?? {}).map(([key, { why: _why, ...s }]) => [key, s]));
+      for (const key of itemsOf(was).keys()) stamps[key] ??= toSend(key, was.profile.ready_at ?? LONG_AGO);
+      // Things from a newer app, now that this one may be newer too.
+      const { now, unread } = take(Object.values((await this.db.look("unread")) ?? {}), was, stamps, this.now());
+      await keepKnown(this.db, was, now); await this.db.keep("unread", unread);
+      if (before || Object.keys(stamps).length) await this.db.keep("stamps", stamps);
     });
     await this.read();
     // Another tab of the same app: it says which days changed, and nothing about what is in them.
@@ -126,8 +135,8 @@ export class DeviceStore implements Store {
     await this.write(async (person_id) => {
       const log = await this.db.versionsOf(id), last = newest(log);
       if (!last) return null;
-      const ids = new Set(log.map((l) => l.id));
-      await this.db.plan.filter((i) => i.entry_id !== null && ids.has(i.entry_id)).modify({ state: "to_do", entry_id: null });
+      const ids = new Set(log.map((l) => l.id)), known = await knownIn(this.db);
+      await this.put(changesBetween(itemsOf(known), itemsOf({ ...known, plan: known.plan.map((i) => (i.entry_id && ids.has(i.entry_id) ? { ...i, state: "to_do", entry_id: null } : i)) })));
       return { ...last, ...this.fresh(person_id), data: null, replaces: last.id, gone: true };
     });
   }
@@ -159,23 +168,18 @@ export class DeviceStore implements Store {
   today(): Today {
     const day = dayOf(this.now(), this.zone());
     if (this.today_?.day === day) return this.today_;
-    const [next = null, ...later] = this.plan.filter((i) => i.day === day && i.state === "to_do");
+    const [next = null, ...later] = this.known.plan.filter((i) => i.day === day && i.state === "to_do");
     return this.today_ = { day, done: this.day(day), next, later };
   }
   /** The whole plan on this device, in order. */
-  week(): PlanItem[] { return this.plan; }
+  week(): PlanItem[] { return this.known.plan; }
   /** Every log on this device, oldest first, as it stands now. */
   all(): Entry[] { return this.everything; }
-  /** Puts this week's plan on the device, in the order given, in place of the one before. */
-  async savePlan(items: PlanItem[]): Promise<void> {
-    const good = items.map((i, n) => ({ ...PlanItem.parse(i), n }));
-    await this.db.all(async () => { await this.db.plan.clear(); await this.db.plan.bulkAdd(good); });
-    await this.changed([]);
-  }
-  /** Ticks something off, moves it or lets it go. On this device only: the record hears of it once plans are sent too. */
+  /** Puts this week's plan on the device, day by day, in place of the one before. */
+  async savePlan(items: PlanItem[]): Promise<void> { await this.save({ plan: items.map((i) => PlanItem.parse(i)) }); }
+  /** Ticks something off, moves it or lets it go. */
   async setPlanItem(id: string, state: PlanItem["state"], entry_id: string | null = null): Promise<void> {
-    await this.db.plan.update(id, { state, entry_id });
-    await this.changed([]);
+    await this.alter((now) => ({ plan: now.plan.map((i) => (i.id === id ? { ...i, state, entry_id } : i)) }));
   }
 
   // Settings
@@ -195,48 +199,48 @@ export class DeviceStore implements Store {
 
   // The person
 
-  /** Setup, medicines, concerns and marks. On this device only, until a record is joined. */
-  profile(): Profile { return this.who; }
-  async saveProfile(change: Partial<Profile>): Promise<Profile> {
-    const good = Profile.partial().parse(change);
-    await this.db.all(async () => { await this.db.keep("profile", { ...NOBODY, ...(await this.db.look("profile")), ...good }); });
-    await this.changed([]);
-    return this.who;
-  }
+  /** Setup, medicines, concerns and marks. */
+  profile(): Profile { return this.known.profile; }
+  async saveProfile(change: Partial<Profile>): Promise<Profile> { await this.save((now) => ({ profile: { ...now.profile, ...Profile.partial().parse(change) } })); return this.known.profile; }
   /** What the coach remembers. Change it with `remember`, `yes` and `forget`, then save what they give back. */
-  facts(): Fact[] { return this.known; }
-  async saveFacts(facts: Fact[]): Promise<void> {
-    const good = facts.map((f) => Fact.parse(f));
-    await this.db.all(async () => { await this.db.keep("facts", good); });
-    await this.changed([]);
-  }
+  facts(): Fact[] { return this.known.facts; }
+  async saveFacts(facts: Fact[]): Promise<void> { await this.save({ facts: facts.map((f) => Fact.parse(f)) }); }
 
   /** The questions Taal asks after setup, one a day at most: on which days each was answered or put off. */
-  asked(): Readonly<Record<string, readonly string[]>> { return this.askedOnce; }
-  async saveAsked(id: string, day: string): Promise<void> {
-    await this.db.all(async () => { const all = (await this.db.look("later")) ?? {}; await this.db.keep("later", { ...all, [id]: [...(all[id] ?? []), day].slice(-9) }); });
-    await this.changed([]);
-  }
+  asked(): Readonly<Record<string, readonly string[]>> { return this.known.later; }
+  async saveAsked(id: string, day: string): Promise<void> { await this.alter(({ later }) => ({ later: { ...later, [id]: [...(later[id] ?? []), day].slice(-9) } })); }
 
   /** What the specialists said, and what became of it. */
-  council(): Council { return this.said; }
-  async saveCouncil(change: Partial<Council>): Promise<void> {
-    const good = Council.partial().parse(change);
-    await this.db.all(async () => { await this.db.keep("council", { ...QUIET, ...(await this.db.look("council")), ...good }); });
-    await this.changed([]);
-  }
+  council(): Council { return this.known.council; }
+  async saveCouncil(change: Partial<Council>): Promise<void> { await this.save((now) => ({ council: { ...now.council, ...Council.partial().parse(change) } })); }
   /** The week of meals the person asked for, or nothing. */
-  meals(): PlannedMeal[] { return this.eats; }
-  async saveMeals(meals: PlannedMeal[]): Promise<void> {
-    const good = meals.map((m) => PlannedMeal.parse(m));
-    await this.db.all(async () => { await this.db.keep("meals", good); });
-    await this.changed([]);
-  }
+  meals(): PlannedMeal[] { return this.known.meals; }
+  async saveMeals(meals: PlannedMeal[]): Promise<void> { await this.save({ meals: meals.map((m) => PlannedMeal.parse(m)) }); }
 
   // The record
 
+  /** Whose device this is. `local`: nobody's record is joined to it yet. */
+  person(): Readonly<Kept["person"]> { return this.whose; }
+  /** Set while someone is signed in here, so that the app knows to ask our server about them when it opens. */
+  account(): Readonly<Kept["account"]> | null { return this.signed; }
+  async saveAccount(account: Kept["account"] | null): Promise<void> {
+    await this.db.all(async () => { await (account ? this.db.keep("account", account) : this.db.kept.delete("account")); });
+    await this.changed([]);
+  }
+  /** What is on this device, for asking before it goes anywhere. */
+  holds(): { logs: number; things: number; medicines: number; plan: boolean } { return { logs: this.everything.length, things: itemsOf(this.known).size, medicines: this.known.profile.medicines.length, plan: this.known.plan.length > 0 }; }
+  /** How many logs and other changes the record hasn't heard of. */
+  notSent(): number { return this.open; }
+  /** What other devices did to a medicine of this one. */
+  news(): readonly News[] { return this.told; }
+  /** The person has seen it. */
+  async heard(id: string): Promise<void> {
+    await this.db.all(async () => { await this.db.keep("news", ((await this.db.look("news")) ?? []).filter((n) => n.id !== id)); });
+    await this.changed([]);
+  }
+
   /**
-   * Joins this device to someone's record, and starts sending. Call it after signing in, and each time the app opens signed in.
+   * Joins this device to someone's record, and starts sending. Only after they are signed in and have said yes to it, and each time the app opens like that.
    * What a guest logged before that goes along, so if the account may hold a record already, ask the person first.
    * Throws if the device holds another person's logs: `leave` has to come before.
    */
@@ -254,7 +258,11 @@ export class DeviceStore implements Store {
     this.soon();
   }
 
-  /** Signs this device out and clears it. If some logs were never sent, it does nothing and says how many, unless told `anyway`. */
+  /** Stops talking to the record, for now: signed out by the record, or the yes was taken back. Everything stays here. */
+  disconnect() { this.link = null; this.callOff(); this.tell(); }
+  connected(): boolean { return this.link !== null; }
+
+  /** Signs this device out and clears it. If something was never sent, it does nothing and says how many, unless told `anyway`. */
   async leave(anyway = false): Promise<{ left: boolean; waiting: number }> {
     const waiting = await this.clear(!anyway);
     return { left: waiting === 0, waiting };
@@ -270,10 +278,12 @@ export class DeviceStore implements Store {
   // Your rights
 
   /** One file with everything, for a spreadsheet. `whole` is false if the record couldn't be reached, so only what is on this device is in it. */
-  async download(): Promise<{ name: string; type: string; text: string; whole: boolean }> {
-    const here = { entries: (await this.db.lines.toArray()).filter((l) => l.data), settings: [{ ...this.set }], profile: [flat(this.who)], concerns: this.who.concerns, medicines: this.who.medicines, facts: this.known.filter((f) => f.fact), ideas: this.said.ideas, meals: this.eats, plan: await this.db.plan.toArray() };
-    const known = !(await this.db.look("person"))!.local;
-    const record = known && this.link ? await this.patient(this.link.sender.everything()).catch(() => null) : null;
+  async download(by = this.link?.sender): Promise<{ name: string; type: string; text: string; whole: boolean }> {
+    const { profile: who, facts, council, meals, plan } = this.known;
+    const here = { entries: (await this.db.lines.toArray()).filter((l) => l.data), settings: [{ ...this.set }], profile: [flat(who)], concerns: who.concerns, medicines: who.medicines, facts: facts.filter((f) => f.fact), ideas: council.ideas, meals, plan };
+    const known = Boolean(by) || !(await this.db.look("person"))!.local;
+    // An empty table in the record must not hide what is here.
+    const record = by ? await this.patient(by.everything()).then((all) => Object.fromEntries(Object.entries(all).filter(([, rows]) => rows.length)) as typeof all, () => null) : null;
     const sent = new Set(record?.entries?.map((e) => e.id));
     // What the record doesn't hold yet comes from here.
     const tables = record ? { ...here, ...record, entries: [...(record.entries ?? []), ...here.entries.filter((l) => !sent.has(l.id))] } : here;
@@ -281,12 +291,34 @@ export class DeviceStore implements Store {
   }
 
   /** Deletes everything, in the record first and then here. If the record can't be reached it throws and deletes nothing, so nobody is told it is gone when it isn't. */
-  async deleteEverything(): Promise<void> {
-    if (!(await this.db.look("person"))!.local) {
-      if (!this.link) throw new Error("Your record can't be reached, so nothing was deleted. Try again with a signal.");
-      await this.patient(this.link.sender.deleteEverything());
-    }
+  async deleteEverything(by = this.link?.sender): Promise<void> {
+    if (by) await this.patient(by.deleteEverything());
+    else if (!(await this.db.look("person"))!.local) throw new Error("Your record can't be reached, so nothing was deleted. Try again with a signal.");
     await this.clear();
+  }
+
+  /**
+   * Deletes the record and the sign-in, and keeps everything on this device, as before anyone signed in. The logs from longer ago are fetched first.
+   * With no sender the record is gone already, deleted from another device.
+   */
+  async keepHereOnly(by?: Sender): Promise<void> {
+    const me = this.whose.id, older = by ? ((await this.patient(by.everything())).entries ?? []).filter((l) => isLine(l, me)) as unknown as Line[] : [];
+    if (by) await this.patient(by.deleteEverything());
+    this.disconnect();
+    await this.db.all(async () => {
+      const had = new Set(await this.db.lines.toCollection().primaryKeys()), id = newId();
+      await this.db.lines.bulkAdd(older.filter((l) => !had.has(l.id)).map(({ server_at: _at, ...l }: Line & { server_at?: string }) => l));
+      await this.db.lines.toCollection().modify({ person_id: id });
+      // If they sign in again one day, all of it is new to that record.
+      await this.db.waiting.clear();
+      await this.db.waiting.bulkAdd((await this.db.lines.toArray()).sort((a, b) => a.made_at.localeCompare(b.made_at)).map((l) => ({ id: l.id })));
+      await this.db.kept.bulkDelete(["mark", "thingsMark", "account"]);
+      const stamps = (await this.db.look("stamps")) ?? {}, items = itemsOf(await knownIn(this.db));
+      await this.db.keep("stamps", Object.fromEntries(Object.entries(stamps).filter(([key]) => items.has(key)).map(([key, { at }]) => [key, toSend(key, at)])));
+      await this.db.keep("changed", { n: Date.now(), set: { ...USUAL, ...(await this.db.look("settings")) } });
+      await this.db.keep("person", { id, local: true });
+    });
+    await this.changed();
   }
 
   // Inside
@@ -294,6 +326,31 @@ export class DeviceStore implements Store {
   private now() { return realTime(this.phoneClock(), this.drift); }
   private stamp() { return new Date(this.now()).toISOString(); }
   private fresh(person_id: string) { return { id: newId(), person_id, made_at: this.stamp(), replaces: null as string | null, gone: false }; }
+
+  /**
+   * Saves a change made from what is on the screen. Only the difference goes in, thing by thing: a medicine that came from another device
+   * a moment ago, and isn't in the list this change was made from, stays.
+   */
+  private save(make: Partial<Known> | ((now: Known) => Partial<Known>)) {
+    const seen = this.known, changes = changesBetween(itemsOf(seen), itemsOf({ ...seen, ...(typeof make === "function" ? make(seen) : make) }));
+    return this.alter(() => changes);
+  }
+  private async alter(make: (now: Known) => Partial<Known> | Items) {
+    await this.db.all(async () => {
+      const now = await knownIn(this.db), made = make(now);
+      await this.put(made instanceof Map ? made : changesBetween(itemsOf(now), itemsOf({ ...now, ...made })));
+    });
+    await this.changed([]);
+    this.soon();
+  }
+  /** Inside a step of the tables: puts these things in, each with the time it changed. */
+  private async put(changes: Items) {
+    if (!changes.size) return;
+    const was = await knownIn(this.db), stamps = { ...(await this.db.look("stamps")) }, clock = this.now();
+    for (const key of changes.keys()) stamps[key] = toSend(key, after(clock, stamps[key]));
+    await keepKnown(this.db, was, withChanges(was, changes));
+    await this.db.keep("stamps", stamps);
+  }
 
   /** Adds one line to the device and to the waiting line, in one step. */
   private async write(make: (person_id: string) => Promise<Line | null>): Promise<Line | null> {
@@ -313,10 +370,10 @@ export class DeviceStore implements Store {
     return line;
   }
 
-  /** Empties the device and starts it again as a new guest's. With `onlyIfSent`, does nothing while logs still wait, and says how many. */
+  /** Empties the device and starts it again as a new guest's. With `onlyIfSent`, does nothing while something still waits, and says how many. */
   private async clear(onlyIfSent = false): Promise<number> {
     const waiting = await this.db.all(async () => {
-      const waiting = onlyIfSent ? await this.db.waiting.count() : 0;
+      const waiting = onlyIfSent ? await this.db.waiting.count() + Object.values((await this.db.look("stamps")) ?? {}).filter((s) => s.waiting).length : 0;
       if (waiting) return waiting;
       await Promise.all([this.db.lines.clear(), this.db.waiting.clear(), this.db.plan.clear(), this.db.kept.clear()]);
       await this.db.keep("person", { id: newId(), local: true });
@@ -337,22 +394,22 @@ export class DeviceStore implements Store {
     return next;
   }
   private async readNow(days?: string[]) {
-    const { lines, waiting, plan, settings, profile, facts, council, meals, later, drift } = await this.db.transaction("r", [this.db.lines, this.db.waiting, this.db.plan, this.db.kept], async () => {
+    const { lines, waiting, known, open, settings, drift, person, account, news } = await this.db.transaction("r", [this.db.lines, this.db.waiting, this.db.plan, this.db.kept], async () => {
       const lines = await (days ? this.db.lines.where("day").anyOf(days) : this.db.lines).toArray();
       const waiting = await (days ? this.db.waiting.where("id").anyOf(lines.map((l) => l.id)) : this.db.waiting).toArray();
-      return { lines, waiting, plan: await this.db.plan.toArray(), settings: await this.db.look("settings"), profile: await this.db.look("profile"), facts: await this.db.look("facts"), council: await this.db.look("council"), meals: await this.db.look("meals"), later: await this.db.look("later"), drift: await this.db.look("drift") };
+      const open = await this.db.waiting.count() + Object.values((await this.db.look("stamps")) ?? {}).filter((s) => s.waiting).length;
+      return { lines, waiting, open, known: await knownIn(this.db), settings: await this.db.look("settings"), drift: await this.db.look("drift"), person: await this.db.look("person"), account: await this.db.look("account"), news: await this.db.look("news") };
     });
     for (const day of days ?? [...this.lines.keys()]) { for (const l of this.lines.get(day) ?? []) this.unsent.delete(l.id); this.lines.delete(day); }
     for (const l of lines) { const own = this.lines.get(l.day); if (own) own.push(l); else this.lines.set(l.day, [l]); }
     for (const w of waiting) this.unsent.add(w.id);
     this.arrange();
-    this.plan = plan.sort((a, b) => a.n - b.n).map(({ n: _n, ...i }) => i);
+    this.known = known;
+    this.open = open;
     this.set = { ...USUAL, ...settings };
-    this.who = { ...NOBODY, ...profile };
-    this.known = facts ?? [];
-    this.said = { ...QUIET, ...council };
-    this.eats = meals ?? [];
-    this.askedOnce = later ?? {};
+    if (person) this.whose = person;
+    this.signed = account ?? null;
+    this.told = news ?? [];
     this.drift = drift;
     this.today_ = null;
     this.tell();
@@ -378,13 +435,14 @@ export class DeviceStore implements Store {
     if (link && this.signal.online()) {
       const { person: me, sender } = link;
       this.callOff();
-      const patient: Exchange = { send: (l) => this.patient(sender.send(l)), since: (m) => this.patient(sender.since(m)), settings: (c) => this.patient(sender.settings(c)) };
+      const patient: Exchange = { send: (l) => this.patient(sender.send(l)), since: (m) => this.patient(sender.since(m)), share: (c, m) => this.patient(sender.share(c, m)), settings: (c) => this.patient(sender.settings(c)) };
       try {
         await sendWaiting(this.db, patient, me, async (days, n) => { sent += n; await this.changed(days); });
         const now = await fetchNew(this.db, patient, me, async (days, n) => { got += n; await this.changed(days); });
         const seen = Date.parse(now);
         if (Number.isNaN(seen)) throw new Error("The record didn't say what time it is.");
         await this.db.keep("drift", { seen, ahead: this.phoneClock() - seen });
+        await shareThings(this.db, patient, me, () => this.now(), () => this.changed([]));
         await shareSettings(this.db, patient, me);
         await this.changed(await letGo(this.db, now, this.zone()));
         this.tries = 0;

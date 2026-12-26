@@ -16,7 +16,7 @@ export const isLive = () => Boolean(process.env.VERCEL);
 
 /** Short name for exactly what the body does, mistakes included. Words may be put right without asking again. */
 export function lookOf(card: Card): string {
-  const seen = [card.sides, card.moments.map(({ id, pose, range, contacts, hands, seconds, first }) => ({ id, pose, range, contacts, hands, seconds, first })), card.mistakes.map(({ id, moment, view, pose }) => ({ id, moment, view, pose }))];
+  const seen = [card.sides, card.moments.map(({ id, pose, range, contacts, go, hands, seconds, first }) => ({ id, pose, range, contacts, go, hands, seconds, first })), card.mistakes.map(({ id, moment, view, pose }) => ({ id, moment, view, pose }))];
   return createHash("sha256").update(JSON.stringify(seen)).digest("hex").slice(0, 12);
 }
 export const isApproved = (card: Card, said = allSaid()): boolean => said[card.id]?.say === "yes" && said[card.id].of === lookOf(card);

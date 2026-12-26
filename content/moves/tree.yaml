@@ -103,6 +103,26 @@ asks:
   - { id: am_i_right, means: "Am I doing it right?", say: "You tell me. Is your foot clear of the knee?", show: { do: ask, check: off_the_knee } }
   - { id: how_long, means: "How long should I stay?", say: "Fifteen seconds a side. Coming down early is fine.", show: { do: show, moment: stay, view: three_quarter } }
   - { id: too_hard, means: "I keep losing my balance.", say: "Keep your toes on the floor, and a hand on the wall.", show: { do: change, to: mountain, why: "Both feet down, and the same tall standing." } }
+  - { id: hands_where, means: "What do I do with my hands?", say: "Palms together at your chest, or one hand on a wall.", show: { do: show, moment: stay, view: front, light: hands } }
+  - { id: where_look, means: "Where do I look?", say: "One still point, at eye height.", show: { do: show, moment: stay, view: front, light: head } }
+  - { id: hold_on, means: "Can I hold a wall?", say: "Yes. One fingertip on the wall is enough.", show: { do: show, moment: stay, view: front, light: hands } }
+  - { id: slipping, means: "My foot keeps slipping.", say: "Put it lower, on your calf or ankle, and press foot and leg together.", show: { do: show, moment: foot_up, view: front, light: feet } }
+  - { id: shaking, means: "My standing leg is shaking.", say: "A little shaking is normal. Touch a wall, or put the foot down.", show: { do: show, moment: stay, view: front, light: feet } }
+  - { id: toes_down, means: "Can I keep my toes on the floor?", say: "Yes. Heel on your ankle, toes down. That is a good start.", show: { do: show, moment: foot_up, view: front, light: feet } }
+  - { id: eyes_shut, means: "Should I close my eyes?", say: "Keep them open. Closed makes balance much harder.", show: { do: show, moment: stay, view: front, light: head } }
+  - { id: after_food, means: "Can I do this after eating?", say: "Wait until you don't feel full, about two hours after a big meal.", show: { do: hold } }
+  - { id: older, means: "Is this safe at my age?", say: "Stay next to a wall, toes on the floor. Ask your doctor if you fall easily.", show: { do: show, moment: foot_up, view: front, light: feet } }
+  - { id: what_for, means: "What is this good for?", say: "Better balance, and stronger ankles and hips.", show: { do: show, moment: stay, view: front, light: feet } }
+  - { id: hip_hurts, means: "My hip hurts when I open the knee.", say: "Put the foot down. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: press_foot, means: "Should I press the foot into the leg?", say: "Yes. Foot and leg press into each other, equally.", show: { do: show, moment: foot_up, view: front, light: feet } }
+  - { id: on_knee, means: "Can the foot go on the knee?", say: "No, never on the knee. On the calf or the ankle.", show: { do: show_mistake, id: foot_on_knee } }
+  - { id: knee_open, means: "How far out does the knee go?", say: "Out to the side, only as far as both hips stay level.", show: { do: show, moment: foot_up, view: front, light: knees } }
+  - { id: belly, means: "Do I firm my belly?", say: "A little, as if someone is about to poke it. Keep breathing.", show: { do: show, moment: stay, view: side, light: belly } }
+  - { id: arms_up, means: "Do my arms have to go up?", say: "No. At your chest is easier, and just as good.", show: { do: show, moment: stay, view: front, light: hands } }
+  - { id: one_side_worse, means: "One side is much harder. Why?", say: "That is common. Start with the harder side, toes on the floor.", show: { do: show, moment: foot_up, view: front, light: feet } }
+  - { id: arch_tired, means: "My standing foot aches.", say: "Spread the toes, press evenly, and rest when it aches.", show: { do: show, moment: stay, view: front, light: feet } }
+  - { id: hip_out, means: "My hip pushes out to the side.", say: "Squeeze that buttock, and pull the hip back under you.", show: { do: show, moment: stay, view: front, light: hips } }
+  - { id: standing_knee, means: "Is the standing leg locked?", say: "Straight, but soft. Don't push the knee back.", show: { do: show, moment: stay, view: side, light: knees } }
 
 views: { default: three_quarter, hips: front, back: side }
 easier:

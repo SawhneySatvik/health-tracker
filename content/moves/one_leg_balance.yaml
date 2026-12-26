@@ -1,0 +1,126 @@
+id: one_leg_balance
+version: 1
+reviewed_by: null
+names: { en: One-leg balance, hi: एक पैर पर संतुलन }
+heard_as: [one leg balance, single leg balance, single leg stand, one leg stand, stand on one leg, balance on one foot, flamingo stand, एक पैर पर संतुलन, एक पैर पर खड़े होना, एक टाँग पर खड़े रहना]
+not_same_as: [tree]
+goal: Stand on one foot with the other just off the floor, hips level, breath easy.
+group: gym
+base: standing
+space: Stand within a hand's reach of a wall or a kitchen counter, on a floor that grips.
+kit: [wall]
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { hip_out: 2, hip_turn: 4, knee_bend: 4, hip_bend: 2, ankle_up: 2, arm_up: 14, arm_round: 74, elbow_bend: 10 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [feet], help: [buttocks, belly] }
+    feel: Your weight moving slowly onto one foot.
+    stuck: Rest one hand on the wall before you begin.
+  - id: foot_up
+    pose: { hip_out_l: -5, hip_turn_l: 4, knee_bend_l: 6, hip_bend_l: 3, ankle_up_l: 3, hip_out_r: 2, hip_turn_r: 4, hip_bend_r: 34, knee_bend_r: 60, ankle_up_r: 4, arm_up: 34, arm_round: 78, elbow_bend: 14 }
+    range: { hip_bend_r: [14, 50], knee_bend_r: [26, 80] }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [buttocks, feet], help: [hips, calf] }
+    feel: The standing foot waking up as the other one leaves.
+    stuck: Lift only the heel, and leave the toes down.
+  - id: stay
+    pose: { hip_out_l: -5, hip_turn_l: 4, knee_bend_l: 6, hip_bend_l: 3, ankle_up_l: 3, hip_out_r: 2, hip_turn_r: 4, hip_bend_r: 34, knee_bend_r: 60, ankle_up_r: 4, arm_up: 34, arm_round: 78, elbow_bend: 14 }
+    range: { hip_bend_r: [14, 50], knee_bend_r: [26, 80] }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }]
+    hands: open
+    seconds: 10
+    breath: easy
+    muscles: { main: [buttocks, feet], help: [calf, belly, hips] }
+    feel: Small movements in your ankle, and a quiet chest.
+    stuck: Touch the wall with a fingertip.
+  - id: foot_down
+    pose: { hip_out: 2, hip_turn: 4, knee_bend: 4, hip_bend: 2, ankle_up: 2, arm_up: 14, arm_round: 74, elbow_bend: 10 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [buttocks], help: [thigh_front, belly] }
+    feel: Your foot landing without a sound.
+    stuck: Hold the wall as you come down.
+
+keep: [A wall within reach., Hips level., Eyes on one still point., Breath moving.]
+tempo: { usual: "Fifteen to thirty seconds a side", learning: "Five to ten seconds a side, fingertips on the wall", count: "In, and out. In, and out." }
+
+say:
+  set_up:
+    action: Stand near a wall and move your weight onto one foot.
+    outside: Pick one still point at eye height, and look at it.
+    inside: Standing knee soft, belly gently firm.
+    picture: Like waiting at a bus stop, resting on one leg.
+    feel: Feel that whole foot get heavy.
+  foot_up:
+    action: Lift the other foot a hand's width off the floor.
+    outside: Press the standing foot down as the other one leaves.
+    inside: Keep both hips level, and stay tall.
+    picture: Like lifting your foot over a puddle.
+    feel: Feel the side of your standing hip switch on.
+  stay:
+    action: Stay, and breathe slowly.
+    outside: Keep your eyes on that one point.
+    inside: Hip over the foot, not pushed out to the side.
+    picture: Like a coconut tree in a light wind.
+    feel: Feel your ankle make small corrections. That is the work.
+  foot_down:
+    action: Lower your foot slowly, and stand on both.
+    outside: Put it down without a sound.
+    inside: Keep your belly gently firm until it lands.
+    picture: Like stepping off a boat onto the bank.
+    feel: Feel both feet share your weight again.
+
+checks:
+  - { id: hips_level, ask: "Do both hips feel level?", no_means: hip_pushes_out }
+  - { id: wall_near, ask: "Can you touch the wall without leaning?", no_means: too_far_from_wall }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: hip_pushes_out, looks: "The standing hip pushes out to the side.", why: "Hanging on the hip, not using the muscle.", fix: "Press the standing foot down and grow taller.", moment: stay, view: front, pose: { root_roll: 17, back_side: -20, hip_out_l: -26, hip_out_r: -8 } }
+  - { id: leaning, looks: "The chest leans over to one side.", why: "The body is looking for balance with its weight.", fix: "Lower the lifted foot, and bring your head over your hips.", moment: stay, view: front, pose: { back_side: 18 } }
+  - { id: looking_down, looks: "The head drops to watch the foot.", why: "Checking the foot with the eyes.", fix: "Look at one still point, at eye height.", moment: stay, view: side, pose: { neck_bend: 34, chest_bend: 12 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "One leg first, then the other, for the same time.", show: { do: show, moment: stay, view: front, light: feet } }
+  - { id: how_far, means: "How far do I go?", say: "Only a hand's width off the floor. Higher is not better.", show: { do: show, moment: foot_up, view: side, light: feet } }
+  - { id: breathe, means: "When do I breathe?", say: "Slowly, all the way through. Never hold it.", show: { do: show, moment: stay, view: three_quarter, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Your standing foot, that ankle, and the side of that hip.", show: { do: show, moment: stay, view: front, light: buttocks } }
+  - { id: slower, means: "Go slower.", say: "Slower. Take one more breath.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Head, hips and foot in one line.", show: { do: show, moment: stay, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Foot down. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Stand on one foot, the other just off the floor. Stay there.", show: { do: show, moment: foot_up, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: do both hips feel level?", show: { do: ask, check: hips_level } }
+  - { id: how_many, means: "How long should I stay?", say: "Start with five to ten seconds a side. Build up slowly.", show: { do: show, moment: stay, view: three_quarter } }
+  - { id: too_hard, means: "I keep losing my balance.", say: "Keep both feet down first. Stand tall, one hand on the wall.", show: { do: change, to: mountain, why: "Both feet down, and the same tall standing." } }
+  - { id: hold_on, means: "Can I hold a wall?", say: "Yes. Fingertips on the wall is a good way to start.", show: { do: show, moment: stay, view: front, light: hands } }
+  - { id: wobble, means: "My ankle is shaking. Is that normal?", say: "Yes. A little shaking is your balance learning. Rest when it tires.", show: { do: show, moment: stay, view: front, light: feet } }
+  - { id: eyes_shut, means: "Should I close my eyes?", say: "Keep them open. Closed makes balance much harder.", show: { do: show, moment: stay, view: front, light: head } }
+  - { id: older, means: "Is this safe at my age?", say: "Yes, with a hand on something firm. If you fall easily, ask your doctor first.", show: { do: hold } }
+
+views: { default: three_quarter, hips: front, back: side, feet: front }
+easier:
+  - { to: mountain, why: "Both feet down, and the same tall standing." }
+harder:
+  - { to: tree, why: "The same balance, with one foot resting on your leg." }
+  - { to: one_leg_calf_raise, why: "One foot again, and that heel goes up and down." }
+swap:
+  - { to: mountain, why: "Both feet down, and the same tall standing." }
+  - { to: calf_raise, why: "Stronger ankles, with both feet on the floor." }
+caution:
+  - { who: balance, do: easier, use: mountain }
+  - { who: knee, do: easier, use: mountain }
+  - { who: ankle, do: easier, use: mountain }
+  - { who: hip, do: easier, use: mountain }
+  - { who: pregnant, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { foot_height: ours, hold: ours, eyes_open: ours }

@@ -1,6 +1,6 @@
 import { addDays, type Entry } from "@taal/store";
 import { describe, expect, it } from "vitest";
-import { allowed, canDo, change, conditionsOf, decide, dishAllowed, factsOf, forToday, growth, isGentle, LIBRARY, mainOf, makeWeek, minutesFor, nextDose, noFacts, readDose, rowOf, sessionsOf, writeDose, type Concern, type Facts, type Idea, type Item, type Medicine, type Person, type PlanChange, type Session, type Setup } from "../src/index.ts";
+import { allowed, canDo, change, conditionsOf, decide, dishAllowed, factsOf, forToday, growth, isGentle, JUMPS, LIBRARY, mainOf, makeWeek, NO_JUMPS_WITH, minutesFor, nextDose, noFacts, readDose, rowOf, sessionsOf, writeDose, type Concern, type Facts, type Idea, type Item, type Medicine, type Person, type PlanChange, type Session, type Setup } from "../src/index.ts";
 import { cards, shelf } from "./shelf.ts";
 
 const START = "2026-12-28", card = (id: string) => cards.find((c) => c.id === id)!;
@@ -187,4 +187,23 @@ describe("sixty made-up lives, fourteen days each, with ideas that are often bad
     expect(unsafe / total).toBeGreaterThan(1 / 3 * 0.5); expect(taken).toBeGreaterThan(50);
   });
   it("knows what the conditions are", () => expect(conditionsOf({ facts: noFacts(START), concerns: [], medicines: [med("Lantus")] }).has("sugar_lowering_medicine")).toBe(true));
+});
+
+describe("jumps and fast weights", () => {
+  const used = [false, false, false, false, false, false, false, true] as Setup["screen"], everything = { place: "gym" as const, kit: ["dumbbells" as const, "step" as const, "bench" as const], minutes: 90, days: 6 };
+  const what = (items: Item[]) => moves(items).map((m) => m.id);
+  it("never reach a beginner, by plan or by asking", () => {
+    for (const goal of ["move", "stronger", "lose", "calm", "manage"] as const) for (const past of [() => [], () => [{ day: START, sets: [{ reps: 8, felt: "easy" as const }] }]]) {
+      const who = person({ setup: { ...everything, goal } }), week = makeWeek(who, START, shelf({ past }));
+      expect(what(week).filter((id) => JUMPS.includes(id))).toEqual([]);
+      for (const id of JUMPS) expect(change(week, { on: "move", do: "add", what: id } as PlanChange, START, who, shelf()).verdict).toEqual({ ok: false, rule: "too_soon" });
+    }
+  });
+  it("never stand beside a heart, knee or pregnancy note, even for someone used to it", () => {
+    for (const it of NO_JUMPS_WITH) {
+      const who = person({ setup: { ...everything, goal: "stronger", screen: used, doctor_agreed: true }, concerns: [{ id: "c", kind: it === "pregnant" ? "pregnancy" : "condition", what: it, state: "now" } as unknown as Concern] });
+      for (const id of JUMPS) expect(allowed({ ...card(id), caution: [], not_today: [] }, who), `${it} ${id}`).toMatchObject({ ok: false });
+    }
+  });
+  it("are open to someone who has been active and has none of those", () => expect(allowed(card("jump_squat"), person({ setup: { ...everything, screen: used } }))).toEqual({ ok: true }));
 });

@@ -1,0 +1,120 @@
+id: frog_pump
+version: 1
+reviewed_by: null
+names: { en: Frog pump, hi: फ़्रॉग पंप }
+heard_as: [frog pump, frog pumps, frog bridge, frog glute bridge, butterfly bridge, soles together bridge, फ़्रॉग पंप, मेंढक ब्रिज, तलवे मिलाकर कूल्हे उठाना]
+not_same_as: [glute_bridge, one_leg_bridge, bridge, bound_angle]
+goal: On your back, soles together and knees wide, lift your hips a little and squeeze.
+group: gym
+base: face_up
+space: A mat, and room for both knees to open wide.
+kit: [mat]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { root_pitch: -96, hip_bend: 27, hip_out: 44, hip_turn: 41, knee_bend: 117, ankle_up: -13, low_back_bend: 3, mid_back_bend: 3, arm_up: 18, arm_round: 116, forearm_turn: -84 }
+    contacts: [{ part: hip, "on": floor }, { part: back, "on": floor }, { part: shoulders, "on": floor }, { part: head, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [buttocks], help: [hips] }
+    feel: Your knees falling open, your back resting.
+    stuck: Slide your feet a little away from you.
+  - id: lift
+    pose: { root_pitch: -121, hip_bend: -12, hip_out: 42, hip_turn: 45, knee_bend: 114, ankle_up: -14, low_back_bend: 12, mid_back_bend: 10, neck_bend: 10, arm_up: 24, arm_round: 136, elbow_bend: 2, forearm_turn: -84 }
+    contacts: [{ part: shoulders, "on": floor }, { part: head, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 1.5
+    breath: out
+    muscles: { main: [buttocks], help: [hips, thigh_back, belly] }
+    feel: Your buttocks pushing your hips up.
+    stuck: Lift only a little. This one is always small.
+  - id: squeeze
+    pose: { root_pitch: -121, hip_bend: -12, hip_out: 42, hip_turn: 45, knee_bend: 114, ankle_up: -14, low_back_bend: 12, mid_back_bend: 10, neck_bend: 10, arm_up: 24, arm_round: 136, elbow_bend: 2, forearm_turn: -84 }
+    contacts: [{ part: shoulders, "on": floor }, { part: head, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 1.5
+    breath: out
+    muscles: { main: [buttocks], help: [hips, thigh_back, belly] }
+    feel: A hard squeeze deep in both buttocks.
+    stuck: Put a hand on your hip and squeeze under it.
+  - id: lower
+    pose: { root_pitch: -96, hip_bend: 27, hip_out: 44, hip_turn: 41, knee_bend: 117, ankle_up: -13, low_back_bend: 3, mid_back_bend: 3, arm_up: 18, arm_round: 116, forearm_turn: -84 }
+    contacts: [{ part: hip, "on": floor }, { part: back, "on": floor }, { part: shoulders, "on": floor }, { part: head, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [buttocks], help: [hips, thigh_back] }
+    feel: Your buttocks letting go bit by bit.
+    stuck: Rest on the mat and shake your legs out.
+
+keep: ["Soles together, knees wide.", "Ribs down, tail tucked under.", Your chin stays a little tucked., Breath never held.]
+tempo: { usual: 1-1-2-0, learning: 2-2-3-0, count: "Up, two. Hold, two. Down, two." }
+
+say:
+  set_up:
+    action: Lie on your back, soles together, knees open wide.
+    outside: Rest the outer edges of your feet on the mat.
+    inside: Let your lower back sink towards the mat.
+    picture: Like a frog lying on its back in the sun.
+    feel: Feel both knees hang open, without forcing them.
+  lift:
+    action: Press your feet into each other and lift your hips.
+    outside: Push the edges of your feet into the mat.
+    inside: Squeeze your buttocks first, then the hips rise.
+    picture: Like the lid of a tiffin box opening a little.
+    feel: Feel your buttocks do it, not your lower back.
+  squeeze:
+    action: Stay up and squeeze hard for two counts.
+    outside: Point your belt buckle at the ceiling.
+    inside: Tuck your tail under and keep your ribs down.
+    picture: Like squeezing a lemon till the last drop.
+    feel: Feel both sides squeeze the same amount.
+  lower:
+    action: Lower your hips slowly until they touch the mat.
+    outside: Put your belt down softly, back first.
+    inside: Keep your knees wide all the way down.
+    picture: Like setting down a sleeping baby.
+    feel: Feel the squeeze fade, then start again.
+
+checks:
+  - { id: where_work, ask: "Where is the work: your buttocks, or your lower back?", no_means: back_arches }
+  - { id: knees_open, ask: "Are your knees still wide, or closing in?", no_means: knees_close }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: back_arches, looks: "The belly pushes up and the lower back bends hard.", why: "Trying to go as high as a bridge.", fix: "Go lower. Tuck your tail and squeeze.", moment: squeeze, view: side, pose: { low_back_bend: -25, mid_back_bend: -20, chest_bend: -18, neck_bend: -10, root_pitch: -96, hip_bend: -28 } }
+  - { id: knees_close, looks: "The knees come up towards each other.", why: "The front of the thighs is taking over.", fix: "Let your knees fall open, soles together.", moment: squeeze, view: front, pose: { hip_out: 14, hip_turn: 14 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both sides, together.", show: { do: show, moment: squeeze, view: front } }
+  - { id: how_far, means: "How far do I go?", say: "About a hand's height off the mat. It is small.", show: { do: show, moment: squeeze, view: side, light: buttocks } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as you lift. Breathe in going down.", show: { do: show, moment: lift, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Deep in your buttocks, near the outside of the hips.", show: { do: show, moment: squeeze, view: three_quarter, light: buttocks } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The hips lift, the ribs stay down.", show: { do: show, moment: squeeze, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Soles together, knees wide, lift, squeeze, lower. Watch once.", show: { do: show, moment: lift, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: buttocks, or lower back?", show: { do: ask, check: where_work } }
+  - { id: how_many, means: "How many should I do?", say: "Ten to twenty small ones. They should burn near the end.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then put your feet flat and do the glute bridge.", show: { do: change, to: glute_bridge, why: "Feet flat is easier on the hips." } }
+  - { id: feel_nothing, means: "I don't feel it in my buttocks.", say: "Slide your heels closer, or further. Everyone's spot is different.", show: { do: show, moment: set_up, view: side, light: feet } }
+  - { id: knees_not_down, means: "My knees don't go down to the floor.", say: "They don't have to. Half open is fine.", show: { do: show, moment: set_up, view: front, light: hips } }
+  - { id: add_weight, means: "Can I add a weight?", say: "Later. A dumbbell across the hips, held with both hands.", show: { do: hold } }
+
+views: { default: three_quarter, back: side, knees: front, feet: front, hips: side }
+easier:
+  - { to: glute_bridge, why: "Feet flat is easier on the hips." }
+harder:
+  - { to: one_leg_bridge, why: "One leg does all the lifting." }
+swap:
+  - { to: hip_hinge, why: "Works the same muscles standing up." }
+caution:
+  - { who: pregnant, do: ask_doctor }
+  - { who: just_gave_birth, do: ask_doctor }
+  - { who: hip, do: easier, use: glute_bridge }
+  - { who: knee, do: easier, use: glute_bridge }
+  - { who: lower_back, do: easier, use: glute_bridge }
+not_today: [recent_operation]
+evidence: { height: ours, tempo: ours, cues: ours }

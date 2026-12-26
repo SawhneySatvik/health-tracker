@@ -169,6 +169,11 @@ describe("privacy, cache and languages", () => {
     expect(fetch.sent).toHaveLength(1);
     expect((await createRouter({ mode: "sample", allowFakeSafety: true }).checkSafety("x", q, me)).value.a!.noul).toBe(0.02);
   });
+  it("translates in a written tone and names the language it reads, and has another translator for when the first is down", async () => {
+    const sent: Record<string, string>[] = [], r = createRouter({ apiKey: "KEY-abc", sleep: async () => {}, fetch: async (_u, init) => { const b = JSON.parse(String(init.body)); sent.push(b); return b.mode === "formal" && b.input === "Rash" ? fail(503) : new Response(JSON.stringify({ request_id: "r", translated_text: b.model })); } }), [first, second] = ROUTES.translate.steps.map((x) => x.model);
+    expect((await r.translate("Numb toes", "bn", me, "en")).value).toBe(first); expect(sent[0]).toMatchObject({ mode: "formal", source_language_code: "en-IN", target_language_code: "bn-IN" });
+    expect((await r.translate("Rash", "bn", me, "en")).value).toBe(second); expect(sent.at(-1)).toMatchObject({ source_language_code: "auto" });
+  });
   it("knows both codes for Odia", () => {
     expect(["or-IN", "od-IN", "Odia", "oriya"].map(toLanguage)).toEqual(["od", "od", "od", "od"]);
     expect([toSarvam("od"), toSarvam("od", "dictate"), toSarvam("hi", "dictate")]).toEqual(["od-IN", "or-IN", "hi-IN"]);
@@ -185,8 +190,8 @@ describe("every task", () => {
       r.hear(sound, owner), r.catchUp(sound, owner), r.structureLog({ ...ask, ...schema }, owner), r.coachReply(ask, owner), r.coachPropose({ ...ask, ...schema }, owner),
       r.readPlate({ base64: "aa", mime: "image/png" }, { system: "s", ask: "what", ...schema }, owner), r.checkSafety("x", { a: { type: "noul", instructions: "?" } }, owner),
       r.saidOrGuessed("x", { a: { type: "choice", criteria: { said: "s", guessed: "g" } } }, owner), r.embed(["a", "b"], owner), r.speak("hi", owner, { language: "hi", voice: "v", backup: "b" }),
-      r.translate("hi", "ta", owner), r.transliterate("hi", "hi", "en", owner), r.detectLanguage("hi", owner), r.readDocument({ bytes: new Uint8Array([1]), mime: "image/png" }, 1, owner), r.documentStatus("j", owner), r.documentResult("j", owner),
-      r.makeVoice(sound, "n", "hi", consent, owner), r.speakAs("hi", "v", "hi", consent, owner), r.dubClip(10, "en", ["hi"], owner), r.startDub("j", owner), r.dubStatus("j", owner), r.weeklyReview("a", "How was my week?", owner), r.converseJson({ system: "s", messages: [] }, owner),
+      r.translate("hi", "ta", owner, "en"), r.transliterate("hi", "hi", "en", owner), r.detectLanguage("hi", owner), r.readDocument({ bytes: new Uint8Array([1]), mime: "image/png" }, 1, owner), r.documentStatus("j", owner), r.documentResult("j", owner),
+      r.makeVoice(sound, "n", "hi", consent, owner), r.speakAs("hi", "v", "hi", consent, owner), r.deleteVoice("v", owner), r.dubClip(10, "en", ["hi"], owner), r.startDub("j", owner), r.dubStatus("j", owner), r.weeklyReview("a", "How was my week?", owner), r.converseJson({ system: "s", messages: [] }, owner),
     ]);
     expect(all.every((x) => x.trace.sample && x.trace.credits === 0 && x.value !== undefined)).toBe(true);
     expect((await r.status()).spent.total).toBe(0);

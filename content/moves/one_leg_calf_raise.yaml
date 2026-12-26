@@ -1,0 +1,122 @@
+id: one_leg_calf_raise
+version: 1
+reviewed_by: null
+names: { en: One-leg calf raise, hi: एक पैर काफ़ रेज़ }
+heard_as: [one leg calf raise, single leg calf raise, single leg standing calf raise, one leg heel raise, single leg heel raise, one foot calf raise, एक पैर काफ़ रेज़, एक पैर पर एड़ी उठाना, एक पंजे पर खड़े होना]
+not_same_as: [calf_raise]
+goal: Stand on one foot at a wall, lift that heel high, and lower it slowly.
+group: gym
+base: standing
+space: A bare wall in front of you, close enough for bent elbows.
+kit: [wall]
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { hip_out: 2, hip_turn: 5, hip_out_l: -3, knee_bend_r: 62, hip_bend_r: 2, ankle_up_r: -16, arm_up: 74, arm_round: 14, elbow_bend: 44, forearm_turn: -70, wrist_bend: -62 }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }, { part: hand, "on": wall }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [calf], help: [buttocks, belly] }
+    feel: All your weight on one whole foot.
+    stuck: Put the other toes down lightly beside you.
+  - id: rise
+    pose: { root_pitch: 1, hip_out: 2, hip_turn: 5, hip_out_l: -3, ankle_up_l: -36, toes_up_l: 36, knee_bend_r: 62, hip_bend_r: 2, ankle_up_r: -16, arm_up: 66, arm_round: 14, elbow_bend: 44, forearm_turn: -70, wrist_bend: -62 }
+    contacts: [{ part: ball, side: left, "on": floor }, { part: hand, "on": wall }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [calf], help: [feet] }
+    feel: The back of one lower leg getting hard.
+    stuck: Push the wall a little more with your hands.
+  - id: top
+    pose: { root_pitch: 1, hip_out: 2, hip_turn: 5, hip_out_l: -3, ankle_up_l: -36, toes_up_l: 36, knee_bend_r: 62, hip_bend_r: 2, ankle_up_r: -16, arm_up: 66, arm_round: 14, elbow_bend: 44, forearm_turn: -70, wrist_bend: -62 }
+    contacts: [{ part: ball, side: left, "on": floor }, { part: hand, "on": wall }]
+    hands: open
+    seconds: 1
+    breath: pause
+    muscles: { main: [calf], help: [feet, buttocks] }
+    feel: One heel high, and your ankle steady.
+    stuck: Come down a little, or use both feet to go up.
+  - id: lower
+    pose: { hip_out: 2, hip_turn: 5, hip_out_l: -3, knee_bend_r: 62, hip_bend_r: 2, ankle_up_r: -16, arm_up: 74, arm_round: 14, elbow_bend: 44, forearm_turn: -70, wrist_bend: -62 }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }, { part: hand, "on": wall }]
+    hands: open
+    seconds: 3
+    breath: in
+    muscles: { main: [calf], help: [feet] }
+    feel: Your calf slowing you all the way.
+    stuck: Put the other foot down and shake that leg out.
+
+keep: [Weight over the big toe., "Hands only for balance, not to climb.", The heel comes down slowly., Breath never held.]
+tempo: { usual: 2-1-3-0, learning: 3-1-4-0, count: "Up, two. Hold. Down, two, three." }
+
+say:
+  set_up:
+    action: Palms on a wall, stand on one foot, bend the other knee.
+    outside: Point your standing toes straight at the wall.
+    inside: Hips level, standing knee soft, belly gently firm.
+    picture: Like a flamingo resting beside a wall.
+    feel: Feel your heel, big toe and little toe press down.
+  rise:
+    action: Push through your big toe and lift that heel for two.
+    outside: Push the floor away with the front of your foot.
+    inside: Squeeze the back of your lower leg.
+    picture: Like looking for a tin on the top shelf.
+    feel: Feel one calf do all the lifting.
+  top:
+    action: Hold for one. Heel as high as it goes.
+    outside: Keep your big toe pressed down.
+    inside: Ankle straight, not rolling outwards.
+    picture: Like a kite held still on its string.
+    feel: Feel the squeeze behind your lower leg.
+  lower:
+    action: Lower the heel for three until it touches the floor.
+    outside: Touch the floor without a sound.
+    inside: Let your ankle bend slowly.
+    picture: Like letting down a full bucket into a well.
+    feel: Feel your calf hold you back all the way.
+
+checks:
+  - { id: big_toe, ask: "At the top, is your weight on the big toe or the little toe?", no_means: ankle_rolls_out }
+  - { id: hands_light, ask: "Could you lift one palm off the wall for a moment?", no_means: hands_pushing }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: heel_low, looks: "The heel hardly leaves the floor.", why: "One calf is tired, or not strong enough yet.", fix: "Go up on two feet, and come down on one.", moment: top, view: side, pose: { ankle_up_l: -10, toes_up_l: 10 } }
+  - { id: knee_bends, looks: "The standing knee bends and pushes you up.", why: "The thigh is helping a tired calf.", fix: "Keep that knee long and still.", moment: top, view: side, pose: { knee_bend_l: 40, hip_bend_l: 26, ankle_up_l: -8, root_pitch: 10 } }
+  - { id: hip_drops, looks: "The hip slides out over the standing foot.", why: "The side of your hip has let go.", fix: "Squeeze the standing buttock. Hips level.", moment: top, view: back, pose: { hip_out_l: -16, hip_out_r: 14 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "One foot for the whole set, then the other foot.", show: { do: show, moment: rise, view: back, light: calf } }
+  - { id: how_far, means: "How far do I go?", say: "As high as your heel goes, then all the way down.", show: { do: show, moment: top, view: side, light: feet } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out going up. Breathe in coming down.", show: { do: show, moment: rise, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The back of the leg you stand on, below the knee.", show: { do: show, moment: top, view: side, light: calf } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Watch one heel go up, high and slow.", show: { do: show, moment: top, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Stand on one foot at a wall. Lift that heel, stop, lower it.", show: { do: show, moment: rise, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: big toe, or little toe?", show: { do: ask, check: big_toe } }
+  - { id: how_many, means: "How many should I do?", say: "Five on each foot is a good start.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then do it on both feet. It is the same move.", show: { do: change, to: calf_raise, why: "Two feet share your weight." } }
+  - { id: cramp, means: "My calf is cramping.", say: "Heel down. Stand still and press it gently into the floor.", show: { do: hold } }
+  - { id: other_foot, means: "What do I do with the other foot?", say: "Bend that knee and let the foot rest in the air.", show: { do: show, moment: set_up, view: side } }
+
+views: { default: side, heels: side, ankles: back, balance: back }
+easier:
+  - { to: calf_raise, why: "Two feet share your weight." }
+harder:
+  - { to: squat_calf_raise, why: "A squat first, and no wall to hold." }
+swap:
+  - { to: calf_raise, why: "The same muscle, with both feet down." }
+  - { to: tree, why: "One foot again, but the heel stays down." }
+caution:
+  - { who: ankle, do: avoid }
+  - { who: knee, do: easier, use: calf_raise }
+  - { who: hip, do: easier, use: calf_raise }
+  - { who: balance, do: easier, use: sit_to_stand }
+  - { who: pregnant, do: ask_doctor }
+  - { who: just_gave_birth, do: easier, use: calf_raise }
+not_today: [recent_operation]
+evidence: { height: ours, tempo: ours, reps: ours }

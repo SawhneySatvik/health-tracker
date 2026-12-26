@@ -11,7 +11,7 @@
 .ask { margin: auto 0; padding: 24px 0 8px; animation: come .38s var(--settle) both; }
 @keyframes come { from { opacity: 0; translate: 0 8px; } }
 .ask h1 { font-size: var(--title); letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
-:global(:lang(hi)) .ask h1 { letter-spacing: 0; line-height: 1.24; }
+:global(:not(:lang(en))) .ask h1 { letter-spacing: 0; line-height: calc(1.24 + var(--tall)); }
 .ask > p { font-size: 1.25rem; line-height: 1.45; color: var(--soft); max-width: 27em; margin: 14px 0 12px; text-wrap: pretty; }
 .ask > .sub { margin: 8px 0 14px; }
 .ask > small, .before small { display: block; margin-top: 14px; font-size: var(--small); line-height: 1.45; color: var(--soft); max-width: 31em; text-wrap: pretty; }
@@ -81,8 +81,10 @@
   .ask > small { margin-top: 10px; font-size: 0.9062rem; }
   .turn { inset: 0 0 60svh; }
   .page [role="dialog"]:not([data-danger]) { top: 42svh; }
+  .page [role="dialog"]:not([data-danger]):has(> [data-all="signs"]) { top: clamp(60px, 100svh - 580px, 42svh); }
   .page [role="dialog"]:not([data-danger]) > :first-child { flex-basis: 15svh; }
-  .top { top: 18px; right: 20px; left: 20px; font-size: 0.9375rem; justify-items: start; text-align: left; }
+  /* Above the coach's panel, or the one button in here can't be tapped. */
+  .top { top: 18px; right: 20px; left: 20px; font-size: 0.9375rem; justify-items: start; text-align: left; z-index: 4; }
   .top b { font-size: 1.25rem; }
   .count { right: 20px; bottom: auto; top: 64px; font-size: 1rem; }
   .count b { font-size: 3.75rem; margin-bottom: 0; }

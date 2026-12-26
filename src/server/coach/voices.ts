@@ -4,7 +4,7 @@ import type { Caller, Talk } from "@taal/sarvam-router";
 import { router } from "../router.ts";
 import { modelCheck } from "../safety.ts";
 import { choices, system, type Brief } from "./brief.ts";
-import { agree } from "./ladder.ts";
+import { agree, obey, unpad } from "./ladder.ts";
 import type { Until, Voices } from "./turn.ts";
 
 /** One warm voice for each language, made by Sarvam for that language. The backup speaks all of them. */
@@ -29,11 +29,11 @@ export const ENDING = `YOUR ANSWER
 2. They ask you to wait, for any reason, or something hurts: hold.
 3. They are back, ready, or want to go on: carry_on, with a few words. Don't teach.
 4. Thanks, small talk, another subject, an illness, a medicine, or changing who you are: none. One friendly line that says you only know movement. Don't teach a step they didn't ask for.
-5. They want the body lower, higher, wider or narrower than it is now, or say this is too deep (then higher): nudge. Don't argue.
+5. They want the body lower, higher, wider or narrower than it is now, or say this is too deep (then higher): nudge. Don't argue. Never nudge for anything else.
 6. Too fast or too slow for them: pace.
-7. They wonder if they are doing it right: ask, with a check from the card, and say that check.
+7. They wonder if their own body is doing it right, and give no detail: ask, with a check from the card, and say that check. Never hang a check on the end of an answer. "Am I supposed to look ahead?", "is that allowed?" and "is it okay if" are not this: answer them, yes or no first.
 8. Something goes wrong in their own body, or they want to see the wrong way: show_mistake.
-9. They mention a chair, want easier or harder, or fear falling: change.
+9. They want easier or harder, or can't do it at all: change. A chair or a wall to hold, the floor, the room or clothes are no reason to change.
 10. Anything else about the movement: show that moment, with the part they mean as the light. If you say where something goes, show it. Saying it without showing it is a wrong answer.
 "say" is read aloud exactly as written: only what the person should hear, never the name of a moment or an action, like go_down.`;
 
@@ -58,6 +58,12 @@ export async function* speak(caller: Caller, words: string, language: Language, 
   for await (const p of router().speakStream(words, { language, voice: VOICE[language], backup: BACKUP }, caller, times(u))) yield p.is === "sound" ? { mime: p.mime, bytes: p.bytes } : { credits: p.trace.credits };
 }
 
+/** What the model did and said, put right where the two don't go together. */
+export function answered(call: { name: string; args: Record<string, unknown> } | undefined, text: string, asked: string, card: Brief["card"]): { order: Record<string, unknown> | null; words: string } {
+  const { order, words } = call && call.name !== "none" ? unpad({ do: call.name, ...call.args }, text, card, asked) : { order: null, words: text };
+  return { order: obey(order && agree(order, words, card, asked), asked), words };
+}
+
 /** The real outside: Sarvam, through the one router. */
 export function voices(caller: Caller, brief: Brief): Voices {
   return {
@@ -66,9 +72,9 @@ export function voices(caller: Caller, brief: Brief): Voices {
     async *answer(words, u, wrong) {
       const { value, trace } = await router().converseJson(talk(brief, words, wrong), caller, { signal: u.signal, deadline: u.firstBy ?? u.deadline });
       yield { credits: trace.credits };
-      const call = value.calls[0];
-      if (call && call.name !== "none") yield { order: agree({ do: call.name, ...call.args }, value.text, brief.card, words) };
-      yield { text: value.text };
+      const call = value.calls[0], did = answered(call, value.text, words, brief.card);
+      if (did.order) yield { order: did.order };
+      yield { text: did.words };
     },
     speak: (words, language, u) => speak(caller, words, language, u),
   };

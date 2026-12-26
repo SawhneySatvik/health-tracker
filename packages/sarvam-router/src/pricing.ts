@@ -6,7 +6,7 @@ const PER_MILLION: Record<string, { in: number; out: number; cached?: number }> 
 const PER_THOUSAND_CHARS: Record<string, number> = {
   "bulbul:v4-flash": 2, "bulbul:v3": 3, "instant-voice-cloning": 2, "mayura:v1": 2, "sarvam-translate:v1": 2, "transliterate": 2, "text-lid": 0.35,
 };
-const PER_MINUTE: Record<string, number> = { "saaras:v4": 0.49, "dictate-v1-2026-11-05": 0.5, "outbound-call": 3.9, "dubbing": 40 };
+const PER_MINUTE: Record<string, number> = { "saaras:v4": 0.49, "dictate-v1-2026-11-05": 0.5, "outbound-call": 3.9, "web-call": 3.5, "dubbing": 40 };
 
 /** `cached` is the part of the input that Sarvam already held, at a lower price. */
 export const tokenCost = (model: string, input: number, output = 0, cached = 0) => {
@@ -16,6 +16,8 @@ export const tokenCost = (model: string, input: number, output = 0, cached = 0) 
 };
 export const charCost = (model: string, chars: number) => (chars * PER_THOUSAND_CHARS[model]!) / 1000;
 export const minuteCost = (model: string, seconds: number) => (seconds * PER_MINUTE[model]!) / 60;
+/** Talks with an agent are paid by the minute that was begun: 61 seconds are two. */
+export const begunMinutesCost = (model: string, seconds: number) => minuteCost(model, Math.ceil(seconds / 60) * 60);
 export const PAGE_COST = 0.5;
 /** Rough and on the high side: Indian scripts take more tokens for each character than English. */
 export const guessTokens = (text: string) => Math.ceil(text.length / 2);

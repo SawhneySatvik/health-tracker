@@ -26,3 +26,15 @@ export function pcm(bytes: Uint8Array, left: number[] = []): { samples: Float32A
   for (let i = 0; i < n; i++) samples[i] = view.getInt16(i * 2, true) / 0x8000;
   return { samples, left: all.length % 2 ? [all[all.length - 1]] : [] };
 }
+/** Where the sound begins and ends, with a little air on both sides. A whole silence is left as it is. */
+export function edges(samples: Float32Array, rate: number, air = 0.04): [from: number, to: number] {
+  const loud = (v: number) => Math.abs(v) > 0.01, from = samples.findIndex(loud), to = samples.findLastIndex(loud), more = Math.round(air * rate);
+  return from < 0 ? [0, samples.length] : [Math.max(0, from - more), Math.min(samples.length, to + 1 + more)];
+}
+/** Seconds of sound in a file that `wav` made. Null for every other kind of file, whatever it calls itself. */
+export function secondsIn(file: Uint8Array, rate = 16_000): number | null {
+  if (file.length < 46 || file.length % 2) return null;
+  const own = wav(new Float32Array((file.length - 44) / 2), rate);
+  for (let i = 0; i < 44; i++) if (file[i] !== own[i]) return null;
+  return (file.length - 44) / 2 / rate;
+}

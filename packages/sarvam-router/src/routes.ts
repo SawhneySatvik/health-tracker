@@ -41,14 +41,18 @@ export const ROUTES: Record<Task, Route> = {
   read_plate:      { steps: [gemma, glm], attempts: 2, repeatable: true, cacheSeconds: 0, maxCredits: 2 },
   embed:           { steps: [step("Token Factory", "embeddinggemma-2", "decide", 10_000)], attempts: 3, repeatable: true, cacheSeconds: 30 * DAY, maxCredits: 1 },
   speak:           { steps: [step("Bulbul", "bulbul:v4-flash", "tts", 15_000), step("Bulbul", "bulbul:v3", "tts", 15_000)], attempts: 2, repeatable: true, cacheSeconds: 7 * DAY, maxCredits: 4 },
-  translate:       { steps: [step("Mayura / Sarvam Translate", "mayura:v1", "translate", 12_000), step("Mayura / Sarvam Translate", "sarvam-translate:v1", "translate", 12_000)], attempts: 2, repeatable: true, cacheSeconds: 30 * DAY, maxCredits: 4 },
+  translate:       { steps: [step("Mayura / Sarvam Translate", "sarvam-translate:v1", "translate", 12_000), step("Mayura / Sarvam Translate", "mayura:v1", "translate", 12_000)], attempts: 2, repeatable: true, cacheSeconds: 30 * DAY, maxCredits: 4 },
   transliterate:   { steps: [step("Mayura / Sarvam Translate", "transliterate", "translate", 10_000)], attempts: 2, repeatable: true, cacheSeconds: 30 * DAY, maxCredits: 4 },
   detect_language: { steps: [step("Mayura / Sarvam Translate", "text-lid", "translate", 6_000)], attempts: 2, repeatable: true, cacheSeconds: DAY, maxCredits: 1 },
   read_document:   { steps: [step("Document AI", "sarvam-vision-v1", "doc_parse", 30_000)], ...once, maxCredits: 10 },
   make_voice:      { steps: [step("Content Studio", "instant-voice-cloning", "cloning", 40_000)], ...once, maxCredits: 1 },
-  speak_as:        { steps: [step("Content Studio", "instant-voice-cloning", "cloning", 40_000)], attempts: 2, repeatable: true, cacheSeconds: DAY, maxCredits: 4 },
+  // Never kept here: once a voice is deleted, nothing may be left that sounds like it.
+  speak_as:        { steps: [step("Content Studio", "instant-voice-cloning", "cloning", 40_000)], attempts: 2, repeatable: true, cacheSeconds: 0, maxCredits: 4 },
+  delete_voice:    { steps: [step("Content Studio", "instant-voice-cloning", "cloning", 15_000)], attempts: 2, repeatable: true, cacheSeconds: 0, maxCredits: 0 },
   dub_clip:        { steps: [step("Content Studio", "dubbing", "dubbing", 40_000)], ...once, maxCredits: 160 },
   call_checkin:    { steps: [step("Voice Agents", "outbound-call", "voice_agents", 20_000)], ...once, maxCredits: 25 },
+  // Only the address of the talk. The talk itself goes straight from the browser to Sarvam.
+  evening_talk:    { steps: [step("Voice Agents", "web-call", "voice_agents", 8_000)], ...once, maxCredits: 7 },
   weekly_review:   { steps: [step("Managed Agents", "weekly-review", "managed_agents", 120_000)], ...once, maxCredits: 10 },
   cowork:          { steps: [step("Cowork", "none", "managed_agents", 1_000)], ...once, maxCredits: 0 },
 };

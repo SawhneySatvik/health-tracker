@@ -41,7 +41,8 @@ export function whyWords(code: string, say: Say): string {
 export const withMinutes = (rule: string, minutes: number) => (rule === "minutes" ? `minutes:${minutes}` : rule);
 /** A specialist's sentence, with the names put in: those the cards have, in the language on screen. One kept in another language gives way to its reason. */
 export function ideaWords(i: Pick<KeptIdea, "words" | "change" | "why">, cards: readonly Card[], say: Say, language: string): string {
-  if (/[\u0900-\u097f]/.test(i.words) !== (language === "hi")) return reasons(i.why, say).join(" ");
+  // The specialists write in English or Hindi. Any other language has its own words for each reason.
+  if (!["en", "hi"].includes(language) || /[\u0900-\u097f]/.test(i.words) !== (language === "hi")) return reasons(i.why, say).join(" ");
   const name = (id = "") => { const c = cards.find((x) => x.id === id); return c ? cardName(c, language) : plain(id); }, text = i.words.replace("[what]", name(i.change.what)).replace("[to]", name(i.change.to));
   return text.charAt(0).toUpperCase() + text.slice(1);
 }

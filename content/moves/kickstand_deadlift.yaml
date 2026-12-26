@@ -1,0 +1,134 @@
+id: kickstand_deadlift
+version: 1
+reviewed_by: null
+names: { en: Kickstand deadlift, hi: किकस्टैंड डेडलिफ़्ट }
+heard_as: [kickstand deadlift, kickstand rdl, b stance deadlift, b stance rdl, staggered deadlift, split stance deadlift, किकस्टैंड डेडलिफ़्ट, किकस्टैंड डेडलिफ्ट, बी स्टांस डेडलिफ़्ट]
+not_same_as: [romanian_deadlift, hip_hinge]
+goal: Bow at the hips on one strong leg, the other foot only helping you balance.
+group: dumbbell
+base: standing
+space: One clear step behind you, and a chair to put the dumbbells on.
+kit: [dumbbells]
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { root_pitch: 3, hip_out_l: 1, hip_out_r: 4, hip_turn: 5, hip_bend_l: 8, knee_bend_l: 12, ankle_up_l: 7, hip_bend_r: 2, knee_bend_r: 32, ankle_up_r: 4, toes_up_r: 36, arm_up: 22, arm_round: 14, elbow_bend: 6, forearm_turn: -75 }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }, { part: ball, side: right, "on": floor }]
+    hands: grip
+    seconds: 3
+    breath: easy
+    muscles: { main: [buttocks, belly], help: [thigh_back, upper_back] }
+    feel: Most of you on the front foot.
+    stuck: Touch a wall with one hand until you feel steady.
+  - id: hips_back
+    pose: { root_pitch: 60, hip_out_l: 1, hip_out_r: 4, hip_turn: 5, hip_bend_l: 82, knee_bend_l: 26, ankle_up_l: 4, hip_bend_r: 80, knee_bend_r: 56, ankle_up_r: 4, toes_up_r: 36, neck_bend: -14, arm_up: 52, arm_round: 9, elbow_bend: 6, forearm_turn: -75 }
+    range: { hip_bend_l: [44, 84], root_pitch: [28, 62] }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }, { part: ball, side: right, "on": floor }]
+    hands: grip
+    seconds: 3
+    first: [hip_bend]
+    breath: in
+    muscles: { main: [thigh_back, buttocks], help: [back, upper_back] }
+    feel: The back of the front thigh stretching.
+    stuck: Stop when the dumbbells reach your knees.
+  - id: bottom
+    pose: { root_pitch: 60, hip_out_l: 1, hip_out_r: 4, hip_turn: 5, hip_bend_l: 82, knee_bend_l: 26, ankle_up_l: 4, hip_bend_r: 80, knee_bend_r: 56, ankle_up_r: 4, toes_up_r: 36, neck_bend: -14, arm_up: 52, arm_round: 9, elbow_bend: 6, forearm_turn: -75 }
+    range: { hip_bend_l: [44, 84], root_pitch: [28, 62] }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }, { part: ball, side: right, "on": floor }]
+    hands: grip
+    seconds: 1.5
+    breath: pause
+    muscles: { main: [thigh_back, buttocks], help: [back, upper_back] }
+    feel: One buttock loaded, your back quiet.
+    stuck: Come up a hand's width and pause there.
+  - id: stand_up
+    pose: { root_pitch: 3, hip_out_l: 1, hip_out_r: 4, hip_turn: 5, hip_bend_l: 8, knee_bend_l: 12, ankle_up_l: 7, hip_bend_r: 2, knee_bend_r: 32, ankle_up_r: 4, toes_up_r: 36, arm_up: 22, arm_round: 14, elbow_bend: 6, forearm_turn: -75 }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }, { part: ball, side: right, "on": floor }]
+    hands: grip
+    seconds: 2
+    breath: out
+    muscles: { main: [buttocks, thigh_back], help: [back, upper_back] }
+    feel: The buttock of the front leg bringing you up.
+    stuck: Put the weights on a chair and stand up without them.
+
+keep: [Front heel heavy all the time., Back long from head to hips., Dumbbells close to the legs., Breath never held.]
+tempo: { usual: 3-1-2-0, learning: 4-2-3-0, count: "Down, two, three. Hold, two. Up, two." }
+load:
+  grip: grip
+  path: Close to the front thigh, from the hips to just below the knee.
+  put_down: Bend both knees and set them on a chair or the floor, back long.
+  let_go: If your back rounds or you wobble, put both down and rest.
+
+say:
+  set_up:
+    action: One foot flat, the other foot half a step back, heel up.
+    outside: Stand on the front foot. The back toes only touch.
+    inside: Hips facing forward, front knee soft, belly firm.
+    picture: Like a cycle leaning on its stand.
+    feel: Feel the front heel carry almost all of you.
+  hips_back:
+    action: Send your hips back and let the dumbbells slide down.
+    outside: Reach your hips for the wall behind you.
+    inside: Fold at the front hip and keep your back long.
+    picture: Like bowing to touch an elder's feet, back straight.
+    feel: Feel the pull behind the front thigh.
+  bottom:
+    action: Pause. Dumbbells just below the front knee, back long.
+    outside: Keep both hip bones facing the floor.
+    inside: Shoulders away from your ears, belly firm.
+    picture: Like a see-saw, held still.
+    feel: Feel it in one buttock, not in your back.
+  stand_up:
+    action: Push through the front heel and stand tall.
+    outside: Push the floor down with the front foot.
+    inside: Squeeze the front buttock. Arms just hang.
+    picture: Like a gate swinging shut, slow and smooth.
+    feel: Feel the front leg do the work, not the back foot.
+
+checks:
+  - { id: front_foot, ask: "Could you lift the back foot for a second right now?", no_means: weight_back }
+  - { id: where_pull, ask: "Where is the pull: behind the front thigh, or in your back?", no_means: back_rounds }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: back_rounds, looks: "The back curls like a hill.", why: "Going lower than the hip can fold.", fix: "Stop higher. Hips back, chest proud.", moment: bottom, view: side, pose: { root_pitch: 44, hip_bend_l: 64, hip_bend_r: 62, low_back_bend: 24, mid_back_bend: 20, chest_bend: 14, arm_up: 98 } }
+  - { id: hips_open, looks: "The hips and chest turn towards the back leg.", why: "The back leg is pulling the hip round.", fix: "Point both hip bones at the floor.", moment: bottom, view: front, pose: { root_yaw: -20, back_twist: -14 } }
+  - { id: squatting, looks: "The front knee bends a lot and the hips drop.", why: "It has turned into a squat.", fix: "Bend the knee less. Send the hips back.", moment: bottom, view: side, pose: { root_pitch: 34, hip_bend_l: 100, knee_bend_l: 92, ankle_up_l: 26, hip_bend_r: 76, knee_bend_r: 104, ankle_up_r: 16, toes_up_r: 48, arm_up: 40, arm_round: 40 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "The flat front foot works. Finish that leg, then change.", show: { do: show, moment: hips_back, view: three_quarter, light: feet } }
+  - { id: how_far, means: "How far do I go?", say: "Just below the front knee, or sooner if the thigh pulls.", show: { do: show, moment: bottom, view: side, light: hands } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe in going down. Breathe out as you stand.", show: { do: show, moment: hips_back, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The buttock and the back of the thigh, on the front leg.", show: { do: show, moment: bottom, view: side, light: thigh_back } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Hips go back, the back stays long.", show: { do: show, moment: hips_back, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Stand on one leg, back toes helping, and bow. Watch once.", show: { do: show, moment: hips_back, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so try: can you lift the back foot?", show: { do: ask, check: front_foot } }
+  - { id: how_many, means: "How many should I do?", say: "Six on each leg, slowly.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then use both legs the same. It is easier to balance.", show: { do: change, to: romanian_deadlift, why: "Both legs share the weight." } }
+  - { id: losing_balance, means: "I am losing my balance.", say: "Set the feet a little wider, and look at one spot.", show: { do: show, moment: set_up, view: front, light: feet } }
+  - { id: back_foot, means: "What does the back foot do?", say: "Very little. It rests on its toes, like a cycle stand.", show: { do: show, moment: set_up, view: side, light: feet } }
+  - { id: how_heavy, means: "How heavy should the weights be?", say: "Lighter than for both legs. Half is a good start.", show: { do: hold } }
+
+views: { default: three_quarter, back: side, depth: side, feet: side, hips: front, balance: front }
+easier:
+  - { to: romanian_deadlift, why: "Both legs share the weight." }
+  - { to: hip_hinge, why: "The same bow with empty hands and both feet flat." }
+harder:
+  - { to: dumbbell_reverse_lunge, why: "The same weights, with a long step back each time." }
+swap:
+  - { to: one_leg_bridge, why: "One leg at a time, lying down, with no weight." }
+caution:
+  - { who: lower_back, do: easier, use: glute_bridge }
+  - { who: balance, do: easier, use: glute_bridge }
+  - { who: knee, do: easier, use: glute_bridge }
+  - { who: ankle, do: easier, use: glute_bridge }
+  - { who: high_blood_pressure, do: easier, use: glute_bridge }
+  - { who: eye_pressure, do: easier, use: glute_bridge }
+  - { who: hip, do: ask_doctor }
+  - { who: heart, do: ask_doctor }
+  - { who: pregnant, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { depth: ours, tempo: ours, stance: ours }

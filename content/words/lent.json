@@ -1,0 +1,34 @@
+{
+  "en": {
+    "lines": {
+      "hello": "Hello! Here we go.",
+      "one_more": "One more!",
+      "last_one": "That was the last one!",
+      "well_done": "Well done!",
+      "time_to_move": "Time to move!"
+    },
+    "whose": "The next voice is {speaker}'s. A machine made it.",
+    "yes": "My name is {speaker}, and I am an adult. I say yes: Taal may make a copy of my voice with a machine, and use it to cheer {person} on while they exercise. My number is {number}.",
+    "heard": {
+      "all": [["voice"], ["yes", "may", "allow"], ["adult", "eighteen", "18"]],
+      "none": ["no", "not", "never", "don't", "dont", "won't", "can't", "cannot"],
+      "digits": [["one"], ["two"], ["three"], ["four"], ["five"], ["six"], ["seven"], ["eight"], ["nine"]]
+    }
+  },
+  "hi": {
+    "lines": {
+      "hello": "नमस्ते! चलें, शुरू करते हैं।",
+      "one_more": "बस एक और!",
+      "last_one": "ये आख़िरी था!",
+      "well_done": "बहुत बढ़िया!",
+      "time_to_move": "कसरत का समय हो गया!"
+    },
+    "whose": "अगली आवाज़ {speaker} की है। इसे मशीन ने बनाया है।",
+    "yes": "मेरा नाम {speaker} है, और मैं बालिग हूँ। मेरी तरफ़ से हाँ है: ताल मशीन से मेरी आवाज़ की नकल बना सकता है, और उससे कसरत में {person} का हौसला बढ़ा सकता है। मेरा नंबर है {number}।",
+    "heard": {
+      "all": [["आवाज़", "voice"], ["हाँ", "हां", "सकता", "सकती", "yes"], ["बालिग", "बालिग़", "वयस्क", "अठारह", "18", "adult"]],
+      "none": ["नहीं", "नही", "मत", "not", "never"],
+      "digits": [["एक", "ek"], ["दो", "do"], ["तीन", "teen"], ["चार", "char", "chaar"], ["पाँच", "पांच", "paanch", "panch"], ["छह", "छः", "छे", "chhah", "chhe"], ["सात", "saat"], ["आठ", "aath"], ["नौ", "nau"]]
+    }
+  }
+}

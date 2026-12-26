@@ -3,6 +3,7 @@ import { createHmac } from "node:crypto";
 import { capsFrom, createRouter, FileBudget, MemoryBudget, MemoryLimits, RouterError, type Caller, type Options, type Router } from "@taal/sarvam-router";
 import { sharedLimits } from "@taal/store/limits";
 import { database } from "./db.ts";
+import { signedInCode } from "./who.ts";
 
 type Env = Record<string, string | undefined>;
 const deployed = (env: Env) => Boolean(env.VERCEL);
@@ -40,8 +41,11 @@ const homeOf = (address: string) => (address.includes(":") && !address.includes(
 /**
  * A visitor is a mark made from the address, only to share out the daily limits. Our own machine spends from the building purse.
  * It is made with our secret and the date, so nobody can find the address by trying them all, and nobody can be followed from one day to the next.
+ * Someone signed in counts as themselves instead, by a one-way code, wherever they are: they have more minutes, and one device's use counts on the other.
  */
 export function callerOf(req: Request, now = new Date()): Caller {
+  const purse = deployed(process.env) ? "public" : "building", code = signedInCode(req, process.env, +now);
+  if (code) return { visitor: code, signedIn: true, purse };
   const address = homeOf(req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local"), day = now.toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
-  return { visitor: createHmac("sha256", process.env.SARVAM_API_KEY || "taal").update(`${day} ${address}`).digest("hex").slice(0, 16), purse: deployed(process.env) ? "public" : "building" };
+  return { visitor: createHmac("sha256", process.env.SARVAM_API_KEY || "taal").update(`${day} ${address}`).digest("hex").slice(0, 16), purse };
 }

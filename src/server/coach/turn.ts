@@ -107,7 +107,11 @@ export async function* turn(t: Turn, v: Voices, now = Date.now): AsyncGenerator<
       };
       const act = (order: Order) => { if (order.do === "stop_for_safety") line.push(inDanger(SIGNS_OF[order.sign] ?? "sharp_pain")); else line.push({ is: "do", order }); };
       const ok = await think(words, act, say);
-      if (!ok) { const s = ladder(t.card, t.now, t.tried, t.mayChange); act(s.order); say(s.words); }
+      if (!ok) {
+        // No model could help. "My wrist hurts" must not be met with the next line about the movement.
+        const hurts = HURTS.test(words) ? t.card.asks.find((a) => a.id === "it_hurts") : undefined;
+        const s = hurts ? { order: hurts.show, words: hurts.say } : ladder(t.card, t.now, t.tried, t.mayChange); act(s.order); say(s.words);
+      }
       await voices;
     }
 
@@ -154,6 +158,7 @@ export async function* turn(t: Turn, v: Voices, now = Date.now): AsyncGenerator<
   } finally { stop.abort(); }
 }
 
+const HURTS = /\b(pain|paining|painful|hurt|hurts|hurting|ache|aches|aching|sore)\b|\b(dard|dukh|dukhta|dukhti|dukhra|vali|valikuthu|valikkuthu|noppi|byatha|betha|dukhat|dukhtu|novu|vedana|peed)\b|दर्द|दुख|चुभ|वेदना|வலி|నొప్పి|ব্যথা|ব্যাথা|દુખ|દર્દ|ನೋವು|വേദന|ਦਰਦ|ਪੀੜ|ਦੁਖ|ଯନ୍ତ୍ରଣା|ବ୍ୟଥା|ଦରଜ|ବିନ୍ଧ/i;
 const SIGNS_OF: Record<string, Sign> = { emergency: "emergency", dizzy: "dizzy", low_sugar: "low_sugar", sharp_pain: "sharp_pain", despair: "despair" };
 /** A limit was reached. Not a fault, and it says so. */
 function resting(e: unknown): TurnEvent | null { const why = whyResting(e); return why ? { is: "resting", why } : null; }

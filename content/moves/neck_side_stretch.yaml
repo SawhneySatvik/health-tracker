@@ -1,0 +1,124 @@
+id: neck_side_stretch
+version: 1
+reviewed_by: null
+names: { en: Neck side stretch, hi: गर्दन का साइड स्ट्रेच }
+heard_as: [neck side stretch, neck stretch, side neck stretch, ear to shoulder, stiff neck stretch, gardan ka stretch, गर्दन का स्ट्रेच, गर्दन का साइड स्ट्रेच, गर्दन का खिंचाव]
+not_same_as: []
+goal: Tip one ear towards its shoulder and rest there, so the other side of the neck lets go.
+group: gym
+base: standing
+space: Stand easy, or sit on a firm chair. Nothing pulls on your head.
+kit: []
+# Drawn tipping to the left. The other side is its mirror. The hands never pull the head, and the neck never rolls in a circle.
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { hip_out: 3, hip_turn: 5, arm_up: 8, arm_round: 60, elbow_bend: 8 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [neck], help: [upper_back] }
+    feel: Your head balanced in the middle, jaw loose.
+    stuck: Sit on a chair with both feet on the floor.
+  - id: tip
+    pose: { hip_out: 3, hip_turn: 5, arm_up: 8, arm_round: 60, elbow_bend: 8, neck_side: 26, arm_up_r: 12, elbow_bend_r: 4 }
+    range: { neck_side: [8, 32] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: out
+    muscles: { main: [neck], help: [upper_back] }
+    feel: The long side of your neck starting to open.
+    stuck: Go half as far. A small tip is enough.
+  - id: stay
+    pose: { hip_out: 3, hip_turn: 5, arm_up: 8, arm_round: 60, elbow_bend: 8, neck_side: 31, arm_up_r: 14, elbow_bend_r: 4, shrug_r: -8 }
+    range: { neck_side: [8, 36] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 10
+    breath: easy
+    muscles: { main: [neck, upper_back], help: [shoulders] }
+    feel: A mild pull from below your ear to your shoulder.
+    stuck: Bring your head up a little, until it feels mild.
+  - id: come_up
+    pose: { hip_out: 3, hip_turn: 5, arm_up: 8, arm_round: 60, elbow_bend: 8 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: in
+    muscles: { main: [neck], help: [upper_back] }
+    feel: That side of your neck a little longer and lighter.
+    stuck: Use your fingertips to help your head up.
+
+keep: [Both shoulders low., "Nose to the front, chin level.", "Mild pull, never pain.", Breath slow and steady.]
+tempo: { usual: "Fifteen to thirty seconds a side", learning: "Ten seconds a side", count: "In, and out. In, and out." }
+
+say:
+  set_up:
+    action: Stand easy, look straight ahead, and drop your shoulders.
+    outside: Let your hands hang heavy beside your thighs.
+    inside: Loosen your jaw and rest your tongue.
+    picture: Like a coconut resting on top of its tree.
+    feel: Feel your head balanced in the middle.
+  tip:
+    action: Breathe out and tip one ear towards its shoulder.
+    outside: Keep your nose pointing at the wall in front.
+    inside: Leave both shoulders down as the head goes over.
+    picture: Like listening to a secret from a small child.
+    feel: Feel the other side of your neck open.
+  stay:
+    action: Rest at the first mild pull, and breathe slowly.
+    outside: Reach your far hand towards the floor.
+    inside: Let that shoulder sink a little with each breath.
+    picture: Like dough slowly stretching by its own weight.
+    feel: Feel a mild pull from ear to shoulder.
+  come_up:
+    action: Breathe in and bring your head slowly back to the middle.
+    outside: Lift the top of your head towards the ceiling.
+    inside: Move from the neck, with no jerk.
+    picture: Like a plant turning back up to the light.
+    feel: Feel how this side is lighter than the other.
+
+checks:
+  - { id: shoulder_low, ask: "Are both shoulders down, away from your ears?", no_means: shoulder_rises }
+  - { id: mild, ask: "Is the pull mild, one you could smile through?", no_means: too_far }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: shoulder_rises, looks: "The shoulder climbs up to meet the ear.", why: "The neck wants to go further than it can today.", fix: "Drop that shoulder and tip your head less.", moment: stay, view: front, pose: { shrug_l: 28, neck_side: 24, arm_up_l: 12 } }
+  - { id: chin_drops, looks: "The face turns and the chin drops to the chest.", why: "The head is rolling forward in place of tipping sideways.", fix: "Point your nose straight ahead, chin level.", moment: stay, view: front, pose: { neck_bend: 52, neck_twist: 36, neck_side: 0 } }
+  - { id: body_leans, looks: "The whole body leans over with the head.", why: "The waist is bending so that the neck doesn't have to.", fix: "Stand tall and let only your head tip.", moment: stay, view: front, pose: { back_side: 26, arm_up_l: 14 } }
+
+asks:
+  - { id: which_side, means: "Which side should I do?", say: "One side first, then the other. The same time on each.", show: { do: show, moment: stay, view: front, light: neck } }
+  - { id: how_far, means: "How far do I go?", say: "Only to the first mild pull. The ear never needs to touch.", show: { do: show, moment: stay, view: front, light: neck } }
+  - { id: breathe, means: "When do I breathe?", say: "Out as the head tips. Slow breaths while you rest. In as you come up.", show: { do: show, moment: tip, view: front, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "On the side that opens, from below the ear to the shoulder.", show: { do: show, moment: stay, view: front, light: upper_back } }
+  - { id: slower, means: "Go slower.", say: "Slower. Let one whole breath carry your head over.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The head tips over, it doesn't fall forward.", show: { do: show, moment: stay, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Bring your head up slowly. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Look ahead. Take one ear towards its shoulder. Rest. Come back up.", show: { do: show, moment: tip, view: front, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: are both your shoulders down?", show: { do: ask, check: shoulder_low } }
+  - { id: how_many, means: "How long should I stay, and how many times?", say: "Fifteen seconds on each side. Once or twice is plenty.", show: { do: hold } }
+  - { id: too_hard, means: "This is too much for my neck.", say: "Then keep your head level and just stand tall with me.", show: { do: change, to: mountain, why: "Standing tall, with the head level." } }
+  - { id: pull_with_hand, means: "Should I pull my head with my hand?", say: "No pulling. The weight of your head is enough.", show: { do: show, moment: stay, view: front, light: head } }
+  - { id: neck_circles, means: "Can I roll my neck in circles?", say: "Leave the circles out. Tip to one side, then to the other.", show: { do: show, moment: tip, view: front, loop: whole, light: neck } }
+  - { id: at_my_desk, means: "Can I do this sitting at my desk?", say: "Yes. Sit tall, both feet on the floor, and do the same.", show: { do: show, moment: stay, view: front } }
+
+views: { default: front, neck: front, shoulders: front, chin: side }
+easier:
+  - { to: mountain, why: "Standing tall, with the head level." }
+harder: []
+swap:
+  - { to: cat_cow, why: "Moves the whole spine slowly, the neck last." }
+  - { to: child_pose, why: "The head rests on the floor and the neck does nothing." }
+caution:
+  - { who: neck, do: ask_doctor }
+  - { who: balance, do: easier, use: easy_seat }
+  - { who: high_blood_pressure, do: short_hold }
+  - { who: heart, do: short_hold }
+  - { who: pregnant, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { hold: ours, angles: ours, cues: ours }

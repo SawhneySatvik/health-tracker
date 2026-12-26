@@ -3,6 +3,7 @@ import type { Card } from "@taal/cards";
 import type { Small } from "@taal/rules";
 import { addDays, dayOf, type DeviceStore, type Entry, type PlanItem, type Profile } from "@taal/store";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { orEnglish } from "@/screens/shell/languages";
 import { useWords } from "@/screens/shell/words";
 import { newWeek, remake, weekChanges, weekIsOver, type Held } from "./person";
 
@@ -13,9 +14,14 @@ export const zoneHere = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 export function openTaal(): Promise<DeviceStore> {
   return (opening ??= import("@taal/store").then(async ({ openStore }) => {
-    store = await openStore({ zone: zoneHere }); store.watch(tell); tell(); return store;
+    const s = store = await openStore({ zone: zoneHere, trouble: (e) => void import("./account").then((a) => a.heard(e)) }); s.watch(tell); tell();
+    // Only where someone signed in. Nobody else's app asks our server anything about an account.
+    if (s.account() || !s.person().local) caughtUp = Promise.race([import("./account").then((a) => a.resume(s)).catch(() => {}), new Promise<void>((ok) => setTimeout(ok, 6_000))]);
+    return s;
   }).catch((e) => { opening = null; failed = "store"; tell(); throw e; }));
 }
+/** Over once the news from someone's other device is here, or doesn't come. */
+let caughtUp: Promise<void> = Promise.resolve();
 const watch = (t: () => void) => { tellers.add(t); return () => void tellers.delete(t); };
 
 /** Names of dishes, and the small food changes a week can offer. */
@@ -25,7 +31,7 @@ const shelves = new Map<string, readonly Card[]>(), foods = new Map<string, Food
 const get = <T,>(url: string): Promise<T> => fetch(url).then((r) => (r.ok ? (r.json() as Promise<T>) : Promise.reject(new Error(String(r.status)))));
 /** Every movement there is, in this language. Kept by the browser, so it is there with no signal after the first time. */
 export function useCards(): readonly Card[] {
-  const { language } = useWords(), l = language === "hi" ? "hi" : "en";
+  const { language } = useWords(), l = orEnglish(language);
   useSyncExternalStore(watch, () => count, () => 0);
   useEffect(() => {
     if (asked.has(l)) return;
@@ -43,7 +49,7 @@ export const arrived = (cards: readonly Card[]) => cards !== NONE;
 export function useFood(): Food {
   const { language } = useWords();
   useSyncExternalStore(watch, () => count, () => 0);
-  return foods.get(language === "hi" ? "hi" : "en") ?? foods.get("en") ?? NO_FOOD;
+  return foods.get(orEnglish(language)) ?? foods.get("en") ?? NO_FOOD;
 }
 
 export interface Taal { store: DeviceStore | null; profile: Profile | null; entries: Entry[]; plan: PlanItem[]; ready: boolean; /** What didn't open: the store on this device, or the movements from the server. */ failed: false | "store" | "moves" }
@@ -70,10 +76,11 @@ export function usePlan(held: Held | null, taal: Taal) {
     if (!held || !taal.store || !held.profile.ready_at || making) return;
     const day = dayOf(held.now, held.zone);
     if (!weekIsOver(taal.plan, day)) return;
-    const next = newWeek(held);
-    if (!next.length) return; // nothing is approved yet. Saving an empty week would ask for a new one at once
+    if (!newWeek(held).length) return; // nothing is approved yet. Saving an empty week would ask for a new one at once
     making = true;
-    void taal.store.savePlan([...taal.plan.filter((i) => i.day >= addDays(day, -90)), ...next]).finally(() => { making = false; });
+    const s = taal.store;
+    // Their other device may have made this week already.
+    void caughtUp.then(async () => { if (weekIsOver(s.week(), day)) await s.savePlan([...s.week().filter((i) => i.day >= addDays(day, -90)), ...newWeek({ ...held, profile: s.profile(), entries: s.all() })]); }).finally(() => { making = false; });
   }, [held, taal]);
 }
 

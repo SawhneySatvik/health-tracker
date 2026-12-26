@@ -4,9 +4,9 @@ import { CONDITIONS, readCard, type Card } from "@taal/cards";
 import { LIBRARY, type Pattern, type Shelf } from "../src/index.ts";
 
 const squat = readCard(readFileSync(new URL("../../../content/moves/squat.yaml", import.meta.url), "utf8"));
-const MUSCLES: Record<Pattern, string[]> = { legs: ["thigh_front", "buttocks"], hips: ["buttocks", "thigh_back"], push: ["chest"], back: ["upper_back"], middle: ["belly"], shoulders: ["shoulders"], arms: ["arm_front"], pulse: ["calf"], yoga: ["back"], breath: ["belly"] };
+const MUSCLES: Record<Pattern, string[]> = { legs: ["thigh_front", "buttocks"], hips: ["buttocks", "thigh_back"], push: ["chest"], back: ["upper_back"], middle: ["belly"], shoulders: ["shoulders"], arms: ["arm_front"], pulse: ["calf"], loosen: ["hips"], yoga: ["back"], breath: ["belly"] };
 const PART: Partial<Record<Pattern, (typeof CONDITIONS)[number][]>> = { legs: ["knee"], hips: ["lower_back"], push: ["shoulder", "wrist"], back: ["lower_back"], shoulders: ["shoulder"], pulse: ["knee", "ankle", "high_blood_pressure"], arms: ["elbow"] };
-const WEIGHTS = ["goblet_squat", "dumbbell_reverse_lunge", "step_up", "romanian_deadlift", "floor_press", "bench_press", "shoulder_press", "side_raise", "reverse_fly", "bent_over_row", "one_arm_row", "overhead_triceps", "biceps_curl", "hammer_curl", "farmers_walk"];
+const WEIGHTS = ["goblet_squat", "dumbbell_reverse_lunge", "step_up", "romanian_deadlift", "floor_press", "bench_press", "shoulder_press", "side_raise", "reverse_fly", "bent_over_row", "one_arm_row", "overhead_triceps", "biceps_curl", "hammer_curl", "farmers_walk", "front_raise", "push_press", "arnold_press", "thruster", "dumbbell_sumo_squat", "kickstand_deadlift", "shrug", "side_bend", "chest_fly", "concentration_curl", "zottman_curl", "triceps_kickback", "suitcase_carry"];
 const EASIER: Record<string, string> = { squat: "sit_to_stand", goblet_squat: "squat", split_squat: "sit_to_stand", push_up: "wall_push_up", knee_push_up: "wall_push_up", sumo_squat: "sit_to_stand" };
 
 export const cards: Card[] = Object.entries(LIBRARY).map(([id, row]) => {

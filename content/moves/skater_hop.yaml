@@ -1,0 +1,182 @@
+id: skater_hop
+version: 1
+reviewed_by: null
+names: { en: Skater hop, hi: स्केटर हॉप }
+heard_as: [skater hop, skater hops, skater jump, skater jumps, skaters, side hop, side hops, side to side hops, side to side jumps, स्केटर हॉप, स्केटर जंप, साइड में कूदना, एक पैर से दूसरे पैर पर कूदना]
+not_same_as: [side_lunge, jump_squat]
+goal: Hop sideways from one foot to the other, and stop still each time.
+group: gym
+base: standing
+space: A flat floor that is not slippery, two big steps wide, with nothing close by.
+kit: []
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { root_pitch: 32, back_side: -3, neck_bend: -18, hip_out_l: -9, hip_turn_l: 6, hip_bend_l: 66, knee_bend_l: 61, ankle_up_l: 27, hip_out_r: -13, hip_bend_r: 17, knee_bend_r: 90, ankle_up_r: 8, arm_up_l: 36, arm_round_l: 150, elbow_bend_l: 44, arm_up_r: 62, arm_round_r: -14, elbow_bend_r: 50 }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: easy
+    muscles: { main: [buttocks, thigh_front], help: [hips, calf, feet, belly] }
+    feel: Your weight over the middle of one foot.
+    stuck: Rest the toes of the back foot on the floor.
+  - id: push_off
+    pose: { root_pitch: 21, back_side: -5, neck_bend: -12, hip_out_l: 20, hip_turn_l: 6, hip_bend_l: 32, knee_bend_l: 25, ankle_up_l: 6, toes_up_l: 10, hip_out_r: 7, hip_turn_r: 6, hip_bend_r: 70, knee_bend_r: 40, ankle_up_r: 5, arm_up_l: 20, arm_round_l: 70, elbow_bend_l: 80, arm_up_r: 42, arm_round_r: 60, elbow_bend_r: 56 }
+    contacts: [{ part: ball, side: left, "on": floor }]
+    hands: open
+    seconds: 0.5
+    breath: out
+    muscles: { main: [buttocks, thigh_front, calf], help: [hips, feet] }
+    feel: One leg sending your whole body sideways.
+    stuck: Take a big step to the side. Leave out the hop.
+  - id: hop
+    pose: { root_pitch: 18, back_side: -10, neck_bend: -12, hip_out_l: 25, hip_turn_l: 4, hip_bend_l: 31, knee_bend_l: 44, ankle_up_l: -24, hip_out_r: 6, hip_turn_r: 6, hip_bend_r: 41, knee_bend_r: 73, ankle_up_r: -6, arm_up_l: 50, arm_round_l: 20, elbow_bend_l: 50, arm_up_r: 52, arm_round_r: 100, elbow_bend_r: 30 }
+    contacts: []
+    go: -0.52
+    hands: open
+    seconds: 0.4
+    breath: out
+    muscles: { main: [buttocks, calf], help: [hips, belly] }
+    feel: Light, and low over the floor.
+    stuck: Go half as far. A small hop is enough.
+  - id: land
+    pose: { root_pitch: 32, back_side: 3, neck_bend: -18, hip_out_r: -9, hip_turn_r: 6, hip_bend_r: 66, knee_bend_r: 61, ankle_up_r: 27, hip_out_l: -13, hip_bend_l: 17, knee_bend_l: 90, ankle_up_l: 8, arm_up_r: 36, arm_round_r: 150, elbow_bend_r: 44, arm_up_l: 62, arm_round_l: -14, elbow_bend_l: 50 }
+    contacts: [{ part: heel, side: right, "on": floor }, { part: ball, side: right, "on": floor }]
+    hands: open
+    seconds: 0.8
+    breath: in
+    muscles: { main: [buttocks, thigh_front], help: [hips, calf, side_belly] }
+    feel: One thigh and buttock catching you softly.
+    stuck: Put the other foot down too, and get steady.
+  - id: push_back
+    pose: { root_pitch: 21, back_side: 5, neck_bend: -12, hip_out_r: 20, hip_turn_r: 6, hip_bend_r: 32, knee_bend_r: 25, ankle_up_r: 6, toes_up_r: 10, hip_out_l: 7, hip_turn_l: 6, hip_bend_l: 70, knee_bend_l: 40, ankle_up_l: 5, arm_up_r: 20, arm_round_r: 70, elbow_bend_r: 80, arm_up_l: 42, arm_round_l: 60, elbow_bend_l: 56 }
+    contacts: [{ part: ball, side: right, "on": floor }]
+    hands: open
+    seconds: 0.5
+    breath: out
+    muscles: { main: [buttocks, thigh_front, calf], help: [hips, feet] }
+    feel: The other leg doing the same work.
+    stuck: Wait. Go only when you have stopped moving.
+  - id: hop_back
+    pose: { root_pitch: 18, back_side: 10, neck_bend: -12, hip_out_r: 25, hip_turn_r: 4, hip_bend_r: 31, knee_bend_r: 44, ankle_up_r: -24, hip_out_l: 6, hip_turn_l: 6, hip_bend_l: 41, knee_bend_l: 73, ankle_up_l: -6, arm_up_r: 50, arm_round_r: 20, elbow_bend_r: 50, arm_up_l: 52, arm_round_l: 100, elbow_bend_l: 30 }
+    contacts: []
+    go: 0.52
+    hands: open
+    seconds: 0.4
+    breath: out
+    muscles: { main: [buttocks, calf], help: [hips, belly] }
+    feel: The same light moment, the other way.
+    stuck: Step back. A step is just as good today.
+  - id: land_back
+    pose: { root_pitch: 32, back_side: -3, neck_bend: -18, hip_out_l: -9, hip_turn_l: 6, hip_bend_l: 66, knee_bend_l: 61, ankle_up_l: 27, hip_out_r: -13, hip_bend_r: 17, knee_bend_r: 90, ankle_up_r: 8, arm_up_l: 36, arm_round_l: 150, elbow_bend_l: 44, arm_up_r: 62, arm_round_r: -14, elbow_bend_r: 50 }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }]
+    hands: open
+    seconds: 0.8
+    breath: in
+    muscles: { main: [buttocks, thigh_front], help: [hips, calf, side_belly] }
+    feel: Still again, on the foot you began with.
+    stuck: Stop, and rest before the next one.
+
+keep: ["Land softly, and stop each time.", The knee follows the toes., A short hop done well is best., Breath never held.]
+tempo: { usual: 1-0-1-0, learning: 2-1-2-1, count: "Push, and, hold. Back, and, hold." }
+
+say:
+  set_up:
+    action: Stand on one leg, knee bent, the other foot behind.
+    outside: Choose a spot on the floor, one step to the side.
+    inside: Chest over your knee, belly gently firm.
+    picture: Like a heron waiting in a rice field.
+    feel: Feel your whole standing foot on the floor.
+  push_off:
+    action: Now push the floor away with your standing foot.
+    outside: Send the floor one way, and you go the other.
+    inside: Straighten that hip, knee and ankle together.
+    picture: Like pushing a boat away from the bank.
+    feel: Feel the push in your buttock and calf.
+  hop:
+    action: Go sideways and low, just clear of the floor.
+    outside: Travel across the room, not up to the ceiling.
+    inside: Reach out with the leg that will land.
+    picture: Like crossing a puddle in the rains.
+    feel: Feel both feet off the floor for a moment.
+  land:
+    action: Land softly on the other foot, and stop still.
+    outside: Let that foot come down without a sound.
+    inside: Hips go back, and the knee goes over its toes.
+    picture: Like setting down a glass full to the brim.
+    feel: Feel that thigh and buttock hold you.
+  push_back:
+    action: Steady? Now push with that foot, and go back.
+    outside: Look at the spot where you began.
+    inside: Open the hip and the knee at the same time.
+    picture: Like a carrom striker coming off the side.
+    feel: Feel your big toe leave the floor last.
+  hop_back:
+    action: Come back the same way, just as low.
+    outside: Keep the same distance as before.
+    inside: Belly firm, chest facing the front.
+    picture: Like hopping back over that same puddle.
+    feel: Feel your arms swing across to help.
+  land_back:
+    action: Land where you began, and get steady again.
+    outside: Put your foot back on its own spot.
+    inside: Keep the other foot behind you, off the floor.
+    picture: Like a cricket ball settling into soft hands.
+    feel: Feel yourself go still before the next hop.
+
+checks:
+  - { id: loud_feet, ask: "Do you land with a thud, or quietly?", no_means: hard_landing }
+  - { id: stops_still, ask: "Can you stop still for a moment on each foot?", no_means: too_far }
+  - { id: knees_ok, ask: "Do your knees feel all right as you land?", no_means: hard_landing }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: knee_caves, looks: "The knee falls in as you land.", why: "The hip is not holding the thigh.", fix: "Send that knee out, over your little toe.", moment: land, view: front, pose: { hip_out_r: -20, hip_turn_r: -34 } }
+  - { id: stiff_landing, looks: "Landing tall, on a straight leg.", why: "Rushing to the next hop, or being tired.", fix: "Hop shorter. Bend hip and knee as you touch.", moment: land, view: side, pose: { root_pitch: 8, hip_bend_r: 12, knee_bend_r: 6, ankle_up_r: 2 } }
+  - { id: tips_over, looks: "The body tips out past the landing foot.", why: "The hop was too wide to stop.", fix: "Hop half as far. Keep your chest over that foot.", moment: land, view: front, pose: { root_roll: -22, hip_out_r: 15 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "One foot, then the other. Half way through, start on the other foot.", show: { do: show, moment: set_up, view: front, light: feet } }
+  - { id: how_far, means: "How far do I go?", say: "About one step to the side. Go only as far as you can stop still.", show: { do: show, moment: hop, view: front, loop: whole, light: feet } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as you push. Breathe in as you land.", show: { do: show, moment: push_off, view: front, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The thigh and buttock of the leg that lands. Never a pain in the knee.", show: { do: show, moment: land, view: three_quarter, light: buttocks } }
+  - { id: slower, means: "Go slower.", say: "Slower. Stay on each foot as long as you like.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Watch the hips go back on landing.", show: { do: show, moment: land, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Stand on one foot. Hop sideways to the other. Stop. Hop back. Watch it slowly.", show: { do: show, moment: push_off, view: front, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: do you stop still each time?", show: { do: ask, check: stops_still } }
+  - { id: how_many, means: "How many should I do?", say: "Fifteen seconds is plenty to begin. Stop when a landing gets loud.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then no hop. Step to the side, and bend that knee.", show: { do: change, to: side_lunge, why: "The same way to the side, with a step and no hop." } }
+  - { id: lose_balance, means: "I keep losing my balance when I land.", say: "Go half as far, and touch the back toes down each time.", show: { do: show, moment: land, view: front, speed: slow, light: feet } }
+  - { id: cross_behind, means: "Should my back foot cross behind the other one?", say: "No. Keep it straight behind you, and your hips facing the front.", show: { do: show, moment: land, view: front, light: hips } }
+  - { id: neighbours, means: "There are people below, I can't jump.", say: "Step to the side in place of the hop. It makes no noise.", show: { do: change, to: side_lunge, why: "The same way to the side, with a step and no hop." } }
+  - { id: leak, means: "I leak a little when I jump.", say: "That happens to many people. Leave out the hop, and step.", show: { do: change, to: side_lunge, why: "The same way to the side, with a step and no hop." } }
+  - { id: bad_knees, means: "Is this safe for bad knees?", say: "No. With sore knees, leave out hops and use a chair.", show: { do: hold } }
+
+views: { default: front, depth: side, knees: front, landing: front, back: side }
+easier:
+  - { to: side_lunge, why: "The same way to the side, with a step and no hop." }
+  - { to: tree, why: "Only the standing still on one foot, with no hop." }
+  - { to: sit_to_stand, why: "Both feet down, and a chair to catch you." }
+harder:
+  - { to: jump_squat, why: "Straight up on both feet, so you come down from higher." }
+swap:
+  - { to: high_knees, why: "Quick feet, and one foot always on the floor." }
+  - { to: reverse_lunge, why: "One foot goes behind in that one too, with no hop." }
+caution:
+  - { who: knee, do: avoid }
+  - { who: ankle, do: avoid }
+  - { who: hip, do: avoid }
+  - { who: lower_back, do: avoid }
+  - { who: pregnant, do: avoid }
+  - { who: just_gave_birth, do: avoid }
+  - { who: balance, do: avoid }
+  - { who: heart, do: avoid }
+  - { who: high_blood_pressure, do: avoid }
+  - { who: eye_pressure, do: avoid }
+  - { who: neck, do: easier, use: sit_to_stand }
+  - { who: heart_slowing_medicine, do: ask_doctor }
+  - { who: sugar_lowering_medicine, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { distance: ours, landing: ours, count: ours }

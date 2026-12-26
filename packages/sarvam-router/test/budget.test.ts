@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, writeFileSync, utimesSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -92,6 +92,13 @@ describe("the budget in a file", () => {
     const path = file(), d = new Date("2026-12-26T10:00:00Z");
     writeFileSync(path, JSON.stringify({ total: 12.5, day: "2026-12-26", today: 2, visitors: { owner: 2 } }));
     expect(await new FileBudget(path, CAPS, () => d).spent("owner")).toEqual({ total: 12.5, today: { public: 0, building: 2 }, mine: { credits: 2, seconds: 0 } });
+  });
+  it("goes on when a program stopped while it held the book", async () => {
+    const path = file(), b = new FileBudget(path), old = new Date(Date.now() - 5_000);
+    writeFileSync(`${path}.lock`, ""); utimesSync(`${path}.lock`, old, old);
+    await b.reserve(guest, cost(2));
+    expect((await b.spent("v1")).mine.credits).toBe(2);
+    expect(existsSync(`${path}.lock`)).toBe(false);
   });
   it("sees what another program spent from the same file", async () => {
     const path = file(), site = new FileBudget(path), smoke = new FileBudget(path);

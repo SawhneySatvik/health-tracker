@@ -12,7 +12,7 @@ import type { Person, Skeleton } from "./types.ts";
 
 export interface Clock { moment: string; through: number; side: Side | "both" }
 /** The body at the end of a moment: what was asked, what it rests on, and where that put it. */
-export interface Stand { id: string; degrees: Degrees; hand: Hand; pins: Pin[]; root: Vec; bones: Placed; first: Set<DegreeKey>; /** Where its weight may be. */ ground: Ground | null; /** Both sides are asked to do the same. */ even: boolean }
+export interface Stand { id: string; degrees: Degrees; hand: Hand; pins: Pin[]; root: Vec; bones: Placed; first: Set<DegreeKey>; /** Where its weight may be. */ ground: Ground | null; /** Both sides are asked to do the same. */ even: boolean; /** In the air, on the way to somewhere else. */ goes: boolean }
 export interface Plan { rest: Rest; stands: Stand[]; surfaces: Partial<Record<Pin["on"], Surface>> }
 
 /** What `first` leads by, as a share of the phase. */
@@ -42,13 +42,15 @@ export function planOf(card: Card, person: Person, side: Side | "both", range?: 
 
 const swapped = (c: Contact): Contact => (c.side ? { ...c, side: c.side === "left" ? "right" : "left" } : c);
 function makePlan(card: Card, rest: Rest, flip: boolean, range?: Record<string, number>): Plan {
-  const plan: Plan = { rest, stands: [], surfaces: {} };
+  const plan: Plan = { rest, stands: [], surfaces: {} }; let left = 0;
   for (const m of card.moments) {
     const asked = degreesAt(m, range), degrees = flip ? mirrored(asked) : asked, before = plan.stands.at(-1);
     const contacts = flip ? m.contacts.map(swapped) : m.contacts;
     const pins = pinsOf(contacts).map((p) => before?.pins.find((b) => b.key === p.key) ?? home(card, plan, plan.stands.length, p, flip) ?? p);
     const first = new Set((m.first ?? []).flatMap((k) => DEGREE_KEYS.filter((d) => d === k || d.replace(/_[lr]$/, "") === k).map((d) => (flip ? flipped(d) : d))));
-    plan.stands.push(settle(plan, { id: m.id, degrees, hand: m.hands ?? before?.hand ?? "open", pins, first }, before?.root ?? [0, 1, 0]));
+    // Half of the way is behind the body at the top of the jump, the rest when it lands.
+    const half = ((m.go ?? 0) * (flip ? -1 : 1)) / 2, root = before?.root ?? [0, 1, 0];
+    plan.stands.push(settle(plan, { id: m.id, degrees, hand: m.hands ?? before?.hand ?? "open", pins, first, goes: half !== 0 }, half || left ? [root[0] + half + left, root[1], root[2]] : root)); left = half;
   }
   return plan;
 }
@@ -97,14 +99,14 @@ function tiltCost(pins: Pin[]) {
   const trunk = new Set(pins.filter((p) => TRUNK.includes(p.part)).map((p) => p.part)).size, arms = pins.some((p) => limbOf(p)?.startsWith("arm")), legs = pins.some((p) => limbOf(p)?.startsWith("leg"));
   return trunk > 1 || (arms && (legs || trunk > 0)) ? 0.3 : 5;
 }
-interface Fit { tilt?: number; aims?: Map<Pin, Pull[]>; ground?: Ground | null; even?: boolean }
-function fit(plan: Plan, local: Turned, root: Vec, pins: Pin[], { tilt = tiltCost(pins), aims, ground, even = false }: Fit = {}) {
+interface Fit { tilt?: number; aims?: Map<Pin, Pull[]>; ground?: Ground | null; even?: boolean; landing?: boolean }
+function fit(plan: Plan, local: Turned, root: Vec, pins: Pin[], { tilt = tiltCost(pins), aims, ground, even = false, landing = false }: Fit = {}) {
   const { rest } = plan, on = (o: Pin["on"]) => surfaceOf(plan, o), down = pins.filter((p) => !aims?.has(p));
   const pulls = [...pins.flatMap((p) => aims?.get(p) ?? pullsOf(p, rest, on(p.on))), ...guards(down, rest, on), ...(ground ? balance(rest, ground) : [])];
   const limbs = new Set([...pins.map(limbOf).filter((l): l is string => !!l), ...(pins.length ? ["leg_l", "leg_r"] : [])]);
   if (new Set(pins.filter((p) => TRUNK.includes(p.part)).map((p) => p.part)).size > 1) limbs.add("trunk");
   if (pins.some((p) => p.part === "head" || p.part === "back" || p.part === "shoulders")) limbs.add("neck");
-  return solve({ rest, local, root, pulls, limbs: [...limbs], tilt, flat: pins.filter((p) => p.part === "heel" || p.part === "ball").map((p) => tag(p.side!)), even });
+  return solve({ rest, local, root, pulls, limbs: [...limbs], tilt, flat: pins.filter((p) => p.part === "heel" || p.part === "ball").map((p) => tag(p.side!)), even, landing });
 }
 
 /** A hand that carries weight lies flat, whatever shape it had. `how` says how much, for hands on their way. */
@@ -113,6 +115,9 @@ function handsOn(rest: Rest, local: Turned, pins: Pin[], how: (p: Pin) => number
   for (const p of pins) if (p.part === "hand" && p.side) for (const [bone, turn] of Object.entries(handTurns(rest, tag(p.side), "flat"))) out[bone] = between(out[bone], turn, how(p));
   return out;
 }
+
+/** A body that jumps to one side is at its fastest in the middle of the jump, not standing still there. */
+const across = (a: Stand, b: Stand, t: number, root: Vec): Vec => (!a.goes && !b.goes ? root : [a.root[0] + (b.root[0] - a.root[0]) * (a.goes && b.goes ? t : b.goes ? t * t : 1 - (1 - t) ** 2), root[1], root[2]]);
 
 /** The body part way between two moments. */
 export function onTheWay(plan: Plan, index: number, through: number, life?: Partial<Degrees>): Placed {
@@ -128,7 +133,7 @@ export function onTheWay(plan: Plan, index: number, through: number, life?: Part
   // The weight moves first, and only then does a part let go. The other way round when one comes down.
   const weight = (p: Pin) => (landing.includes(p) ? (a.pins.some((q) => q.key === p.key) ? s : clamp(s / (1 - SHIFT), 0, 1)) : leaving.includes(p) ? 1 - clamp((s - SHIFT) / (1 - SHIFT), 0, 1) : 1), all = [...stay, ...leaving, ...landing];
   local = handsOn(rest, local, all, weight);
-  const even = a.even && b.even && !life, root = mix(a.root, b.root, s), tilt = Math.exp(Math.log(tiltCost(a.pins)) * (1 - s) + Math.log(tiltCost(b.pins)) * s);
+  const even = a.even && b.even && !life, root = across(a, b, t, mix(a.root, b.root, s)), tilt = Math.exp(Math.log(tiltCost(a.pins)) * (1 - s) + Math.log(tiltCost(b.pins)) * s);
   const middle = stay.length ? held(plan, stay, a) : null, ground = !a.ground || !b.ground ? null : !middle ? blend(a.ground, b.ground, s) : s < 0.5 ? blend(a.ground, middle, clamp(s / SHIFT, 0, 1)) : blend(middle, b.ground, clamp((s - 1 + SHIFT) / SHIFT, 0, 1));
   const free = fit(plan, local, root, stay, { tilt, ground, even });
   if (stay.length === all.length) return free.bones;
@@ -139,7 +144,7 @@ export function onTheWay(plan: Plan, index: number, through: number, life?: Part
     const was = a.pins.find((q) => landing.includes(p) && q.key === p.key), from = was && pullsOf(was, rest, surfaceOf(plan, p.on));
     aims.set(p, pullsOf(p, rest, surfaceOf(plan, p.on)).map((x, i) => { const now = from ? from[i].to : reading(x, rest, moves); return { ...x, to: now + (x.to - now) * weight(p), firm: from ? 1 : weight(p) ** 3 }; }));
   }
-  return fit(plan, local, root, all, { tilt, aims, ground, even }).bones;
+  return fit(plan, local, root, all, { tilt, aims, ground, even, landing: a.goes || b.goes }).bones;
 }
 /**
  * With a foot flat on the floor the trunk's lean isn't free: it is what hip, knee and ankle leave over. So when one of them

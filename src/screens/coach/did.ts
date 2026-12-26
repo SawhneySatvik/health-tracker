@@ -1,4 +1,5 @@
 import type { Shown } from "@/coach/session";
+import { shownNow } from "../shell/languages";
 import type { Say } from "../shell/words";
 
 /** What just changed on the body, in a few words. */
@@ -15,7 +16,7 @@ export function didOf(s: Shown, say: Say): string {
     case "show_mistake": return say("try.did.mistake");
     case "pace": return say(`try.did.${o.to}`);
     case "nudge": return say(`try.did.${o.what}`);
-    case "change": return say("try.did.change", { name: s.card.names[document.documentElement.lang as "hi"] ?? s.card.names.en });
+    case "change": return say("try.did.change", { name: s.card.names[shownNow()] ?? s.card.names.en });
     case "hold": case "ask": return say("try.did.held");
     default: return "";
   }

@@ -102,6 +102,20 @@ asks:
   - { id: too_hard, means: "This is too hard for me.", say: "Then lift only half as high.", show: { do: show, moment: lift, view: side, speed: slow } }
   - { id: cramp, means: "The back of my thigh is cramping.", say: "Rest and straighten your leg. Then bring your heels closer.", show: { do: show, moment: set_up, view: side, light: feet } }
   - { id: feet_where, means: "Where do my feet go?", say: "Hip width apart, one foot's length from your hips.", show: { do: show, moment: set_up, view: side, light: feet } }
+  - { id: arms_where, means: "What do I do with my arms?", say: "Down by your sides, palms on the mat.", show: { do: show, moment: set_up, view: side, light: hands } }
+  - { id: shoulders_down, means: "Do my shoulders lift?", say: "No. Your shoulders and head stay on the floor.", show: { do: show, moment: top, view: side, light: shoulders } }
+  - { id: how_long, means: "How long do I stay at the top?", say: "Two counts, then come down slowly.", show: { do: show, moment: top, view: side, light: buttocks } }
+  - { id: pillow, means: "Can I use a pillow?", say: "A thin one is fine. Not a thick one: your neck would bend.", show: { do: show, moment: set_up, view: side, light: head } }
+  - { id: on_bed, means: "Can I do this on my bed?", say: "A firm mat on the floor is better. A soft bed sinks.", show: { do: show, moment: set_up, view: side } }
+  - { id: lower_back, means: "I feel it in my lower back.", say: "Lift a little less, and squeeze your buttocks first.", show: { do: show, moment: top, view: side, light: buttocks } }
+  - { id: feel_nothing, means: "I don't feel anything.", say: "Push through your heels, and squeeze your buttocks at the top.", show: { do: show, moment: top, view: side, light: buttocks } }
+  - { id: knees_apart, means: "Should my knees touch?", say: "No. Keep them as wide as your hips.", show: { do: show, moment: top, view: front, light: knees } }
+  - { id: what_for, means: "What is this good for?", say: "Stronger buttocks, which help your back, your knees and your walk.", show: { do: show, moment: top, view: side, light: buttocks } }
+  - { id: push_with, means: "Which part of the foot do I push with?", say: "Your heels, with the whole foot still down.", show: { do: show, moment: lift, view: side, light: feet } }
+  - { id: periods, means: "Can I do this during my period?", say: "Yes, if you feel well. Go gently, and stop if cramps get worse.", show: { do: hold } }
+  - { id: one_leg, means: "Can I lift one leg?", say: "Later. First make twelve easy with both feet down.", show: { do: show, moment: top, view: side, light: feet } }
+  - { id: add_weight, means: "Can I add a weight?", say: "Later, something light across your hips. Never on your belly.", show: { do: show, moment: top, view: side, light: hips } }
+  - { id: heavy_head, means: "My neck feels tight.", say: "Let your head rest, chin a little down, eyes on the ceiling.", show: { do: show, moment: top, view: side, light: head } }
 
 views: { default: side, back: side, knees: front, feet: front }
 easier: []

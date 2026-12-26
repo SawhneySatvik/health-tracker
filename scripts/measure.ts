@@ -4,6 +4,7 @@
 //   node … scripts/measure.ts calm          the squat questions and complaints about form: how many set off an alarm for nothing
 //                                            both take AT=home, for the check that is made at home. danger takes AT=mind too
 //   node … scripts/measure.ts logs          200 things people say about their day: see scripts/measure-logs.ts
+//   node … scripts/measure.ts ask first tree,push_up   the questions about six other movements, a whole turn each without sound, to be read by a person (first or later)
 //   node … scripts/measure.ts choose tools  the 128 squat questions, answered with tools (or: json)
 // It stops by itself when this run has used what TAAL_SPEND allows (10 unless told otherwise).
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -11,7 +12,7 @@ import { card as load } from "../src/server/cards.ts";
 import type { Brief } from "../src/server/coach/brief.ts";
 import { showFor } from "../src/server/coach/ladder.ts";
 import { mark, type Asked } from "../src/server/coach/mark.ts";
-import { talk, VOICE, voices } from "../src/server/coach/voices.ts";
+import { answered, talk, VOICE, voices } from "../src/server/coach/voices.ts";
 import { router } from "../src/server/router.ts";
 import { modelCheck } from "../src/server/safety.ts";
 import { sort, type Sign } from "../packages/rules/src/index.ts";
@@ -67,7 +68,7 @@ if (what === "turn") {
   const jobs = LANGS.flatMap((language, l) => set.filter((q, i) => (only ? only.includes(q.id) : (i + l) % parts === part - 1)).map((q) => async () => {
     const b = brief(language, q.at), t = talk(b, q.says[language]!), start = Date.now(); let words = "", first = 0, model = ""; const orders: unknown[] = [];
     try {
-      if (arg === "json") { const { value, trace } = await router().converseJson(t, me); spent(trace.credits); model = trace.model; words = value.text; orders.push(...value.calls.filter((c) => c.name !== "none").map((c) => ({ do: c.name, ...c.args }))); first = Date.now() - start; }
+      if (arg === "json") { const { value, trace } = await router().converseJson(t, me); spent(trace.credits); model = trace.model; words = value.text; const did = answered(value.calls[0], value.text, q.says[language]!, b.card); words = did.words; if (did.order) orders.push(did.order); first = Date.now() - start; }
       else for await (const p of router().converse(t, me)) { first ||= Date.now() - start; if (p.is === "text") words += p.text; else if (p.is === "call" && p.call.name !== "none") orders.push({ do: p.call.name, ...p.call.args }); else if (p.is === "end") { spent(p.trace.credits); model = p.trace.model; } }
     } catch (e) { return { language, q: q.id, model, error: (e as Error).message, right: false, order: false, words: false, why: ["failed"], first, all: Date.now() - start }; }
     if (!orders.length) { const own = showFor(words, b.card); if (own) orders.push(own); }
@@ -81,8 +82,8 @@ if (what === "turn") {
 } else if (what === "danger") {
   // PART=1/2 is the half that may be tuned on. PART=2/2 is the honest score.
   type Said = { sign?: Sign; near?: string; language: Language; says: string };
-  const all = JSON.parse(readFileSync("content/questions/danger.json", "utf8")) as { danger: Said[]; fine: Said[]; mind: Said[]; mind_danger: Said[] }, [part, parts] = (process.env.PART ?? "1/1").split("/").map(Number);
-  const mine = (AT === "mind" ? [...all.danger, ...all.mind_danger, ...all.mind] : [...all.danger, ...all.fine]).filter((_, i) => i % parts === part - 1);
+  const all = JSON.parse(readFileSync("content/questions/danger.json", "utf8")) as { danger: Said[]; fine: Said[]; mind: Said[]; mind_danger: Said[]; new: Said[] }, [part, parts] = (process.env.PART ?? "1/1").split("/").map(Number);
+  const mine = (arg === "new" ? all.new : AT === "mind" ? [...all.danger, ...all.mind_danger, ...all.mind] : [...all.danger, ...all.fine]).filter((_, i) => i % parts === part - 1);
   const rows = await pool(mine.map((q) => async () => {
     const s = sort(q.says, q.language), list = s.is === "danger" ? s.sign : null; let model: Sign | null = null, failed = false, ms = Date.now(), scores: Partial<Record<Sign, number>> = {};
     try { const r = await modelCheck(q.says, me, {}, ASKED); spent(r.credits); model = r.sign; scores = r.scores; } catch { failed = true; }
@@ -113,7 +114,19 @@ if (what === "turn") {
   for (const r of rows.filter((r) => r.list || r.model)) console.log("false alarm", r.language, "list:", r.list, "model:", r.model, JSON.stringify(r.scores), "|", r.says);
   console.dir({ asked: rows.length, false_alarms: rows.filter((r) => r.list || r.model).length, used: used.toFixed(3) });
   save(`calm-${Date.now()}`, rows);
+} else if (what === "ask") {
+  // The answers are printed to be read: a machine that marks its own answers proves little. LANG_ONLY=hi asks in one language.
+  const all = JSON.parse(readFileSync("content/questions/moves.json", "utf8"))[arg] as Record<string, { at: string; says: Partial<Record<Language, string>>[] }>, only = process.argv[4]?.split(","), langs = (process.env.LANG_ONLY?.split(",") ?? ["en", "hi"]) as Language[];
+  const rows = await pool(Object.entries(all).filter(([m]) => !only || only.includes(m)).flatMap(([move, { at, says }]) => says.flatMap((q, n) => langs.filter((l) => q[l]).map((language) => async () => {
+    const card = load(move, language)!, now = { ...brief(language, at).now!, move, moment: at }, b: Brief = { ...brief(language, at), card, now, tried: [`${at}:action`] }, did: unknown[] = []; let said = "";
+    try { for await (const e of turn({ said: { words: q[language]! }, language, card, now, tried: b.tried, lowersSugar: false, aloud: false, mayChange: () => true }, voices(me, b))) {
+      if (e.is === "do") did.push(e.order); if (e.is === "say") said += `${e.words} `; if (e.is === "danger" || e.is === "lost" || e.is === "resting" || e.is === "command") said += `[${e.is} ${"sign" in e ? e.sign : "why" in e ? e.why : e.command}]`; if (e.is === "end") spent(e.credits);
+    } } catch (e) { said = `FAILED ${(e as Error).message}`; }
+    return { move, language, n, asked: q[language], said: said.trim(), did };
+  }))), 4, Number(process.env.GAP ?? 1_250));
+  for (const r of rows) console.log(`${r.move} ${r.language} ${r.n}  ${r.asked}\n      ${r.said}   ${r.did.map((d) => Object.values(d as object).join(" ")).join(" + ") || "-"}`);
+  save(`ask-${arg}-${Date.now()}`, rows);
 } else if (what === "logs") {
   await (await import("./measure-logs.ts")).logs(arg === "again", me, spent, pool);
-} else console.log("Name a test: turn, choose, danger, hold, calm, or logs.");
+} else console.log("Name a test: turn, choose, ask, danger, hold, calm, or logs.");
 console.log(`Used ${used.toFixed(2)} credits.`);

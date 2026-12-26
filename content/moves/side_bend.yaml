@@ -1,0 +1,131 @@
+id: side_bend
+version: 1
+reviewed_by: null
+names: { en: Dumbbell side bend, hi: डंबल साइड बेंड }
+heard_as: [side bend, side bends, dumbbell side bend, standing side bend, oblique bend, साइड बेंड, डंबल साइड बेंड, बग़ल में झुकना]
+not_same_as: [triangle, farmers_walk]
+goal: One dumbbell in one hand. Bend towards it, then stand tall again.
+group: dumbbell
+base: standing
+space: One clear step all round you.
+kit: [dumbbell]
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { hip_out: 5, hip_turn: 6, arm_up_l: 13, arm_round_l: 85, elbow_bend_l: 8, arm_up_r: 39, arm_round_r: 130, arm_turn_r: -31, elbow_bend_r: 76, forearm_turn_r: 20, wrist_bend_r: -6 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 3
+    breath: easy
+    muscles: { main: [side_belly], help: [forearm, back] }
+    feel: One hand heavy, and your body still level.
+    stuck: Move your feet a little wider.
+  - id: bend
+    pose: { hip_out: 5, hip_turn: 6, back_side: 24, neck_side: 4, arm_up_l: 27, arm_round_l: 86, elbow_bend_l: 6, arm_up_r: 25, arm_round_r: 130, arm_turn_r: -32, elbow_bend_r: 50, forearm_turn_r: 38, wrist_bend_r: 13 }
+    range: { back_side: [12, 28] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 3
+    breath: in
+    muscles: { main: [side_belly], help: [back, forearm] }
+    feel: A long stretch on the side with the empty hand.
+    stuck: Go only half way down. Half is enough.
+  - id: low
+    pose: { hip_out: 5, hip_turn: 6, back_side: 24, neck_side: 4, arm_up_l: 27, arm_round_l: 86, elbow_bend_l: 6, arm_up_r: 25, arm_round_r: 130, arm_turn_r: -32, elbow_bend_r: 50, forearm_turn_r: 38, wrist_bend_r: 13 }
+    range: { back_side: [12, 28] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 1
+    breath: in
+    muscles: { main: [side_belly], help: [back, forearm] }
+    feel: The far side of your waist, long and awake.
+    stuck: Skip the stop, and come straight up.
+  - id: stand
+    pose: { hip_out: 5, hip_turn: 6, arm_up_l: 13, arm_round_l: 85, elbow_bend_l: 8, arm_up_r: 39, arm_round_r: 130, arm_turn_r: -31, elbow_bend_r: 76, forearm_turn_r: 20, wrist_bend_r: -6 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 2
+    breath: out
+    muscles: { main: [side_belly], help: [back, forearm] }
+    feel: The side with the empty hand pulling you up.
+    stuck: Take a lighter dumbbell, or none at all.
+
+keep: ["Bend to the side, never forward.", "Both feet heavy, hips still.", The arm only hangs. It never lifts., Breath never held.]
+tempo: { usual: 3-1-2-0, learning: 4-1-3-0, count: "Down, two, three. Hold. Up, two." }
+load:
+  grip: grip
+  path: Straight down the outside of your thigh, close to the leg.
+  put_down: Stand tall first, then bend your knees and set it down.
+  let_go: Open your hand and let it drop beside your foot, not on it.
+
+say:
+  set_up:
+    action: Stand tall, dumbbell in one hand, other hand on your hip.
+    outside: Let the dumbbell hang by the side of your thigh.
+    inside: Belly firm, both shoulders level.
+    picture: Like holding one full bucket and staying straight.
+    feel: Feel the weight pull, and do not follow it yet.
+  bend:
+    action: Bend to the side of the dumbbell, slowly.
+    outside: Slide the dumbbell down towards your knee.
+    inside: Let your ribs come down to your hip bone.
+    picture: Like putting a bucket down beside you, without a splash.
+    feel: Feel the other side of your waist get longer.
+  low:
+    action: Stop for a moment, chest still facing the front.
+    outside: Keep the dumbbell close to your leg.
+    inside: Hips still, neck long, arm loose.
+    picture: Like leaning between two walls, front and back.
+    feel: Feel the stretch, not a pinch.
+  stand:
+    action: Stand up tall again, and stop in the middle.
+    outside: Press both feet into the floor as you rise.
+    inside: Pull up with the waist on the empty side.
+    picture: Like a tree coming upright after the wind.
+    feel: Feel your waist lift you, not your arm.
+
+checks:
+  - { id: which_way, ask: "Did you go straight to the side, or a little forward?", no_means: leans_forward }
+  - { id: hips_still, ask: "Did your hips stay still, or slide out?", no_means: hips_slide }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: leans_forward, looks: "The chest drops forward as well as to the side.", why: "Trying to get the dumbbell lower.", fix: "Stay between two walls. Only go sideways.", moment: bend, view: side, pose: { hip_bend: 30, low_back_bend: 14, mid_back_bend: 12, chest_bend: 8, arm_up_l: 48, arm_round_l: 40 } }
+  - { id: hips_slide, looks: "The hips push out and the back hardly bends.", why: "The weight is being pushed, not lowered.", fix: "Keep your hips over your feet.", moment: bend, view: front, pose: { root_roll: -14, hip_out_l: -13, hip_out_r: 25, back_side: 18, neck_side: 0 } }
+  - { id: arm_pulls, looks: "The elbow bends and the arm lifts the dumbbell.", why: "The arm is helping the waist.", fix: "Let the arm hang like a rope.", moment: stand, view: side, pose: { elbow_bend_l: 84, arm_up_l: 20, arm_round_l: 60 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Bend to the side that holds the dumbbell. Then change hands.", show: { do: show, moment: bend, view: front } }
+  - { id: how_far, means: "How far do I go?", say: "Until the dumbbell is near your knee. No lower.", show: { do: show, moment: low, view: front, light: side_belly } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe in going down. Breathe out as you stand up.", show: { do: show, moment: bend, view: front, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The side of your waist, away from the dumbbell.", show: { do: show, moment: low, view: front, light: side_belly } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. See, nothing goes forward.", show: { do: show, moment: low, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Slide the weight down your leg, then stand tall. Watch once.", show: { do: show, moment: bend, view: front, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: straight sideways, or forward?", show: { do: ask, check: which_way } }
+  - { id: how_many, means: "How many should I do?", say: "Eight to twelve on one side. Then change hands.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Put the dumbbell down. Do the same bend with empty hands.", show: { do: show, moment: bend, view: front, speed: slow } }
+  - { id: two_weights, means: "Should I hold a dumbbell in each hand?", say: "No, only one. Two of them balance, and the waist rests.", show: { do: show, moment: set_up, view: front, light: hands } }
+  - { id: thin_waist, means: "Will this make my waist thinner?", say: "It makes the waist strong. It doesn't melt fat there.", show: { do: hold } }
+  - { id: how_heavy, means: "How heavy should the weight be?", say: "Start light. A full water bottle is fine at first.", show: { do: hold } }
+
+views: { default: front, back: side, chest: side, hips: front, hands: front }
+easier:
+  - { to: dead_bug, why: "The floor holds your back, and there is no weight." }
+harder:
+  - { to: russian_twist, why: "The waist turns you while the belly holds you up." }
+swap:
+  - { to: farmers_walk, why: "The waist works hard, and the back never bends." }
+caution:
+  - { who: pregnant, do: ask_doctor }
+  - { who: just_gave_birth, do: avoid, use: bird_dog }
+  - { who: lower_back, do: easier, use: dead_bug }
+  - { who: hip, do: ask_doctor }
+  - { who: shoulder, do: ask_doctor }
+  - { who: wrist, do: avoid }
+  - { who: high_blood_pressure, do: ask_doctor }
+  - { who: heart, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { depth: ours, tempo: ours, cues: ours }

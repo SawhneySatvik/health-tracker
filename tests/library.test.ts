@@ -1,10 +1,11 @@
 // The movements we ship, the plan's table of amounts, and the coach's words have to agree with each other.
 import { readdirSync, readFileSync } from "node:fs";
 import { readCard, type Card } from "@taal/cards";
-import { forHold, holdsShort, LIBRARY, timeOf } from "@taal/rules";
+import { forHold, holdsShort, JUMPS, LIBRARY, timeOf } from "@taal/rules";
 import { describe, expect, it } from "vitest";
 import { countsRep, countWord } from "../src/coach/lines";
 import { isFlow, playOf } from "../src/coach/parts";
+import { isApproved } from "../src/server/approved";
 import en from "../content/words/lines.en.json";
 import hi from "../content/words/lines.hi.json";
 import pageEn from "../content/words/en.json";
@@ -14,12 +15,23 @@ const read = (dir: string) => readdirSync(`content/${dir}`).filter((f) => /^[a-z
 const cards: Card[] = [...read("moves"), ...read("breaths")], each = cards.map((c) => [c.id, c] as const);
 const person = (what: string) => ({ facts: { pain: [] }, concerns: [{ id: "x", kind: "condition", what, state: "now" }], medicines: [] }) as unknown as Parameters<typeof holdsShort>[1];
 
+/** Movements with an amount whose card isn't written yet. Empty when the library is whole. */
+const COMING: readonly string[] = [];
+
 describe("the library", () => {
+  // The first page promises only what Satvik has said yes to.
   it("is as big as the first page says", () => {
-    const many = (g: Card["group"]) => cards.filter((c) => c.group === g).length;
+    const many = (g: Card["group"]) => cards.filter((c) => c.group === g && isApproved(c)).length;
     for (const words of [pageEn, pageHi]) expect(words["first.ask.text"].match(/\d+/g)!.map(Number)).toEqual([many("gym"), many("dumbbell")]);
   });
-  it("has an amount for every movement, and no amount for one that isn't there", () => expect(Object.keys(LIBRARY).toSorted()).toEqual(cards.map((c) => c.id).toSorted()));
+  it("has an amount for every movement, and no amount for one that isn't there", () => {
+    expect(cards.map((c) => c.id).filter((id) => !LIBRARY[id])).toEqual([]);
+    expect(Object.keys(LIBRARY).filter((id) => !cards.some((c) => c.id === id) && !COMING.includes(id))).toEqual([]);
+  });
+  it("never puts a jump in the plan of someone new to it, or beside a heart, knee or pregnancy note", () => {
+    expect(JUMPS).toEqual(["jump_squat", "skater_hop", "thruster"]);
+    expect(Object.entries(LIBRARY).filter(([id, r]) => JUMPS.includes(id) && r.level !== 3)).toEqual([]);
+  });
   it.each(each)("%s: the easier, harder and other ones it names are here too", (_, c) => {
     const named = [...c.easier, ...c.harder, ...c.swap].map((x) => x.to).concat(c.caution.flatMap((x) => (x.use ? [x.use] : [])), c.not_same_as);
     expect(named.filter((id) => !cards.some((x) => x.id === id))).toEqual([]);

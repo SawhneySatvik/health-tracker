@@ -1,0 +1,164 @@
+id: jump_squat
+version: 1
+reviewed_by: null
+names: { en: Jump squat, hi: जंप स्क्वाट }
+heard_as: [jump squat, jump squats, squat jump, squat jumps, jumping squat, body weight jump squat, जंप स्क्वाट, स्क्वाट जंप, बैठकर कूदना]
+not_same_as: [squat, jumping_jack]
+goal: Sink a little, jump straight up, and land softly with bent knees.
+group: gym
+base: standing
+space: A flat floor that is not slippery, an arm's length clear all round, and nothing above.
+kit: []
+sides: both
+
+moments:
+  - id: set_up
+    pose: { hip_out: 6, hip_turn: 12, arm_up: 8, arm_round: 60, elbow_bend: 10, knee_bend: 5, hip_bend: 3, ankle_up: 3 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [thigh_front], help: [calf, belly] }
+    feel: Soft knees, and your weight over your whole feet.
+    stuck: Do a plain squat today. No jump.
+  - id: sink
+    pose: { root_pitch: 30, hip_bend: 88, hip_out: 10, hip_turn: 10, knee_bend: 84, ankle_up: 26, neck_bend: -12, arm_up: 34, elbow_bend: 14, arm_round: 150 }
+    range: { knee_bend: [45, 90], hip_bend: [44, 94], ankle_up: [14, 30], root_pitch: [12, 34] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 2
+    first: [hip_bend]
+    breath: in
+    muscles: { main: [thigh_front, buttocks], help: [thigh_back, back, calf] }
+    feel: Your thighs loading like a spring.
+    stuck: Sink less. A small dip is enough.
+  - id: push_off
+    pose: { root_pitch: 8, hip_bend: 22, hip_out: 8, hip_turn: 10, knee_bend: 24, ankle_up: -17, toes_up: 38, arm_up: 46, arm_round: 70, elbow_bend: 20 }
+    contacts: [{ part: ball, "on": floor }]
+    hands: open
+    seconds: 0.4
+    breath: out
+    muscles: { main: [buttocks, thigh_front, calf], help: [thigh_back, feet] }
+    feel: The floor pushing you up through your toes.
+    stuck: Rise onto your toes, and leave out the jump.
+  - id: air
+    pose: { root_pitch: 3, hip_out: 8, hip_turn: 11, knee_bend: 11, hip_bend: 6, ankle_up: -30, arm_up: 128, arm_round: 8, elbow_bend: 18 }
+    contacts: []
+    hands: open
+    seconds: 0.4
+    breath: out
+    muscles: { main: [calf, buttocks], help: [thigh_front, belly] }
+    feel: Long and light for one moment.
+    stuck: Jump lower. Clearing the floor is enough.
+  - id: land
+    pose: { root_pitch: 24, hip_bend: 68, hip_out: 12, hip_turn: 9, knee_bend: 66, ankle_up: 21, neck_bend: -10, arm_up: 46, arm_round: 40, elbow_bend: 24 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 0.5
+    breath: in
+    muscles: { main: [thigh_front, buttocks], help: [calf, thigh_back, belly] }
+    feel: Your knees and hips folding to catch you.
+    stuck: Stop, and make the next jump half as high.
+  - id: stand
+    pose: { hip_out: 6, hip_turn: 12, arm_up: 8, arm_round: 60, elbow_bend: 10, knee_bend: 5, hip_bend: 3, ankle_up: 3 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 1
+    breath: easy
+    muscles: { main: [thigh_front, buttocks], help: [calf, belly] }
+    feel: Steady again before the next jump.
+    stuck: Walk around the room until your breath settles.
+
+keep: ["Land softly, knees bent.", Knees follow the toes., A small jump done well is best., Breath never held.]
+tempo: { usual: 1-0-1-0, learning: 2-0-2-1, count: "Down, two. Push. Up. Down." }
+
+say:
+  set_up:
+    action: Feet as wide as your shoulders, toes slightly out, knees soft.
+    outside: Pick a clear spot on the floor to land on.
+    inside: Belly gently firm, chest tall.
+    picture: Like waiting to catch a ball.
+    feel: Feel your whole foot on the floor.
+  sink:
+    action: Hips back, bend your knees, and sink half way for two.
+    outside: Swing your arms back behind you.
+    inside: Bend at your hips and knees together.
+    picture: Like pressing down a spring.
+    feel: Feel your weight stay in your whole foot.
+  push_off:
+    action: Now push the floor away, fast.
+    outside: Swing both arms forward and up.
+    inside: Straighten your hips, knees and ankles together.
+    picture: Like that spring letting go.
+    feel: Feel the push finish in your toes.
+  air:
+    action: Go straight up, just clear of the floor.
+    outside: Reach towards the ceiling fan, not forward.
+    inside: Stay long, with your belly firm.
+    picture: Like touching a mango on a low branch.
+    feel: Feel light for one moment.
+  land:
+    action: Land softly, front of the foot, then heels, knees bending.
+    outside: Land without a sound.
+    inside: Hips go back, knees go over the toes.
+    picture: Like a cat jumping off a wall.
+    feel: Feel your thighs and buttocks catch you.
+  stand:
+    action: Stand up, get steady, and only then go again.
+    outside: Check your feet are on the same spot.
+    inside: Knees soft, chest tall.
+    picture: Like a full stop after a sentence.
+    feel: Feel your breath come back.
+
+checks:
+  - { id: loud_feet, ask: "Do you land with a thud, or quietly?", no_means: hard_landing }
+  - { id: knees_ok, ask: "Do your knees feel all right as you land?", no_means: hard_landing }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: stiff_landing, looks: "Landing with straight, stiff legs.", why: "Jumping too high, or being tired.", fix: "Jump lower. Bend hips and knees as you touch.", moment: land, view: side, pose: { root_pitch: 2, hip_bend: 4, knee_bend: 4, ankle_up: 2 } }
+  - { id: knees_cave, looks: "The knees fall in as you land.", why: "The hips are not holding the thighs.", fix: "Send your knees out, over your little toes.", moment: land, view: front, pose: { hip_out: -4, hip_turn: -12 } }
+  - { id: chest_drops, looks: "The chest folds down to the thighs before the jump.", why: "Reaching for depth, not for a spring.", fix: "Sink less, and keep your chest up.", moment: sink, view: side, pose: { root_pitch: 56, hip_bend: 114, neck_bend: 4 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both legs, pushing and landing together.", show: { do: show, moment: land, view: front, light: feet } }
+  - { id: how_far, means: "How far do I go?", say: "Sink about half way. Jump just clear of the floor.", show: { do: show, moment: sink, view: side, light: thigh_front } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe in as you sink. Breathe out as you jump.", show: { do: show, moment: sink, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Your thighs, buttocks and calves. Never a pain in the knee.", show: { do: show, moment: push_off, view: side, light: thigh_front } }
+  - { id: slower, means: "Go slower.", say: "Slower. Rest as long as you like between jumps.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Watch the hips go back on landing.", show: { do: show, moment: land, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Sink, jump, land in a small squat, stand. Watch it slowly.", show: { do: show, moment: sink, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so listen: a thud, or a quiet landing?", show: { do: ask, check: loud_feet } }
+  - { id: how_many, means: "How many should I do?", say: "Five good ones. Stop when a landing gets loud.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then no jump. Squat, stand, and rise onto your toes.", show: { do: change, to: squat_calf_raise, why: "The same push, and your toes never leave the floor." } }
+  - { id: neighbours, means: "There are people below, I can't jump.", say: "Squat and rise onto your toes. It makes no noise.", show: { do: change, to: squat_calf_raise, why: "The same push, and your toes never leave the floor." } }
+  - { id: leak, means: "I leak a little when I jump.", say: "That happens to many people. Skip the jump, and just squat.", show: { do: change, to: squat, why: "The same legs, with both feet on the floor." } }
+  - { id: bad_knees, means: "Is this safe for bad knees?", say: "No. With sore knees, leave out jumps and use a chair.", show: { do: hold } }
+
+views: { default: side, depth: side, knees: front, landing: side, back: side }
+easier:
+  - { to: squat_calf_raise, why: "The same push, and your toes never leave the floor." }
+  - { to: squat, why: "The same legs, with both feet on the floor." }
+  - { to: sit_to_stand, why: "No jump, and a chair to catch you." }
+harder:
+  - { to: jumping_jack, why: "Smaller hops, but many more in a row." }
+swap:
+  - { to: high_knees, why: "Quick feet, and one foot always on the floor." }
+  - { to: goblet_squat, why: "A weight makes it harder, with no landing." }
+caution:
+  - { who: knee, do: avoid }
+  - { who: ankle, do: avoid }
+  - { who: hip, do: avoid }
+  - { who: lower_back, do: avoid }
+  - { who: pregnant, do: avoid }
+  - { who: just_gave_birth, do: avoid }
+  - { who: balance, do: avoid }
+  - { who: heart, do: avoid }
+  - { who: high_blood_pressure, do: avoid }
+  - { who: eye_pressure, do: avoid }
+  - { who: neck, do: easier, use: sit_to_stand }
+  - { who: heart_slowing_medicine, do: ask_doctor }
+  - { who: sugar_lowering_medicine, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { depth: ours, landing: ours, count: ours }

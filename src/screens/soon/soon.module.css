@@ -2,7 +2,7 @@
 .page header { display: flex; align-items: center; gap: 24px; }
 .page main { width: fit-content; max-width: var(--column); margin: auto 0; }
 .page h1 { font-size: var(--title); letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
-:global(:lang(hi)) .page h1 { letter-spacing: 0; line-height: 1.24; }
+:global(:not(:lang(en))) .page h1 { letter-spacing: 0; line-height: calc(1.24 + var(--tall)); }
 .page p { font-size: 1.25rem; line-height: 1.5; color: var(--soft); max-width: 27em; margin: 22px 0 30px; text-wrap: pretty; }
 .do { display: flex; gap: 12px; flex-wrap: wrap; }
 .art { margin: 0 0 34px; }

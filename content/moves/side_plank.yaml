@@ -1,0 +1,129 @@
+id: side_plank
+version: 1
+reviewed_by: null
+names: { en: Side plank, hi: साइड प्लैंक }
+heard_as: [side plank, knee side plank, elbow side plank, side plank from the knees, modified side plank, half side plank, side bridge, साइड प्लैंक, घुटनों वाला साइड प्लैंक, साइड ब्रिज]
+not_same_as: [plank, side_bend]
+goal: On your side, on one forearm and bent knees, lift your hips and stay in one line.
+group: gym
+base: side_lying
+space: A mat, and room to lie down on your side.
+kit: [mat]
+# From the knees. Drawn on the right forearm, with the lower leg resting on its outer edge. The other side is its mirror.
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { root_yaw: 90, root_roll: -75, back_side: 22, arm_up_r: 52, arm_round_r: 69, elbow_bend_r: 91, forearm_turn_r: -84, arm_up_l: 46, arm_round_l: 122, elbow_bend_l: 90, hip_bend_r: 12, hip_bend_l: 14, knee_bend_r: 5, knee_bend_l: 15, ankle_up_r: -52, ankle_up_l: -25, hip_out_r: -17, hip_turn_r: 68, hip_out_l: 6, hip_turn_l: -23, root_pitch: -13, wrist_bend_r: -22, arm_turn_r: 27, arm_turn_l: -31, forearm_turn_l: 20, wrist_bend_l: -6, neck_side: -10 }
+    contacts: [{ part: forearm, side: right, "on": floor }, { part: shin, side: right, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [side_belly], help: [shoulders] }
+    feel: Your hip and forearm resting on the mat.
+    stuck: Fold a towel and put it under your elbow.
+  - id: lift
+    pose: { root_yaw: 90, root_roll: -92, arm_up_r: 69, arm_round_r: 72, elbow_bend_r: 91, forearm_turn_r: -57, arm_up_l: 46, arm_round_l: 122, elbow_bend_l: 90, hip_bend_r: 1, hip_bend_l: 2, knee_bend_r: 46, knee_bend_l: 36, ankle_up_r: -53, ankle_up_l: -49, hip_out_r: 21, hip_turn_r: 44, hip_out_l: -30, hip_turn_l: -44, root_pitch: 17, wrist_bend_r: -26, arm_turn_r: 52, arm_turn_l: -31, forearm_turn_l: 20, wrist_bend_l: -6, neck_side: -10 }
+    contacts: [{ part: forearm, side: right, "on": floor }, { part: shin, side: right, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [side_belly], help: [shoulders, buttocks, hips] }
+    feel: The side near the floor pulling your hips up.
+    stuck: Lift only a little. That still counts.
+  - id: hold
+    pose: { root_yaw: 90, root_roll: -92, arm_up_r: 69, arm_round_r: 72, elbow_bend_r: 91, forearm_turn_r: -57, arm_up_l: 46, arm_round_l: 122, elbow_bend_l: 90, hip_bend_r: 1, hip_bend_l: 2, knee_bend_r: 46, knee_bend_l: 36, ankle_up_r: -53, ankle_up_l: -49, hip_out_r: 21, hip_turn_r: 44, hip_out_l: -30, hip_turn_l: -44, root_pitch: 17, wrist_bend_r: -26, arm_turn_r: 52, arm_turn_l: -31, forearm_turn_l: 20, wrist_bend_l: -6, neck_side: -10 }
+    contacts: [{ part: forearm, side: right, "on": floor }, { part: shin, side: right, "on": floor }]
+    hands: open
+    seconds: 10
+    breath: easy
+    muscles: { main: [side_belly], help: [shoulders, buttocks, hips] }
+    feel: Your lower side working, your neck easy.
+    stuck: Put your hip down, breathe, and lift again.
+  - id: lower
+    pose: { root_yaw: 90, root_roll: -75, back_side: 22, arm_up_r: 52, arm_round_r: 69, elbow_bend_r: 91, forearm_turn_r: -84, arm_up_l: 46, arm_round_l: 122, elbow_bend_l: 90, hip_bend_r: 12, hip_bend_l: 14, knee_bend_r: 5, knee_bend_l: 15, ankle_up_r: -52, ankle_up_l: -25, hip_out_r: -17, hip_turn_r: 68, hip_out_l: 6, hip_turn_l: -23, root_pitch: -13, wrist_bend_r: -22, arm_turn_r: 27, arm_turn_l: -31, forearm_turn_l: 20, wrist_bend_l: -6, neck_side: -10 }
+    contacts: [{ part: forearm, side: right, "on": floor }, { part: shin, side: right, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [side_belly], help: [shoulders] }
+    feel: Your side letting go bit by bit.
+    stuck: Just let your hip rest on the mat.
+
+keep: [One line from head to knees., Elbow under the shoulder., "One knee on top of the other.", Breath never held.]
+tempo: { usual: 2-10-2-0, learning: 2-6-2-0, count: "Up, two. Now breathe. Down, two." }
+
+say:
+  set_up:
+    action: Lie on your side, propped on one forearm, knees bent.
+    outside: Put your elbow right under your shoulder.
+    inside: Stack your knees, one on top of the other.
+    picture: Like resting on your side to watch the news.
+    feel: Feel your forearm heavy on the mat.
+  lift:
+    action: Press your forearm down and lift your hips.
+    outside: Push the mat away with your elbow and lower knee.
+    inside: Tighten the side of your belly that faces down.
+    picture: Like a rope is pulling your hip to the ceiling.
+    feel: Feel your lower side pull in.
+  hold:
+    action: Stay up in one line and keep breathing.
+    outside: Keep your belt buckle facing straight in front.
+    inside: Hips forward, buttocks firm, neck long.
+    picture: Like a train barrier held across the road.
+    feel: Feel the side near the floor do the work.
+  lower:
+    action: Lower your hip slowly until it touches the mat.
+    outside: Set your hip down without a bump.
+    inside: Keep your side tight all the way down.
+    picture: Like setting a full bucket on the floor.
+    feel: Feel your shoulder rest.
+
+checks:
+  - { id: side_or_shoulder, ask: "Where is the work: the side of your belly, or your shoulder?", no_means: hips_drop }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+  - { id: facing_front, ask: "Is your chest facing straight ahead, or turning to the floor?", no_means: rolls_forward }
+
+mistakes:
+  - { id: hips_drop, looks: "The hips hang down towards the mat.", why: "The side of the belly has let go.", fix: "Push the mat away and lift your hips again.", moment: hold, view: side, pose: { ankle_up_l: -34, ankle_up_r: -52, arm_round_r: 70, arm_turn_r: 36, arm_up_r: 58, back_side: 26, forearm_turn_r: -74, hip_bend_l: 9, hip_bend_r: 8, hip_out_l: -8, hip_out_r: -3, hip_turn_l: -31, hip_turn_r: 59, knee_bend_l: 23, knee_bend_r: 21, root_pitch: -2, root_roll: -81, wrist_bend_r: -24 } }
+  - { id: rolls_forward, looks: "The chest and the top shoulder turn down to the floor.", why: "The belly is tired and the front takes over.", fix: "Pull the top shoulder back. Chest straight ahead.", moment: hold, view: front, pose: { back_twist: -40, neck_twist: -14, arm_round_l: 70, arm_up_l: 40 } }
+  - { id: hips_back, looks: "The hips stick out behind and the body folds.", why: "It feels easier to balance.", fix: "Push your hips forward, in line with your knees.", moment: hold, view: side, pose: { hip_bend_r: 48, hip_bend_l: 52 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Start on either side. Then turn over and do the other.", show: { do: show, moment: hold, view: front } }
+  - { id: how_far, means: "How far do I go?", say: "Until your head, hips and knees make one line.", show: { do: show, moment: hold, view: side, light: hips } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as you lift. Then slow and easy, never held.", show: { do: show, moment: hold, view: side, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The side of your belly, the side near the floor.", show: { do: show, moment: hold, view: side, light: side_belly } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. One line, head to knees.", show: { do: show, moment: hold, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Lean on your forearm, knees bent. Lift your hip, and wait there.", show: { do: show, moment: lift, view: three_quarter, speed: slow } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: side of the belly, or shoulder?", show: { do: ask, check: side_or_shoulder } }
+  - { id: how_long, means: "How long do I stay?", say: "Ten seconds is good. Six is fine to start.", show: { do: hold } }
+  - { id: how_many, means: "How many should I do?", say: "Two or three times on each side, with a rest between.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then do the dead bug. The floor holds your back.", show: { do: change, to: dead_bug, why: "Lying on your back, the floor holds you." } }
+  - { id: shoulder_sore, means: "My shoulder gets tired first.", say: "Check your elbow is right under it. Then push the mat away.", show: { do: show, moment: hold, view: front, light: shoulders } }
+  - { id: straight_legs, means: "Can I do it with my legs long?", say: "Yes, once thirty seconds from the knees feels easy.", show: { do: hold } }
+
+views: { default: three_quarter, back: side, head: side, elbows: front, knees: side }
+easier:
+  - { to: dead_bug, why: "Lying on your back, the floor holds you." }
+  - { to: bird_dog, why: "On hands and knees." }
+harder:
+  - { to: plank, why: "Your knees leave the floor." }
+swap:
+  - { to: suitcase_carry, why: "Works the same side of the belly standing up." }
+caution:
+  - { who: high_blood_pressure, do: easier, use: bird_dog }
+  - { who: heart, do: easier, use: bird_dog }
+  - { who: eye_pressure, do: short_hold }
+  - { who: shoulder, do: easier, use: dead_bug }
+  - { who: elbow, do: easier, use: dead_bug }
+  - { who: neck, do: easier, use: dead_bug }
+  - { who: lower_back, do: easier, use: dead_bug }
+  - { who: hip, do: easier, use: dead_bug }
+  - { who: knee, do: easier, use: dead_bug }
+  - { who: pregnant, do: ask_doctor }
+  - { who: just_gave_birth, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { hold: ours, cues: ours }

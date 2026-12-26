@@ -1,0 +1,77 @@
+.open { display: inline-flex; align-items: center; gap: 12px; min-height: 46px; margin-top: 16px; font-size: 1.0625rem; color: var(--soft); text-align: left; transition: color .2s; }
+.open svg { flex: none; }
+.open:hover { color: var(--ink); }
+
+/* Over the whole page. The place behind stays while nothing has been read, and goes when there is a paper to look at. */
+.sheet { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--ink); overflow: hidden auto; overscroll-behavior: contain; visibility: visible; }
+.sheet::backdrop { background: transparent; }
+.sheet[data-step="read"], .sheet[data-step="reading"] { background: var(--page); }
+main:has(.sheet) { visibility: hidden; }
+
+.column { width: var(--column); margin-left: var(--side); min-height: 100%; padding: 28px 0 48px; display: flex; flex-direction: column; }
+.header { display: flex; align-items: center; justify-content: space-between; margin-left: -13px; }
+.sheet[data-step="read"] .header { position: sticky; top: 0; z-index: 3; padding: 8px 0; background: var(--page); }
+.all { margin: auto 0; padding: 24px 0 0; animation: come .38s var(--settle) both; }
+@keyframes come { from { opacity: 0; translate: 0 8px; } }
+.sheet .all h1 { font-size: var(--title); letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; outline: none; }
+:global(:not(:lang(en))) .sheet .all h1 { letter-spacing: 0; line-height: calc(1.24 + var(--tall)); }
+/* Setup and /you have their own size for a heading inside a page. */
+.sheet .all > h2 { font-size: 1.375rem; line-height: 1.25; margin: 40px 0 6px; }
+.all > p { font-size: 1.1875rem; line-height: 1.45; color: var(--soft); max-width: 28em; margin-top: 12px; text-wrap: pretty; }
+.all > p[role="alert"] { color: var(--ink); }
+.all > .note, .all > .sample { color: var(--ink); padding-left: 16px; box-shadow: inset 2px 0 0 var(--lit); }
+.all > .note { margin-top: 20px; }
+.all small { display: block; margin-top: 14px; font-size: var(--small); line-height: 1.45; color: var(--soft); max-width: 31em; text-wrap: pretty; }
+.do { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.end { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 44px; }
+
+.choose { position: relative; min-height: var(--tap); display: inline-flex; align-items: center; justify-content: center; padding: 2px 24px 0; border-radius: var(--corner); font-size: 1.125rem; font-weight: 500; background: var(--ink); color: var(--page); cursor: pointer; }
+.choose input { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 0; cursor: pointer; }
+.choose:has(:focus-visible) { outline: 2px solid var(--lit); outline-offset: 3px; }
+.choose[data-camera] + .choose { background: var(--lift); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+/* A laptop has no camera to point at a paper. */
+@media (pointer: fine) {
+  .choose[data-camera] { display: none; }
+  .choose[data-camera] + .choose { background: var(--ink); color: var(--page); box-shadow: none; }
+}
+
+/* The photo takes the other half, so the paper's own words are always beside what was read. */
+.photo { position: fixed; inset: 0 0 0 calc(var(--side) + var(--column) + 40px); margin: 0; padding: 28px var(--side) 28px 0; display: flex; }
+.photo > div { flex: 1; min-height: 0; width: 100%; display: flex; }
+.photo img { max-width: 100%; max-height: 100%; margin: auto; object-fit: contain; border-radius: 4px; display: block; transition: opacity .4s; }
+.photo[data-busy] img { opacity: .45; }
+.photo[data-big] > div { display: block; overflow: auto; overscroll-behavior: contain; }
+.photo[data-big] img { max-width: none; max-height: none; width: 190%; }
+
+.drafts { margin-top: 10px; }
+.drafts > li { padding: 24px 0; border-bottom: 1px solid var(--line); }
+.sheet .drafts h2 { font-size: 1.6875rem; letter-spacing: -.015em; line-height: 1.2; margin-top: 10px; color: var(--ink); overflow-wrap: anywhere; }
+:global(:not(:lang(en))) .sheet .drafts h2 { letter-spacing: 0; line-height: calc(1.35 + var(--tall)); }
+.drafts p { color: var(--soft); font-size: 1.0625rem; line-height: 1.45; margin-top: 4px; }
+.drafts .do { margin-top: 14px; }
+.sheet .drafts [data-no] h2 { color: var(--soft); text-decoration: line-through; text-decoration-thickness: 1px; }
+.drafts .says { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.says span { display: block; font-size: var(--small); color: var(--soft); }
+.drafts .on { display: flex; align-items: center; gap: 10px; color: var(--ink); }
+.on svg { color: var(--lit); flex: none; }
+.fill { margin: 16px 0 10px; padding-left: 18px; box-shadow: inset 2px 0 0 var(--line); }
+.fill h3 { font-size: 1.0625rem; color: var(--soft); margin: 18px 0 8px; }
+
+.lines { margin-top: 8px; }
+.lines li { font-size: 1.125rem; line-height: 1.4; padding: 9px 0; border-bottom: 1px solid var(--line); max-width: 32em; overflow-wrap: anywhere; }
+
+@media (max-width: 34em), (max-aspect-ratio: 9/10) {
+  .column { width: auto; margin: 0 var(--side); padding: 0 0 32px; }
+  .header { padding: 8px 0; }
+  .all { margin: 0; padding: 0; }
+  .sheet:not([data-step="read"], [data-step="reading"]) .header { margin-bottom: 32svh; }
+  .sheet .all h1 { font-size: calc(var(--title) * .86); }
+  .all > p { font-size: 1.0625rem; margin-top: 8px; }
+  .do > *, .end > * { flex: 1 1 auto; }
+  /* It stays at the top while the lines under it are gone through. */
+  .photo { position: sticky; inset: auto; top: 60px; z-index: 2; margin: 0 calc(-1 * var(--side)) 18px; padding: 0 var(--side) 12px; background: var(--page); border-bottom: 1px solid var(--line); display: block; }
+  .photo > div { height: 27svh; }
+  .photo[data-big] > div { height: 46svh; }
+  .photo[data-big] img { width: 260%; }
+}
+@media (prefers-reduced-motion: reduce) { .all { animation: none; } }

@@ -5,13 +5,14 @@ import { useState, type ReactNode } from "react";
 import { useWords } from "../shell/words";
 import css from "./week.module.css";
 import { dayLine, dayMinutes, reasons, wordsOf, type Planned, type SmallWords } from "./words";
+import { shortDays } from "../shell/languages";
 
 type Shown = Planned & { id?: string; state?: string };
 /** Seven days. One opens at a time, with what is in it and why. */
 export function WeekList({ items, start, today, cards, small, open: first = null, edit, foot, onOpen }: { items: readonly Shown[]; start: string; today?: string; cards: readonly Card[]; small?: SmallWords; open?: string | null; /** What can be done with one line that is still to come. */ edit?: (item: Shown) => ReactNode; foot?: (day: string) => ReactNode; onOpen?: (day: string | null) => void }) {
   const { say, language } = useWords(), [open, setOpen] = useState<string | null>(first), [picked, setPicked] = useState<string | null>(null);
   const flip = (day: string) => { const next = open === day ? null : day; setOpen(next); setPicked(null); onOpen?.(next); };
-  const name = new Intl.DateTimeFormat(language === "hi" ? "hi-IN" : "en-IN", { weekday: "short", timeZone: "UTC" });
+  const name = shortDays(language);
   return (
     <ol className={css.week}>
       {Array.from({ length: 7 }, (_, n) => addDays(start, n)).map((day) => {

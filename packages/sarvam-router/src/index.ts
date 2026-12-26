@@ -2,8 +2,10 @@ import { asOneObject, charge, fromOneObject, readTalk, toMessages, toTools, type
 import { RouterError } from "./errors.ts";
 import { readBytes, readJson } from "./http.ts";
 import { toLanguage, toSarvam, type Language } from "./languages.ts";
-import { charCost, guessSeconds, guessTokens, minuteCost, PAGE_COST, tokenCost } from "./pricing.ts";
+import type { Hold } from "./budget.ts";
+import { begunMinutesCost, charCost, guessSeconds, guessTokens, minuteCost, PAGE_COST, tokenCost } from "./pricing.ts";
 import { Core, type Bill, type Http, type Options } from "./router.ts";
+import { ROUTES } from "./routes.ts";
 import { inSamples, SOUND, SPEECH_RATE, type Spoken } from "./sound.ts";
 import type { Audio, Caller, CallOptions, Result, Speech, Step, Task } from "./types.ts";
 import { until } from "./watch.ts";
@@ -31,6 +33,8 @@ export type Question =
 export interface Decision { noul?: number; choice?: string; score?: number; confidence?: number; probabilities?: Record<string, number> | number[] }
 /** Whose voice it is, and when they agreed. Without it no voice is made or used. */
 export interface Consent { speaker: string; agreedAt: string }
+/** A voice agent made on Sarvam's platform, for a talk inside a page. The key is the platform's own, not the one for the models. */
+export interface TalkAgent { orgId: string; workspaceId: string; appId: string; apiKey: string }
 export interface AgentPlace { orgId: string; workspaceId: string; apiKey: string; appId: string; appVersion: number; connectionId: string; agentPhone: string }
 
 const blob = (a: { bytes: Uint8Array; mime: string }) => new Blob([a.bytes as Uint8Array<ArrayBuffer>], { type: a.mime.split(";")[0] });
@@ -261,22 +265,26 @@ export function createRouter(options: Options = {}) {
         },
       });
     },
-    translate: (text: string, to: Language, caller: Caller, from?: Language, o: CallOptions = {}) =>
-      words("translate", caller, text, { text, to, from }, "/translate", (s) => ({ input: text, model: s.model, source_language_code: from ? toSarvam(from) : "auto", target_language_code: toSarvam(to), mode: s.model === "mayura:v1" ? "modern-colloquial" : "formal" }), (r) => r.translated_text, o),
+    /**
+     * The first translator writes the way a letter is written. It has to be told the language it reads, and refuses to guess, so `from` is always named.
+     * The second one, for when the first is down, finds the language itself. Its written tone got more lines wrong than its spoken one, so it keeps that.
+     */
+    translate: (text: string, to: Language, caller: Caller, from: Language, o: CallOptions = {}) =>
+      words("translate", caller, text, { text, to, from }, "/translate", (s) => ({ input: text, model: s.model, target_language_code: toSarvam(to), ...(s.model === "mayura:v1" ? { source_language_code: "auto", mode: "modern-colloquial" } : { source_language_code: toSarvam(from), mode: "formal" }) }), (r) => r.translated_text, o),
     transliterate: (text: string, from: Language, to: Language, caller: Caller, o: CallOptions = {}) =>
       words("transliterate", caller, text, { text, from, to }, "/transliterate", () => ({ input: text, source_language_code: toSarvam(from), target_language_code: toSarvam(to) }), (r) => r.transliterated_text, o),
     detectLanguage: (text: string, caller: Caller, o: CallOptions = {}) =>
       words("detect_language", caller, text, text, "/text-lid", () => ({ input: text }), (r) => r.language_code, o),
 
     // ---- documents ----
-    /** Starts reading a lab report or diet chart. Ask `documentStatus` every 5 seconds, then fetch `documentResult`. */
+    /** Starts reading a photo or a scan. One page takes about 2 seconds: ask `documentStatus` until it is "completed", then fetch `documentResult`. Sarvam keeps the page for some weeks, and has no way to delete it. */
     readDocument(file: { bytes: Uint8Array; mime: string }, pages: number, caller: Caller, o: { language?: Language; handwritten?: boolean } & CallOptions = {}) {
       need(pages >= 1 && pages <= 20, "Send between 1 and 20 pages.");
       return once<{ jobId: string }>("read_document", caller, pages * PAGE_COST, async (http, s) => {
         const form = new FormData();
         form.append("file", blob(file), `page.${ending(file.mime)}`);
         form.append("model", s.model);
-        form.append("output_format", "md");
+        form.append("output_format", "json");
         form.append("content_type", o.handwritten ? "handwritten" : "mixed");
         if (o.language) form.append("language", toSarvam(o.language));
         return { jobId: (await readJson<{ job_id: string }>(await http({ method: "POST", path: "/doc-ai/v1/job/parse", form }))).job_id };
@@ -286,6 +294,7 @@ export function createRouter(options: Options = {}) {
       const r = await readJson<{ status: string; usage?: { pages_processed?: number; pages_total?: number } }>(await http({ method: "GET", path: `/doc-ai/v1/job/${encodeURIComponent(jobId)}/status` }));
       return { status: r.status, done: r.usage?.pages_processed ?? 0, total: r.usage?.pages_total ?? 0 };
     }, o),
+    /** As Sarvam sends it: `documents[].pages[].blocks[].text`. It also holds a link to the photo that works for hours, so never pass it on whole. */
     documentResult: (jobId: string, caller: Caller, o: CallOptions = {}) => once<unknown>("read_document", caller, 0, async (http) =>
       readJson(await http({ method: "GET", path: `/doc-ai/v1/job/${encodeURIComponent(jobId)}/results` })), o),
 
@@ -297,7 +306,18 @@ export function createRouter(options: Options = {}) {
         form.append("file", blob(sample), `voice.${ending(sample.mime)}`);
         form.append("name", name);
         form.append("language", toSarvam(language));
-        return { voiceId: (await readJson<{ data: { voice_id: string } }>(await http({ method: "POST", path: "/voices/create", form }))).data.voice_id };
+        const a = await http({ method: "POST", path: "/voices/create", form }), voiceId = (await readJson<{ data?: { voice_id?: string } }>(a)).data?.voice_id;
+        if (!voiceId) throw new RouterError("bad_answer", "No voice came back.", { requestId: a.requestId });
+        return { voiceId };
+      }, o);
+    },
+    /** Removes a voice and its sample from Sarvam. One that is no longer there counts as gone. It needs no consent: taking a yes back always works. */
+    deleteVoice(voiceId: string, caller: Caller, o: CallOptions = {}) {
+      need(voiceId.trim(), "Which voice?");
+      return once<{ gone: true }>("delete_voice", caller, 0, async (http) => {
+        try { await http({ method: "DELETE", path: `/voices/delete/${encodeURIComponent(voiceId)}` }); }
+        catch (e) { if (!(e instanceof RouterError) || e.info.status !== 404) throw e; }
+        return { gone: true };
       }, o);
     },
     speakAs(text: string, voiceId: string, language: Language, consent: Consent, caller: Caller, o: CallOptions = {}) {
@@ -344,6 +364,28 @@ export function createRouter(options: Options = {}) {
         return { attemptId: r.attempt_id };
       }, o);
     },
+    /**
+     * The address a browser talks to the agent at, good for one talk. `atMost` seconds are set aside, and stay so until `closeTalk`: a talk nobody closes is counted in full.
+     * `hold` is null only for a sample.
+     */
+    async openTalk(agent: TalkAgent | undefined, atMost: number, caller: Caller, o: CallOptions = {}) {
+      if (!agent) throw new RouterError("not_configured", "No voice agent is set up yet.");
+      need(atMost > 0 && atMost <= 120, "A talk is two minutes at most.");
+      let hold: Hold | null = null;
+      const { value, trace } = await core.run<{ address: string }>("evening_talk", caller, {
+        credits: (s) => begunMinutesCost(s.model, atMost), seconds: atMost, keep: (h) => { hold = h; },
+        run: async (_, http, __, give) => {
+          const place = [agent.orgId, agent.workspaceId, agent.appId].map(encodeURIComponent);
+          const a = await http({ method: "GET", url: `https://apps.sarvam.ai/api/app-runtime/orgs/${place[0]}/workspaces/${place[1]}/apps/${place[2]}/url?interaction_type=call`, headers: { "X-API-Key": agent.apiKey } });
+          const { url } = await readJson<{ url?: string }>(a);
+          if (!url || !(/^wss:\/\/([\w-]+\.)*sarvam\.ai(:443)?[/?]/.test(url) || (a.standIn && url.startsWith("ws")))) throw new RouterError("bad_answer", "No address for the talk came back.", { requestId: a.requestId });
+          give({ address: url });
+        },
+      }, o);
+      return { address: value.address, hold: hold as Hold | null, trace };
+    },
+    /** Puts the minutes that were begun in the place of what was set aside. A second time does nothing. */
+    closeTalk(hold: Hold, seconds: number): Promise<void> { return core.budget.settle(hold, { credits: begunMinutesCost(ROUTES.evening_talk.steps[0].model, seconds), seconds }); },
     /** Asks a deployed agent for the week's review. The price is not published, so 5 credits are counted. */
     weeklyReview(agentId: string, question: string, caller: Caller, o: CallOptions = {}) {
       const base = "https://chat.sarvamclaw.sarvam.ai";

@@ -1,12 +1,18 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { emptyDays } from "@/device/catchup";
 import { useCouncil } from "@/device/council";
 import { heldBy, openTaal, useCards, useFood, useMinute, usePlan, useTaal } from "@/device/taal";
 import { useField, type PlaceId } from "@/field";
+import type { Sign } from "@taal/rules";
 import { dayOf } from "@taal/store";
+import { CatchUp } from "../catchup/CatchUp";
 import { Coach } from "../coach";
+import { EveningLine } from "../evening/EveningLine";
+import { FromHome } from "../lend/FromHome";
 import { placeFor } from "../move/workout";
+import { dayWords } from "../progress/dates";
 import { beaten, Button, ButtonLink, Icon, IconButton, LightSwitch, Mark, Realms, Tabs, Week, WhyThis } from "../parts";
 import { FIRST_LOOK } from "../setup/PersonStep";
 import { Ideas } from "../week/Ideas";
@@ -25,6 +31,8 @@ import { useSampleTalk } from "./useSampleTalk";
 import { useTalk, useUnread } from "./useTalk";
 
 const REALMS: readonly RealmId[] = ["move", "food", "mind", "health"];
+/** `/home?catchup` opens on the talk about missed days. The week and the progress page lead there. */
+const nothing = () => () => {}, sentToCatchUp = () => new URLSearchParams(location.search).has("catchup");
 const NOTES: Partial<Record<ScreenState, WordKey>> = { offline: "home.offline", error: "home.error", no_microphone: "home.no_microphone" };
 
 /** The person's own day once setup is done, and a sample until then. The page always says which it is. */
@@ -51,7 +59,7 @@ async function tick(e: Entry, what: "tick" | "sure" | "remove") {
 }
 
 export function HomePage() {
-  const field = useField(), { say } = useWords();
+  const field = useField(), { say, language } = useWords();
   const { asked, state, day, own, later, held, plan, food, online, cards, look } = useOwnDay();
   const [realm, setRealm] = useState<RealmId>("move"), [tabs, setTabs] = useState<Partial<Record<RealmId, TabId>>>({}), [forming, setForming] = useState<RealmId | null>(null);
   const tab = day.realms[realm].find((t) => t.id === tabs[realm]) ?? day.realms[realm][0];
@@ -79,6 +87,10 @@ export function HomePage() {
   const dish = useCallback((id: string) => food.dishes[id] ?? id.replaceAll("_", " "), [food]), real = useTalk({ held, plan, dish, online }), { shown, it } = real;
   const { stuck, begin: run } = usePieces();
   useUnread(own ? held : null, dish, online, (sign) => void real.begin("health", false, { sign }));
+  // the days somebody missed, told in one go. It takes the place of the first page until it is closed
+  const sent = useSyncExternalStore(nothing, sentToCatchUp, () => false), [catching, setCatching] = useState<boolean | null>(null), catchUp = own && held !== null && (catching ?? sent);
+  const endCatchUp = () => { setCatching(false); if (sentToCatchUp()) history.replaceState(history.state, "", location.pathname); };
+  const missed = own && held ? emptyDays(held.entries, dayOf(held.profile.ready_at!, held.zone), dayOf(held.now, held.zone)) : [];
   const talking = (own ? shown?.state ?? "away" : talk.state) !== "away";
 
   // the place behind: the one you came from breaks up into this one
@@ -128,6 +140,7 @@ export function HomePage() {
   return (
     <div ref={page} className={css.home} data-home="" data-talking={talking || undefined}>
       <main id="words" ref={column} className={css.column} inert={talking}>
+        {catchUp ? <CatchUp held={held} dish={dish} online={online} canHear={state !== "no_microphone"} top={top} foot={foot} onClose={endCatchUp} onDanger={(sign) => { endCatchUp(); void real.begin("health", false, { sign: sign as Sign }); }} /> : <>
         <div className={css.one}>
           <header className={css.header}>
             <Mark />
@@ -158,7 +171,8 @@ export function HomePage() {
             <a href="#today">{say("home.today.go")}<Icon name="down" size={12} /></a>
           </footer>
         </div>
-        <Today day={day} state={own && !day.today.length ? "empty" : state} onTalk={talkNow} onTick={(e, what) => void tick(e, what)}>{own && held && <Ideas day={dayOf(held.now, held.zone)} />}{own && held && later && <OneQuestion key={later} id={later} held={held} />}</Today>
+        <Today day={day} state={own && !day.today.length ? "empty" : state} onTalk={talkNow} onTick={(e, what) => void tick(e, what)}>{own && held && <FromHome held={held} plan={plan} />}{own && held && <Ideas day={dayOf(held.now, held.zone)} />}{own && held && <EveningLine now={held.now} className={css.missed} />}{own && held && <section className={css.missed}><p>{missed.length ? say("catch.open.text", { days: new Intl.ListFormat(language === "od" ? "or" : language, { type: "conjunction" }).format(missed.map((d) => dayWords(d, language, { weekday: "long" }))) }) : say("catch.open.any")}</p><Button small onClick={() => setCatching(true)}>{say("catch.open")}</Button></section>}{own && held && later && <OneQuestion key={later} id={later} held={held} />}</Today>
+        </>}
       </main>
       {own ? (
         <Coach

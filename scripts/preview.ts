@@ -4,8 +4,9 @@
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { linesFor, toRecord, type Taught } from "../src/coach/lines.ts";
+import { linesFor, toRecord } from "../src/coach/lines.ts";
 import { rowOf } from "../packages/rules/src/index.ts";
+import { TAUGHT } from "../src/screens/shell/languages.ts";
 import { OPEN_MOVES } from "../src/screens/shell/preview.ts";
 import { card } from "../src/server/cards.ts";
 
@@ -39,7 +40,7 @@ for (const page of under("src/app", "page.tsx")) {
   if (GONE.includes(page.split("/")[0])) { rmSync(at(`src/app/${page}`), { recursive: true, force: true }); continue; }
   write(`src/app/${page}/page.tsx`, `import { Soon } from "@/screens/soon/Soon";\n\nexport const metadata = { title: "Unlocking soon" };\nexport default function Page() { return <Soon page="locked" />; }\n`); closed++;
 }
-for (const route of under("src/app/api", "route.ts")) if (!(talk && route === "turn")) rmSync(at(`src/app/api/${route}`), { recursive: true, force: true });
+for (const route of under("src/app/api", "route.ts")) if (!(talk && route === "turn") && !route.startsWith("lesson/")) rmSync(at(`src/app/api/${route}`), { recursive: true, force: true });
 
 // Movements: only the open ones, with their approvals
 for (const dir of ["content/moves", "content/breaths"]) for (const f of readdirSync(at(dir))) if (!moves.includes(f.split(".")[0])) rmSync(at(`${dir}/${f}`));
@@ -48,7 +49,7 @@ json("content/approved.json", (all) => only(all, (id) => moves.includes(id)));
 write("packages/rules/src/library.ts", read("packages/rules/src/library.ts").replace(/\b([a-z_]+): (row|hold)\("[a-z]+", \d, \[\d+, \d+\]\),? ?/g, (all, id: string) => (moves.includes(id) ? all : "")));
 
 // Words, and the coach's recorded lines
-for (const l of ["en", "hi"] as Taught[]) {
+for (const l of TAUGHT) {
   json(`content/words/${l}.json`, (all) => ({ ...only(all, (k) => WORDS.test(k)), "app.about": all["preview.squat.text"] }));
   const unsaid = new Set<string>();
   json(`content/words/lines.${l}.json`, (all: Record<string, never>) => { const say = all.say as Record<string, string>; for (const k in say) if (UNSAID.test(k)) unsaid.add(say[k]); return { ...all, setup: {}, say: only(say, (k) => !UNSAID.test(k)) }; });

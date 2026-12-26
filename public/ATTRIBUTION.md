@@ -25,6 +25,37 @@ MakeHuman body data from MPFB, given to everyone under CC0 1.0.
 
 What we changed: `tools/body` puts the shapes together, adds clothes and hair, and packs the result small. Only data files are used, none of the project's program code.
 
+## The motion of 42 movements (`content/moves`)
+
+The key poses of the forward lunge and 41 other movements started from the open library talktofit-3d-exercises, read at commit `f28f0b3`. Only the motion was used, turned into our own joint angles, corrected and checked on our own bodies. Its bodies, equipment, pictures and texts are not in Taal.
+
+- Library: https://github.com/cihataykas/talktofit-3d-exercises
+- Some clips were compared with the corrected ones in its pull request 9.
+
+```text
+MIT License
+
+Copyright (c) 2026 Mustafa Cihat Aykaş
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
 ## The letters (`public/fonts`)
 
 Anek, © 2021 The Anek Project Authors, SIL Open Font License 1.1. The licence is in `public/fonts/OFL.txt`.
