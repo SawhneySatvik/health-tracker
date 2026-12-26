@@ -100,9 +100,12 @@ export interface Spot { x: number; y: number; r: number }
 /** What the orb is doing. Coming and going is separate: see `show`. */
 export type Mood = "still" | "listening" | "thinking" | "speaking" | "showing" | "danger";
 
+/** `whole` lights the edge of the whole screen. */
+interface Places { panel: () => Box & { whole?: boolean }; spot: () => Spot; body?: () => Box | null }
+
 export interface Orb {
-  /** Where to draw. Asked every frame, so the page may move. `whole` lights the edge of the whole screen. */
-  place(at: { panel: () => Box & { whole?: boolean }; spot: () => Spot; body?: () => Box | null }): void;
+  /** Where to draw. Asked every frame, so the page may move. With null it stays where it last was, to finish leaving. */
+  place(at: Places | null): void;
   /** The pixels of the words it is made from. */
   gather(pixels: Pixels): void;
   /** Comes in 1.7 s and leaves in 1.25 s. Resolves when it is all the way there or gone. */
@@ -130,7 +133,7 @@ const toward = (from: number, to: number, by: number) => from + (to - from) * Ma
 /** The orb's own state, which outlives a lost drawing context. */
 export function orbState(light: Light) {
   const none = { x: 0, y: 0, w: 0, h: 0 };
-  let panel: () => Box & { whole?: boolean } = () => none, spot: () => Spot = () => ({ x: 0, y: 0, r: 0 }), body: () => Box | null = () => null;
+  let places: Places | null = null, last: { box: Box & { whole?: boolean }; at: Spot; to: Box | null } = { box: none, at: { x: 0, y: 0, r: 0 }, to: null };
   let here = 0, goal = 0, mood: Mood = "still", get: (() => number) | null = null, time = 0;
   let ring = 0, think = 0, rate = 0.5, spin = 0, loud = 0, sending = 0, glow = 1;
   let colours = ORB[light].map(rgb), pixels: Pixels | null = null, fresh = false;
@@ -138,7 +141,7 @@ export function orbState(light: Light) {
   const settle = () => { waiting.forEach((done) => done()); waiting.clear(); };
 
   const orb: Orb = {
-    place(at) { panel = at.panel; spot = at.spot; body = at.body ?? (() => null); },
+    place(at) { places = at; },
     gather(px) { pixels = px; fresh = true; },
     show(on) {
       settle();
@@ -176,9 +179,10 @@ export function orbState(light: Light) {
     get busy() { return here !== goal || here > 0; },
     get colours() { return colours; },
     look() {
-      const box = panel(), at = spot(), pop = Math.max(0, (here - 0.42) / 0.58);
+      if (places) last = { box: places.panel(), at: places.spot(), to: places.body?.() ?? null };
+      const { box, at, to } = last, pop = Math.max(0, (here - 0.42) / 0.58);
       const size = pop <= 0 ? 0 : 1 + 1.9 * (pop - 1) ** 3 + 0.9 * (pop - 1) ** 2;
-      return { box, at, body: body(), rad: Math.max(0, at.r * size), here, ring, think, spin, loud, sending, glow, time };
+      return { box, at, body: to, rad: Math.max(0, at.r * size), here, ring, think, spin, loud, sending, glow, time };
     },
     /** The gathering words, once each time they change, or again after a lost context. */
     take(again: boolean) { const px = fresh || again ? pixels : null; fresh = false; return px; },

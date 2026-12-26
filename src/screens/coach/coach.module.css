@@ -53,6 +53,8 @@
   .did { margin-top: 8px; font-size: 16px; }
   .tries { padding-top: 10px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -28px; padding-right: 28px; }
   .tries button { flex: none; padding: 2px 13px 0; font-size: 16px; }
+  /* the warning signs must all be seen at once */
+  .tries[data-all] { flex-wrap: wrap; overflow: visible; margin-right: 0; padding-right: 0; gap: 6px; }
   .bar { gap: 8px; margin-top: 12px; }
   .coach[data-danger] { top: 24svh; }
   .coach[data-danger] .spot { flex-basis: 15svh; }

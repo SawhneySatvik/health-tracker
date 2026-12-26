@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { useField, type PlaceId } from "@/field";
 import { Button, ButtonLink, LightSwitch, Mark } from "../parts";
 import { useWords, type WordKey } from "../shell/words";
@@ -11,7 +11,7 @@ const PLACE: Record<Page, PlaceId | null> = { try: "lake", progress: "reeds", yo
 /** A page that isn't built yet, or isn't there, or fell over. It says so plainly and gives a way out. */
 export function Soon({ page, again }: { page: Page; again?: () => void }) {
   const field = useField(), { say } = useWords(), words = useRef<HTMLElement>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!field) return;
     void field.go(PLACE[page]);
     field.keep(() => { const box = words.current!.getBoundingClientRect(); return field.tall ? box.top - 6 : box.right + 12; });

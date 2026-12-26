@@ -21,6 +21,8 @@ export interface CoachProps {
   did?: string;
   /** Things to ask with one tap. */
   tries?: readonly CoachTry[];
+  /** Show every one at once, also on a phone. */
+  allTries?: boolean;
   mic?: CoachMic;
   /** People to call. Shown large in `danger`. */
   calls?: readonly CoachCall[];
