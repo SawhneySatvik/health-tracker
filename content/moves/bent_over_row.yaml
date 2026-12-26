@@ -1,0 +1,130 @@
+id: bent_over_row
+version: 1
+reviewed_by: null
+names: { en: Bent-over row, hi: बेंट ओवर रो }
+heard_as: [bent over row, bent over dumbbell row, two arm row, both arm row, बेंट ओवर रो, झुककर रो, दोनों हाथ का रो]
+not_same_as: [one_arm_row, reverse_fly, romanian_deadlift]
+goal: Bend at your hips and pull two dumbbells up to your waist.
+group: dumbbell
+base: standing
+space: Two steps clear in front and behind.
+kit: [dumbbells]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { root_pitch: 62, hip_bend: 80, hip_out: 5, hip_turn: 6, knee_bend: 24, ankle_up: 6, neck_bend: -14, arm_up: 60, arm_round: 4, elbow_bend: 6 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 3
+    breath: easy
+    muscles: { main: [back, thigh_back], help: [buttocks, belly] }
+    feel: Weights hanging down, back long.
+    stuck: Bend your knees more and lift your chest a little.
+  - id: pull
+    pose: { root_pitch: 62, hip_bend: 80, hip_out: 5, hip_turn: 6, knee_bend: 24, ankle_up: 6, neck_bend: -14, arm_up: 11, arm_round: 95, elbow_bend: 100 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 1.5
+    breath: out
+    muscles: { main: [upper_back, back], help: [arm_front, shoulders] }
+    feel: Your back pulling both elbows behind you.
+    stuck: Pull only half way, or go lighter.
+  - id: top
+    pose: { root_pitch: 62, hip_bend: 80, hip_out: 5, hip_turn: 6, knee_bend: 24, ankle_up: 6, neck_bend: -14, arm_up: 11, arm_round: 95, elbow_bend: 100 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 1
+    breath: out
+    muscles: { main: [upper_back, back], help: [arm_front, shoulders] }
+    feel: Shoulder blades close together.
+    stuck: Stop a hand's width lower.
+  - id: lower
+    pose: { root_pitch: 62, hip_bend: 80, hip_out: 5, hip_turn: 6, knee_bend: 24, ankle_up: 6, neck_bend: -14, arm_up: 60, arm_round: 4, elbow_bend: 6 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 3
+    breath: in
+    muscles: { main: [upper_back, back], help: [arm_front] }
+    feel: Your back slowing the weights.
+    stuck: Bend your knees and put them down.
+
+keep: ["Back long, not rounded.", "Hips back, knees soft.", "Elbows go back, close to your sides.", Breath never held.]
+tempo: { usual: 2-1-3-0, learning: 3-1-4-0, count: "Up, two. Hold. Down, two, three." }
+load:
+  grip: grip
+  path: Straight up from under the shoulders to the waist, and the same way down.
+  put_down: Bend both knees and set them on the floor before you stand up.
+  let_go: If your back rounds, put them down and stand up slowly.
+
+say:
+  set_up:
+    action: Hips back, back long, dumbbells hanging under your shoulders.
+    outside: Push your hips to the wall behind you.
+    inside: Bend at your hips. Belly firm, knees soft.
+    picture: Make your back as flat as a table.
+    feel: Feel the backs of your thighs hold you.
+  pull:
+    action: Pull both elbows back until the dumbbells reach your waist.
+    outside: Send your elbows to the ceiling behind you.
+    inside: Pull with your back. Your hands are only hooks.
+    picture: Like starting two old generators at once.
+    feel: Feel it behind your armpits.
+  top:
+    action: Hold for one. Elbows level with your back.
+    outside: Keep your eyes on the floor ahead.
+    inside: Squeeze your shoulder blades together.
+    picture: Like holding a pencil between your shoulder blades.
+    feel: Feel your upper back, not your neck.
+  lower:
+    action: Lower for three until your arms hang long.
+    outside: Send the dumbbells back under your shoulders.
+    inside: Open your elbows slowly. Back stays flat.
+    picture: Like letting two buckets down into a well.
+    feel: Feel the stretch between your shoulder blades.
+
+checks:
+  - { id: low_back, ask: "Is your lower back tired, or your upper back?", no_means: back_rounds }
+  - { id: still_chest, ask: "Does your chest stay still when you pull?", no_means: stands_up }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: back_rounds, looks: "The back curls like a hill.", why: "The hips stopped bending, so the back did.", fix: "Push your hips back and lift your chest a little.", moment: set_up, view: side, pose: { root_pitch: 48, hip_bend: 64, low_back_bend: 20, mid_back_bend: 16, chest_bend: 12, arm_up: 94 } }
+  - { id: stands_up, looks: "The chest rises with every pull.", why: "The weights are too heavy.", fix: "Keep your chest still. Take lighter dumbbells.", moment: top, view: side, pose: { root_pitch: 34, hip_bend: 52 } }
+  - { id: elbows_flare, looks: "The elbows go straight out to the sides.", why: "The arms are lifting, not the back.", fix: "Bring your elbows closer to your sides.", moment: pull, view: front, pose: { arm_up: 66, arm_round: 92, elbow_bend: 92 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both arms, together.", show: { do: show, moment: pull, view: front, light: hands } }
+  - { id: how_far, means: "How far do I go?", say: "Pull until your elbows are level with your back.", show: { do: show, moment: top, view: side, light: elbows } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as you pull. Breathe in as you lower.", show: { do: show, moment: pull, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The middle of your back, between the shoulder blades.", show: { do: show, moment: top, view: back, light: upper_back } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The back does not move.", show: { do: show, moment: pull, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Hips back, back flat, pull both weights to your waist. Watch.", show: { do: show, moment: pull, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: lower back tired, or upper?", show: { do: ask, check: low_back } }
+  - { id: how_many, means: "How many should I do?", say: "Eight to ten. Put them down before your back gets tired.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Do one arm, with your other hand on a chair.", show: { do: change, to: one_arm_row, why: "A hand on a chair takes the load off the back." } }
+  - { id: how_heavy, means: "How heavy should the weights be?", say: "Start light. Your back is holding you the whole time.", show: { do: hold } }
+  - { id: where_look, means: "Where do I look?", say: "At the floor, a step ahead of your feet.", show: { do: show, moment: set_up, view: side, light: head } }
+
+views: { default: three_quarter, back: side, elbows: side, hands: front }
+easier:
+  - { to: one_arm_row, why: "A hand on a chair takes the load off the back." }
+  - { to: face_down_y_raise, why: "Lying down, with no weight." }
+harder:
+  - { to: romanian_deadlift, why: "The same bend, with heavier weights and more of the legs." }
+swap:
+  - { to: superman, why: "Works the back with no weight." }
+caution:
+  - { who: lower_back, do: avoid }
+  - { who: shoulder, do: ask_doctor }
+  - { who: wrist, do: ask_doctor }
+  - { who: elbow, do: ask_doctor }
+  - { who: high_blood_pressure, do: easier, use: face_down_y_raise }
+  - { who: heart, do: easier, use: face_down_y_raise }
+  - { who: eye_pressure, do: avoid }
+  - { who: pregnant, do: ask_doctor }
+  - { who: balance, do: easier, use: one_arm_row }
+not_today: [recent_operation]
+evidence: { back_flat: ours, tempo: ours, cues: ours }

@@ -1,0 +1,110 @@
+id: high_knees
+version: 1
+reviewed_by: null
+names: { en: High knees, hi: हाई नीज़ }
+heard_as: [high knees, high knee march, marching, march on the spot, knee ups, हाई नीज़, एक जगह मार्च, घुटने उठाना]
+not_same_as: [mountain_climber, farmers_walk]
+goal: March on the spot and lift each knee as high as your hip.
+group: gym
+base: standing
+space: One clear step all round you. A wall beside you if you wobble.
+kit: []
+sides: alternate
+
+moments:
+  - id: set_up
+    pose: { hip_out: 3, hip_turn: 5, arm_up: 14, arm_round: 40, elbow_bend: 80, knee_bend: 4, hip_bend: 2, ankle_up: 2 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: easy
+    muscles: { main: [belly], help: [thigh_front, calf] }
+    feel: Tall, elbows bent, ready to march.
+    stuck: Stand beside a wall and touch it.
+  - id: knee_up
+    pose: { hip_out: 3, hip_turn: 5, arm_up: 14, arm_round: 40, elbow_bend: 80, knee_bend: 4, hip_bend: 2, ankle_up: 2, hip_bend_l: 90, knee_bend_l: 96, ankle_up_l: 0, hip_bend_r: 2, knee_bend_r: 4, ankle_up_r: 2, arm_up_r: 44, arm_round_r: 6, elbow_bend_r: 95, arm_up_l: 24, arm_round_l: 130, elbow_bend_l: 85 }
+    contacts: [{ part: heel, side: right, "on": floor }, { part: ball, side: right, "on": floor }]
+    hands: open
+    seconds: 0.6
+    breath: out
+    muscles: { main: [thigh_front, belly], help: [calf, buttocks] }
+    feel: The front of your hip lifting the knee.
+    stuck: Lift the knee only half as high.
+  - id: foot_down
+    pose: { hip_out: 3, hip_turn: 5, arm_up: 14, arm_round: 40, elbow_bend: 80, knee_bend: 4, hip_bend: 2, ankle_up: 2 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 0.6
+    breath: in
+    muscles: { main: [calf, thigh_front], help: [belly, buttocks] }
+    feel: The foot landing softly under you.
+    stuck: Rest with both feet down.
+
+keep: ["Stand tall, do not lean back.", Standing foot flat and quiet., Arms swing with the legs., Breath never held.]
+tempo: { usual: 1-0-1-0, learning: 2-0-2-0, count: "Up, down." }
+
+say:
+  set_up:
+    action: Stand tall, feet under your hips, elbows bent.
+    outside: Press both feet down and grow tall.
+    inside: Belly gently firm, shoulders easy.
+    picture: Like a parade about to start.
+    feel: Feel your weight even on both feet.
+  knee_up:
+    action: Lift one knee up to your hip. Swing the other arm.
+    outside: Send your knee to the wall in front.
+    inside: Lift from the hip and keep your chest tall.
+    picture: Like stepping over a sleeping dog.
+    feel: Feel the standing leg hold you.
+  foot_down:
+    action: Set the foot down softly, right under your hip.
+    outside: Meet the floor without a sound.
+    inside: Belly firm, hips level as the foot lands.
+    picture: Like walking on a wooden floor at night.
+    feel: Feel the whole foot before the other goes.
+
+checks:
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+  - { id: leaning, ask: "Are you standing tall, or leaning back?", no_means: leans_back }
+  - { id: quiet_feet, ask: "Are your feet quiet on the floor?", no_means: stamping }
+
+mistakes:
+  - { id: leans_back, looks: "The body leans back to help the knee.", why: "The knee is going higher than the hip can lift it.", fix: "Lift the knee less and stand tall.", moment: knee_up, view: side, pose: { root_pitch: -14, hip_bend_l: 78, low_back_bend: -10 } }
+  - { id: knee_low, looks: "The knee hardly comes up.", why: "Going too fast.", fix: "Go slower and bring the knee to your hip.", moment: knee_up, view: side, pose: { hip_bend_l: 44, knee_bend_l: 72 } }
+  - { id: chest_drops, looks: "The chest bends down to meet the knee.", why: "The belly is folding the body.", fix: "Chest tall. Let the knee come to you.", moment: knee_up, view: side, pose: { low_back_bend: 26, mid_back_bend: 20, chest_bend: 12 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "One knee, then the other, with the opposite arm.", show: { do: show, moment: knee_up, view: front, light: knees } }
+  - { id: how_far, means: "How far do I go?", say: "Up to your hip. Half way is fine too.", show: { do: show, moment: knee_up, view: side, light: knees } }
+  - { id: breathe, means: "When do I breathe?", say: "Easy and steady. Two steps in, two steps out.", show: { do: show, moment: knee_up, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The front of your hips, your calves, and your heart going faster.", show: { do: show, moment: knee_up, view: side, light: thigh_front } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The body stays straight up.", show: { do: show, moment: knee_up, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "March like in a parade, on one spot. Watch me once.", show: { do: show, moment: knee_up, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: standing tall, or leaning back?", show: { do: ask, check: leaning } }
+  - { id: how_many, means: "How many should I do?", say: "Thirty steps in all, then slow down.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "March gently, feet just off the floor.", show: { do: show, moment: knee_up, view: side, speed: slow } }
+  - { id: losing_balance, means: "I am losing my balance.", say: "Touch a wall with one hand and slow down.", show: { do: show, moment: set_up, view: side, light: feet } }
+  - { id: run_or_march, means: "Should I run or march?", say: "March for now. Running it is harder on your knees.", show: { do: show, moment: knee_up, view: side } }
+
+views: { default: three_quarter, knees: side, back: side, feet: front }
+easier:
+  - { to: sit_to_stand, why: "Slower, with a chair to catch you." }
+harder:
+  - { to: jumping_jack, why: "Both feet leave the floor." }
+  - { to: mountain_climber, why: "The same knees, with your hands on the floor." }
+swap:
+  - { to: farmers_walk, why: "Slower steps, with a weight in each hand." }
+caution:
+  - { who: balance, do: easier, use: sit_to_stand }
+  - { who: hip, do: easier, use: sit_to_stand }
+  - { who: knee, do: ask_doctor }
+  - { who: ankle, do: ask_doctor }
+  - { who: heart, do: ask_doctor }
+  - { who: high_blood_pressure, do: ask_doctor }
+  - { who: heart_slowing_medicine, do: ask_doctor }
+  - { who: sugar_lowering_medicine, do: ask_doctor }
+  - { who: pregnant, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { pace: ours, cues: ours }

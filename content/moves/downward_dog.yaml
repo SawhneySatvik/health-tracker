@@ -1,0 +1,120 @@
+id: downward_dog
+version: 1
+reviewed_by: null
+names: { en: Downward dog, hi: अधोमुख श्वानासन }
+heard_as: [downward dog, down dog, downward facing dog, adho mukha svanasana, adhomukh shvanasana, अधोमुख श्वानासन, पर्वतासन, डाउनवर्ड डॉग]
+not_same_as: []
+goal: Hips high, back long, hands pressing the floor away. Bent knees are fine.
+group: yoga
+base: hands_and_knees
+space: One mat, your full length.
+kit: [mat]
+# The hands and the balls of the feet never move, so the shape is the same size each time.
+sides: both
+
+moments:
+  - id: set_up
+    pose: { root_pitch: 76, hip_bend: 80, knee_bend: 100, ankle_up: 20, arm_up: 98, arm_round: 8, forearm_turn: -70, wrist_bend: -84, neck_bend: -8, toes_up: 80 }
+    contacts: [{ part: hand, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: in
+    muscles: { main: [shoulders], help: [belly] }
+    feel: Your whole palm on the floor, your toes tucked.
+    stuck: Fold a towel under the heels of your hands.
+  - id: lift
+    pose: { root_pitch: 128, hip_bend: 90, knee_bend: 10, ankle_up: 31, toes_up: 17, arm_up: 165, arm_round: 10, elbow_bend: 5, forearm_turn: -71, wrist_bend: -40 }
+    contacts: [{ part: hand, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: out
+    muscles: { main: [shoulders, thigh_front], help: [belly, arm_back] }
+    feel: Your hips going up and back, away from your hands.
+    stuck: Lift your knees just a hand's height, and pause.
+  - id: stay
+    pose: { root_pitch: 128, hip_bend: 90, knee_bend: 10, ankle_up: 31, toes_up: 17, arm_up: 165, arm_round: 10, elbow_bend: 5, forearm_turn: -71, wrist_bend: -40 }
+    range: { knee_bend: [4, 40], hip_bend: [74, 108] }
+    contacts: [{ part: hand, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 10
+    breath: easy
+    muscles: { main: [shoulders, thigh_back], help: [back, calf, arm_back] }
+    feel: A long back, and a stretch behind your thighs and calves.
+    stuck: Bend both knees more. A long back matters most.
+  - id: knees_down
+    pose: { root_pitch: 76, hip_bend: 80, knee_bend: 100, ankle_up: 20, arm_up: 98, arm_round: 8, forearm_turn: -70, wrist_bend: -84, neck_bend: -8, toes_up: 80 }
+    contacts: [{ part: hand, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: in
+    muscles: { main: [thigh_front, shoulders], help: [belly] }
+    feel: Your knees landing softly, the weight leaving your hands.
+    stuck: Look at your knees and lower one at a time.
+
+keep: [Back long before anything else., Knees may bend., Whole palm pressing., Neck loose.]
+tempo: { usual: "Fifteen to thirty seconds", learning: "Ten seconds", count: "In, and out. In, and out." }
+
+say:
+  set_up:
+    action: Hands and knees, toes tucked under, fingers wide.
+    outside: Hands a little ahead of your shoulders, a palm's length.
+    inside: Press down through your thumb and first finger.
+    picture: Like getting ready to push a heavy door.
+    feel: Feel your whole palm on the floor.
+  lift:
+    action: Breathe out, and send your hips up and back.
+    outside: Let your knees leave the floor, still a little bent.
+    inside: Push the floor away with both hands.
+    picture: Like a tent being pulled up from its middle.
+    feel: Feel your back getting longer.
+  stay:
+    action: Stay, head loose between your arms, and breathe.
+    outside: Keep your feet a hip's width apart.
+    inside: Bend your knees if your back rounds.
+    picture: Like a mountain with two even slopes.
+    feel: Feel the stretch behind your thighs, not your knees.
+  knees_down:
+    action: Breathe in, bend your knees, and lower them softly.
+    outside: Bring your shoulders back over your hands.
+    inside: Let your belly hold you on the way down.
+    picture: Like setting a full tray on the floor.
+    feel: Feel your wrists get lighter.
+
+checks:
+  - { id: back_long, ask: "Does your back feel long, not rounded?", no_means: rounded }
+  - { id: wrists_ok, ask: "Are your wrists free of any pain?", no_means: weight_forward }
+
+mistakes:
+  - { id: rounded, looks: "The back rounds up like a hill.", why: "The backs of the legs are tight and pull the hips under.", fix: "Bend your knees and tip your hips up.", moment: stay, view: side, pose: { low_back_bend: 28, mid_back_bend: 18, arm_up: 140 } }
+  - { id: weight_forward, looks: "The shoulders hang over the hands.", why: "The hips have not gone back.", fix: "Push your hips back, away from your hands.", moment: stay, view: side, pose: { arm_up: 118, root_pitch: 104, hip_bend: 58 } }
+  - { id: head_up, looks: "The head is lifted to look ahead and the neck is squeezed.", why: "Looking at the hands.", fix: "Let your head hang. Look toward your knees.", moment: stay, view: side, pose: { neck_bend: -46 } }
+
+asks:
+  - { id: which_side, means: "Which side is this for?", say: "Both sides at once. Hands and feet stay even.", show: { do: show, moment: stay, view: front, light: shoulders } }
+  - { id: how_far, means: "Should my heels touch the floor?", say: "They don't have to. A long back comes first.", show: { do: show, moment: stay, view: side, light: calf } }
+  - { id: breathe, means: "When do I breathe?", say: "Out as you go up, then slowly in and out.", show: { do: show, moment: lift, view: side, loop: whole, light: belly } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Your shoulders, and the backs of your thighs and calves.", show: { do: show, moment: stay, view: three_quarter, light: thigh_back } }
+  - { id: slower, means: "Go slower.", say: "Slower. Take one more breath.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Hips on top, one long line to the hands.", show: { do: show, moment: stay, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "From hands and knees, lift your hips to the ceiling.", show: { do: show, moment: lift, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "You tell me. Does your back feel long, not rounded?", show: { do: ask, check: back_long } }
+  - { id: how_long, means: "How long should I stay?", say: "Fifteen seconds is good. Come down sooner if you like.", show: { do: show, moment: stay, view: three_quarter } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then rest in child's pose, with the same long arms.", show: { do: change, to: child_pose, why: "The same long back, with no weight on the arms." } }
+  - { id: dizzy, means: "My head feels heavy, or I'm dizzy.", say: "Bring your knees down now. Rest, head level, before standing.", show: { do: hold } }
+
+views: { default: three_quarter, back: side, hands: front }
+easier:
+  - { to: child_pose, why: "The same long arms, knees and head resting." }
+harder:
+  - { to: surya_namaskar, why: "Downward dog inside the whole sequence." }
+swap:
+  - { to: cat_cow, why: "Moves the back without the head going low." }
+caution:
+  - { who: high_blood_pressure, do: easier, use: cat_cow }
+  - { who: eye_pressure, do: avoid, use: mountain }
+  - { who: wrist, do: easier, use: mountain }
+  - { who: shoulder, do: easier, use: mountain }
+  - { who: pregnant, do: easier, use: cat_cow }
+not_today: [recent_operation]
+evidence: { knees_bent: expert, head_low: expert, angles: ours, hold: ours }

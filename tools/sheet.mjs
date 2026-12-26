@@ -1,13 +1,15 @@
 // Draws every moment of a movement from the front, the side and three quarters, for the woman and the man, on one sheet.
-//   node tools/sheet.mjs squat [folder]        a movement from content/moves
+//   node tools/sheet.mjs squat [folder]        a movement or a breath
+//   node tools/sheet.mjs --wrong squat [folder]   its mistakes, each beside the right way
 //   node tools/sheet.mjs --stress [folder]     hard poses with no card, to look at the skin
 //   node tools/sheet.mjs --close [folder]      face, hands, shoulders and hips up close
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
+import { mistaken } from "../src/stage/wrong.ts";
 import { ROOT, shoot } from "./body/shoot.mjs";
 
-const [what, to = "/tmp/taal-sheets"] = process.argv.slice(2);
+const wrong = process.argv[2] === "--wrong", [what, to = "/tmp/taal-sheets"] = process.argv.slice(wrong ? 3 : 2);
 if (!what) { console.error("Which movement? node tools/sheet.mjs squat"); process.exit(1); }
 const { parse } = createRequire(join(ROOT, "packages/cards/package.json"))("yaml");
 const person = (shape, height_cm) => ({ shape, height_cm, build: 0.5, muscle: 0.5, curves: 0.5, skin: "", hair: "", wear: "" });
@@ -35,7 +37,8 @@ const CLOSE = [
 function job() {
   if (what === "--stress") return { file: "stress", across: 6, w: 360, h: 380, cells: Object.entries(STRESS).flatMap(([label, pose]) => PAIR.flatMap((p) => ["front", "side", "three_quarter"].map((view) => ({ person: p, pose, view, label })))) };
   if (what === "--close") return { file: "close", across: 6, w: 360, h: 360, cells: CLOSE.flatMap((c) => { const pad = (list) => [...list, ...list].slice(0, 3); return PAIR.flatMap((p) => pad(c.views).map((view) => ({ person: p, pose: c.pose, hands: c.hands, view, label: c.label, at: c.look, up: c.up, size: c.size }))); }) };
-  const card = parse(readFileSync(join(ROOT, "content/moves", `${what}.yaml`), "utf8")), sides = card.sides === "both" ? ["both"] : ["left"];
+  const at = ["moves", "breaths"].map((d) => join(ROOT, "content", d, `${what}.yaml`)).find(existsSync), card = parse(readFileSync(at, "utf8")), sides = card.sides === "both" ? ["both"] : ["left"];
+  if (wrong) return { file: `${what}-wrong`, across: 6, w: 360, h: 400, cards: { [what]: card, ...Object.fromEntries(card.mistakes.map((m) => [`${what} ${m.id}`, mistaken(card, m.id)])) }, cells: card.mistakes.flatMap((m) => PAIR.flatMap((p) => [[what, m.view, "right"], [`${what} ${m.id}`, m.view, m.id], [`${what} ${m.id}`, m.view === "side" ? "three_quarter" : "side", m.id]].map(([id, view, label]) => ({ person: p, card: id, clock: { moment: m.moment, through: 1, side: sides[0] }, view, label })))) };
   return { file: what, across: 6, w: 360, h: 400, cards: { [what]: card }, cells: sides.flatMap((side) => card.moments.flatMap((m) => PAIR.flatMap((p) => VIEWS.map((view) => ({ person: p, card: what, clock: { moment: m.id, through: 1, side }, view, label: m.id }))))) };
 }
 const { file, ...spec } = job();

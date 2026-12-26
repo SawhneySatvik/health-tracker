@@ -1,0 +1,121 @@
+id: warrior_two
+version: 1
+reviewed_by: null
+names: { en: Warrior two, hi: वीरभद्रासन दो }
+heard_as: [warrior two, warrior 2, warrior ii, virabhadrasana two, virabhadrasana 2, veerbhadrasana, वीरभद्रासन, वीरभद्रासन दो, वॉरियर टू]
+not_same_as: [side_lunge, triangle]
+goal: A wide, strong stance, front knee bent over the ankle, arms long to both sides.
+group: yoga
+base: standing
+space: Your own height in length, and both arms free.
+kit: [mat]
+# Drawn with the left leg in front. The other side is its mirror. The hips turn a little toward the front leg, as they do on a real person.
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { arm_up: 12, arm_round: 70, hip_out_l: 34, hip_out_r: 29, hip_turn_l: 65, hip_bend_l: 16, knee_bend_l: 9, root_yaw: 18, back_twist: -18, hip_bend_r: -9, hip_turn_r: -2, knee_bend_r: 9, ankle_up_l: -20, ankle_up_r: 27, elbow_bend: 6, forearm_turn: 0 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: easy
+    muscles: { main: [thigh_inner], help: [feet, buttocks] }
+    feel: Both feet pressing into the floor.
+    stuck: Bring your feet a hand's length closer.
+  - id: bend
+    pose: { arm_up: 90, arm_round: 90, hip_out_l: 42, hip_out_r: 30, hip_turn_l: 21, hip_bend_l: 60, knee_bend_l: 70, root_yaw: 37, back_twist: -37, hip_bend_r: -29, hip_turn_r: 22, knee_bend_r: 11, ankle_up_l: 10, ankle_up_r: 35, forearm_turn: -80, elbow_bend: 3, neck_twist: 50 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: out
+    muscles: { main: [thigh_front, buttocks], help: [thigh_inner, shoulders] }
+    feel: Your front thigh taking the work.
+    stuck: Bend half as much.
+  - id: stay
+    pose: { arm_up: 90, arm_round: 90, hip_out_l: 42, hip_out_r: 30, hip_turn_l: 21, hip_bend_l: 60, knee_bend_l: 70, root_yaw: 37, back_twist: -37, hip_bend_r: -29, hip_turn_r: 22, knee_bend_r: 11, ankle_up_l: 10, ankle_up_r: 35, forearm_turn: -80, elbow_bend: 3, neck_twist: 60 }
+    range: { knee_bend_l: [35, 90], hip_bend_l: [30, 75] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 10
+    breath: easy
+    muscles: { main: [thigh_front, buttocks], help: [thigh_inner, shoulders, feet] }
+    feel: Warm front thigh, long arms, quiet breath.
+    stuck: Straighten your front leg a little, or rest your arms.
+  - id: rise
+    pose: { arm_up: 12, arm_round: 70, hip_out_l: 34, hip_out_r: 29, hip_turn_l: 65, hip_bend_l: 16, knee_bend_l: 9, root_yaw: 18, back_twist: -18, hip_bend_r: -9, hip_turn_r: -2, knee_bend_r: 9, ankle_up_l: -20, ankle_up_r: 27, elbow_bend: 6, forearm_turn: 0 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: in
+    muscles: { main: [thigh_front, buttocks], help: [thigh_inner] }
+    feel: Your front foot pushing you up.
+    stuck: Put your hands on your front thigh and push.
+
+keep: [Front knee follows the front toes., Chest over the hips., Shoulders low., Both feet pressing.]
+tempo: { usual: "Fifteen to thirty seconds a side", learning: "Ten seconds a side", count: "In, and out. In, and out." }
+
+say:
+  set_up:
+    action: Step your feet wide, about one long step apart.
+    outside: Front toes point along the mat, back toes in a little.
+    inside: Press the outer edge of your back foot down.
+    picture: Like a tripod that nobody can push over.
+    feel: Feel your weight even on both feet.
+  bend:
+    action: Breathe out, bend your front knee, and open your arms.
+    outside: Take the knee over the ankle, no further.
+    inside: Turn the front thigh out from your hip.
+    picture: Like stretching a rope between your two hands.
+    feel: Feel the back leg pressing away from you.
+  stay:
+    action: Stay here, look past your front hand, and breathe.
+    outside: Keep your chest over your hips, not over your knee.
+    inside: Lower your shoulders while your arms stay long.
+    picture: Like a warrior looking to the horizon.
+    feel: Feel both hands pulling away from each other.
+  rise:
+    action: Breathe in, press your front foot, and rise.
+    outside: Let your arms float down to your sides.
+    inside: Straighten the leg slowly, without locking the knee.
+    picture: Like a wave lifting a boat.
+    feel: Feel the front thigh let go.
+
+checks:
+  - { id: knee_ok, ask: "Does your front knee point the same way as your toes?", no_means: knee_falls_in }
+  - { id: back_foot, ask: "Can you still feel your back foot pressing down?", no_means: leaning_over }
+
+mistakes:
+  - { id: knee_falls_in, looks: "The front knee drops inward toward the big toe.", why: "The hip is tired, or the stance is too long.", fix: "Press your front knee toward your little toe.", moment: stay, view: front, pose: { hip_out_l: 24, hip_turn_l: 0 } }
+  - { id: leaning_over, looks: "The chest leans out over the front knee.", why: "Reaching with the front hand.", fix: "Bring your chest back over your hips.", moment: stay, view: front, pose: { back_side: 20 } }
+  - { id: shoulders_up, looks: "The shoulders climb to the ears.", why: "Holding the arms up with the neck.", fix: "Lower your shoulders. Lower the arms too if needed.", moment: stay, view: front, pose: { shrug: 28 } }
+
+asks:
+  - { id: which_side, means: "Which leg is in front?", say: "Right leg first, then the left. Same time each.", show: { do: show, moment: stay, view: front, light: thigh_front } }
+  - { id: how_far, means: "How much do I bend my knee?", say: "Until it is over your ankle. Half of that is fine.", show: { do: show, moment: stay, view: front, light: knees } }
+  - { id: breathe, means: "When do I breathe?", say: "Out as you bend, in as you rise. Never hold it.", show: { do: show, moment: bend, view: front, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The front thigh, and the inside of the back leg.", show: { do: show, moment: stay, view: front, light: thigh_front } }
+  - { id: slower, means: "Go slower.", say: "Slower. Take one more breath.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Both arms in one line, chest upright.", show: { do: show, moment: stay, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Stand wide, bend one knee, and open both arms.", show: { do: show, moment: bend, view: front, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "You tell me. Does your knee point where your toes point?", show: { do: ask, check: knee_ok } }
+  - { id: how_long, means: "How long should I stay?", say: "Fifteen seconds a side, then thirty when it feels easy.", show: { do: show, moment: stay, view: three_quarter } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Hands on your hips, and bend half as much. Or rest in mountain.", show: { do: change, to: mountain, why: "Standing tall, with nothing bent." } }
+
+views: { default: front, chest: front, back: side }
+easier:
+  - { to: mountain, why: "Standing tall, nothing bent." }
+  - { to: sit_to_stand, why: "The same thighs, with a chair to help." }
+harder:
+  - { to: triangle, why: "The same wide stance, with a long lean to the side." }
+swap:
+  - { to: split_squat, why: "The same thighs, with the feet in one line." }
+caution:
+  - { who: knee, do: easier, use: mountain }
+  - { who: hip, do: easier, use: mountain }
+  - { who: balance, do: easier, use: mountain }
+  - { who: shoulder, do: short_hold }
+  - { who: high_blood_pressure, do: short_hold }
+  - { who: pregnant, do: ask_doctor, use: mountain }
+not_today: [recent_operation]
+evidence: { knee_over_ankle: expert, angles: ours, hold: ours }

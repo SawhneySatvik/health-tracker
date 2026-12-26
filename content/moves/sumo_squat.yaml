@@ -1,0 +1,140 @@
+id: sumo_squat
+version: 1
+reviewed_by: null
+names: { en: Sumo squat, hi: सूमो स्क्वाट }
+heard_as: [sumo squat, wide squat, plie squat, sumo skwat, सूमो स्क्वाट, चौड़ा स्क्वाट]
+not_same_as: [squat]
+goal: Sit down between wide feet and stand up, knees over your toes.
+group: gym
+base: standing
+space: Room to stand with your feet wide, on a floor that is not slippery.
+kit: []
+sides: both
+
+moments:
+  - id: set_up
+    pose: { hip_out: 24, hip_turn: 32, arm_up: 10, arm_round: 50, elbow_bend: 8 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [thigh_inner], help: [buttocks, thigh_outer] }
+    feel: Your weight even on both feet, inner thighs awake.
+    stuck: Bring your feet a little closer together.
+  - id: go_down
+    pose: { root_pitch: 22, hip_bend: 96, hip_out: 38, hip_turn: 30, knee_bend: 98, ankle_up: 24, neck_bend: -10, arm_up: 92, arm_round: 4, elbow_bend: 10 }
+    range: { knee_bend: [45, 98], hip_bend: [44, 96], ankle_up: [10, 24], root_pitch: [12, 24], hip_out: [30, 42] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 3
+    first: [hip_bend]
+    breath: in
+    muscles: { main: [buttocks, thigh_inner, thigh_front], help: [back] }
+    feel: Your inner thighs getting longer as you go down.
+    stuck: Stop at this height. This is your depth today.
+  - id: bottom
+    pose: { root_pitch: 22, hip_bend: 96, hip_out: 38, hip_turn: 30, knee_bend: 98, ankle_up: 24, neck_bend: -10, arm_up: 92, arm_round: 4, elbow_bend: 10 }
+    range: { knee_bend: [45, 98], hip_bend: [44, 96], ankle_up: [10, 24], root_pitch: [12, 24], hip_out: [30, 42] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 1
+    breath: pause
+    muscles: { main: [buttocks, thigh_inner, thigh_front], help: [back] }
+    feel: Inner thighs and buttocks holding you.
+    stuck: Put your hands on your thighs, push, and stand.
+  - id: drive_up
+    pose: { hip_out: 24, hip_turn: 32, arm_up: 10, arm_round: 50, elbow_bend: 8 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [buttocks, thigh_inner, thigh_front], help: [thigh_back] }
+    feel: Your inner thighs pulling your legs together.
+    stuck: Push through your heels and breathe out.
+  - id: stand_tall
+    pose: { hip_out: 24, hip_turn: 32, arm_up: 10, arm_round: 50, elbow_bend: 8 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 1
+    breath: in
+    muscles: { main: [buttocks], help: [thigh_inner] }
+    feel: Tall and easy, feet still wide.
+    stuck: Rest here for as long as you like.
+
+keep: [Whole foot on the floor., Knees follow the toes., Chest stays tall., Breath never held.]
+tempo: { usual: 3-1-2-1, learning: 4-2-3-1, count: "Down, two, three. Hold. Up, two." }
+
+say:
+  set_up:
+    action: Feet wide, about three feet apart, toes turned out.
+    outside: Point your toes to the two corners of the room.
+    inside: Turn your legs out from your hips.
+    picture: Stand like a wrestler about to start.
+    feel: Feel your weight the same on both feet.
+  go_down:
+    action: Bend both knees out wide and sit straight down.
+    outside: Push your knees out towards your little toes.
+    inside: Open your hips and keep your chest tall.
+    picture: Like a lift going down between two walls.
+    feel: Feel the stretch on the inside of your thighs.
+  bottom:
+    action: Pause here. Hips a little higher than your knees.
+    outside: Press both heels into the floor.
+    inside: Keep your knees open and your back long.
+    picture: Like sitting on a horse.
+    feel: Feel your inner thighs and buttocks working.
+  drive_up:
+    action: Push through both heels and stand up.
+    outside: Spread the floor apart with your feet.
+    inside: Squeeze your buttocks and inner thighs.
+    picture: Like tearing a sheet between your feet.
+    feel: Feel your buttocks finish the lift.
+  stand_tall:
+    action: Stand tall, feet still wide, and breathe in.
+    outside: Reach the top of your head to the ceiling.
+    inside: Keep your knees soft. Do not lean back.
+    picture: Like a tent held up by its middle pole.
+    feel: Feel both feet flat before you go again.
+
+checks:
+  - { id: knees_out, ask: "Are your knees pointing the same way as your toes?", no_means: knees_cave }
+  - { id: heels_touch, ask: "Are both heels still heavy on the floor?", no_means: heels_lift }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: knees_cave, looks: "The knees fall in behind the big toes.", why: "The hips are tired, or the feet are too wide.", fix: "Push your knees out over your little toes.", moment: bottom, view: front, pose: { hip_out: 14, hip_turn: 0 } }
+  - { id: chest_drops, looks: "The chest falls forward over the thighs.", why: "The hips went back, as in an ordinary squat.", fix: "Sit straight down between your feet, chest tall.", moment: bottom, view: side, pose: { root_pitch: 52, hip_bend: 118, neck_bend: -28 } }
+  - { id: heels_lift, looks: "The heels come off the floor.", why: "Weight on the toes, or going too deep.", fix: "Go less deep. Keep both heels heavy.", moment: bottom, view: side, pose: { ankle_up: 2, toes_up: 26 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both legs, together.", show: { do: show, moment: go_down, view: front, light: knees } }
+  - { id: how_far, means: "How far do I go?", say: "Until your hips are a little higher than your knees.", show: { do: show, moment: bottom, view: front, light: hips } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe in going down. Breathe out as you stand.", show: { do: show, moment: go_down, view: three_quarter, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Inside your thighs, and your buttocks. Not your knees.", show: { do: show, moment: bottom, view: front, light: thigh_inner } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Watch the back stay tall.", show: { do: show, moment: go_down, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Feet wide, sit down in the middle, stand up. Watch me once.", show: { do: show, moment: go_down, view: front, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: do knees and toes point together?", show: { do: ask, check: knees_out } }
+  - { id: how_many, means: "How many should I do?", say: "Ten slow ones is plenty. Fewer is fine today.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then sit down to a chair and stand up again.", show: { do: change, to: sit_to_stand, why: "A chair catches you." } }
+  - { id: feet_wide, means: "How wide should my feet be?", say: "About twice as wide as your shoulders.", show: { do: show, moment: set_up, view: front, light: feet } }
+  - { id: hands_where, means: "What do I do with my hands?", say: "Let them reach forward as you go down.", show: { do: show, moment: go_down, view: side, light: hands } }
+
+views: { default: three_quarter, depth: side, knees: front, heels: side, back: side }
+easier:
+  - { to: sit_to_stand, why: "A chair catches you." }
+  - { to: squat, why: "Feet closer, so the hips open less." }
+harder:
+  - { to: goblet_squat, why: "One dumbbell at the chest." }
+swap:
+  - { to: glute_bridge, why: "Lying down, nothing on the knees." }
+caution:
+  - { who: knee, do: easier, use: sit_to_stand }
+  - { who: hip, do: easier, use: sit_to_stand }
+  - { who: lower_back, do: easier, use: sit_to_stand }
+  - { who: balance, do: easier, use: sit_to_stand }
+  - { who: pregnant, do: ask_doctor }
+  - { who: high_blood_pressure, do: easier, use: sit_to_stand }
+not_today: [recent_operation]
+evidence: { depth: ours, tempo: ours, stance: ours }

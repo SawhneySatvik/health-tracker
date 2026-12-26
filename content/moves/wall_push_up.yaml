@@ -1,0 +1,116 @@
+id: wall_push_up
+version: 1
+reviewed_by: null
+names: { en: Wall push-up, hi: वॉल पुश-अप }
+heard_as: [wall push up, wall pushup, wall press, standing push up, वॉल पुश-अप, दीवार वाला पुश-अप]
+not_same_as: [push_up, knee_push_up]
+goal: Lean into a wall with straight body, and push yourself back.
+group: gym
+base: standing
+space: A bare wall, and a floor where your feet will not slip.
+kit: [wall]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { root_pitch: 14, ankle_up: 14, hip_out: 4, hip_turn: 5, arm_up: 90, arm_round: 14, elbow_bend: 6, forearm_turn: -70, wrist_bend: -80 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hand, "on": wall }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [belly, shoulders], help: [chest] }
+    feel: Both palms flat, body leaning a little.
+    stuck: Stand closer to the wall. It gets lighter.
+  - id: lean_in
+    pose: { root_pitch: 27, ankle_up: 27, hip_out: 4, hip_turn: 5, arm_up: 62, arm_round: 40, elbow_bend: 92, forearm_turn: -70, wrist_bend: -80 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hand, "on": wall }]
+    hands: open
+    seconds: 3
+    breath: in
+    muscles: { main: [chest], help: [arm_back, shoulders, belly] }
+    feel: Your chest and the backs of your arms slowing you.
+    stuck: Go only half way in.
+  - id: close
+    pose: { root_pitch: 27, ankle_up: 27, hip_out: 4, hip_turn: 5, arm_up: 62, arm_round: 40, elbow_bend: 92, forearm_turn: -70, wrist_bend: -80 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hand, "on": wall }]
+    hands: open
+    seconds: 1.5
+    breath: pause
+    muscles: { main: [chest, arm_back], help: [shoulders, belly] }
+    feel: Your arms holding you near the wall.
+    stuck: Push away now. You can rest between them.
+  - id: push_away
+    pose: { root_pitch: 14, ankle_up: 14, hip_out: 4, hip_turn: 5, arm_up: 90, arm_round: 14, elbow_bend: 6, forearm_turn: -70, wrist_bend: -80 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hand, "on": wall }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [chest, arm_back], help: [shoulders, belly] }
+    feel: Your palms pushing you back.
+    stuck: Step your feet closer to the wall.
+
+keep: ["Body in one line, head to heels.", Shoulders away from the ears., Hands stay flat on the wall., Breath never held.]
+tempo: { usual: 3-1-2-0, learning: 4-1-3-0, count: "Lean, two, three. Hold, two. Push, two." }
+
+say:
+  set_up:
+    action: Hands on the wall at chest height, feet a step back.
+    outside: Press the whole of both palms into the wall.
+    inside: Belly firm, body in one line.
+    picture: Like holding up a heavy cupboard.
+    feel: Feel your weight shared by hands and feet.
+  lean_in:
+    action: Bend both elbows and bring your chest to the wall.
+    outside: Lean towards the wall, all of you at once.
+    inside: Let your elbows point down and back a little.
+    picture: Like leaning in to hear someone behind a door.
+    feel: Feel your chest stretch as you come in.
+  close:
+    action: Wait here, face about a hand's length from the wall.
+    outside: Keep your palms pressing the wall.
+    inside: Belly firm, hips in line with your shoulders.
+    picture: Like a tall ladder against the wall.
+    feel: Feel your chest and arms awake.
+  push_away:
+    action: Push the wall away until your arms are long.
+    outside: Push the wall over to the next room.
+    inside: Straighten your elbows and keep your belly firm.
+    picture: Like pushing a car that will not start.
+    feel: Feel the backs of your arms finish it.
+
+checks:
+  - { id: line, ask: "Do your hips and chest reach the wall together?", no_means: hips_sag }
+  - { id: where_work, ask: "Where is the work: your chest and arms, or your neck?", no_means: shoulders_up }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: hips_sag, looks: "The hips get to the wall first.", why: "The belly has let go.", fix: "Firm your belly. Move in one line.", moment: close, view: side, pose: { low_back_bend: -20, mid_back_bend: -10, hip_bend: -12 } }
+  - { id: hips_back, looks: "The hips stay behind and the body folds.", why: "Bowing at the wall in place of leaning.", fix: "Bring your hips forward, over your feet.", moment: close, view: side, pose: { root_pitch: 48, hip_bend: 40, ankle_up: 8, arm_up: 96, elbow_bend: 50 } }
+  - { id: shoulders_up, looks: "The shoulders climb to the ears.", why: "Hands too high on the wall.", fix: "Slide your hands lower, shoulders down.", moment: close, view: front, pose: { shrug: 24 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both arms, together.", show: { do: show, moment: lean_in, view: side, light: hands } }
+  - { id: how_far, means: "How far do I go?", say: "Until your nose is a hand's length from the wall.", show: { do: show, moment: close, view: side, light: elbows } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe in going to the wall. Breathe out as you push.", show: { do: show, moment: push_away, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Your chest, and the backs of your arms.", show: { do: show, moment: push_away, view: three_quarter, light: chest } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Watch the body stay in one line.", show: { do: show, moment: lean_in, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Hands on the wall, lean in, push back. Watch me once.", show: { do: show, moment: lean_in, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: do hips and chest move together?", show: { do: ask, check: line } }
+  - { id: how_many, means: "How many should I do?", say: "Ten slow ones. Stop at six if that is plenty.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Step closer to the wall. That makes it lighter.", show: { do: show, moment: set_up, view: side, light: feet } }
+  - { id: too_easy, means: "This is too easy.", say: "Step further back, or try it on the floor, knees down.", show: { do: change, to: knee_push_up, why: "The floor asks for more." } }
+  - { id: wrists, means: "My wrists feel it.", say: "Make fists and press with your knuckles, wrists straight.", show: { do: show, moment: set_up, view: side, light: hands } }
+
+views: { default: three_quarter, back: side, elbows: side, shoulders: front }
+easier: []
+harder:
+  - { to: knee_push_up, why: "On the floor, with more of your weight." }
+swap:
+  - { to: face_down_y_raise, why: "Nothing on the wrists, and it works the other side." }
+caution:
+  - { who: shoulder, do: ask_doctor }
+  - { who: wrist, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { tempo: ours, depth: ours, cues: ours }

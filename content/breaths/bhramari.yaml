@@ -1,0 +1,100 @@
+id: bhramari
+version: 1
+reviewed_by: null
+names: { en: Humming bee breath, hi: भ्रामरी }
+heard_as: [bhramari, bhramri, bhramari pranayama, humming bee, humming breath, bee breath, भ्रामरी, भ्रामरी प्राणायाम]
+not_same_as: [belly_breath]
+goal: A slow breath out with a soft hum, ears covered, so you hear only yourself.
+group: breath
+base: seated
+space: A firm chair, and a quiet corner if there is one.
+kit: [chair]
+# The palms cup the ears. Nothing is pressed into them, and nothing touches the eyes.
+sides: both
+
+moments:
+  - id: sit_tall
+    pose: { root_pitch: 0, hip_bend: 80, hip_out: 12, hip_turn: 8, knee_bend: 80, ankle_up: 0, low_back_bend: 5, mid_back_bend: 2, neck_bend: 3, arm_up: 104, arm_round: 29, arm_turn: 10, elbow_bend: 135, forearm_turn: 8, wrist_bend: -30 }
+    contacts: [{ part: hip, "on": chair }, { part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: easy
+    muscles: { main: [back], help: [shoulders] }
+    feel: Your palms warm over your ears, the room getting quieter.
+    stuck: Leave your hands on your thighs. The hum still works.
+  - id: breathe_in
+    pose: { root_pitch: 0, hip_bend: 80, hip_out: 12, hip_turn: 8, knee_bend: 80, ankle_up: 0, low_back_bend: 3, mid_back_bend: 1, neck_bend: 2, chest_bend: -2, arm_up: 104, arm_round: 29, arm_turn: 10, elbow_bend: 135, forearm_turn: 8, wrist_bend: -30 }
+    contacts: [{ part: hip, "on": chair }, { part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: in
+    muscles: { main: [belly], help: [chest] }
+    feel: Your belly and ribs filling, your lips closed.
+    stuck: Take a smaller breath in.
+  - id: hum
+    pose: { root_pitch: 0, hip_bend: 80, hip_out: 12, hip_turn: 8, knee_bend: 80, ankle_up: 0, low_back_bend: 5, mid_back_bend: 2, neck_bend: 3, chest_bend: 1, arm_up: 104, arm_round: 29, arm_turn: 10, elbow_bend: 135, forearm_turn: 8, wrist_bend: -30 }
+    contacts: [{ part: hip, "on": chair }, { part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 8
+    breath: out
+    muscles: { main: [belly], help: [chest] }
+    feel: A buzz in your lips, your nose and the front of your head.
+    stuck: Hum for a shorter time, and softly.
+
+keep: ["Hum softly, never loudly.", "Lips closed, jaw loose.", "Palms rest, they don't press.", Stop the sound before the air ends.]
+tempo: { usual: "Four counts in, hum for about eight", learning: "Three in, hum for four", count: "In, two, three, four. Hum." }
+
+say:
+  sit_tall:
+    action: Sit tall and cover your ears softly with your palms.
+    outside: Elbows out to the sides, at the height of your shoulders.
+    inside: Rest your fingers on your head. Press nothing.
+    picture: Like listening to a seashell with both ears.
+    feel: Feel the room go quiet.
+  breathe_in:
+    action: Breathe in slowly through your nose.
+    outside: Let your belly come forward a finger's width.
+    inside: Lips together, teeth a little apart.
+    picture: Like smelling a mogra flower.
+    feel: Feel your lower ribs open to both sides.
+  hum:
+    action: Breathe out with a soft hum, lips closed.
+    outside: Keep the sound low, as if for one person beside you.
+    inside: Let the sound end before you run out of air.
+    picture: Like a bee inside a flower.
+    feel: Feel the buzz in your lips and forehead.
+
+checks:
+  - { id: head_up, ask: "Is your head still up when the hum ends?", no_means: chin_tucked }
+  - { id: arms_easy, ask: "Are your shoulders low and not tired?", no_means: shoulders_up }
+
+mistakes:
+  - { id: shoulders_up, looks: "The shoulders are hunched up to the ears.", why: "The arms are being held up by the neck.", fix: "Lower your shoulders, or rest your hands on your thighs.", moment: hum, view: front, pose: { shrug: 28 } }
+  - { id: chin_tucked, looks: "The head drops and the back rounds as the hum gets long.", why: "Squeezing out the last of the sound.", fix: "Make the hum shorter, and lift your head.", moment: hum, view: side, pose: { neck_bend: 30, chest_bend: 14, mid_back_bend: 16 } }
+
+asks:
+  - { id: which_side, means: "Which hand goes where?", say: "One palm over each ear, elbows out to the sides.", show: { do: show, moment: sit_tall, view: front, light: hands } }
+  - { id: how_far, means: "How long should one hum be?", say: "As long as it stays soft. Six to eight counts is plenty.", show: { do: show, moment: hum, view: three_quarter, light: chest } }
+  - { id: breathe, means: "When do I breathe in and out?", say: "In quietly through your nose. Hum all the way out.", show: { do: show, moment: breathe_in, view: three_quarter, loop: whole, light: belly } }
+  - { id: where_feel, means: "Where should I feel it?", say: "A buzz in your lips, nose and forehead.", show: { do: show, moment: hum, view: front, light: head } }
+  - { id: slower, means: "Go slower.", say: "Slower. Take one more breath.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Back tall, chin level.", show: { do: show, moment: hum, view: side, loop: whole }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop, and put your hands down. Is it your ears, head or shoulders?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Cover your ears, close your lips, and hum as you breathe out.", show: { do: show, moment: hum, view: front, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "You tell me. A buzz in your lips, and your head still up?", show: { do: ask, check: head_up } }
+  - { id: how_long, means: "How long should I do this?", say: "Two minutes, about ten hums. Rest your arms when you like.", show: { do: show, moment: hum, view: three_quarter, loop: whole } }
+  - { id: too_hard, means: "My arms get tired.", say: "Put your hands on your thighs and keep humming.", show: { do: hold } }
+  - { id: ear_trouble, means: "I have an ear infection.", say: "Then leave your ears alone. Hum with your hands on your thighs.", show: { do: hold } }
+  - { id: dizzy, means: "I feel a little dizzy.", say: "Stop, and breathe normally. Stay seated till it passes.", show: { do: hold } }
+
+views: { default: three_quarter, hands: front, back: side }
+easier:
+  - { to: belly_breath, why: "The same slow breath, hands down and no sound." }
+harder: []
+swap:
+  - { to: anulom_vilom, why: "Quiet, one side of the nose at a time." }
+caution:
+  - { who: shoulder, do: easier, use: belly_breath }
+  - { who: neck, do: easier, use: belly_breath }
+not_today: []
+evidence: { humming: expert, palms: ours, counts: ours }

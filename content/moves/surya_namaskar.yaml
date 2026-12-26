@@ -1,0 +1,334 @@
+id: surya_namaskar
+version: 1
+reviewed_by: null
+names: { en: Sun salutation, hi: सूर्य नमस्कार }
+heard_as: [surya namaskar, suryanamaskar, surya namaskaram, sun salutation, sun salutations, सूर्य नमस्कार, सूर्यनमस्कार]
+not_same_as: []
+goal: Twelve easy steps, one breath to each, from standing to the floor and back.
+group: yoga
+base: standing
+space: One mat, and an arm's length clear on every side.
+kit: [mat]
+# One round is one rep. The twelve steps are prayer, raise, fold, lunge, plank, eight_points, cobra, dog, lunge_back, fold_again, raise_again, prayer_again.
+# The four short moments between them (step_back, other_back, step_forward, feet_together) carry one foot through the air, so that it never drags or passes through the floor.
+# Drawn with the left leg going back. The first round is played as its mirror, so the right leg goes back first and the left in the next round.
+sides: alternate
+
+moments:
+  - id: prayer
+    pose: { arm_up: 28, arm_round: 50, arm_turn: -66, elbow_bend: 114, forearm_turn: -21, wrist_bend: -74, neck_bend: 4 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: out
+    muscles: { main: [feet], help: [chest, hands] }
+    feel: Your weight spread over both feet, your palms warm against each other.
+    stuck: Stand with your feet a little apart and just breathe.
+  - id: raise
+    pose: { low_back_bend: -8, mid_back_bend: -6, chest_bend: -8, neck_bend: -12, arm_up: 170, arm_round: 12, elbow_bend: 4, forearm_turn: 12 }
+    range: { arm_up: [140, 172], low_back_bend: [-12, 0] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: in
+    muscles: { main: [shoulders], help: [belly, back] }
+    feel: Your ribs opening and your belly growing long.
+    stuck: Raise your arms only as high as is easy.
+  - id: fold
+    pose: { root_pitch: 104, hip_bend: 116, knee_bend: 22, ankle_up: 10, low_back_bend: 25, mid_back_bend: 15, chest_bend: 6, neck_bend: 10, arm_up: 134, arm_round: 14, elbow_bend: 25, forearm_turn: -71, wrist_bend: -78 }
+    range: { knee_bend: [10, 60], root_pitch: [85, 106], hip_bend: [96, 120] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 4
+    first: [hip_bend, root_pitch]
+    breath: out
+    muscles: { main: [thigh_back], help: [back, calf] }
+    feel: A stretch down the back of your thighs, your head hanging loose.
+    stuck: Bend your knees more, or rest your hands on your shins.
+  - id: step_back
+    # On the way to step 4. The foot that travels is in the air.
+    pose: { hip_bend_r: 122, knee_bend_r: 50, ankle_up_r: 20, hip_bend_l: 76, knee_bend_l: 50, ankle_up_l: 0, toes_up_l: 30, root_pitch: 92, low_back_bend: 22, mid_back_bend: 14, chest_bend: 4, neck_bend: -8, arm_up: 122, arm_round: 6, elbow_bend: 22, forearm_turn: -73, wrist_bend: -80 }
+    contacts: [{ part: hand, "on": floor }, { part: heel, side: right, "on": floor }, { part: ball, side: right, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: pause
+    muscles: { main: [thigh_front], help: [hands, shoulders, belly] }
+    feel: Your weight in both hands and one whole foot.
+    stuck: Put one knee down first, then slide that leg back.
+  - id: lunge
+    pose: { hip_bend_r: 128, knee_bend_r: 124, ankle_up_r: 18, hip_bend_l: -22, knee_bend_l: 54, ankle_up_l: 21, toes_up_l: 80, root_pitch: 23, low_back_bend: 38, mid_back_bend: 17, chest_bend: 0, neck_bend: -48, arm_up: 67, arm_round: 10, elbow_bend: 46, forearm_turn: -74, wrist_bend: -54 }
+    range: { hip_bend_l: [-25, 5], neck_bend: [-50, 0] }
+    contacts: [{ part: hand, "on": floor }, { part: heel, side: right, "on": floor }, { part: ball, side: right, "on": floor }, { part: ball, side: left, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: in
+    muscles: { main: [thigh_front], help: [hips, buttocks, back] }
+    feel: A stretch at the front of the hip of your back leg.
+    stuck: Put a folded towel under your back knee, or rise onto your fingertips.
+  - id: other_back
+    # On the way to step 5. The second foot passes under the belly.
+    pose: { hip_bend_r: 86, knee_bend_r: 104, ankle_up_r: 10, toes_up_r: 66, hip_bend_l: 10, knee_bend_l: 3, ankle_up_l: 0, toes_up_l: 76, root_pitch: 74, low_back_bend: 4, mid_back_bend: 4, neck_bend: -10, arm_up: 74, arm_round: 5, elbow_bend: 14, forearm_turn: -74, wrist_bend: -76 }
+    contacts: [{ part: hand, "on": floor }, { part: ball, side: left, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [belly, shoulders], help: [thigh_front, hands] }
+    feel: Your belly working while one foot is in the air.
+    stuck: Put both knees down and rest there for a breath.
+  - id: plank
+    # The left foot has been down since the lunge and the right one just arrived, so the two sides are a hair apart on purpose.
+    pose: { root_pitch: 73, hip_bend_l: 6.1, hip_bend_r: 6, knee_bend: 2, arm_up: 67, arm_round: 4, elbow_bend: 14, forearm_turn: -75, wrist_bend: -78, toes_up: 80, neck_bend: -10, ankle_up: -3 }
+    range: { hip_bend_l: [2, 16], hip_bend_r: [2, 16] }
+    contacts: [{ part: hand, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: in
+    muscles: { main: [belly, shoulders], help: [chest, arm_back, thigh_front] }
+    feel: Your belly and arms holding one long line.
+    stuck: Lower both knees to the mat and keep the rest the same.
+  - id: eight_points
+    # Feet, knees, chest and hands on the floor, the chin close to it, the hips up. That is the eight.
+    pose: { root_pitch: 137, hip_bend_l: 78.1, hip_bend_r: 78, knee_bend: 40, ankle_up: 14, toes_up: 82, low_back_bend: -23, mid_back_bend: -17, chest_bend: -14, neck_bend: -58, arm_up: 14, arm_round: 138, arm_turn: 14, elbow_bend: 150, forearm_turn: -72, wrist_bend: -42 }
+    contacts: [{ part: hand, "on": floor }, { part: ball, "on": floor }, { part: chest, "on": floor }]
+    hands: open
+    seconds: 4
+    first: [neck_bend, elbow_bend, arm_round]
+    breath: out
+    muscles: { main: [arm_back, chest], help: [shoulders, back, belly] }
+    feel: Your arms lowering you, slowly.
+    stuck: Skip this one. Lie down on your belly and go on from there.
+  - id: cobra
+    # Toes stay tucked here, so the feet are ready for the next step. The cobra on its own rests on the tops of the feet.
+    pose: { root_pitch: 92, hip_bend_l: 11.1, hip_bend_r: 11, knee_bend: 10, ankle_up: 20, toes_up: 82, low_back_bend: -20, mid_back_bend: -14, chest_bend: -12, neck_bend: -30, arm_up: 4, arm_round: 60, elbow_bend: 102, forearm_turn: -80, wrist_bend: -38 }
+    range: { neck_bend: [-34, 0] }
+    contacts: [{ part: hand, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    first: [low_back_bend, mid_back_bend, chest_bend]
+    breath: in
+    muscles: { main: [back], help: [chest, arm_back, buttocks] }
+    feel: Your upper back lifting your chest, your hips heavy.
+    stuck: Stay lower. Keep your elbows bent and your belly on the floor.
+  - id: dog
+    pose: { root_pitch: 122, hip_bend_l: 82.1, hip_bend_r: 82, knee_bend: 10, ankle_up: 31, toes_up: 17, arm_up: 165, arm_round: 10, elbow_bend: 5, forearm_turn: -71, wrist_bend: -40 }
+    range: { knee_bend: [4, 40], hip_bend_l: [70, 96], hip_bend_r: [70, 96] }
+    contacts: [{ part: hand, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    first: [arm_up, arm_round]
+    breath: out
+    muscles: { main: [shoulders, thigh_back], help: [back, calf, arm_back] }
+    feel: A long back, and a stretch in your calves and thighs.
+    stuck: Bend both knees more. A long back matters more than your heels.
+  - id: step_forward
+    # On the way to step 9. The foot that went back first comes forward first, so both hips get the stretch in one round.
+    pose: { hip_bend_l: 108, knee_bend_l: 116, ankle_up_l: -4, toes_up_l: 40, hip_bend_r: 16, knee_bend_r: 3, ankle_up_r: 0, toes_up_r: 76, root_pitch: 80, low_back_bend: 4, mid_back_bend: 4, neck_bend: -10, arm_up: 74, arm_round: 5, elbow_bend: 14, forearm_turn: -74, wrist_bend: -76 }
+    contacts: [{ part: hand, "on": floor }, { part: ball, side: right, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: pause
+    muscles: { main: [belly, shoulders], help: [hips, hands] }
+    feel: Your belly pulling your knee to your chest.
+    stuck: Put your knees down and walk that foot forward with your hand.
+  - id: lunge_back
+    pose: { hip_bend_l: 128, knee_bend_l: 124, ankle_up_l: 18, hip_bend_r: -22, knee_bend_r: 54, ankle_up_r: 21, toes_up_r: 80, root_pitch: 23, low_back_bend: 38, mid_back_bend: 17, chest_bend: 0, neck_bend: -48, arm_up: 67, arm_round: 10, elbow_bend: 46, forearm_turn: -74, wrist_bend: -54 }
+    range: { hip_bend_r: [-25, 5], neck_bend: [-50, 0] }
+    contacts: [{ part: hand, "on": floor }, { part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }, { part: ball, side: right, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: in
+    muscles: { main: [thigh_front], help: [hips, buttocks, back] }
+    feel: The same stretch, now at the other hip.
+    stuck: Leave the foot a little behind your hands. That is fine.
+  - id: feet_together
+    # On the way to step 10. The back foot is in the air.
+    pose: { hip_bend_l: 122, knee_bend_l: 50, ankle_up_l: 20, hip_bend_r: 76, knee_bend_r: 50, ankle_up_r: 0, toes_up_r: 30, root_pitch: 92, low_back_bend: 22, mid_back_bend: 14, chest_bend: 4, neck_bend: -8, arm_up: 122, arm_round: 6, elbow_bend: 22, forearm_turn: -73, wrist_bend: -80 }
+    contacts: [{ part: hand, "on": floor }, { part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: pause
+    muscles: { main: [thigh_front, belly], help: [hands, shoulders] }
+    feel: Your hands and your front foot carrying you.
+    stuck: Take two small steps in place of one.
+  - id: fold_again
+    pose: { root_pitch: 104, hip_bend: 116, knee_bend: 22, ankle_up: 10, low_back_bend: 25, mid_back_bend: 15, chest_bend: 6, neck_bend: 10, arm_up: 134, arm_round: 14, elbow_bend: 25, forearm_turn: -71, wrist_bend: -78 }
+    range: { knee_bend: [10, 60], root_pitch: [85, 106], hip_bend: [96, 120] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: out
+    muscles: { main: [thigh_back], help: [back, calf] }
+    feel: Your head hanging, the back of your thighs long.
+    stuck: Bend your knees more, or rest your hands on your shins.
+  - id: raise_again
+    pose: { low_back_bend: -8, mid_back_bend: -6, chest_bend: -8, neck_bend: -12, arm_up: 170, arm_round: 12, elbow_bend: 4, forearm_turn: 12 }
+    range: { arm_up: [140, 172], low_back_bend: [-12, 0] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    first: [knee_bend]
+    breath: in
+    muscles: { main: [buttocks, back], help: [thigh_front, shoulders] }
+    feel: Your legs pushing the floor, your chest opening at the top.
+    stuck: Come up slowly with your hands on your thighs.
+  - id: prayer_again
+    pose: { arm_up: 28, arm_round: 50, arm_turn: -66, elbow_bend: 114, forearm_turn: -21, wrist_bend: -74, neck_bend: 4 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: out
+    muscles: { main: [feet], help: [chest, hands] }
+    feel: Your heartbeat, and your breath settling.
+    stuck: Rest here for as many breaths as you like.
+
+keep: [One breath to each step., "Knees soft, never locked.", "Fingers spread, palms pressing.", The breath leads and the body follows.]
+tempo: { usual: "One slow breath to each step, about 50 seconds a round", learning: "Two breaths to each step", count: "In, two, three, four. Out, two, three, four." }
+
+say:
+  prayer:
+    action: Stand tall, feet a little apart, palms together at your chest.
+    outside: Press your palms together, as if holding a thin leaf.
+    inside: Soften your shoulders and knees, and breathe out slowly.
+    picture: Like greeting the morning sun with a namaste.
+    feel: Feel both feet heavy on the mat.
+  raise:
+    action: Breathe in, lift both arms up, a hand's width from your ears.
+    outside: Reach your fingertips to the ceiling.
+    inside: Lift your chest first. Your lower back bends only a little.
+    picture: Like stretching in bed after a good sleep.
+    feel: Feel the front of your body grow long.
+  fold:
+    action: Breathe out, knees soft, fold down, palms beside your feet.
+    outside: Send your hips back, as if closing a door behind you.
+    inside: Bend at your hips first, then let your back follow.
+    picture: Like a wet towel hanging over a rope.
+    feel: Feel the back of your thighs, and a heavy head.
+  step_back:
+    action: Hands stay down. Take one foot far back, a long step.
+    outside: Reach that foot to the back edge of your mat.
+    inside: Press both palms, and keep your belly gently firm.
+    picture: Light, like stepping over a sleeping cat.
+    feel: Feel your front foot heavy between your hands.
+  lunge:
+    action: Breathe in, back knee down, hips low, look an arm's length ahead.
+    outside: Slide your chest forward, away from your back foot.
+    inside: Keep your front heel heavy and let your hips sink.
+    picture: Like a runner waiting at the starting line.
+    feel: Feel the front of your back hip open.
+  other_back:
+    action: Breathe out, step the other foot back beside the first.
+    outside: Push the floor away with both palms.
+    inside: Keep your hips level with your shoulders as you step.
+    picture: Like a table that stays steady on three legs.
+    feel: Feel your belly hold you as the foot moves.
+  plank:
+    action: Breathe in, one long line from your head to your heels.
+    outside: Push your heels to the wall behind you.
+    inside: Belly firm, thighs firm, hands under your shoulders.
+    picture: Like a wooden plank, or a bridge across a stream.
+    feel: Feel your belly hold up your lower back.
+  eight_points:
+    action: Breathe out, knees down, then your chest, hips a hand higher.
+    outside: Bring your chest to the floor between your hands.
+    inside: Keep your elbows close to your ribs as you lower.
+    picture: Like a caterpillar, hips up and chest down.
+    feel: Feel your knees, chest and hands touch the mat.
+  cobra:
+    action: Breathe in, slide forward, lift your chest a hand's width or two.
+    outside: Pull the mat gently back with your palms.
+    inside: Lift from your upper back. Elbows stay bent, shoulders low.
+    picture: Like a snake raising its head to look around.
+    feel: Feel your chest open and your hips stay heavy.
+  dog:
+    action: Breathe out, lift your hips high and back, knees soft.
+    outside: Push the floor forward with both palms.
+    inside: Let your head hang between your arms, back long.
+    picture: Like a mountain with its peak at your hips.
+    feel: Feel your back long and your heels heavy.
+  step_forward:
+    action: Bring the first foot forward, knee to your chest.
+    outside: Reach that foot to the space between your hands.
+    inside: Lift your hips a little to make room for the knee.
+    picture: Like a cat drawing its paw in.
+    feel: Feel your hands heavy as the foot travels.
+  lunge_back:
+    action: Breathe in, foot between your hands, back knee down, look ahead.
+    outside: Slide your chest forward, away from your back foot.
+    inside: Front heel heavy, hips sinking a hand lower.
+    picture: The same runner, now on the other leg.
+    feel: Feel the other hip open at the front.
+  feet_together:
+    action: Lift your hips and bring the back foot forward.
+    outside: Bring your back foot in beside your front foot.
+    inside: Push through your front foot, belly firm.
+    picture: Like gathering yourself up from the floor.
+    feel: Feel your front thigh do the lifting.
+  fold_again:
+    action: Breathe out, both feet between your hands, fold in, knees soft.
+    outside: Lift the back of your hips to the ceiling.
+    inside: Let your neck go. Your belly comes toward your thighs.
+    picture: Like the wet towel on the rope again.
+    feel: Feel the back of your thighs, and an easy neck.
+  raise_again:
+    action: Breathe in, come up slowly, arms up beside your ears.
+    outside: Push the floor down and grow tall.
+    inside: Knees soft first, then your hips, then your chest.
+    picture: Like a plant growing in one breath.
+    feel: Feel your legs lift you, not your back.
+  prayer_again:
+    action: Breathe out, palms back together at your chest.
+    outside: Bring your hands down along the middle line of your body.
+    inside: Let your shoulders drop, a hand away from your ears.
+    picture: Like closing a book gently.
+    feel: Feel your heart, and let your breath settle.
+
+checks:
+  - { id: palms_press, ask: "Are your whole palms pressing the mat, fingers too?", no_means: weight_in_wrists }
+  - { id: back_easy, ask: "Is your lower back free of any pinch?", no_means: hips_sag }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: hips_sag, looks: "The belly drops and the lower back dips in the plank.", why: "The belly has let go.", fix: "Lift your belly. Lower your knees if you need to.", moment: plank, view: side, pose: { root_pitch: 86, hip_bend_l: -8, hip_bend_r: -8, low_back_bend: -24, neck_bend: -20 } }
+  - { id: hips_high, looks: "The hips point up like a tent in the plank.", why: "The arms or belly are tired.", fix: "Lower your hips until your body is one line.", moment: plank, view: side, pose: { root_pitch: 94, hip_bend_l: 38, hip_bend_r: 38, arm_up: 80, ankle_up: 5, toes_up: 80, wrist_bend: -78 } }
+  - { id: back_rounds, looks: "The back curves like a hill in the downward dog.", why: "Tight thighs pull the hips under.", fix: "Bend your knees and send your hips up.", moment: dog, view: side, pose: { low_back_bend: 26, mid_back_bend: 20, chest_bend: 8, root_pitch: 120, neck_bend: -10, hip_bend_l: 61, hip_bend_r: 61, arm_up: 165 } }
+  - { id: shoulders_up, looks: "The shoulders climb to the ears in the cobra.", why: "The arms push harder than the back lifts.", fix: "Lower your chest a little and slide your shoulders down.", moment: cobra, view: front, pose: { shrug: 28, elbow_bend: 80, neck_bend: -46 } }
+  - { id: head_drops, looks: "The head hangs and the chest closes in the lunge.", why: "Looking back at the feet.", fix: "Look at the floor an arm's length ahead.", moment: lunge, view: side, pose: { neck_bend: 25, chest_bend: 14 } }
+
+asks:
+  - { id: which_side, means: "Which leg goes back first?", say: "Right leg back this round, left leg in the next.", show: { do: show, moment: step_back, view: side, loop: moment } }
+  - { id: how_far, means: "How far down should I go?", say: "Only until your hands reach. Bent knees are fine.", show: { do: show, moment: fold, view: side, light: thigh_back } }
+  - { id: breathe, means: "When do I breathe in and out?", say: "In when you open up, out when you fold or lower.", show: { do: show, moment: raise, view: three_quarter, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Shoulders and belly in the plank, back of your thighs in the folds.", show: { do: show, moment: plank, view: side, light: belly } }
+  - { id: slower, means: "Go slower.", say: "Slower. Take one more breath.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Watch the long step back.", show: { do: show, moment: step_back, view: side, loop: whole }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Watch one full round first. No need to move yet.", show: { do: show, moment: prayer, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "Tell me by feel. Is your lower back free of any pinch?", show: { do: ask, check: back_easy } }
+  - { id: how_long, means: "How many rounds, and how long?", say: "Two rounds make a pair. Two to six is plenty.", show: { do: show, moment: prayer, view: three_quarter } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Let's do cat and cow. The same breath, on your knees.", show: { do: change, to: cat_cow, why: "The same back and breath, with nothing to hold up." } }
+  - { id: knees_down, means: "Can I put my knees down in the plank?", say: "Yes. Knees down is a real plank too.", show: { do: show, moment: plank, view: side, light: knees } }
+  - { id: wrists, means: "My wrists feel it.", say: "Spread your fingers and press through them. Or rest on fists.", show: { do: show, moment: plank, view: three_quarter, light: wrists } }
+  - { id: dizzy_coming_up, means: "I feel dizzy when I come up.", say: "Stop and sit down. Breathe slowly until it passes.", show: { do: hold } }
+  - { id: same_foot, means: "Which foot comes forward?", say: "The foot that went back first comes forward first.", show: { do: show, moment: step_forward, view: side } }
+
+views: { default: three_quarter, depth: side, steps: side, hands: front, back: side }
+easier:
+  - { to: cat_cow, why: "The same breath and back, on hands and knees." }
+  - { to: mountain, why: "Standing still, only the breath and the posture." }
+harder: []
+swap:
+  - { to: downward_dog, why: "One step of it, held." }
+  - { to: cobra, why: "One step of it, on the belly." }
+caution:
+  - { who: high_blood_pressure, do: easier, use: cat_cow }
+  - { who: eye_pressure, do: easier, use: easy_seat }
+  - { who: pregnant, do: easier, use: cat_cow }
+  - { who: heart, do: easier, use: easy_seat }
+  - { who: wrist, do: easier, use: mountain }
+  - { who: shoulder, do: easier, use: mountain }
+  - { who: knee, do: easier, use: mountain }
+  - { who: lower_back, do: easier, use: cat_cow }
+  - { who: hip, do: easier, use: mountain }
+  - { who: balance, do: easier, use: mountain }
+not_today: [recent_operation, just_gave_birth]
+evidence: { sequence: expert, breath: expert, angles: ours, same_foot_forward: ours, cautions: expert }

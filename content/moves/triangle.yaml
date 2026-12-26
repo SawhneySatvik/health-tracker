@@ -1,0 +1,122 @@
+id: triangle
+version: 1
+reviewed_by: null
+names: { en: Triangle pose, hi: त्रिकोणासन }
+heard_as: [triangle, triangle pose, trikonasana, trikonasan, utthita trikonasana, त्रिकोणासन]
+not_same_as: [warrior_two]
+goal: A long lean to the side from the hips, one hand on the shin, the other to the sky.
+group: yoga
+base: standing
+space: Your own height in length, and both arms free.
+kit: [mat]
+# Drawn leaning over the left leg. The other side is its mirror. The hand rests on the shin, never on the knee.
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { hip_out_l: 29, hip_bend_l: 17, hip_out_r: 24, hip_turn_l: 65, root_roll: 2, back_side: -2, root_yaw: 20, back_twist: -20, hip_bend_r: -12, hip_turn_r: 2, ankle_up_l: -22, ankle_up_r: 21, root_pitch: 2, arm_up: 90, arm_round: 90, forearm_turn: -80, elbow_bend: 3 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: in
+    muscles: { main: [shoulders], help: [feet, thigh_front] }
+    feel: Long arms, both feet pressing.
+    stuck: Bring your feet a hand's length closer.
+  - id: reach
+    pose: { arm_up_l: 46, arm_round_l: 85, arm_up_r: 128, arm_round_r: 86, hip_out_l: 47, hip_bend_l: 95, hip_out_r: -22, hip_turn_l: 2, root_roll: 44, back_side: 1, root_yaw: 25, back_twist: -43, hip_bend_r: 13, hip_turn_r: 18, ankle_up_l: -34, ankle_up_r: 22, root_pitch: 30, forearm_turn_l: -20, forearm_turn_r: -60, elbow_bend: 3 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 5
+    breath: out
+    muscles: { main: [side_belly, thigh_back], help: [buttocks, thigh_inner] }
+    feel: Your hip folding, your waist staying long.
+    stuck: Stop higher, with your hand on your thigh.
+  - id: stay
+    pose: { arm_up_l: 46, arm_round_l: 85, arm_up_r: 128, arm_round_r: 86, hip_out_l: 47, hip_bend_l: 95, hip_out_r: -22, hip_turn_l: 2, root_roll: 44, back_side: 1, root_yaw: 25, back_twist: -43, hip_bend_r: 13, hip_turn_r: 18, ankle_up_l: -34, ankle_up_r: 22, root_pitch: 30, forearm_turn_l: -20, forearm_turn_r: -60, elbow_bend: 3 }
+    range: { hip_bend_l: [60, 100], root_roll: [20, 48] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 10
+    breath: easy
+    muscles: { main: [side_belly, thigh_back], help: [buttocks, thigh_inner, shoulders] }
+    feel: A stretch behind the front thigh and along your top side.
+    stuck: Move your hand higher, up to your thigh.
+  - id: rise
+    pose: { hip_out_l: 29, hip_bend_l: 17, hip_out_r: 24, hip_turn_l: 65, root_roll: 2, back_side: -2, root_yaw: 20, back_twist: -20, hip_bend_r: -12, hip_turn_r: 2, ankle_up_l: -22, ankle_up_r: 21, root_pitch: 2, arm_up: 90, arm_round: 90, forearm_turn: -80, elbow_bend: 3 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 5
+    breath: in
+    muscles: { main: [side_belly, buttocks], help: [thigh_inner, shoulders] }
+    feel: Your top hand pulling you up, your back foot heavy.
+    stuck: Bend your front knee, then come up.
+
+keep: [Fold at the hip., "Hand on the shin or thigh, never the knee.", Both sides of the waist long., Breath moving.]
+tempo: { usual: "Fifteen to thirty seconds a side", learning: "Ten seconds a side", count: "In, and out. In, and out." }
+
+say:
+  set_up:
+    action: Feet wide, front toes turned out, arms out to the sides.
+    outside: Your feet are about one long step apart.
+    inside: Lift both kneecaps, without locking your knees.
+    picture: Like the sails of a boat opening.
+    feel: Feel both heels heavy.
+  reach:
+    action: Breathe out, reach over your front leg, hand to shin.
+    outside: Slide your hips the other way, a hand's width.
+    inside: Fold at your hip, not at your waist.
+    picture: Like a teapot starting to pour.
+    feel: Feel both sides of your waist stay long.
+  stay:
+    action: Top arm to the sky, chest open, breathe slowly.
+    outside: One hand's width below the knee is low enough.
+    inside: Press your back foot down to feel light on the hand.
+    picture: Like standing between two close walls.
+    feel: Feel the stretch behind your front thigh.
+  rise:
+    action: Breathe in, press your back foot, and come up.
+    outside: Let the top hand lead the way.
+    inside: Use your waist, not a swing.
+    picture: Like a rope pulling you up by the hand.
+    feel: Feel your chest arrive over your hips.
+
+checks:
+  - { id: hand_light, ask: "Could you lift your lower hand for a moment?", no_means: collapsed }
+  - { id: chest_open, ask: "Does your chest face ahead, not the floor?", no_means: turned_down }
+
+mistakes:
+  - { id: collapsed, looks: "The waist folds and the top side bulges up like a rainbow.", why: "Trying to get the hand lower.", fix: "Move your hand higher and make your waist long.", moment: stay, view: front, pose: { back_side: 28, root_roll: 24 } }
+  - { id: turned_down, looks: "The chest turns to the floor and the top arm falls forward.", why: "The top shoulder has rolled in.", fix: "Come up a little, and turn your chest forward.", moment: stay, view: front, pose: { back_twist: -4, arm_round_r: 50, arm_up_l: 67, arm_round_l: 74, elbow_bend_l: 21 } }
+  - { id: head_drops, looks: "The head hangs down toward the floor.", why: "The neck has gone to sleep.", fix: "Lift your head in line with your back.", moment: stay, view: front, pose: { neck_side: 34, neck_bend: 30, chest_bend: 14 } }
+
+asks:
+  - { id: which_side, means: "Which side do I lean to?", say: "To the right first, then the left. Over the front leg.", show: { do: show, moment: stay, view: front, light: side_belly } }
+  - { id: how_far, means: "How low does my hand go?", say: "Shin or thigh. Stop before your chest turns down.", show: { do: show, moment: stay, view: front, light: hands } }
+  - { id: breathe, means: "When do I breathe?", say: "Out as you lean, in as you come up.", show: { do: show, moment: reach, view: front, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Behind your front thigh, and along your top side.", show: { do: show, moment: stay, view: front, light: thigh_back } }
+  - { id: slower, means: "Go slower.", say: "Slower. Take one more breath.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Everything stays over the legs.", show: { do: show, moment: stay, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Stand wide, open your arms, and lean over one leg.", show: { do: show, moment: reach, view: front, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "You tell me. Could you lift your lower hand for a moment?", show: { do: ask, check: hand_light } }
+  - { id: how_long, means: "How long should I stay?", say: "Fifteen seconds a side. Come up slowly.", show: { do: show, moment: stay, view: front } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Hand on your thigh, and lean half as far. Or warrior two.", show: { do: change, to: warrior_two, why: "The same wide stance, with the chest upright." } }
+  - { id: neck, means: "My neck hurts looking up.", say: "Look straight ahead, or down at the floor.", show: { do: show, moment: stay, view: front, light: neck } }
+
+views: { default: front, waist: front, back: side }
+easier:
+  - { to: warrior_two, why: "The same wide stance, chest upright." }
+  - { to: cat_cow, why: "Moves the back, with nothing to balance." }
+harder:
+  - { to: surya_namaskar, why: "Folds, lunges and lifts in one flow." }
+swap:
+  - { to: side_lunge, why: "A wide stance too, moving side to side." }
+caution:
+  - { who: lower_back, do: easier, use: cat_cow }
+  - { who: balance, do: easier, use: mountain }
+  - { who: neck, do: short_hold }
+  - { who: hip, do: easier, use: mountain }
+  - { who: high_blood_pressure, do: short_hold }
+  - { who: pregnant, do: ask_doctor, use: mountain }
+not_today: [recent_operation]
+evidence: { fold_at_hip: expert, never_on_the_knee: expert, angles: ours, hold: ours }

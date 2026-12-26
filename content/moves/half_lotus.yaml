@@ -1,0 +1,155 @@
+id: half_lotus
+version: 1
+reviewed_by: null
+names: { en: Half lotus, hi: अर्ध पद्मासन }
+heard_as: [half lotus, ardha padmasana, ardh padmasan, aadha padmasan, अर्ध पद्मासन, आधा पद्मासन]
+not_same_as: [easy_seat, bound_angle]
+goal: One foot resting up on the other leg, only if your hip opens for it and your knee stays quiet.
+group: yoga
+base: seated
+space: One mat, and a cushion or folded blanket within reach.
+kit: [mat]
+# The third step on the way to lotus, for someone who has sat in the easy seat and the bound angle for weeks.
+# The turn has to come from the hip. A knee can't turn that way, so a knee that feels it means: go back a step.
+# Drawn as a first half lotus, with the upper knee in the air and a cushion to go under it. The left leg is on top here, and the other side is its mirror.
+sides: one_then_other
+
+moments:
+  - id: sit_tall
+    pose: { root_pitch: -2, low_back_bend: 7, mid_back_bend: 3, neck_bend: 3, hip_bend_l: 92, hip_bend_r: 88, hip_out_l: 40, hip_out_r: 38, hip_turn_l: 74, hip_turn_r: 74, knee_bend_l: 118, knee_bend_r: 144, ankle_up_l: -20, ankle_up_r: -35, arm_up: 32, arm_round: 42, elbow_bend: 46, forearm_turn: 70 }
+    contacts: [{ part: hip, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: easy
+    muscles: { main: [back], help: [hips] }
+    feel: Both hips heavy, both knees quiet.
+    stuck: Stay here in the easy seat. That is a full answer.
+  - id: lift_foot
+    pose: { root_pitch: -9, low_back_bend: 10, mid_back_bend: 5, chest_bend: 3, neck_bend: 14, hip_bend_l: 113, hip_bend_r: 82, hip_out_l: 38, hip_out_r: 38, hip_turn_l: 72, hip_turn_r: 72, knee_bend_l: 122, knee_bend_r: 145, ankle_up_l: -10, ankle_up_r: -35, arm_up_l: 36, arm_round_l: 52, elbow_bend_l: 94, forearm_turn_l: -50, wrist_bend_l: 10, arm_up_r: 42, arm_round_r: 30, arm_turn_r: -54, elbow_bend_r: 65, forearm_turn_r: 50, wrist_bend_r: 2 }
+    contacts: [{ part: hip, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: in
+    muscles: { main: [hips], help: [hands, arm_front] }
+    feel: Your hand carrying the foot, the hip turning, the knee doing nothing.
+    stuck: Put the foot down again. Try the bound angle for some weeks.
+  - id: set_down
+    pose: { root_pitch: 0, low_back_bend: 8, mid_back_bend: 3, neck_bend: 3, hip_bend_l: 113, hip_bend_r: 88, hip_out_l: 40, hip_out_r: 38, hip_turn_l: 74, hip_turn_r: 74, knee_bend_l: 145, knee_bend_r: 144, ankle_up_l: -45, ankle_up_r: -35, arm_up: 32, arm_round: 42, elbow_bend: 40, forearm_turn: 70, arm_up_l: 26, elbow_bend_l: 62 }
+    contacts: [{ part: hip, "on": floor }]
+    hands: open
+    seconds: 4
+    first: [hip_bend_l]
+    breath: out
+    muscles: { main: [hips], help: [thigh_inner, hands] }
+    feel: The foot landing softly, with no pull at the knee.
+    stuck: Leave the foot on your calf. That counts too.
+  - id: sit
+    pose: { root_pitch: 0, low_back_bend: 5, mid_back_bend: 1, neck_bend: 4, hip_bend_l: 113, hip_bend_r: 88, hip_out_l: 40, hip_out_r: 38, hip_turn_l: 74, hip_turn_r: 74, knee_bend_l: 145, knee_bend_r: 144, ankle_up_l: -45, ankle_up_r: -35, arm_up: 32, arm_round: 42, elbow_bend: 40, forearm_turn: 70, arm_up_l: 26, elbow_bend_l: 62, chest_bend: -3 }
+    range: { low_back_bend: [0, 9], neck_bend: [-4, 10] }
+    contacts: [{ part: hip, "on": floor }]
+    hands: mudra
+    seconds: 10
+    breath: easy
+    muscles: { main: [back, hips], help: [belly] }
+    feel: A quiet stretch deep in the hip of the upper leg.
+    stuck: Take the foot down with your hands and rest.
+  - id: take_out
+    pose: { root_pitch: -9, low_back_bend: 10, mid_back_bend: 5, chest_bend: 3, neck_bend: 14, hip_bend_l: 113, hip_bend_r: 82, hip_out_l: 38, hip_out_r: 38, hip_turn_l: 72, hip_turn_r: 72, knee_bend_l: 122, knee_bend_r: 145, ankle_up_l: -10, ankle_up_r: -35, arm_up_l: 36, arm_round_l: 52, elbow_bend_l: 94, forearm_turn_l: -50, wrist_bend_l: 10, arm_up_r: 42, arm_round_r: 30, arm_turn_r: -54, elbow_bend_r: 65, forearm_turn_r: 50, wrist_bend_r: 2 }
+    contacts: [{ part: hip, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: in
+    muscles: { main: [hips], help: [hands, arm_front] }
+    feel: Your hand lifting the foot out before the knee does anything.
+    stuck: Slide the foot slowly down your shin with your hands.
+  - id: rest
+    pose: { root_pitch: -2, low_back_bend: 7, mid_back_bend: 3, neck_bend: 3, hip_bend_l: 92, hip_bend_r: 88, hip_out_l: 40, hip_out_r: 38, hip_turn_l: 74, hip_turn_r: 74, knee_bend_l: 118, knee_bend_r: 144, ankle_up_l: -20, ankle_up_r: -35, arm_up: 32, arm_round: 42, elbow_bend: 46, forearm_turn: 70 }
+    contacts: [{ part: hip, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: out
+    muscles: { main: [back], help: [hips] }
+    feel: Both hips resting, before you change legs.
+    stuck: Stretch both legs out in front of you.
+
+keep: [The knee feels nothing., "The foot is carried, never pulled.", Back tall., Both hips heavy.]
+tempo: { usual: "Thirty to sixty seconds a side", learning: "Fifteen seconds a side", count: "In, two, three, four. Out, two, three, four." }
+
+say:
+  sit_tall:
+    action: Start in the easy seat, shins crossed, back tall.
+    outside: Sit on the front edge of a folded blanket.
+    inside: Ask your knees first. Any pain, and you stay here.
+    picture: Like standing at a gate before you walk in.
+    feel: Feel both hips heavy, and both knees quiet.
+  lift_foot:
+    action: Breathe in, lift your front foot with your opposite hand.
+    outside: Hold it under the ankle, not by the toes.
+    inside: Turn the whole thigh out from your hip.
+    picture: Carry the foot like a full cup of tea.
+    feel: Feel the hip turn while the knee stays easy.
+  set_down:
+    action: Breathe out, rest that foot on your other thigh, or calf.
+    outside: Bring the heel a hand's width from your belly.
+    inside: Never pull the foot in. Let the hip decide.
+    picture: Like setting a sleeping bird on a branch.
+    feel: Feel the knee. If it feels anything, take the foot down.
+  sit:
+    action: Sit tall, cushion under the high knee, and breathe slowly.
+    outside: Reach the top of your head to the ceiling.
+    inside: Keep both hips heavy. Do not lean to one side.
+    picture: Like a temple bell hanging straight and still.
+    feel: Feel the stretch in your hip, never in your knee.
+  take_out:
+    action: Breathe in, lift the foot off with your hand.
+    outside: Hold it under the ankle again.
+    inside: Lift it straight up first. No twist at the knee.
+    picture: The same full cup, carried back.
+    feel: Feel the hip let go.
+  rest:
+    action: Breathe out, foot back on the floor, and rest.
+    outside: Rest both hands on your knees again.
+    inside: Let the hip settle before you change legs.
+    picture: Like putting the cup back on its shelf.
+    feel: Feel the difference between your two hips.
+
+checks:
+  - { id: knee_quiet, ask: "Is your upper knee quiet, with no pull at all?", no_means: foot_pulled }
+  - { id: hips_even, ask: "Do both hips feel equally heavy?", no_means: leaning }
+
+mistakes:
+  - { id: slumped, looks: "The lower back rounds and the head drops.", why: "The hips are tight and roll the seat back.", fix: "Sit on a higher blanket, or go back to the easy seat.", moment: sit, view: side, pose: { low_back_bend: 22, mid_back_bend: 12, chest_bend: 8, neck_bend: 20, arm_up_l: 38, arm_up_r: 38, elbow_bend_l: 88, elbow_bend_r: 70 } }
+  - { id: leaning, looks: "The body leans away from the high knee.", why: "One hip has come off the floor.", fix: "Put a cushion under the knee and even out your hips.", moment: sit, view: front, pose: { back_side: 16, arm_up_l: 25, arm_up_r: 19, arm_round_l: 37, arm_round_r: 58, elbow_bend_l: 88, elbow_bend_r: 37 } }
+  - { id: foot_pulled, looks: "The hands drag the foot up toward the belly and the back curls over it.", why: "Wanting the shape before the hip is ready.", fix: "Let go of the foot. Leave it on your calf.", moment: set_down, view: front, pose: { mid_back_bend: 18, chest_bend: 10, neck_bend: 24, shrug: 20, arm_up_l: 34, arm_up_r: 38, arm_round_l: 20, arm_round_r: 14, elbow_bend_l: 84, elbow_bend_r: 60 } }
+
+asks:
+  - { id: which_side, means: "Which foot goes up?", say: "Right foot up first, then the left. Same time each.", show: { do: show, moment: set_down, view: front, light: feet } }
+  - { id: how_far, means: "How far up should the foot go?", say: "On your thigh, or on your calf. Stop before the knee feels it.", show: { do: show, moment: set_down, view: front, light: hips } }
+  - { id: breathe, means: "When do I breathe?", say: "In as you lift the foot, out as you set it down.", show: { do: show, moment: lift_foot, view: three_quarter, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Deep in the hip. If the knee feels it, go back a step.", show: { do: show, moment: sit, view: front, light: hips } }
+  - { id: slower, means: "Go slower.", say: "Slower. Take one more breath.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The back stays tall.", show: { do: show, moment: sit, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Lift one foot with your hand and rest it on the other leg.", show: { do: show, moment: lift_foot, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "You tell me. Is your upper knee completely quiet?", show: { do: ask, check: knee_quiet } }
+  - { id: how_long, means: "How long should I stay?", say: "Thirty seconds a side is plenty at first.", show: { do: show, moment: sit, view: three_quarter } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then the easy seat is the right seat today.", show: { do: change, to: easy_seat, why: "A full answer on its own, with nothing asked of the knees." } }
+  - { id: who_not, means: "Who should not do this?", say: "Anyone with a sore knee, hip or ankle, or a knee operation.", show: { do: show, moment: sit_tall, view: front, light: knees } }
+  - { id: knee_high, means: "My knee stays high in the air.", say: "That is common. Put a cushion under it, and never press it.", show: { do: show, moment: sit, view: front, light: knees } }
+  - { id: when_lotus, means: "When can I do full lotus?", say: "Maybe after months, maybe never. Both are fine.", show: { do: show, moment: sit, view: front, light: hips } }
+
+views: { default: three_quarter, depth: front, back: side, knees: front }
+easier:
+  - { to: easy_seat, why: "Shins crossed, both feet on the floor." }
+  - { to: bound_angle, why: "Opens the hips with nothing on the knees." }
+harder: []
+swap:
+  - { to: vajrasana, why: "Sitting on your heels, another steady seat." }
+caution:
+  - { who: knee, do: avoid, use: easy_seat }
+  - { who: hip, do: avoid, use: easy_seat }
+  - { who: ankle, do: avoid, use: easy_seat }
+  - { who: pregnant, do: easier, use: easy_seat }
+  - { who: lower_back, do: easier, use: easy_seat }
+not_today: [recent_operation, just_gave_birth]
+evidence: { path: expert, turn_from_hip: expert, angles: ours, hold: ours }

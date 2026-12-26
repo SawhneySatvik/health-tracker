@@ -1,0 +1,125 @@
+id: dand
+version: 1
+reviewed_by: null
+names: { en: Dand, hi: दंड }
+heard_as: [dand, hindu push up, dive bomber, dive bomber push up, दंड, दंड बैठक वाला दंड, डंड]
+not_same_as: [push_up, surya_namaskar]
+goal: "The old akhada push-up: hips high, dive low, chest up, push back."
+group: gym
+base: face_down
+space: A mat, and two steps of clear floor ahead and behind.
+kit: [mat]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { arm_round: 12, forearm_turn: -70, elbow_bend: 4, root_pitch: 120, hip_bend: 78, arm_up: 158, wrist_bend: -48, toes_up: 14, ankle_up: 28, neck_bend: 0 }
+    contacts: [{ part: ball, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [shoulders], help: [thigh_back, belly] }
+    feel: A stretch behind both legs, weight in your hands.
+    stuck: Bend your knees a little.
+  - id: dive
+    pose: { arm_round: 60, forearm_turn: -70, elbow_bend: 96, root_pitch: 82, hip_bend: 0, arm_up: 34, wrist_bend: -70, toes_up: 82, neck_bend: -14 }
+    contacts: [{ part: ball, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [chest, arm_back, shoulders], help: [belly] }
+    feel: Your chest and arms taking your weight.
+    stuck: Put your knees down for this part.
+  - id: chest_up
+    pose: { arm_round: 12, forearm_turn: -70, elbow_bend: 6, root_pitch: 70, hip_bend: -16, low_back_bend: -20, mid_back_bend: -12, chest_bend: -10, arm_up: 34, wrist_bend: -80, toes_up: 82, ankle_up: 4, neck_bend: -10 }
+    contacts: [{ part: ball, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [back, shoulders, arm_back], help: [buttocks] }
+    feel: The front of your body opening.
+    stuck: Keep your elbows bent and lift less.
+  - id: push_back
+    pose: { arm_round: 12, forearm_turn: -70, elbow_bend: 4, root_pitch: 120, hip_bend: 78, arm_up: 158, wrist_bend: -48, toes_up: 14, ankle_up: 28, neck_bend: 0 }
+    contacts: [{ part: ball, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [shoulders, belly], help: [arm_back, thigh_front] }
+    feel: Your belly pulling your hips up.
+    stuck: Go back to your knees and rest.
+
+keep: [Hands and feet stay where they are., Belly firm all the way., Shoulders away from the ears., Breath never held.]
+tempo: { usual: 2-0-2-2, learning: 3-1-3-3, count: "Down, two. Up, two. Back, two." }
+
+say:
+  set_up:
+    action: Hands and feet down, hips high, head between your arms.
+    outside: Push the floor away and send your hips up.
+    inside: Long arms, long back, belly in.
+    picture: Like a tent, or a mountain.
+    feel: Feel the backs of your legs pull a little.
+  dive:
+    action: Bend both elbows and bring your chest low, between your hands.
+    outside: Skim your chest over the floor.
+    inside: Hips come down as your elbows bend.
+    picture: Like a plane coming in to land.
+    feel: Feel your chest and arms carry you.
+  chest_up:
+    action: Push your chest up. Hips stay low, off the floor.
+    outside: Press the floor and look straight ahead.
+    inside: Straighten your elbows and squeeze your buttocks.
+    picture: Like a cobra lifting its hood.
+    feel: Feel your belly stretch, and no pinch behind.
+  push_back:
+    action: Push the floor and send your hips back up.
+    outside: Push the floor ahead of you, away.
+    inside: Pull your belly in and lift from your hips.
+    picture: Like pulling a tent up by its middle.
+    feel: Feel your weight move back into your heels.
+
+checks:
+  - { id: back_pinch, ask: "Any pinch in your lower back when your chest is up?", no_means: back_drops }
+  - { id: dizzy, ask: "Any giddiness as you come back?", no_means: too_fast }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: back_drops, looks: "The hips sink to the floor and the back folds.", why: "The belly and buttocks have let go.", fix: "Squeeze your buttocks. Lift your chest less.", moment: chest_up, view: side, pose: { root_pitch: 56, low_back_bend: -25, mid_back_bend: -20, hip_bend: -22, neck_bend: -40 } }
+  - { id: elbows_wide, looks: "The elbows go straight out to the sides.", why: "The hands are too wide.", fix: "Turn your elbows back towards your hips.", moment: dive, view: above, pose: { arm_up: 80, arm_round: 92 } }
+  - { id: round_back, looks: "The back is round when the hips are up.", why: "The backs of the legs are tight.", fix: "Bend your knees and make your back long.", moment: set_up, view: side, pose: { root_pitch: 88, low_back_bend: 30, mid_back_bend: 24, chest_bend: 14, hip_bend: 48 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both arms, together.", show: { do: show, moment: dive, view: side, light: hands } }
+  - { id: how_far, means: "How far do I go?", say: "Chest a hand's length above the floor, then up.", show: { do: show, moment: dive, view: side, light: chest } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe in as you dive and rise. Breathe out going back.", show: { do: show, moment: dive, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Shoulders, chest and the backs of your arms.", show: { do: show, moment: dive, view: three_quarter, light: shoulders } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Watch the chest draw a big curve.", show: { do: show, moment: dive, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Hips up, dive low, chest up, push back. Watch it once.", show: { do: show, moment: dive, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: any pinch in your lower back?", show: { do: ask, check: back_pinch } }
+  - { id: how_many, means: "How many should I do?", say: "Five is a good set. Rest, then do five more.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Do simple push-ups first, knees down if you like.", show: { do: change, to: knee_push_up, why: "Only the arms move, and the knees help." } }
+  - { id: same_as_surya, means: "Is this like surya namaskar?", say: "It is close to a part of it, but quicker and harder.", show: { do: show, moment: chest_up, view: side } }
+
+views: { default: side, back: side, elbows: above, chest: three_quarter }
+easier:
+  - { to: knee_push_up, why: "Only the arms move, and the knees help." }
+  - { to: push_up, why: "The body stays in one line." }
+harder: []
+swap:
+  - { to: shoulder_press, why: "Works the shoulders with nothing on the wrists." }
+caution:
+  - { who: wrist, do: easier, use: wall_push_up }
+  - { who: shoulder, do: easier, use: wall_push_up }
+  - { who: elbow, do: easier, use: wall_push_up }
+  - { who: lower_back, do: easier, use: wall_push_up }
+  - { who: neck, do: easier, use: wall_push_up }
+  - { who: high_blood_pressure, do: easier, use: wall_push_up }
+  - { who: heart, do: easier, use: wall_push_up }
+  - { who: eye_pressure, do: easier, use: wall_push_up }
+  - { who: pregnant, do: easier, use: wall_push_up }
+  - { who: just_gave_birth, do: easier, use: wall_push_up }
+  - { who: balance, do: easier, use: wall_push_up }
+not_today: [recent_operation]
+evidence: { tempo: ours, depth: ours, cues: ours }

@@ -1,0 +1,124 @@
+id: plank
+version: 1
+reviewed_by: null
+names: { en: Plank, hi: प्लैंक }
+heard_as: [plank, forearm plank, elbow plank, planking, प्लैंक, प्लांक]
+not_same_as: [push_up]
+goal: Rest on your forearms and toes and stay in one long line.
+group: gym
+base: face_down
+space: A mat, and room to lie down full length.
+kit: [mat]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { arm_up: 78, arm_round: 6, elbow_bend: 90, neck_bend: -6, forearm_turn: -80, wrist_bend: -10, root_pitch: 77, hip_bend: 5, knee_bend: 28, toes_up: 75, ankle_up: 20 }
+    contacts: [{ part: elbow, "on": floor }, { part: hand, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [belly, shoulders], help: [buttocks] }
+    feel: Forearms heavy, knees nearly on the mat.
+    stuck: Rest your knees on the mat until you are ready.
+  - id: lift
+    pose: { arm_up: 82, arm_round: 6, elbow_bend: 90, neck_bend: -6, forearm_turn: -80, wrist_bend: -10, root_pitch: 82, toes_up: 75, ankle_up: 2 }
+    contacts: [{ part: elbow, "on": floor }, { part: hand, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [belly], help: [shoulders, buttocks, thigh_front] }
+    feel: Your belly tightening as the knees leave.
+    stuck: Keep your knees down and hold there.
+  - id: hold
+    pose: { arm_up: 82, arm_round: 6, elbow_bend: 90, neck_bend: -6, forearm_turn: -80, wrist_bend: -10, root_pitch: 82, toes_up: 75, ankle_up: 2 }
+    contacts: [{ part: elbow, "on": floor }, { part: hand, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 20
+    breath: easy
+    muscles: { main: [belly], help: [shoulders, buttocks, thigh_front] }
+    feel: Belly working, lower back easy.
+    stuck: Put your knees down. That still counts.
+  - id: lower
+    pose: { arm_up: 78, arm_round: 6, elbow_bend: 90, neck_bend: -6, forearm_turn: -80, wrist_bend: -10, root_pitch: 77, hip_bend: 5, knee_bend: 28, toes_up: 75, ankle_up: 20 }
+    contacts: [{ part: elbow, "on": floor }, { part: hand, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [belly], help: [shoulders] }
+    feel: Knees coming down softly.
+    stuck: Just let your knees rest on the mat.
+
+keep: [One line from head to heels., Belly and buttocks firm., Elbows under the shoulders., Breath never held.]
+tempo: { usual: 2-20-2-0, learning: 2-10-2-0, count: "Up, two. Now breathe." }
+
+say:
+  set_up:
+    action: Forearms down, elbows under your shoulders, toes tucked.
+    outside: Press both forearms into the mat.
+    inside: Firm your belly before your knees leave the mat.
+    picture: Like a cat ready to stretch.
+    feel: Feel your shoulders over your elbows.
+  lift:
+    action: Lift your knees and make your legs long.
+    outside: Push your heels back to the wall behind you.
+    inside: Squeeze your buttocks and pull your belly in.
+    picture: Like a bridge between your elbows and toes.
+    feel: Feel your belly take the weight.
+  hold:
+    action: Stay in one line and keep breathing.
+    outside: Push the floor away with both forearms.
+    inside: Belly in, buttocks firm, neck long.
+    picture: Like a table you could put a cup on.
+    feel: Feel your belly shake a little. Back stays easy.
+  lower:
+    action: Bring your knees down slowly and breathe.
+    outside: Touch the mat with both knees together.
+    inside: Keep your belly firm until your knees touch.
+    picture: Like setting down a full plate.
+    feel: Feel your shoulders rest.
+
+checks:
+  - { id: belly_or_back, ask: "Where is the work: your belly, or your lower back?", no_means: hips_sag }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+  - { id: ears, ask: "Are your shoulders far from your ears?", no_means: shoulders_up }
+
+mistakes:
+  - { id: hips_sag, looks: "The hips hang and the lower back bends.", why: "The belly has let go.", fix: "Pull your belly in, or put your knees down.", moment: hold, view: side, pose: { root_pitch: 81, low_back_bend: -16, mid_back_bend: -10, hip_bend: -4, arm_up: 65 } }
+  - { id: hips_high, looks: "The hips point up like a tent.", why: "Resting the belly.", fix: "Lower your hips in line with your shoulders.", moment: hold, view: side, pose: { root_pitch: 105, hip_bend: 25, arm_up: 108, ankle_up: 7, toes_up: 75 } }
+  - { id: head_drops, looks: "The head hangs down between the arms.", why: "The neck is tired.", fix: "Look at the floor just past your hands.", moment: hold, view: side, pose: { neck_bend: 42 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both sides, the same.", show: { do: show, moment: hold, view: side, light: elbows } }
+  - { id: how_far, means: "How far do I go?", say: "Knees just off the mat, body in one line.", show: { do: show, moment: hold, view: side, light: hips } }
+  - { id: breathe, means: "When do I breathe?", say: "Slow and easy, all the time. Never hold it.", show: { do: show, moment: hold, view: side, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Your belly. If it is your back, put your knees down.", show: { do: show, moment: hold, view: side, light: belly } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. One line, head to heels.", show: { do: show, moment: hold, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Forearms and toes down. Lift your knees, and wait there.", show: { do: show, moment: lift, view: side, speed: slow } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: belly, or lower back?", show: { do: ask, check: belly_or_back } }
+  - { id: how_long, means: "How long do I stay?", say: "Twenty seconds is good. Ten is fine to start.", show: { do: hold } }
+  - { id: how_many, means: "How many should I do?", say: "Two or three times, with a rest between.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Keep your knees on the mat and hold the rest.", show: { do: show, moment: set_up, view: side, light: knees } }
+  - { id: shaking, means: "I am shaking.", say: "A little shaking is common. Rest when your hips drop.", show: { do: show, moment: hold, view: side, light: belly } }
+
+views: { default: three_quarter, back: side, head: side, elbows: side }
+easier:
+  - { to: dead_bug, why: "Lying on your back, the floor holds you." }
+  - { to: bird_dog, why: "On hands and knees." }
+harder:
+  - { to: mountain_climber, why: "The same line, with the knees moving." }
+swap:
+  - { to: dead_bug, why: "Works the belly with nothing on the shoulders." }
+caution:
+  - { who: high_blood_pressure, do: easier, use: bird_dog }
+  - { who: heart, do: easier, use: bird_dog }
+  - { who: eye_pressure, do: short_hold }
+  - { who: shoulder, do: easier, use: dead_bug }
+  - { who: elbow, do: easier, use: dead_bug }
+  - { who: lower_back, do: easier, use: dead_bug }
+  - { who: pregnant, do: easier, use: bird_dog }
+  - { who: just_gave_birth, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { hold: ours, cues: ours }

@@ -1,0 +1,118 @@
+id: child_pose
+version: 1
+reviewed_by: null
+names: { en: Child's pose, hi: बालासन }
+heard_as: [childs pose, child's pose, child pose, balasana, balasan, shishuasana, बालासन, शिशुआसन]
+not_same_as: []
+goal: Fold over your knees and rest there, back wide, breath slow.
+group: yoga
+base: hands_and_knees
+space: One mat, with room to reach your arms ahead.
+kit: [mat]
+# The resting pose of the whole set. The hands never move, so the way in and the way out are the same.
+sides: both
+
+moments:
+  - id: set_up
+    pose: { root_pitch: 88, hip_bend: 88, knee_bend: 90, ankle_up: -45, arm_up: 88, arm_round: 8, forearm_turn: -70, wrist_bend: -84, neck_bend: -8 }
+    contacts: [{ part: shin, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: in
+    muscles: { main: [shoulders], help: [belly] }
+    feel: Your weight even on both hands and both knees.
+    stuck: Fold a towel under your knees.
+  - id: fold
+    pose: { root_pitch: 44, hip_bend: 110, hip_out: 22, hip_turn: 4, knee_bend: 158, ankle_up: -50, low_back_bend: 34, mid_back_bend: 22, chest_bend: 10, neck_bend: 8, arm_up: 162, arm_round: 10, elbow_bend: 14, forearm_turn: -75, wrist_bend: -20 }
+    contacts: [{ part: shin, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 5
+    breath: out
+    muscles: { main: [back, hips], help: [thigh_front] }
+    feel: Your hips sinking back, your sides getting long.
+    stuck: Stop half way, and rest your head on your fists.
+  - id: rest
+    pose: { root_pitch: 44, hip_bend: 110, hip_out: 22, hip_turn: 4, knee_bend: 158, ankle_up: -50, low_back_bend: 34, mid_back_bend: 22, chest_bend: 10, neck_bend: 8, arm_up: 162, arm_round: 10, elbow_bend: 14, forearm_turn: -75, wrist_bend: -20 }
+    range: { hip_bend: [90, 125], low_back_bend: [20, 40] }
+    contacts: [{ part: shin, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 10
+    breath: easy
+    muscles: { main: [back], help: [hips, shoulders] }
+    feel: Your back widening with each breath in.
+    stuck: Put a pillow under your chest or your hips.
+  - id: come_up
+    pose: { root_pitch: 88, hip_bend: 88, knee_bend: 90, ankle_up: -45, arm_up: 88, arm_round: 8, forearm_turn: -70, wrist_bend: -84, neck_bend: -8 }
+    contacts: [{ part: shin, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: in
+    muscles: { main: [shoulders, thigh_front], help: [back, belly] }
+    feel: Your hands taking the weight as you roll up.
+    stuck: Walk your hands back toward your knees first.
+
+keep: [Hips toward the heels., Head resting on something., Shoulders soft., Breath in your back.]
+tempo: { usual: "Thirty to sixty seconds", learning: "Twenty seconds", count: "In, and out. In, and out." }
+
+say:
+  set_up:
+    action: Come to your hands and knees, hands under your shoulders.
+    outside: Set your knees two hands' width apart.
+    inside: Let the tops of your feet lie on the floor.
+    picture: Like a small table with four legs.
+    feel: Feel both hands and both knees equally heavy.
+  fold:
+    action: Breathe out, and take your hips back to your heels.
+    outside: Leave your hands where they are, out ahead.
+    inside: Let your belly settle between your thighs.
+    picture: Like a cat stretching after sleep.
+    feel: Feel the stretch from your hips to your armpits.
+  rest:
+    action: Rest your forehead down, and breathe into your back.
+    outside: Head doesn't reach? Put a pillow under it.
+    inside: Let your shoulders and your belly go soft.
+    picture: Like a stone lying quiet under water.
+    feel: Feel your lower ribs open to both sides.
+  come_up:
+    action: Breathe in, press your hands, and come back up slowly.
+    outside: Bring your shoulders over your hands again.
+    inside: Let your head come up last.
+    picture: Like a wave rolling back in.
+    feel: Feel your back long and loose.
+
+checks:
+  - { id: head_down, ask: "Is your forehead resting on something?", no_means: head_hanging }
+  - { id: knees_ok, ask: "Are your knees comfortable, with no pain?", no_means: hips_high }
+
+mistakes:
+  - { id: hips_high, looks: "The hips stay up in the air and the weight falls on the hands.", why: "Tight hips or knees that don't like to fold.", fix: "Put a pillow between your hips and heels.", moment: rest, view: side, pose: { hip_bend: 77, knee_bend: 120, root_pitch: 68, low_back_bend: 26, mid_back_bend: 10, neck_bend: -10, ankle_up: -43, hip_out: 22, hip_turn: 4 } }
+  - { id: head_hanging, looks: "The head hangs in the air and the neck works.", why: "The floor is too far away for the forehead.", fix: "Rest your forehead on your fists or a pillow.", moment: rest, view: side, pose: { neck_bend: -26, chest_bend: 0, mid_back_bend: 8 } }
+
+asks:
+  - { id: which_side, means: "Which side is this for?", say: "Both sides at once. Knees and hands stay even.", show: { do: show, moment: rest, view: front, light: back } }
+  - { id: how_far, means: "How far back do I go?", say: "As far as your knees like. Heels are a direction.", show: { do: show, moment: fold, view: side, light: hips } }
+  - { id: breathe, means: "How do I breathe here?", say: "Out as you fold, then slowly into your back.", show: { do: show, moment: rest, view: side, light: back } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Along your back, your hips and under your arms.", show: { do: show, moment: rest, view: three_quarter, light: back } }
+  - { id: slower, means: "Go slower.", say: "Slower. Take one more breath.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Hips back, head down, arms ahead.", show: { do: show, moment: rest, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "From hands and knees, sit back and put your head down.", show: { do: show, moment: fold, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "You tell me. Is your forehead resting on something?", show: { do: ask, check: head_down } }
+  - { id: how_long, means: "How long should I stay?", say: "Thirty seconds to a minute. Longer if it feels good.", show: { do: show, moment: rest, view: side } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then rest in the easy seat, and lean on a wall.", show: { do: change, to: easy_seat, why: "Nothing asked of the knees or the head." } }
+  - { id: pregnant, means: "I am pregnant. Can I do this?", say: "Ask your doctor first. If yes, keep your knees wide.", show: { do: hold } }
+
+views: { default: three_quarter, back: side, knees: front }
+easier:
+  - { to: easy_seat, why: "Sitting up, with nothing folded." }
+harder:
+  - { to: downward_dog, why: "The same long arms, with the hips in the air." }
+swap:
+  - { to: shavasana, why: "Rest on your back instead." }
+caution:
+  - { who: knee, do: easier, use: easy_seat }
+  - { who: eye_pressure, do: easier, use: easy_seat }
+  - { who: pregnant, do: ask_doctor, use: easy_seat }
+  - { who: high_blood_pressure, do: easier, use: easy_seat }
+not_today: [recent_operation]
+evidence: { shape: expert, angles: ours, hold: ours }

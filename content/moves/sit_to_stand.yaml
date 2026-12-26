@@ -13,7 +13,7 @@ sides: both
 
 moments:
   - id: sit_tall
-    pose: { root_pitch: 4, hip_bend: 92, hip_out: 9, hip_turn: 9, knee_bend: 96, ankle_up: 8, arm_up: 42, arm_round: 6, elbow_bend: 62, forearm_turn: 0 }
+    pose: { root_pitch: 7, hip_bend: 76, hip_out: 9, hip_turn: 9, knee_bend: 98, ankle_up: 10, arm_up: 36, arm_round: 6, elbow_bend: 40, forearm_turn: 0 }
     contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hip, "on": chair }]
     hands: open
     seconds: 2
@@ -22,8 +22,8 @@ moments:
     feel: Your weight on the chair, both feet flat.
     stuck: Slide closer to the front of the chair.
   - id: lean_forward
-    pose: { root_pitch: 36, hip_bend: 124, hip_out: 9, hip_turn: 9, knee_bend: 104, ankle_up: 16, chest_bend: -4, neck_bend: -10, arm_up: 70, arm_round: 4, elbow_bend: 24 }
-    range: { root_pitch: [24, 42] }
+    pose: { root_pitch: 46, hip_bend: 117, hip_out: 9, hip_turn: 9, knee_bend: 112, ankle_up: 22, chest_bend: -4, neck_bend: -10, arm_up: 70, arm_round: 4, elbow_bend: 24 }
+    range: { root_pitch: [30, 50] }
     contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hip, "on": chair }]
     hands: open
     seconds: 1
@@ -33,7 +33,7 @@ moments:
     feel: Your weight moving from the chair into your feet.
     stuck: Pull your feet back a little, under your knees.
   - id: rise
-    pose: { hip_out: 8, hip_turn: 9, arm_up: 14, arm_round: 30, elbow_bend: 8 }
+    pose: { hip_out: 8, hip_turn: 9, arm_up: 14, arm_round: 30, elbow_bend: 8, root_pitch: 6, knee_bend: 2, ankle_up: 1 }
     contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
     hands: open
     seconds: 2
@@ -52,7 +52,7 @@ moments:
     feel: Tall and steady, knees soft.
     stuck: Wait here until you feel steady.
   - id: sit_down
-    pose: { root_pitch: 14, hip_bend: 98, hip_out: 9, hip_turn: 9, knee_bend: 98, ankle_up: 14, arm_up: 60, arm_round: 6, elbow_bend: 40 }
+    pose: { root_pitch: 29, hip_bend: 93, hip_out: 9, hip_turn: 9, knee_bend: 88, ankle_up: 4, arm_up: 60, arm_round: 6, elbow_bend: 40 }
     contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
     hands: open
     seconds: 3
@@ -104,7 +104,7 @@ checks:
 
 mistakes:
   - { id: dropping_down, looks: "The last part of sitting down is a fall.", why: "The thighs let go too early.", fix: "Slow down. Touch the chair softly.", moment: sit_down, view: side, pose: { root_pitch: -10, hip_bend: 80, knee_bend: 92, ankle_up: 2 } }
-  - { id: knees_cave, looks: "The knees fall in towards each other.", why: "The hips are not helping yet.", fix: "Push your knees out over your little toes.", moment: lean_forward, view: front, pose: { hip_out: -4, hip_turn: -10 } }
+  - { id: knees_cave, looks: "The knees fall in towards each other.", why: "The hips are not helping yet.", fix: "Push your knees out over your little toes.", moment: lean_forward, view: front, pose: { hip_out: 3, hip_turn: -7 } }
   - { id: rocking, looks: "Swinging the body to get up.", why: "The feet are too far in front.", fix: "Pull your feet back under your knees.", moment: lean_forward, view: side, pose: { root_pitch: 50, hip_bend: 128, knee_bend: 80, ankle_up: -4 } }
 
 asks:

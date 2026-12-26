@@ -1,0 +1,124 @@
+id: wall_sit
+version: 1
+reviewed_by: null
+names: { en: Wall sit, hi: वॉल सिट }
+heard_as: [wall sit, wall squat, wall chair, वॉल सिट, दीवार के सहारे बैठना]
+not_same_as: [squat]
+goal: Lean on a wall, slide down as if to sit, and stay there.
+group: gym
+base: standing
+space: A bare wall, and a floor where your feet will not slip.
+kit: [wall]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { root_pitch: -3, neck_bend: 5, arm_up: 10, arm_round: 60, elbow_bend: 10, hip_bend: 56, hip_out: 4, hip_turn: 6, knee_bend: 37, ankle_up: -10 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: shoulders, "on": wall }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [thigh_front], help: [buttocks] }
+    feel: The wall holding your back.
+    stuck: Bring your feet a little closer to the wall.
+  - id: slide_down
+    pose: { root_pitch: -3, neck_bend: 5, arm_up: 10, arm_round: 60, elbow_bend: 10, hip_bend: 88, hip_out: 5, hip_turn: 6, knee_bend: 91, ankle_up: 0 }
+    range: { hip_bend: [60, 88], knee_bend: [60, 91] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: back, "on": wall }]
+    hands: open
+    seconds: 3
+    breath: in
+    muscles: { main: [thigh_front], help: [buttocks, thigh_back] }
+    feel: Your thighs starting to work.
+    stuck: Stop higher. That still counts.
+  - id: hold
+    pose: { root_pitch: -3, neck_bend: 5, arm_up: 10, arm_round: 60, elbow_bend: 10, hip_bend: 88, hip_out: 5, hip_turn: 6, knee_bend: 91, ankle_up: 0 }
+    range: { hip_bend: [60, 88], knee_bend: [60, 91] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: back, "on": wall }]
+    hands: open
+    seconds: 20
+    breath: easy
+    muscles: { main: [thigh_front], help: [buttocks, thigh_back, belly] }
+    feel: The fronts of your thighs warm and working.
+    stuck: Slide up a hand's width and stay there.
+  - id: slide_up
+    pose: { root_pitch: -3, neck_bend: 5, arm_up: 10, arm_round: 60, elbow_bend: 10, hip_bend: 56, hip_out: 4, hip_turn: 6, knee_bend: 37, ankle_up: -10 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: shoulders, "on": wall }]
+    hands: open
+    seconds: 3
+    breath: out
+    muscles: { main: [thigh_front, buttocks], help: [thigh_back] }
+    feel: Your heels pushing you up the wall.
+    stuck: Put your hands on your thighs and push.
+
+keep: [Back stays on the wall., Whole foot on the floor., Knees over your ankles., Breath never held.]
+tempo: { usual: 3-20-3-0, learning: 3-10-3-0, count: "Down, two, three." }
+
+say:
+  set_up:
+    action: Back on the wall, feet two steps ahead, hip width apart.
+    outside: Press your back gently into the wall.
+    inside: Bend your knees a little and let your arms hang.
+    picture: Lean like you are waiting for a bus.
+    feel: Feel the wall behind your shoulders.
+  slide_down:
+    action: Slide down the wall until your knees are well bent.
+    outside: Slide your back down the wall like a lift.
+    inside: Bend your hips and knees together.
+    picture: Like sitting down on a stool that isn't there.
+    feel: Feel your heels take the weight.
+  hold:
+    action: Stay here. Back on the wall, and keep breathing.
+    outside: Press your feet into the floor and your back into the wall.
+    inside: Keep your knees apart and your hands off your thighs.
+    picture: Like a chair made of your own legs.
+    feel: Feel your thighs work while your face stays soft.
+  slide_up:
+    action: Push through your heels and slide back up.
+    outside: Push the floor down until you are nearly standing.
+    inside: Squeeze your thighs and rise slowly.
+    picture: Like a lift coming back to the top floor.
+    feel: Feel your legs get lighter as you rise.
+
+checks:
+  - { id: see_toes, ask: "Look down. Can you see your toes past your knees?", no_means: feet_too_close }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+  - { id: knee_ache, ask: "Is it your thighs that burn, or your knees that ache?", no_means: too_low }
+
+mistakes:
+  - { id: feet_too_close, looks: "The knees go far past the toes.", why: "The feet are too near the wall.", fix: "Walk both feet a little further out.", moment: set_up, view: side, pose: { hip_bend: 50, knee_bend: 80, ankle_up: 31 } }
+  - { id: knees_fall_in, looks: "The knees fall towards each other.", why: "The thighs are tired.", fix: "Push your knees apart, over your toes.", moment: hold, view: front, pose: { hip_out: -10, hip_turn: -8 } }
+  - { id: leans_forward, looks: "The chest comes off the wall.", why: "Trying to rest on the thighs.", fix: "Put your shoulders back on the wall.", moment: hold, view: side, pose: { low_back_bend: 18, mid_back_bend: 14, chest_bend: 10 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both legs, the same.", show: { do: show, moment: slide_down, view: front, light: knees } }
+  - { id: how_far, means: "How far do I go?", say: "Your thighs can go flat like a seat. Higher is fine.", show: { do: show, moment: hold, view: side, light: knees } }
+  - { id: breathe, means: "When do I breathe?", say: "Slow and easy, all the time. Never hold it.", show: { do: show, moment: hold, view: side, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The fronts of your thighs. Not inside your knees.", show: { do: show, moment: hold, view: side, light: thigh_front } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The wall is right behind the back.", show: { do: show, moment: hold, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Lean on the wall, slide down, wait, slide up. Watch once.", show: { do: show, moment: slide_down, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: can you see your toes?", show: { do: ask, check: see_toes } }
+  - { id: how_long, means: "How long do I stay?", say: "Twenty seconds is good. Ten is fine to start.", show: { do: hold } }
+  - { id: how_many, means: "How many should I do?", say: "Two or three times, with a rest between.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Slide up a little. A higher sit is easier.", show: { do: nudge, what: higher } }
+  - { id: shaking, means: "My legs are shaking.", say: "That is often tired muscle. Slide up and rest.", show: { do: show, moment: hold, view: side, light: thigh_front } }
+
+views: { default: three_quarter, depth: side, knees: front, back: side }
+easier:
+  - { to: sit_to_stand, why: "You move, so no long hold, and a chair catches you." }
+harder:
+  - { to: squat, why: "No wall to lean on." }
+swap:
+  - { to: glute_bridge, why: "Lying down, nothing on the knees." }
+caution:
+  - { who: high_blood_pressure, do: easier, use: sit_to_stand }
+  - { who: heart, do: easier, use: sit_to_stand }
+  - { who: knee, do: easier, use: glute_bridge }
+  - { who: hip, do: easier, use: sit_to_stand }
+  - { who: eye_pressure, do: short_hold }
+  - { who: pregnant, do: short_hold }
+  - { who: balance, do: easier, use: sit_to_stand }
+not_today: [recent_operation]
+evidence: { hold: ours, depth: ours, cues: ours }

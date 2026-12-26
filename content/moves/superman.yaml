@@ -1,0 +1,118 @@
+id: superman
+version: 1
+reviewed_by: null
+names: { en: Superman, hi: सुपरमैन }
+heard_as: [superman, super man, back extension, swimmer, सुपरमैन, सुपर मैन]
+not_same_as: [face_down_y_raise, bird_dog]
+goal: Lie on your front and lift one arm and the other leg, then swap.
+group: gym
+base: face_down
+space: A mat, and room to stretch your arms and legs out.
+kit: [mat]
+sides: alternate
+
+moments:
+  - id: set_up
+    pose: { root_pitch: 86, hip_out: 4, knee_bend: 2, ankle_up: 0, toes_up: 80, arm_up: 166, arm_round: 16, elbow_bend: 8, forearm_turn: -80, neck_bend: -10 }
+    contacts: [{ part: chest, "on": floor }, { part: ball, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [back], help: [buttocks, belly] }
+    feel: Long from your fingers to your toes.
+    stuck: Put a folded towel under your hips.
+  - id: lift
+    pose: { root_pitch: 86, hip_out: 4, knee_bend: 2, ankle_up: 0, toes_up: 80, arm_up: 166, arm_round: 16, elbow_bend: 8, forearm_turn: -80, neck_bend: -10, hip_bend_r: -16, knee_bend_r: 6, ankle_up_r: -40, arm_up_l: 176, arm_round_l: 20, elbow_bend_l: 4 }
+    contacts: [{ part: chest, "on": floor }, { part: ball, side: left, "on": floor }, { part: hand, side: right, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [back, buttocks], help: [upper_back, shoulders, thigh_back] }
+    feel: One buttock and the long muscles of your back.
+    stuck: Lift only the leg, or only the arm.
+  - id: top
+    pose: { root_pitch: 86, hip_out: 4, knee_bend: 2, ankle_up: 0, toes_up: 80, arm_up: 166, arm_round: 16, elbow_bend: 8, forearm_turn: -80, neck_bend: -10, hip_bend_r: -16, knee_bend_r: 6, ankle_up_r: -40, arm_up_l: 176, arm_round_l: 20, elbow_bend_l: 4 }
+    contacts: [{ part: chest, "on": floor }, { part: ball, side: left, "on": floor }, { part: hand, side: right, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: easy
+    muscles: { main: [back, buttocks], help: [upper_back, shoulders, thigh_back] }
+    feel: Long and steady, not pinched.
+    stuck: Lower both a little and stay long.
+  - id: lower
+    pose: { root_pitch: 86, hip_out: 4, knee_bend: 2, ankle_up: 0, toes_up: 80, arm_up: 166, arm_round: 16, elbow_bend: 8, forearm_turn: -80, neck_bend: -10 }
+    contacts: [{ part: chest, "on": floor }, { part: ball, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [back], help: [buttocks] }
+    feel: Everything coming down softly.
+    stuck: Rest with your forehead on your hands.
+
+keep: ["Forehead close to the mat, neck long.", "Reach long, not high.", Both hip bones stay down., Breath never held.]
+tempo: { usual: 2-2-2-0, learning: 3-2-3-0, count: "Up, two. Hold, two. Down, two." }
+
+say:
+  set_up:
+    action: Lie on your front, arms ahead, toes tucked under.
+    outside: Reach your fingers and heels away from each other.
+    inside: Belly gently firm, forehead near the mat.
+    picture: Lie like an arrow, pointing ahead.
+    feel: Feel both hip bones on the mat.
+  lift:
+    action: Lift one arm and the opposite leg off the mat.
+    outside: Reach your fingers and that heel to opposite walls.
+    inside: Squeeze the buttock, then lift the leg.
+    picture: Like someone pulling you from both ends.
+    feel: Feel your back and buttock share the work.
+  top:
+    action: Hold for two. Long arm, long leg, forehead down.
+    outside: Keep pressing the other hand into the mat.
+    inside: Squeeze the buttock and keep your hips flat.
+    picture: Like a bow, bent only a little.
+    feel: Feel it along your back, with no pinch.
+  lower:
+    action: Lower both slowly to the mat, then change sides.
+    outside: Touch the mat with fingers and toes together.
+    inside: Let your back go soft before the other side.
+    picture: Like a kite coming down gently.
+    feel: Feel your chest rest for a moment.
+
+checks:
+  - { id: pinch, ask: "Any pinch in your lower back at the top?", no_means: too_high }
+  - { id: hips_flat, ask: "Are both hip bones still on the mat?", no_means: hips_roll }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: too_high, looks: "The leg goes high and the back folds.", why: "Reaching up in place of reaching long.", fix: "Lift less. Reach your heel to the wall.", moment: top, view: side, pose: { hip_bend_r: -24, low_back_bend: -10, knee_bend_r: 16, mid_back_bend: -4 } }
+  - { id: head_lifts, looks: "The chin comes up.", why: "Trying to look ahead.", fix: "Look at the mat, neck long.", moment: top, view: side, pose: { neck_bend: -46 } }
+  - { id: knee_bends, looks: "The leg bends and the foot goes to the ceiling.", why: "The back of the thigh takes over.", fix: "Make the leg long and lift from the buttock.", moment: top, view: side, pose: { knee_bend_r: 74 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "One arm and the opposite leg. Then the other two.", show: { do: show, moment: lift, view: three_quarter, light: hands } }
+  - { id: how_far, means: "How far do I go?", say: "About a foot off the mat. Long, not high.", show: { do: show, moment: top, view: side, light: feet } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as you lift. Breathe in as you lower.", show: { do: show, moment: lift, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Along your back, and in one buttock.", show: { do: show, moment: top, view: back } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Watch how low the leg stays.", show: { do: show, moment: lift, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "One arm up, the opposite leg up, lower, swap. Watch once.", show: { do: show, moment: lift, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: any pinch in your lower back?", show: { do: ask, check: pinch } }
+  - { id: how_many, means: "How many should I do?", say: "Six on each side, slowly.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Lift only the leg, and rest your arms.", show: { do: show, moment: lift, view: side, speed: slow } }
+  - { id: both_together, means: "Should both arms and legs go up together?", say: "You can, but one side at a time is kinder to the back.", show: { do: show, moment: lift, view: three_quarter } }
+
+views: { default: three_quarter, back: side, legs: side, arms: above }
+easier:
+  - { to: bird_dog, why: "On hands and knees, with less bend in the back." }
+harder: []
+swap:
+  - { to: face_down_y_raise, why: "Only the arms lift." }
+caution:
+  - { who: lower_back, do: easier, use: bird_dog }
+  - { who: pregnant, do: easier, use: bird_dog }
+  - { who: just_gave_birth, do: easier, use: bird_dog }
+  - { who: shoulder, do: ask_doctor }
+  - { who: neck, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { sides: ours, tempo: ours, cues: ours }

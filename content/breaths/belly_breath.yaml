@@ -1,0 +1,98 @@
+id: belly_breath
+version: 1
+reviewed_by: null
+names: { en: Belly breathing, hi: पेट से साँस }
+heard_as: [belly breathing, belly breath, deep breathing, abdominal breathing, diaphragm breathing, pet se saans, gehri saans, पेट से साँस, गहरी साँस]
+not_same_as: [box_breath]
+goal: Slow, quiet breaths that move the belly, with a longer breath out.
+group: breath
+base: seated
+space: A firm chair, or your bed with your knees bent.
+kit: [chair]
+# Nothing is held and nothing is pushed. This is the breath everyone is sent back to when another one doesn't suit them.
+sides: both
+
+moments:
+  - id: sit_tall
+    pose: { root_pitch: 0, hip_bend: 80, hip_out: 12, hip_turn: 8, knee_bend: 80, ankle_up: 0, low_back_bend: 5, mid_back_bend: 2, neck_bend: 3, arm_up: 33, arm_round: 122, arm_turn: -22, elbow_bend: 106, forearm_turn: 8, wrist_bend: 50 }
+    contacts: [{ part: hip, "on": chair }, { part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: easy
+    muscles: { main: [belly], help: [back] }
+    feel: Your hands resting on your belly, your feet flat.
+    stuck: Lie on your back with your knees bent.
+  - id: breathe_in
+    pose: { root_pitch: 0, hip_bend: 80, hip_out: 12, hip_turn: 8, knee_bend: 80, ankle_up: 0, low_back_bend: 3, mid_back_bend: 1, neck_bend: 2, chest_bend: -2, arm_up: 31, arm_round: 122, arm_turn: -22, elbow_bend: 99, forearm_turn: 8, wrist_bend: 46 }
+    contacts: [{ part: hip, "on": chair }, { part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: in
+    muscles: { main: [belly], help: [chest] }
+    feel: Your belly filling your hands, your chest nearly still.
+    stuck: Take a smaller breath. Small is fine.
+  - id: breathe_out
+    pose: { root_pitch: 0, hip_bend: 80, hip_out: 12, hip_turn: 8, knee_bend: 80, ankle_up: 0, low_back_bend: 5, mid_back_bend: 2, neck_bend: 3, chest_bend: 1, arm_up: 33, arm_round: 122, arm_turn: -22, elbow_bend: 106, forearm_turn: 8, wrist_bend: 50 }
+    contacts: [{ part: hip, "on": chair }, { part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 6
+    breath: out
+    muscles: { main: [belly], help: [chest] }
+    feel: Your belly sinking, your shoulders getting heavier.
+    stuck: Let the air fall out in a sigh, and start again.
+
+keep: [Out longer than in., "Belly moves, shoulders don't.", Never force it., Quiet enough that nobody hears it.]
+tempo: { usual: "Four counts in, six counts out", learning: "Three in, four out", count: "In, two, three, four. Out, two, three, four, five, six." }
+
+say:
+  sit_tall:
+    action: Sit tall, feet flat, both hands on your belly.
+    outside: Put your fingertips a finger's width apart, near your navel.
+    inside: Let your shoulders drop away from your ears.
+    picture: Like resting your hands on a sleeping cat.
+    feel: Feel the warmth of your hands on your belly.
+  breathe_in:
+    action: Breathe in through your nose, and let your belly fill.
+    outside: Let your fingertips drift a little further apart.
+    inside: Your lower ribs open to both sides.
+    picture: Like a balloon filling slowly behind your navel.
+    feel: Feel your belly push softly into your hands.
+  breathe_out:
+    action: Breathe out slowly, and let your belly sink.
+    outside: Your fingertips come back together.
+    inside: Don't push the last bit out. Just let it go.
+    picture: Like cooling a spoon of hot dal.
+    feel: Feel your shoulders and jaw getting softer.
+
+checks:
+  - { id: hands_move, ask: "Do your hands move more than your shoulders?", no_means: chest_breath }
+  - { id: no_strain, ask: "Could you go on like this for a long time?", no_means: pushed_out }
+
+mistakes:
+  - { id: chest_breath, looks: "The shoulders climb and the chest lifts while the belly stays still.", why: "Trying to take a big breath.", fix: "Take a smaller breath, and aim it at your hands.", moment: breathe_in, view: front, pose: { shrug: 26, chest_bend: -12, neck_bend: 8 } }
+  - { id: pushed_out, looks: "The body curls forward to squeeze the last air out.", why: "Treating it like work.", fix: "Stop a little earlier. The next breath comes by itself.", moment: breathe_out, view: side, pose: { low_back_bend: 16, mid_back_bend: 12, chest_bend: 8, neck_bend: 16, arm_up: 47, arm_round: 25, elbow_bend: 106 } }
+
+asks:
+  - { id: which_side, means: "Which hand goes where?", say: "Both hands on your belly, either side of the navel.", show: { do: show, moment: sit_tall, view: front, light: hands } }
+  - { id: how_far, means: "How deep should I breathe?", say: "Only as deep as feels easy. Smaller than you think.", show: { do: show, moment: breathe_in, view: side, light: belly } }
+  - { id: breathe, means: "When do I breathe in and out?", say: "In for four, out for six. Shorter is fine too.", show: { do: show, moment: breathe_in, view: side, loop: whole, light: belly } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Under your hands, and at the sides of your lower ribs.", show: { do: show, moment: breathe_in, view: side, light: belly } }
+  - { id: slower, means: "Go slower.", say: "Slower. Take one more breath.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The belly comes out, then goes back.", show: { do: show, moment: breathe_in, view: side, loop: whole }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop, and breathe the way you normally do. Where is it?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Hands on your belly. Breathe so that they move.", show: { do: show, moment: breathe_in, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "You tell me. Do your hands move more than your shoulders?", show: { do: ask, check: hands_move } }
+  - { id: how_long, means: "How long should I do this?", say: "Three minutes is good. Even five breaths count.", show: { do: show, moment: breathe_out, view: three_quarter, loop: whole } }
+  - { id: too_hard, means: "I run out of air.", say: "Then make every breath shorter. Three in, four out.", show: { do: pace, to: slower } }
+  - { id: dizzy, means: "I feel a little dizzy.", say: "Stop, and breathe normally. Stay seated till it passes.", show: { do: hold } }
+  - { id: lying, means: "Can I do this in bed?", say: "Yes. On your back, knees bent, hands on your belly.", show: { do: show, moment: breathe_in, view: side, light: belly } }
+
+views: { default: three_quarter, belly: side, hands: front }
+easier: []
+harder:
+  - { to: box_breath, why: "Four even parts, with two short rests." }
+swap:
+  - { to: bhramari, why: "The same slow breath out, with a hum." }
+caution: []
+not_today: []
+evidence: { belly: expert, longer_out: expert, counts: ours }

@@ -1,0 +1,122 @@
+id: tree
+version: 1
+reviewed_by: null
+names: { en: Tree pose, hi: वृक्षासन }
+heard_as: [tree, tree pose, vrikshasana, vrukshasana, vrikshasan, वृक्षासन, पेड़ आसन]
+not_same_as: []
+goal: Balance on one leg, the other foot resting on your calf, breath steady.
+group: yoga
+base: standing
+space: Stand within an arm's reach of a wall or a heavy chair.
+kit: [mat, wall]
+# The foot rests on the calf, or higher on the thigh, but never on the knee itself.
+# Drawn with the left foot up. The other side is its mirror.
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { hip_out: 2, arm_up: 8, arm_round: 60, elbow_bend: 6, forearm_turn: 10 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: easy
+    muscles: { main: [feet], help: [thigh_front] }
+    feel: Your weight moving onto one foot.
+    stuck: Hold the wall with one hand.
+  - id: foot_up
+    pose: { arm_up: 28, arm_round: 50, arm_turn: -66, elbow_bend: 114, forearm_turn: -21, wrist_bend: -74, hip_out_r: 2, hip_bend_l: 33, hip_out_l: 30, hip_turn_l: 44, knee_bend_l: 104, ankle_up_l: 6 }
+    contacts: [{ part: heel, side: right, "on": floor }, { part: ball, side: right, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: in
+    muscles: { main: [buttocks, feet], help: [hips, calf] }
+    feel: The lifted hip turning out, the standing leg strong.
+    stuck: Keep your toes on the floor, heel on your ankle.
+  - id: stay
+    pose: { arm_up: 28, arm_round: 50, arm_turn: -66, elbow_bend: 114, forearm_turn: -21, wrist_bend: -74, hip_out_r: 2, hip_bend_l: 33, hip_out_l: 30, hip_turn_l: 44, knee_bend_l: 104, ankle_up_l: 6, chest_bend: -2, neck_bend: 2 }
+    range: { hip_turn_l: [25, 60], knee_bend_l: [85, 125] }
+    contacts: [{ part: heel, side: right, "on": floor }, { part: ball, side: right, "on": floor }]
+    hands: open
+    seconds: 10
+    breath: easy
+    muscles: { main: [buttocks, feet], help: [calf, belly, hips] }
+    feel: Small movements in your ankle, a quiet chest.
+    stuck: Touch the wall with a fingertip.
+  - id: foot_down
+    pose: { hip_out: 2, arm_up: 8, arm_round: 60, elbow_bend: 6, forearm_turn: 10 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: out
+    muscles: { main: [buttocks], help: [thigh_front, belly] }
+    feel: Your foot landing without a sound.
+    stuck: Hold the wall as you come down.
+
+keep: [Never on the knee., A wall within reach., Eyes on one point., Breath moving.]
+tempo: { usual: "Fifteen to thirty seconds a side", learning: "Ten seconds a side, one hand on the wall", count: "In, and out. In, and out." }
+
+say:
+  set_up:
+    action: Stand near a wall, and look at one still point.
+    outside: Feet a hand's width apart, toes ahead.
+    inside: Move your weight slowly onto your standing leg.
+    picture: Like a tree sending down one deep root.
+    feel: Feel that whole foot press into the floor.
+  foot_up:
+    action: Breathe in, place the other foot on your calf.
+    outside: Below the knee, or above it. Never on it.
+    inside: Press foot and leg into each other.
+    picture: Like a branch growing out to one side.
+    feel: Feel the lifted hip open outward.
+  stay:
+    action: Palms together at your chest, and breathe.
+    outside: Grow up through the top of your head.
+    inside: Keep both hips level, a hand on each side to check.
+    picture: A tree sways too. It doesn't fall.
+    feel: Feel your standing foot working, corner to corner.
+  foot_down:
+    action: Breathe out, and lower the foot slowly.
+    outside: Set it down a hand's width from the other.
+    inside: Stay tall until the foot has landed.
+    picture: Like a bird leaving a branch quietly.
+    feel: Feel both feet share your weight again.
+
+checks:
+  - { id: off_the_knee, ask: "Is your foot clear of the knee?", no_means: foot_on_knee }
+  - { id: hips_level, ask: "Do both hips feel level?", no_means: hip_dropped }
+
+mistakes:
+  - { id: foot_on_knee, looks: "The foot presses on the side of the standing knee.", why: "It looks like the natural place to rest it.", fix: "Move your foot below the knee, or above it.", moment: stay, view: front, pose: { hip_bend_l: 48, hip_out_l: 44, hip_turn_l: 44, knee_bend_l: 124 } }
+  - { id: hip_dropped, looks: "The standing hip pushes out to the side.", why: "Hanging on the hip, not pressing the floor.", fix: "Press the standing foot down and grow taller.", moment: stay, view: front, pose: { root_roll: -14, back_side: 16 } }
+  - { id: leaning, looks: "The body bends away from the lifted leg.", why: "The foot is higher than the hip allows today.", fix: "Lower your foot a hand's width. Stand tall.", moment: stay, view: front, pose: { back_side: 16 } }
+  - { id: looking_down, looks: "The head drops to watch the foot.", why: "Checking the foot with the eyes.", fix: "Look at one still point, at eye height.", moment: stay, view: side, pose: { neck_bend: 34, chest_bend: 12 } }
+
+asks:
+  - { id: which_side, means: "Which leg do I stand on?", say: "Left leg first, right foot up. Then we change.", show: { do: show, moment: stay, view: front, light: feet } }
+  - { id: how_far, means: "How high does my foot go?", say: "Ankle or calf is fine. Thigh later. Never the knee.", show: { do: show, moment: foot_up, view: front, light: hips } }
+  - { id: breathe, means: "When do I breathe?", say: "In as the foot goes up. Then slow and easy.", show: { do: show, moment: foot_up, view: three_quarter, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The side of your standing hip, and that foot.", show: { do: show, moment: stay, view: front, light: buttocks } }
+  - { id: slower, means: "Go slower.", say: "Slower. Take one more breath.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Head over the standing foot.", show: { do: show, moment: stay, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Stand on one leg. Rest the other foot on your calf.", show: { do: show, moment: foot_up, view: front, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "You tell me. Is your foot clear of the knee?", show: { do: ask, check: off_the_knee } }
+  - { id: how_long, means: "How long should I stay?", say: "Fifteen seconds a side. Coming down early is fine.", show: { do: show, moment: stay, view: three_quarter } }
+  - { id: too_hard, means: "I keep losing my balance.", say: "Keep your toes on the floor, and a hand on the wall.", show: { do: change, to: mountain, why: "Both feet down, and the same tall standing." } }
+
+views: { default: three_quarter, hips: front, back: side }
+easier:
+  - { to: mountain, why: "Both feet on the floor." }
+  - { to: easy_seat, why: "Sitting, with nothing to balance." }
+harder:
+  - { to: warrior_two, why: "Stronger legs, with a wide stance." }
+swap:
+  - { to: warrior_two, why: "Both feet down, and the same strong hips." }
+caution:
+  - { who: balance, do: easier, use: mountain }
+  - { who: knee, do: easier, use: mountain }
+  - { who: ankle, do: easier, use: mountain }
+  - { who: hip, do: easier, use: mountain }
+  - { who: pregnant, do: ask_doctor, use: mountain }
+not_today: [recent_operation]
+evidence: { never_on_the_knee: expert, angles: ours, hold: ours }

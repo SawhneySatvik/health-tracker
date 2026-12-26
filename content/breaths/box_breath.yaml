@@ -1,0 +1,134 @@
+id: box_breath
+version: 1
+reviewed_by: null
+names: { en: Box breathing, hi: बॉक्स ब्रीदिंग }
+heard_as: [box breathing, box breath, square breathing, four four four four, chaukor saans, sama vritti, बॉक्स ब्रीदिंग, चौकोर साँस, सम वृत्ति]
+not_same_as: [belly_breath]
+goal: Four even parts, in, wait, out, wait, each about four counts, with the waits always optional.
+group: breath
+base: seated
+space: A firm chair.
+kit: [chair]
+# The two waits are optional and never longer than four counts.
+# Blood pressure, heart trouble, pregnancy or eye pressure means no waits at all, so those people get belly breathing instead.
+sides: both
+
+moments:
+  - id: sit_tall
+    pose: { root_pitch: 0, hip_bend: 80, hip_out: 12, hip_turn: 8, knee_bend: 80, ankle_up: 0, low_back_bend: 5, mid_back_bend: 2, neck_bend: 3, arm_up: 16, arm_round: 28, elbow_bend: 59, forearm_turn: -80, wrist_bend: -17 }
+    contacts: [{ part: hip, "on": chair }, { part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: easy
+    muscles: { main: [back], help: [belly] }
+    feel: Both feet flat, both hands heavy on your thighs.
+    stuck: Lean your back on the chair.
+  - id: breathe_in
+    pose: { root_pitch: 0, hip_bend: 80, hip_out: 12, hip_turn: 8, knee_bend: 80, ankle_up: 0, low_back_bend: 3, mid_back_bend: 1, neck_bend: 2, chest_bend: -2, arm_up: 16, arm_round: 28, elbow_bend: 59, forearm_turn: -80, wrist_bend: -17 }
+    contacts: [{ part: hip, "on": chair }, { part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: in
+    muscles: { main: [belly], help: [chest] }
+    feel: Your belly first, then your ribs.
+    stuck: Count to three in place of four.
+  - id: stay_full
+    pose: { root_pitch: 0, hip_bend: 80, hip_out: 12, hip_turn: 8, knee_bend: 80, ankle_up: 0, low_back_bend: 3, mid_back_bend: 1, neck_bend: 2, chest_bend: -2, arm_up: 16, arm_round: 28, elbow_bend: 59, forearm_turn: -80, wrist_bend: -17 }
+    contacts: [{ part: hip, "on": chair }, { part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: pause
+    muscles: { main: [belly], help: [chest] }
+    feel: Stillness, with your throat open.
+    stuck: Skip this wait and breathe out.
+  - id: breathe_out
+    pose: { root_pitch: 0, hip_bend: 80, hip_out: 12, hip_turn: 8, knee_bend: 80, ankle_up: 0, low_back_bend: 5, mid_back_bend: 2, neck_bend: 3, chest_bend: 1, arm_up: 16, arm_round: 28, elbow_bend: 59, forearm_turn: -80, wrist_bend: -17 }
+    contacts: [{ part: hip, "on": chair }, { part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: out
+    muscles: { main: [belly], help: [chest] }
+    feel: Your belly sinking, your shoulders getting heavier.
+    stuck: Let the air out faster and start again.
+  - id: stay_empty
+    pose: { root_pitch: 0, hip_bend: 80, hip_out: 12, hip_turn: 8, knee_bend: 80, ankle_up: 0, low_back_bend: 5, mid_back_bend: 2, neck_bend: 3, chest_bend: 1, arm_up: 16, arm_round: 28, elbow_bend: 59, forearm_turn: -80, wrist_bend: -17 }
+    contacts: [{ part: hip, "on": chair }, { part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: pause
+    muscles: { main: [belly], help: [chest] }
+    feel: A quiet gap, with no hurry in it.
+    stuck: Skip this wait and breathe in.
+
+keep: [All four parts the same length., The waits are optional., Shoulders loose., Never gasp.]
+tempo: { usual: "Four counts each part", learning: "Three counts each, no waits", count: "In, two, three, four. Hold, two, three, four." }
+
+say:
+  sit_tall:
+    action: Sit tall, feet flat, hands on your thighs.
+    outside: Keep your feet a hip's width apart.
+    inside: Let your shoulders and your jaw go loose.
+    picture: Picture a square with four equal sides.
+    feel: Feel both feet on the floor.
+  breathe_in:
+    action: Breathe in through your nose for four counts.
+    outside: Fill your belly first, then your lower ribs.
+    inside: Let your ribs open. Your shoulders stay down.
+    picture: Walk up the first side of the square.
+    feel: Feel the air cool at your nose.
+  stay_full:
+    action: Stay here softly, or skip this and breathe out.
+    outside: Keep your shoulders where they are, an inch lower even.
+    inside: Don't shut your throat. Just stop moving.
+    picture: Like a swing resting at the top.
+    feel: Feel your chest quiet and your face soft.
+  breathe_out:
+    action: Breathe out slowly for four counts.
+    outside: Let your belly move back toward your spine.
+    inside: Let the air leave evenly, right to the end.
+    picture: Walk down the other side of the square.
+    feel: Feel your hands get heavier on your thighs.
+  stay_empty:
+    action: Rest here for a moment, or breathe in right away.
+    outside: Keep your chest where it is, a hand above your belly.
+    inside: Nothing to tighten. If you want air, take it.
+    picture: Like the pause before a wave comes back.
+    feel: Feel your belly soft and still.
+
+checks:
+  - { id: no_gasp, ask: "Is your next breath calm, with no gasp?", no_means: braced }
+  - { id: shoulders_low, ask: "Are your shoulders low and still?", no_means: chest_breath }
+
+mistakes:
+  - { id: braced, looks: "The shoulders lift and the neck goes stiff in the wait.", why: "Holding on with the throat and the neck.", fix: "Skip the wait. Just breathe in, and out.", moment: stay_full, view: front, pose: { shrug: 26, neck_bend: -14, chest_bend: -10, arm_up: 8, elbow_bend: 54 } }
+  - { id: chest_breath, looks: "The chest and shoulders climb with the breath in.", why: "Taking in too much air.", fix: "Take a smaller breath, low in your belly.", moment: breathe_in, view: front, pose: { shrug: 24, chest_bend: -12, arm_up: 21, arm_round: 18, elbow_bend: 22, forearm_turn: -68, wrist_bend: -15 } }
+  - { id: slumped, looks: "The back rounds and the head drops on the way out.", why: "Squeezing the last of the air out.", fix: "Stop a little earlier, and stay tall.", moment: breathe_out, view: side, pose: { low_back_bend: 16, mid_back_bend: 12, chest_bend: 8, neck_bend: 18, arm_up: 46, elbow_bend: 63, arm_round: 41, forearm_turn: -44, wrist_bend: 35 } }
+
+asks:
+  - { id: which_side, means: "What do my hands do?", say: "Nothing. They rest on your thighs, palms down.", show: { do: show, moment: sit_tall, view: front, light: hands } }
+  - { id: how_far, means: "How deep should I breathe?", say: "An ordinary breath, only slower. Not a big one.", show: { do: show, moment: breathe_in, view: side, light: belly } }
+  - { id: breathe, means: "When do I breathe in and out?", say: "In for four, wait, out for four, wait. Waits are optional.", show: { do: show, moment: breathe_in, view: three_quarter, loop: whole, light: belly } }
+  - { id: where_feel, means: "Where should I feel it?", say: "In your belly and lower ribs. Not in your neck.", show: { do: show, moment: breathe_in, view: side, light: belly } }
+  - { id: slower, means: "Go slower.", say: "Slower. Take one more breath.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The belly fills, rests, and sinks.", show: { do: show, moment: breathe_in, view: side, loop: whole }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop, and breathe the way you normally do. Where is it?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Breathe in and count four. Breathe out and count four.", show: { do: show, moment: breathe_in, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "You tell me. Does the next breath come without a gasp?", show: { do: ask, check: no_gasp } }
+  - { id: how_long, means: "How long should I do this?", say: "Three minutes. Stop sooner if you want to.", show: { do: show, moment: breathe_out, view: three_quarter, loop: whole } }
+  - { id: too_hard, means: "The waiting is too hard.", say: "Then leave the waits out. Belly breathing suits you better now.", show: { do: change, to: belly_breath, why: "The same slow breath, with nothing held." } }
+  - { id: dizzy, means: "I feel a little dizzy.", say: "Stop, and breathe normally. Stay seated till it passes.", show: { do: hold } }
+  - { id: who_not, means: "Who should skip the waits?", say: "Anyone with blood pressure, heart or eye pressure trouble, or pregnant.", show: { do: show, moment: breathe_out, view: three_quarter } }
+
+views: { default: three_quarter, belly: side, front: front }
+easier:
+  - { to: belly_breath, why: "No counting and no waits." }
+harder: []
+swap:
+  - { to: anulom_vilom, why: "Slow and even, one side of the nose at a time." }
+caution:
+  - { who: high_blood_pressure, do: easier, use: belly_breath }
+  - { who: heart, do: easier, use: belly_breath }
+  - { who: pregnant, do: easier, use: belly_breath }
+  - { who: eye_pressure, do: easier, use: belly_breath }
+not_today: [recent_operation]
+evidence: { even_counts: expert, waits_optional: expert, counts: ours }

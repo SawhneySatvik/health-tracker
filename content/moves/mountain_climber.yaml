@@ -1,0 +1,111 @@
+id: mountain_climber
+version: 1
+reviewed_by: null
+names: { en: Mountain climber, hi: माउंटेन क्लाइंबर }
+heard_as: [mountain climber, mountain climbers, running plank, माउंटेन क्लाइंबर, माउंटेन क्लाइम्बर]
+not_same_as: [high_knees, plank]
+goal: From a push-up start, bring one knee in, then the other, like climbing.
+group: gym
+base: face_down
+space: A mat that does not slide, and room to stretch out.
+kit: [mat]
+sides: alternate
+
+moments:
+  - id: set_up
+    pose: { root_pitch: 80, hip_bend: 6, arm_up: 82, arm_round: 14, forearm_turn: -70, wrist_bend: -80, elbow_bend: 4, toes_up: 75, neck_bend: -8 }
+    contacts: [{ part: ball, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: easy
+    muscles: { main: [belly, shoulders], help: [thigh_front] }
+    feel: One firm line, weight in your hands.
+    stuck: Put your hands on a chair seat or a step.
+  - id: knee_in
+    pose: { root_pitch: 84, hip_bend: 6, arm_up: 86, arm_round: 14, forearm_turn: -70, wrist_bend: -80, elbow_bend: 4, toes_up: 75, neck_bend: -8, hip_bend_l: 100, hip_out_l: 6, knee_bend_l: 118, toes_up_l: 50, ankle_up_l: 0, hip_bend_r: 14, knee_bend_r: 0, toes_up_r: 72 }
+    contacts: [{ part: ball, side: right, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 1.2
+    breath: out
+    muscles: { main: [belly, thigh_front], help: [shoulders] }
+    feel: Your belly folding the knee in.
+    stuck: Walk the foot in slowly and rest it there.
+  - id: step_back
+    pose: { root_pitch: 80, hip_bend: 6, arm_up: 82, arm_round: 14, forearm_turn: -70, wrist_bend: -80, elbow_bend: 4, toes_up: 75, neck_bend: -8 }
+    contacts: [{ part: ball, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 1.2
+    breath: in
+    muscles: { main: [belly, buttocks], help: [shoulders, thigh_front] }
+    feel: The leg going long again.
+    stuck: Drop both knees and rest.
+
+keep: [Shoulders over your hands., "Hips low, not bouncing.", Belly firm., Breath never held.]
+tempo: { usual: 1-0-1-0, learning: 2-1-2-0, count: "Up, two. Down, two." }
+
+say:
+  set_up:
+    action: Hands under your shoulders, legs long, on your toes.
+    outside: Push the floor away with both hands.
+    inside: Pull your belly in, shoulders wide.
+    picture: Like you are holding on to a steep hill.
+    feel: Feel your belly firm before you move.
+  knee_in:
+    action: Bring one knee in under your belly.
+    outside: Send that knee towards your hands.
+    inside: Curl your belly, and keep your hips low.
+    picture: Like the next step up a steep hill.
+    feel: Feel your belly pull the knee, not the foot push.
+  step_back:
+    action: Step that foot back to where it was.
+    outside: Push your heel back to the wall behind you.
+    inside: Straighten the hip and knee, belly firm.
+    picture: Like finding your foothold again.
+    feel: Feel both feet share the weight.
+
+checks:
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+  - { id: wrists_ok, ask: "Are your wrists all right with this?", no_means: weight_too_far_ahead }
+  - { id: hips_bounce, ask: "Are your hips quiet, or bouncing?", no_means: hips_high }
+
+mistakes:
+  - { id: hips_high, looks: "The hips go up with each knee.", why: "Going too fast, or the belly is tired.", fix: "Slow down and keep your hips low.", moment: knee_in, view: side, pose: { root_pitch: 108, arm_up: 120, hip_bend_r: 46, hip_bend_l: 120 } }
+  - { id: shoulders_back, looks: "The shoulders drift behind the hands.", why: "Pushing back to rest the arms.", fix: "Bring your shoulders over your hands.", moment: set_up, view: side, pose: { root_pitch: 92, hip_bend: 26, arm_up: 112 } }
+  - { id: hips_sag, looks: "The hips hang and the lower back bends.", why: "The belly has let go.", fix: "Pull your belly in, or rest.", moment: set_up, view: side, pose: { root_pitch: 68, low_back_bend: -18, mid_back_bend: -10, hip_bend: -14, arm_up: 52 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "One knee, then the other. They take turns.", show: { do: show, moment: knee_in, view: side, light: knees } }
+  - { id: how_far, means: "How far do I go?", say: "As far as the knee comes without lifting your hips.", show: { do: show, moment: knee_in, view: side, light: knees } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as a knee comes in. Keep it going.", show: { do: show, moment: knee_in, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Your belly and shoulders, and your heart going faster.", show: { do: show, moment: knee_in, view: side, light: belly } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Hips stay low, only the knee travels.", show: { do: show, moment: knee_in, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Stay like a push-up, and step one knee in, then back.", show: { do: show, moment: knee_in, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: hips quiet, or bouncing?", show: { do: ask, check: hips_bounce } }
+  - { id: how_many, means: "How many should I do?", say: "Twenty steps in all, then rest. Slow counts too.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then put your hands on something high, and walk it.", show: { do: show, moment: knee_in, view: side, speed: slow } }
+  - { id: wrists, means: "My wrists hurt.", say: "Rest them. Try marching on your feet instead.", show: { do: change, to: high_knees, why: "On your feet, nothing on the wrists." } }
+  - { id: floor_slips, means: "My feet are slipping.", say: "Stop, and use a mat or bare feet.", show: { do: hold } }
+
+views: { default: side, back: side, knees: side, hands: front }
+easier:
+  - { to: plank, why: "The same line, held still." }
+  - { to: bird_dog, why: "On hands and knees, slow." }
+harder: []
+swap:
+  - { to: high_knees, why: "On your feet, nothing on the wrists." }
+caution:
+  - { who: wrist, do: easier, use: high_knees }
+  - { who: shoulder, do: easier, use: high_knees }
+  - { who: lower_back, do: easier, use: bird_dog }
+  - { who: high_blood_pressure, do: ask_doctor }
+  - { who: heart, do: ask_doctor }
+  - { who: heart_slowing_medicine, do: ask_doctor }
+  - { who: sugar_lowering_medicine, do: ask_doctor }
+  - { who: pregnant, do: easier, use: bird_dog }
+  - { who: just_gave_birth, do: easier, use: bird_dog }
+  - { who: hip, do: easier, use: bird_dog }
+  - { who: ankle, do: easier, use: bird_dog }
+not_today: [recent_operation]
+evidence: { pace: ours, cues: ours }

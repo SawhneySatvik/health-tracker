@@ -1,0 +1,125 @@
+id: side_lunge
+version: 1
+reviewed_by: null
+names: { en: Side lunge, hi: साइड लंज }
+heard_as: [side lunge, lateral lunge, side to side lunge, साइड लंज, बग़ल वाला लंज]
+not_same_as: [reverse_lunge, sumo_squat]
+goal: Feet wide, sit over one leg while the other stays long, then come back.
+group: gym
+base: standing
+space: Room to stand wide, on a floor that is not slippery.
+kit: []
+sides: alternate
+
+moments:
+  - id: set_up
+    pose: { hip_out: 18, hip_turn: 20, arm_up: 10, arm_round: 40, elbow_bend: 8 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [thigh_inner], help: [buttocks, thigh_outer] }
+    feel: Feet wide, weight in the middle.
+    stuck: Bring your feet a little closer.
+  - id: sit_side
+    pose: { hip_out: 18, hip_turn: 20, arm_up: 80, arm_round: 6, elbow_bend: 30, root_pitch: 32, neck_bend: -14, hip_bend_l: 82, knee_bend_l: 73, ankle_up_l: 24, hip_out_l: 10, hip_turn_l: 16, hip_bend_r: 48, hip_out_r: 34, knee_bend_r: 3, ankle_up_r: -14 }
+    range: { hip_bend_l: [44, 84], knee_bend_l: [36, 78], root_pitch: [14, 34] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 3
+    first: [hip_bend_l]
+    breath: in
+    muscles: { main: [thigh_front, buttocks, thigh_inner], help: [back] }
+    feel: One thigh loading, the other stretching inside.
+    stuck: Go half as far to the side.
+  - id: bottom
+    pose: { hip_out: 18, hip_turn: 20, arm_up: 80, arm_round: 6, elbow_bend: 30, root_pitch: 32, neck_bend: -14, hip_bend_l: 82, knee_bend_l: 73, ankle_up_l: 24, hip_out_l: 10, hip_turn_l: 16, hip_bend_r: 48, hip_out_r: 34, knee_bend_r: 3, ankle_up_r: -14 }
+    range: { hip_bend_l: [44, 84], knee_bend_l: [36, 78], root_pitch: [14, 34] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 1.5
+    breath: pause
+    muscles: { main: [thigh_front, buttocks, thigh_inner], help: [back] }
+    feel: The bent leg holding you, the long leg stretching.
+    stuck: Put a hand on the bent thigh and push back.
+  - id: push_back
+    pose: { hip_out: 18, hip_turn: 20, arm_up: 10, arm_round: 40, elbow_bend: 8 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [buttocks, thigh_front, thigh_inner], help: [thigh_outer] }
+    feel: The bent leg pushing you to the middle.
+    stuck: Push off your thigh with your hand.
+
+keep: [Both feet stay on the floor., Bent knee follows its toes., Back long., Breath never held.]
+tempo: { usual: 3-1-2-1, learning: 4-2-3-1, count: "Down, two, three. Hold, two. Up, two." }
+
+say:
+  set_up:
+    action: Feet wide, toes a little out, weight in the middle.
+    outside: Press the outside of both feet into the floor.
+    inside: Stand tall with your belly gently firm.
+    picture: Stand like the letter A.
+    feel: Feel the same weight on both feet.
+  sit_side:
+    action: Send your hips back and over one foot.
+    outside: Slide your weight across, like on a rail.
+    inside: Bend one knee and keep the other leg long.
+    picture: Like sitting on a stool beside you.
+    feel: Feel the long leg stretch on the inside.
+  bottom:
+    action: Pause over the bent leg, chest up.
+    outside: Keep both feet flat, all of each foot.
+    inside: Hips back, back long, long leg still long.
+    picture: Like a goalkeeper waiting for the ball.
+    feel: Feel the heel of the bent leg heavy.
+  push_back:
+    action: Push the floor away and come back to the middle.
+    outside: Push the floor sideways with the bent leg.
+    inside: Squeeze your buttock and straighten the knee.
+    picture: Like pushing a boat away from the bank.
+    feel: Feel your inner thighs pull you to the middle.
+
+checks:
+  - { id: long_foot, ask: "Is the foot of the long leg still flat?", no_means: foot_rolls }
+  - { id: stretch_where, ask: "Is the stretch inside the thigh, or in the knee?", no_means: going_too_far }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: knee_caves, looks: "The bent knee falls inwards.", why: "The hip did not go back first.", fix: "Hips back first, knee over the little toe.", moment: bottom, view: front, pose: { hip_out_l: -12, hip_turn_l: -6 } }
+  - { id: back_rounds, looks: "The back curls and the head drops.", why: "Reaching down in place of sitting back.", fix: "Lift your chest. Sit back, not down.", moment: bottom, view: side, pose: { low_back_bend: 26, mid_back_bend: 20, chest_bend: 14 } }
+  - { id: both_knees_bend, looks: "The long leg bends too.", why: "Going further than the inner thigh allows.", fix: "Go less far and keep one leg long.", moment: bottom, view: front, pose: { knee_bend_r: 56, hip_bend_r: 74, ankle_up_r: 14 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Sit over one leg, then the other. They take turns.", show: { do: show, moment: sit_side, view: front, light: knees } }
+  - { id: how_far, means: "How far do I go?", say: "Until the long leg feels a stretch, no further.", show: { do: show, moment: bottom, view: front, light: thigh_inner } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe in as you sit. Breathe out as you push back.", show: { do: show, moment: sit_side, view: three_quarter, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The bent thigh and buttock, and inside the long leg.", show: { do: show, moment: bottom, view: front, light: thigh_inner } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Watch the hips go back.", show: { do: show, moment: sit_side, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Feet stay wide. Sit over one foot, then come back.", show: { do: show, moment: sit_side, view: front, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: is the long leg's foot flat?", show: { do: ask, check: long_foot } }
+  - { id: how_many, means: "How many should I do?", say: "Six on each side is a good start.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then go only half as far to each side.", show: { do: show, moment: sit_side, view: front } }
+  - { id: step_or_stay, means: "Do I step out each time?", say: "Stay wide for now. Stepping out each time is harder.", show: { do: show, moment: set_up, view: front, light: feet } }
+  - { id: hands_where, means: "What do I do with my hands?", say: "Let them reach forward as you sit back.", show: { do: show, moment: sit_side, view: side, light: hands } }
+
+views: { default: front, depth: front, knees: front, back: side, heels: front }
+easier:
+  - { to: squat, why: "Both legs share the work." }
+  - { to: sit_to_stand, why: "A chair catches you." }
+harder:
+  - { to: sumo_squat, why: "Both legs go deep together." }
+swap:
+  - { to: glute_bridge, why: "Lying down, nothing on the knees." }
+caution:
+  - { who: knee, do: easier, use: glute_bridge }
+  - { who: hip, do: easier, use: glute_bridge }
+  - { who: ankle, do: easier, use: glute_bridge }
+  - { who: balance, do: easier, use: sit_to_stand }
+  - { who: pregnant, do: ask_doctor }
+  - { who: high_blood_pressure, do: easier, use: sit_to_stand }
+not_today: [recent_operation]
+evidence: { depth: ours, tempo: ours, stance: ours }

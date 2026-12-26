@@ -1,0 +1,116 @@
+id: glute_bridge
+version: 1
+reviewed_by: null
+names: { en: Glute bridge, hi: ग्लूट ब्रिज }
+heard_as: [glute bridge, bridge, hip bridge, hip raise, ग्लूट ब्रिज, ब्रिज, हिप ब्रिज]
+not_same_as: [one_leg_bridge]
+goal: Lie on your back and lift your hips until your body makes a ramp.
+group: gym
+base: face_up
+space: A mat, and room to lie down with your knees bent.
+kit: [mat]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { root_pitch: -90, hip_bend: 45, hip_out: 4, knee_bend: 105, arm_up: 16, arm_round: 100, forearm_turn: -80 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: shoulders, "on": floor }, { part: back, "on": floor }, { part: head, "on": floor }, { part: hip, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [belly], help: [buttocks] }
+    feel: Your back resting, both feet flat.
+    stuck: Bring your heels a little closer to your hips.
+  - id: lift
+    pose: { root_pitch: -115, hip_bend: 4, hip_out: 4, knee_bend: 100, ankle_up: 5, neck_bend: 24, arm_up: 32, arm_round: 140, forearm_turn: -80 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: shoulders, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [buttocks], help: [thigh_back, back, belly] }
+    feel: Your buttocks lifting you, not your back.
+    stuck: Lift only as high as your buttocks can carry.
+  - id: top
+    pose: { root_pitch: -115, hip_bend: 4, hip_out: 4, knee_bend: 100, ankle_up: 5, neck_bend: 24, arm_up: 32, arm_round: 140, forearm_turn: -80 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: shoulders, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [buttocks], help: [thigh_back, back, belly] }
+    feel: Buttocks firm, lower back easy.
+    stuck: Come down a little and squeeze there.
+  - id: lower
+    pose: { root_pitch: -90, hip_bend: 45, hip_out: 4, knee_bend: 105, arm_up: 16, arm_round: 100, forearm_turn: -80 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: shoulders, "on": floor }, { part: back, "on": floor }, { part: head, "on": floor }, { part: hip, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: in
+    muscles: { main: [buttocks, thigh_back], help: [back] }
+    feel: Your back coming down one bit at a time.
+    stuck: Let your hips down and rest.
+
+keep: [Whole feet on the floor., "Knees stay apart, over your feet.", "Neck soft, eyes on the ceiling.", Breath never held.]
+tempo: { usual: 2-2-3-1, learning: 3-3-4-1, count: "Up, two. Hold, two. Down, two, three." }
+
+say:
+  set_up:
+    action: Lie on your back, knees bent, feet flat, arms down.
+    outside: Press both feet and both palms into the mat.
+    inside: Let your ribs settle and your neck go soft.
+    picture: Lie like you are resting under a tree.
+    feel: Feel your lower back resting on the mat.
+  lift:
+    action: Push through your heels and lift your hips.
+    outside: Push the floor away with both feet.
+    inside: Squeeze your buttocks first, then rise.
+    picture: Like a drawbridge going up.
+    feel: Feel both buttocks tighten as you lift.
+  top:
+    action: Hold for two. Knees, hips and shoulders in one line.
+    outside: Point your knees at the far wall.
+    inside: Squeeze your buttocks and let your ribs drop.
+    picture: Like a plank laid from knees to shoulders.
+    feel: Feel the work in your buttocks, not your back.
+  lower:
+    action: Lower for three until your hips touch the mat.
+    outside: Put your back down on the mat bit by bit.
+    inside: Upper back first, then waist, then hips.
+    picture: Like rolling out a mat on the floor.
+    feel: Feel the mat meet your back slowly.
+
+checks:
+  - { id: where_work, ask: "Where is the work: your buttocks, or your lower back?", no_means: back_arches }
+  - { id: heels_heavy, ask: "Are your heels pushing, or your toes?", no_means: pushing_with_toes }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: back_arches, looks: "The belly pushes up and the lower back bends.", why: "Lifting higher than the buttocks can.", fix: "Lift less high and squeeze your buttocks.", moment: top, view: side, pose: { low_back_bend: -18, mid_back_bend: -14, hip_bend: 8 } }
+  - { id: knees_open, looks: "The knees fall apart to the sides.", why: "The feet turned out, or the thighs let go.", fix: "Keep your knees over your feet.", moment: top, view: front, pose: { hip_out: 24, hip_turn: 14 } }
+  - { id: hips_low, looks: "The hips stop half way.", why: "The buttocks did not finish the lift.", fix: "Squeeze your buttocks and rise a little more.", moment: top, view: side, pose: { root_pitch: -97, hip_bend: 34 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both legs, together.", show: { do: show, moment: lift, view: side, light: hips } }
+  - { id: how_far, means: "How far do I go?", say: "Until knees, hips and shoulders make one line. No higher.", show: { do: show, moment: top, view: side, light: hips } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as you lift. Breathe in as you come down.", show: { do: show, moment: lift, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Your buttocks first, then the backs of your thighs.", show: { do: show, moment: top, view: side, light: buttocks } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Watch the hips draw a straight line.", show: { do: show, moment: lift, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Lie down, feet flat, lift your hips, lower them. Watch once.", show: { do: show, moment: lift, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: buttocks, or lower back?", show: { do: ask, check: where_work } }
+  - { id: how_many, means: "How many should I do?", say: "Ten to twelve, slowly.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then lift only half as high.", show: { do: show, moment: lift, view: side, speed: slow } }
+  - { id: cramp, means: "The back of my thigh is cramping.", say: "Rest and straighten your leg. Then bring your heels closer.", show: { do: show, moment: set_up, view: side, light: feet } }
+  - { id: feet_where, means: "Where do my feet go?", say: "Hip width apart, one foot's length from your hips.", show: { do: show, moment: set_up, view: side, light: feet } }
+
+views: { default: side, back: side, knees: front, feet: front }
+easier: []
+harder:
+  - { to: one_leg_bridge, why: "One leg does all the lifting." }
+swap:
+  - { to: hip_hinge, why: "Works the same muscles standing up." }
+caution:
+  - { who: pregnant, do: ask_doctor }
+  - { who: just_gave_birth, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { muscles: ours, tempo: ours, depth: ours }

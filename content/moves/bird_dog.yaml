@@ -1,0 +1,118 @@
+id: bird_dog
+version: 1
+reviewed_by: null
+names: { en: Bird dog, hi: बर्ड डॉग }
+heard_as: [bird dog, birddog, bird-dog, arm and leg reach, बर्ड डॉग, बर्ड डाॅग]
+not_same_as: [superman, dead_bug]
+goal: On hands and knees, reach one arm and the other leg long, back still.
+group: gym
+base: hands_and_knees
+space: A mat, and room to stretch an arm ahead and a leg behind.
+kit: [mat]
+sides: alternate
+
+moments:
+  - id: set_up
+    pose: { root_pitch: 88, hip_bend: 88, knee_bend: 90, ankle_up: -45, arm_up: 88, arm_round: 8, forearm_turn: -70, wrist_bend: -84, neck_bend: -8 }
+    contacts: [{ part: shin, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [belly, back], help: [shoulders] }
+    feel: Steady on both hands and both knees.
+    stuck: Fold the mat under your knees.
+  - id: reach
+    pose: { root_pitch: 88, hip_bend: 88, knee_bend: 90, ankle_up: -45, arm_up: 88, arm_round: 8, forearm_turn: -70, wrist_bend: -84, neck_bend: -8, hip_bend_r: 0, knee_bend_r: 10, ankle_up_r: 0, hip_bend_l: 88, knee_bend_l: 90, ankle_up_l: -45, arm_up_l: 172, arm_round_l: 10, forearm_turn_l: 0, wrist_bend_l: 0, elbow_bend_l: 4, arm_up_r: 88, wrist_bend_r: -84, forearm_turn_r: -70 }
+    contacts: [{ part: shin, side: left, "on": floor }, { part: hand, side: right, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: out
+    muscles: { main: [back, buttocks], help: [belly, shoulders, upper_back] }
+    feel: Belly and buttock keeping you steady.
+    stuck: Slide the toes back and leave them on the floor.
+  - id: long
+    pose: { root_pitch: 88, hip_bend: 88, knee_bend: 90, ankle_up: -45, arm_up: 88, arm_round: 8, forearm_turn: -70, wrist_bend: -84, neck_bend: -8, hip_bend_r: 0, knee_bend_r: 10, ankle_up_r: 0, hip_bend_l: 88, knee_bend_l: 90, ankle_up_l: -45, arm_up_l: 172, arm_round_l: 10, forearm_turn_l: 0, wrist_bend_l: 0, elbow_bend_l: 4, arm_up_r: 88, wrist_bend_r: -84, forearm_turn_r: -70 }
+    contacts: [{ part: shin, side: left, "on": floor }, { part: hand, side: right, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: easy
+    muscles: { main: [back, buttocks], help: [belly, shoulders, upper_back] }
+    feel: Long from fingers to heel, hips level.
+    stuck: Lower the leg a little, keep it long.
+  - id: come_back
+    pose: { root_pitch: 88, hip_bend: 88, knee_bend: 90, ankle_up: -45, arm_up: 88, arm_round: 8, forearm_turn: -70, wrist_bend: -84, neck_bend: -8 }
+    contacts: [{ part: shin, "on": floor }, { part: hand, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [belly, back], help: [shoulders, buttocks] }
+    feel: Hand and knee landing softly.
+    stuck: Sit back on your heels and rest.
+
+keep: [Back flat and still., Both hip bones face the floor., "Neck long, eyes on the mat.", Breath never held.]
+tempo: { usual: 3-2-2-0, learning: 4-3-3-0, count: "Up, two, three. Hold, two. Down, two." }
+
+say:
+  set_up:
+    action: Hands under your shoulders, knees under your hips, back flat.
+    outside: Push the mat away with both hands.
+    inside: Belly gently firm, neck long.
+    picture: Like a table with four strong legs.
+    feel: Feel the weight even on hands and knees.
+  reach:
+    action: Reach one arm ahead and the opposite leg back.
+    outside: Point your fingers and heel at opposite walls.
+    inside: Lift from the buttock and keep your hips level.
+    picture: Like a tightrope walker's long pole.
+    feel: Feel your belly stop you from tipping.
+  long:
+    action: Hold for two. Arm and leg level with your back.
+    outside: Keep pushing the floor with the hand that is down.
+    inside: Squeeze the buttock. Hips stay flat.
+    picture: Like a cup of tea resting on your back.
+    feel: Feel one long line from hand to heel.
+  come_back:
+    action: Bring your hand and knee back to the mat.
+    outside: Land both in the same place, without a sound.
+    inside: Belly firm until the knee is down.
+    picture: Like a cat putting its paw down.
+    feel: Feel four points on the mat again.
+
+checks:
+  - { id: cup, ask: "Would a cup of tea stay on your back?", no_means: hips_tilt }
+  - { id: where_feel_it, ask: "Do you feel a pinch in your lower back?", no_means: leg_too_high }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: leg_too_high, looks: "The leg goes up and the back dips.", why: "Reaching high in place of long.", fix: "Lower the leg until your back is flat.", moment: long, view: side, pose: { root_pitch: 100, hip_bend_r: -14, hip_bend_l: 100, low_back_bend: -22, mid_back_bend: -14 } }
+  - { id: hips_tilt, looks: "The hip on the lifted side rolls up.", why: "The buttock is pulling the hip open.", fix: "Point both hip bones at the floor.", moment: long, view: back, pose: { root_roll: -18, hip_out_r: 16, back_twist: 14 } }
+  - { id: head_up, looks: "The chin lifts to look ahead.", why: "Trying to look at the hand.", fix: "Look at the mat between your hands.", moment: long, view: side, pose: { neck_bend: -60 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "One arm and the opposite leg. Then the other two.", show: { do: show, moment: reach, view: three_quarter, light: hands } }
+  - { id: how_far, means: "How far do I go?", say: "Until your arm and leg are level with your back.", show: { do: show, moment: long, view: back } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as you reach. Breathe in coming back.", show: { do: show, moment: reach, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "One buttock, your belly, and along your back.", show: { do: show, moment: long, view: back } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The back stays flat like a table.", show: { do: show, moment: reach, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "This arm ahead, that leg behind, then back. Watch once.", show: { do: show, moment: reach, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: would a cup stay on your back?", show: { do: ask, check: cup } }
+  - { id: how_many, means: "How many should I do?", say: "Six on each side, slowly.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Keep your hands down and reach only the leg.", show: { do: show, moment: reach, view: side, speed: slow } }
+  - { id: knees_sore, means: "My knees are sore on the floor.", say: "Fold the mat and put it under your knees.", show: { do: show, moment: set_up, view: side, light: knees } }
+  - { id: wobble, means: "I keep losing my balance.", say: "Go slower, and look at one spot on the mat.", show: { do: show, moment: reach, view: side, speed: slow } }
+
+views: { default: three_quarter, back: side, hips: back, head: side }
+easier:
+  - { to: glute_bridge, why: "Lying down, both feet on the floor." }
+harder:
+  - { to: plank, why: "Hands or elbows and toes, no knees." }
+swap:
+  - { to: dead_bug, why: "The same idea, lying on your back." }
+caution:
+  - { who: wrist, do: easier, use: dead_bug }
+  - { who: knee, do: easier, use: dead_bug }
+  - { who: shoulder, do: easier, use: dead_bug }
+not_today: [recent_operation]
+evidence: { cues: ours, tempo: ours, depth: ours }

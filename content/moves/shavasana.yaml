@@ -1,0 +1,99 @@
+id: shavasana
+version: 1
+reviewed_by: null
+names: { en: Corpse pose, hi: शवासन }
+heard_as: [shavasana, savasana, shavasan, corpse pose, lying rest, final rest, शवासन]
+not_same_as: [child_pose]
+goal: Lie still on your back and let the floor hold all of you.
+group: yoga
+base: face_up
+space: One mat, a thin pillow, and a sheet if the room is cool.
+kit: [mat]
+# Nothing moves but the breath. That is the pose.
+sides: both
+
+moments:
+  - id: set_up
+    pose: { root_pitch: -90, hip_bend: -5, hip_out: 11, hip_turn: 22, knee_bend: 3, ankle_up: -25, arm_up: 34, arm_round: 110, forearm_turn: 70, elbow_bend: 8 }
+    contacts: [{ part: shoulders, "on": floor }, { part: back, "on": floor }, { part: head, "on": floor }, { part: hip, "on": floor }]
+    hands: open
+    seconds: 5
+    breath: easy
+    muscles: { main: [back], help: [belly] }
+    feel: Your heels, hips, back and head on the floor.
+    stuck: Bend your knees, or put a pillow under them.
+  - id: rest
+    pose: { root_pitch: -90, hip_bend: -5, hip_out: 11, hip_turn: 22, knee_bend: 3, ankle_up: -25, arm_up: 34, arm_round: 110, forearm_turn: 70, elbow_bend: 8 }
+    contacts: [{ part: shoulders, "on": floor }, { part: back, "on": floor }, { part: head, "on": floor }, { part: hip, "on": floor }]
+    hands: open
+    seconds: 10
+    breath: easy
+    muscles: { main: [belly], help: [chest] }
+    feel: Each part getting heavier, the breath small and quiet.
+    stuck: Open your eyes and count ten breaths.
+  - id: wake
+    pose: { root_pitch: -90, hip_bend: -5, hip_out: 11, hip_turn: 22, knee_bend: 3, ankle_up: -25, arm_up: 34, arm_round: 110, forearm_turn: 70, elbow_bend: 8 }
+    contacts: [{ part: shoulders, "on": floor }, { part: back, "on": floor }, { part: head, "on": floor }, { part: hip, "on": floor }]
+    hands: open
+    seconds: 6
+    breath: in
+    muscles: { main: [belly], help: [hands, feet] }
+    feel: Your fingers and toes waking up.
+    stuck: Take as long as you like.
+
+keep: [Nothing to do., Warm enough., Falling asleep is fine., "Get up slowly, by your side."]
+tempo: { usual: "Two to five minutes", learning: "One minute", count: "In, and out. In, and out." }
+
+say:
+  set_up:
+    action: Lie on your back, legs apart, arms away from your sides.
+    outside: Feet two hands' width apart, palms facing up.
+    inside: Let both feet fall open by themselves.
+    picture: Like a cloth spread out to dry.
+    feel: Feel where your body touches the floor.
+  rest:
+    action: Close your eyes, and let your breath come and go.
+    outside: Let your arms and legs get heavy.
+    inside: Soften your jaw, your eyes and your belly.
+    picture: Like sand settling at the bottom of a glass.
+    feel: Feel your back spread wider with each breath out.
+  wake:
+    action: Breathe in, wake your fingers and toes, take your time.
+    outside: Next, roll to one side and rest there.
+    inside: Push up with your hands, and let your head come last.
+    picture: Like morning coming slowly into a room.
+    feel: Feel how your breath is now.
+
+checks:
+  - { id: legs_loose, ask: "Are your legs loose, with your feet fallen open?", no_means: legs_tight }
+  - { id: neck_long, ask: "Does the back of your neck feel long?", no_means: chin_up }
+
+mistakes:
+  - { id: legs_tight, looks: "The legs are pressed together and the toes point up.", why: "Lying at attention.", fix: "Let your legs open and your feet fall out.", moment: rest, view: three_quarter, pose: { hip_out: 0, hip_turn: 0, ankle_up: 0 } }
+  - { id: chin_up, looks: "The chin points to the ceiling and the neck is short.", why: "The head has nothing under it.", fix: "Put a thin pillow under your head.", moment: rest, view: side, pose: { neck_bend: -30, chest_bend: -18, mid_back_bend: -10 } }
+
+asks:
+  - { id: which_side, means: "Which side do I roll to?", say: "Either one. Many people like the left.", show: { do: show, moment: wake, view: three_quarter, light: hands } }
+  - { id: how_far, means: "How far apart are my arms?", say: "About two hands from your sides, palms up.", show: { do: show, moment: rest, view: three_quarter, light: hands } }
+  - { id: breathe, means: "How do I breathe here?", say: "Any way it comes. You don't have to steer it.", show: { do: show, moment: rest, view: side, light: belly } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Nowhere special. Just the floor holding you.", show: { do: show, moment: rest, view: three_quarter, light: back } }
+  - { id: slower, means: "Go slower.", say: "Slower. Take one more breath.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Long neck, loose legs, belly moving.", show: { do: show, moment: rest, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Lie down and do nothing for a while.", show: { do: show, moment: rest, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "You tell me. Are your legs loose, and your back comfortable?", show: { do: ask, check: legs_loose } }
+  - { id: how_long, means: "How long should I lie here?", say: "Two to five minutes.", show: { do: show, moment: rest, view: side } }
+  - { id: too_hard, means: "I can't lie still.", say: "Bend your knees, or lie on your side. That counts too.", show: { do: hold } }
+  - { id: back_hurts, means: "My lower back hurts lying flat.", say: "Put a pillow under your knees, or bend them.", show: { do: hold } }
+  - { id: fall_asleep, means: "What if I fall asleep?", say: "Then you needed it. Nothing is lost.", show: { do: show, moment: rest, view: side } }
+
+views: { default: three_quarter, belly: side, feet: front }
+easier:
+  - { to: easy_seat, why: "Rest sitting up instead." }
+harder: []
+swap:
+  - { to: child_pose, why: "Rest folded forward, on your shins." }
+caution:
+  - { who: pregnant, do: easier, use: easy_seat }
+not_today: []
+evidence: { rest: expert, pillow: expert, angles: ours, time: ours }

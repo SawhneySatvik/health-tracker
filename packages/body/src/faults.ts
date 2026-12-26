@@ -22,10 +22,10 @@ export const repStart = (card: Card) => (card.moments.length > 1 && card.moments
 
 interface Frame { index: number; through: number; seconds: number; bones: Skeleton; moves: Move[]; degrees: Measured; skin: Vec[] }
 
-function framesOf(card: Card, plan: Plan): Frame[] {
+function framesOf(card: Card, plan: Plan, poses: number): Frame[] {
   const whole = card.moments.reduce((a, m) => a + m.seconds, 0);
   return card.moments.flatMap((m, index) => {
-    const n = Math.max(6, Math.round((POSES * m.seconds) / whole));
+    const n = poses < 6 ? 1 : Math.max(6, Math.round((poses * m.seconds) / whole));
     return Array.from({ length: n + 1 }, (_, i): Frame => {
       const bones = onTheWay(plan, index, i / n), moves = skinMoves(plan.rest, bones);
       return { index, through: i / n, seconds: m.seconds / n, bones, moves, degrees: measure(bones, plan.stands[index].degrees), skin: plan.rest.marks.map((k) => onSkin(moves, k)) };
@@ -33,15 +33,15 @@ function framesOf(card: Card, plan: Plan): Frame[] {
   });
 }
 
-/** The eleven checks on one body. An empty list is a pass. */
-export function faults(card: Card, person: Person): Fault[] {
+/** The eleven checks on one body. An empty list is a pass. With `poses` at 1, only where each moment starts and ends. */
+export function faults(card: Card, person: Person, poses = POSES): Fault[] {
   const found = new Map<string, Fault>();
   /** Keeps only the worst of each kind in each moment, so a list can be read. */
   const say = (check: number, f: Pick<Frame, "index" | "through">, kind: string, what: string, by: number) => {
     const key = `${check}:${f.index}:${kind}`, had = found.get(key);
     if (!had || Math.abs(had.by) < Math.abs(by)) found.set(key, { check, moment: card.moments[f.index].id, through: Math.round(f.through * 100) / 100, what, by: Math.round(by * 1000) / 1000 });
   };
-  const plan = planOf(card, person, card.sides === "both" ? "both" : "left"), frames = framesOf(card, plan), end = (i: number) => frames.findLast((f) => f.index === i)!;
+  const plan = planOf(card, person, card.sides === "both" ? "both" : "left"), frames = framesOf(card, plan, poses), end = (i: number) => frames.findLast((f) => f.index === i)!;
 
   limits(plan, frames, say);
   touching(plan, frames, say);

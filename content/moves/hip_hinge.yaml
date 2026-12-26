@@ -1,0 +1,123 @@
+id: hip_hinge
+version: 1
+reviewed_by: null
+names: { en: Hip hinge, hi: हिप हिंज }
+heard_as: [hip hinge, hinge, bow, good morning, हिप हिंज, कूल्हे से झुकना]
+not_same_as: [romanian_deadlift, squat]
+goal: Push your hips back and tip forward with a long back, then stand.
+group: gym
+base: standing
+space: One step of clear floor behind you. A wall behind you helps at first.
+kit: []
+sides: both
+
+moments:
+  - id: set_up
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 14, arm_round: 10, elbow_bend: 8, forearm_turn: -50 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: easy
+    muscles: { main: [belly], help: [buttocks, thigh_back] }
+    feel: Tall, with your weight in the middle of each foot.
+    stuck: Stand a small step in front of a wall, facing away.
+  - id: hips_back
+    pose: { hip_out: 4, hip_turn: 6, root_pitch: 62, hip_bend: 78, knee_bend: 18, ankle_up: 2, neck_bend: -14, arm_up: 46, arm_round: 8, elbow_bend: 10, forearm_turn: -50 }
+    range: { hip_bend: [40, 80], root_pitch: [28, 63], knee_bend: [10, 20] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 3
+    first: [hip_bend]
+    breath: in
+    muscles: { main: [thigh_back, buttocks], help: [back, belly] }
+    feel: The backs of your thighs getting tight.
+    stuck: Stop when the backs of your thighs pull.
+  - id: bottom
+    pose: { hip_out: 4, hip_turn: 6, root_pitch: 62, hip_bend: 78, knee_bend: 18, ankle_up: 2, neck_bend: -14, arm_up: 46, arm_round: 8, elbow_bend: 10, forearm_turn: -50 }
+    range: { hip_bend: [40, 80], root_pitch: [28, 63], knee_bend: [10, 20] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 1.5
+    breath: pause
+    muscles: { main: [thigh_back, buttocks], help: [back] }
+    feel: A steady pull behind both thighs.
+    stuck: Come up a hand's width and pause there.
+  - id: stand_up
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 14, arm_round: 10, elbow_bend: 8, forearm_turn: -50 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: out
+    muscles: { main: [buttocks, thigh_back], help: [back, belly] }
+    feel: Your buttocks pushing you up.
+    stuck: Put your hands on your thighs and walk them up.
+
+keep: [Back long from head to hips., "Knees soft, never locked.", Whole foot on the floor., Breath never held.]
+tempo: { usual: 3-1-2-0, learning: 4-2-3-0, count: "Lean, two, three. Hold, two. Up, two." }
+
+say:
+  set_up:
+    action: Feet under your hips, knees soft, stand tall.
+    outside: Stand a small step in front of a wall.
+    inside: Lift your chest and firm your belly a little.
+    picture: Stand like a tall door, closed.
+    feel: Feel your weight in the middle of both feet.
+  hips_back:
+    action: Push your hips straight back. Let your chest tip forward.
+    outside: Reach your hips for the wall behind you.
+    inside: Fold at the hips and keep your back long.
+    picture: Like shutting a car door with your hips.
+    feel: Feel the backs of your thighs pull.
+  bottom:
+    action: Pause. Hands near your knees, eyes on the floor ahead.
+    outside: Keep both heels heavy on the floor.
+    inside: Long back, belly gently firm.
+    picture: Like a table that is tilted a little.
+    feel: Feel the stretch in your thighs, not your back.
+  stand_up:
+    action: Push your hips forward and stand tall.
+    outside: Push the floor down with both feet.
+    inside: Squeeze your buttocks. Don't lean back at the top.
+    picture: Like closing that same door again.
+    feel: Feel your buttocks finish the move.
+
+checks:
+  - { id: where_pull, ask: "Where is the pull: behind your thighs, or in your back?", no_means: back_rounds }
+  - { id: wall_touch, ask: "Did your hips touch the wall behind you?", no_means: squatting }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: back_rounds, looks: "The back curls like a hill.", why: "The hips stopped going back, so the back bent.", fix: "Stop sooner. Push your hips back, chest proud.", moment: bottom, view: side, pose: { root_pitch: 46, hip_bend: 62, low_back_bend: 24, mid_back_bend: 20, chest_bend: 14, arm_up: 92 } }
+  - { id: squatting, looks: "The knees bend a lot and the hips drop.", why: "It has turned into a squat.", fix: "Bend your knees less. Send the hips back.", moment: bottom, view: side, pose: { root_pitch: 40, hip_bend: 104, knee_bend: 92, ankle_up: 28, arm_up: 62 } }
+  - { id: head_up, looks: "The chin lifts and the neck bends back.", why: "Trying to look ahead while bent over.", fix: "Look at the floor two steps ahead.", moment: bottom, view: side, pose: { neck_bend: -58 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both legs, the same.", show: { do: show, moment: hips_back, view: side, light: hips } }
+  - { id: how_far, means: "How far do I go?", say: "Until the backs of your thighs pull. Then stop.", show: { do: show, moment: bottom, view: side, light: thigh_back } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe in as you tip. Breathe out as you stand.", show: { do: show, moment: hips_back, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The backs of your thighs and your buttocks.", show: { do: show, moment: bottom, view: side, light: thigh_back } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Watch the back stay long.", show: { do: show, moment: hips_back, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Hips go back, chest tips forward, then stand. Watch me once.", show: { do: show, moment: hips_back, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: where is the pull?", show: { do: ask, check: where_pull } }
+  - { id: how_many, means: "How many should I do?", say: "Ten slow ones to learn it.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then only go half as far, hands on your thighs.", show: { do: nudge, what: higher } }
+  - { id: bend_knees, means: "Do I bend my knees?", say: "A little, and keep them there. Only the hips move.", show: { do: show, moment: bottom, view: side, light: knees } }
+  - { id: hands_where, means: "What do I do with my hands?", say: "Let them slide down the front of your thighs.", show: { do: show, moment: hips_back, view: side, light: hands } }
+
+views: { default: side, back: side, depth: side, knees: side, feet: front }
+easier:
+  - { to: glute_bridge, why: "Lying down, the floor holds your back." }
+harder:
+  - { to: romanian_deadlift, why: "The same move with a weight in each hand." }
+swap:
+  - { to: bird_dog, why: "Works the back and hips on hands and knees." }
+caution:
+  - { who: lower_back, do: easier, use: glute_bridge }
+  - { who: balance, do: easier, use: glute_bridge }
+  - { who: pregnant, do: ask_doctor }
+  - { who: high_blood_pressure, do: easier, use: glute_bridge }
+  - { who: eye_pressure, do: easier, use: glute_bridge }
+not_today: [recent_operation]
+evidence: { depth: ours, tempo: ours, cues: ours }

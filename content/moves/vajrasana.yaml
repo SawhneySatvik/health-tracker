@@ -1,0 +1,101 @@
+id: vajrasana
+version: 1
+reviewed_by: null
+names: { en: Thunderbolt pose, hi: वज्रासन }
+heard_as: [vajrasana, vajrasan, vajra asana, thunderbolt, thunderbolt pose, diamond pose, kneeling seat, वज्रासन]
+not_same_as: [child_pose, easy_seat]
+goal: Sit on your heels with a tall back, for as long as your knees and ankles stay happy.
+group: yoga
+base: kneeling
+space: One mat, folded double under your shins.
+kit: [mat]
+# Many people sit like this after a meal. That is a habit, and the card promises nothing about food.
+sides: both
+
+moments:
+  - id: set_up
+    pose: { root_pitch: 4, hip_bend: 68, hip_out: 6, knee_bend: 152, ankle_up: -52, low_back_bend: 6, mid_back_bend: 3, arm_up: 14, arm_round: 34, arm_turn: -8, elbow_bend: 53, forearm_turn: -72, wrist_bend: -16, neck_bend: 4 }
+    contacts: [{ part: shin, "on": floor }]
+    hands: open
+    seconds: 5
+    breath: easy
+    muscles: { main: [thigh_front], help: [back] }
+    feel: Your shins and the tops of your feet on the mat.
+    stuck: Put a cushion between your hips and your heels.
+  - id: stay
+    pose: { root_pitch: 4, hip_bend: 68, hip_out: 6, knee_bend: 152, ankle_up: -52, low_back_bend: 2, mid_back_bend: 0, arm_up: 12, arm_round: 26, arm_turn: -8, elbow_bend: 44, forearm_turn: -66, wrist_bend: -15, neck_bend: 3, chest_bend: -3 }
+    range: { low_back_bend: [-2, 8], neck_bend: [-4, 8] }
+    contacts: [{ part: shin, "on": floor }]
+    hands: open
+    seconds: 10
+    breath: easy
+    muscles: { main: [back], help: [belly, thigh_front] }
+    feel: A tall back, your weight even on both heels.
+    stuck: Lean forward on your hands and take the weight off.
+  - id: let_go
+    pose: { root_pitch: 4, hip_bend: 68, hip_out: 6, knee_bend: 152, ankle_up: -52, low_back_bend: 6, mid_back_bend: 3, arm_up: 14, arm_round: 34, arm_turn: -8, elbow_bend: 53, forearm_turn: -72, wrist_bend: -16, neck_bend: 4 }
+    contacts: [{ part: shin, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: out
+    muscles: { main: [back], help: [thigh_front] }
+    feel: Your shoulders dropping, your feet still awake.
+    stuck: Go onto your hands and stretch one leg back, then the other.
+
+keep: ["Knees comfortable, always.", "Back tall, not stiff.", Weight even on both heels., Get up before your feet go to sleep.]
+tempo: { usual: "Thirty to ninety seconds", learning: "Fifteen seconds, with a cushion", count: "In, and out. In, and out." }
+
+say:
+  set_up:
+    action: Kneel, then sit back slowly on your heels.
+    outside: Knees a hand's width apart, tops of feet down.
+    inside: Lower with your thighs, hands ready on the floor.
+    picture: Like settling onto a low stool.
+    feel: Feel for your knees first. Any pain, and come up.
+  stay:
+    action: Sit tall, hands on your thighs, and breathe slowly.
+    outside: Reach the top of your head to the ceiling.
+    inside: Share your weight between both heels.
+    picture: Like a lamp flame where no wind blows.
+    feel: Feel your belly free to move with each breath.
+  let_go:
+    action: Breathe out, and let your shoulders go soft.
+    outside: Next, hands to the floor before you get up.
+    inside: Let your back settle, but don't collapse.
+    picture: Like a bell going quiet.
+    feel: Feel if your feet are awake.
+
+checks:
+  - { id: knees_ok, ask: "Are your knees and ankles free of pain?", no_means: leaning_back }
+  - { id: back_long, ask: "Can you lift your chest a little more, easily?", no_means: slumped }
+
+mistakes:
+  - { id: slumped, looks: "The lower back rounds and the head hangs forward.", why: "The weight has rolled to the back of the heels.", fix: "Put a cushion on your heels and lift your chest.", moment: stay, view: side, pose: { low_back_bend: 22, mid_back_bend: 12, chest_bend: 8, neck_bend: 20, arm_up: 36, elbow_bend: 84 } }
+  - { id: leaning_back, looks: "The body leans back and pulls on the knees.", why: "Taking weight off sore ankles.", fix: "Come up, and roll a towel under your ankles.", moment: stay, view: side, pose: { root_pitch: -14, hip_bend: 50, neck_bend: 14 } }
+
+asks:
+  - { id: which_side, means: "Which foot goes on top?", say: "Neither. Your feet lie side by side.", show: { do: show, moment: stay, view: back, light: feet } }
+  - { id: how_far, means: "Must I sit all the way down?", say: "Only as far as your knees like. A cushion fills the gap.", show: { do: show, moment: set_up, view: side, light: thigh_front } }
+  - { id: breathe, means: "How do I breathe here?", say: "Slowly, through your nose. Let the belly move.", show: { do: show, moment: stay, view: three_quarter, light: belly } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The front of your thighs and the tops of your feet.", show: { do: show, moment: stay, view: side, light: thigh_front } }
+  - { id: slower, means: "Go slower.", say: "Slower. Take one more breath.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Shoulders over hips, hips over heels.", show: { do: show, moment: stay, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Kneel down and sit on your heels. That is all.", show: { do: show, moment: set_up, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "You tell me. Are your knees and ankles free of pain?", show: { do: ask, check: knees_ok } }
+  - { id: how_long, means: "How long should I sit?", say: "Thirty seconds at first. Up to a minute and a half.", show: { do: show, moment: stay, view: three_quarter } }
+  - { id: too_hard, means: "My knees don't like this.", say: "Then this isn't your seat. Sit cross-legged, or on a chair.", show: { do: change, to: easy_seat, why: "Much less bend in the knees." } }
+  - { id: feet_sleep, means: "My feet go to sleep.", say: "Come up now. Next time stop sooner, or add a cushion.", show: { do: hold } }
+
+views: { default: three_quarter, back: side, front: front }
+easier:
+  - { to: easy_seat, why: "Cross-legged, with less bend in the knees." }
+harder:
+  - { to: child_pose, why: "The same seat, folded forward." }
+swap:
+  - { to: bound_angle, why: "Another steady seat, with the knees open." }
+caution:
+  - { who: knee, do: avoid, use: easy_seat }
+  - { who: ankle, do: avoid, use: easy_seat }
+not_today: [recent_operation]
+evidence: { seat: expert, cushion: expert, angles: ours, hold: ours }

@@ -1,0 +1,128 @@
+id: reverse_fly
+version: 1
+reviewed_by: null
+names: { en: Reverse fly, hi: रिवर्स फ़्लाई }
+heard_as: [reverse fly, rear delt fly, bent over fly, back fly, रिवर्स फ़्लाई, रियर डेल्ट, झुककर फ़्लाई]
+not_same_as: [side_raise, bent_over_row]
+goal: Bend at your hips and open two light dumbbells out like wings.
+group: dumbbell
+base: standing
+space: One arm's length free on both sides.
+kit: [dumbbells]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { root_pitch: 62, hip_bend: 80, hip_out: 5, hip_turn: 6, knee_bend: 24, ankle_up: 6, neck_bend: -14, arm_up: 60, arm_round: 10, elbow_bend: 16 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 3
+    breath: easy
+    muscles: { main: [back, thigh_back], help: [belly, buttocks] }
+    feel: Light weights hanging, back long.
+    stuck: Bend your knees more, or stand up and rest.
+  - id: open
+    pose: { root_pitch: 62, hip_bend: 80, hip_out: 5, hip_turn: 6, knee_bend: 24, ankle_up: 6, neck_bend: -14, arm_up: 90, arm_round: 104, elbow_bend: 14 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 2
+    breath: out
+    muscles: { main: [upper_back, shoulders], help: [back] }
+    feel: Between your shoulder blades, and the backs of your shoulders.
+    stuck: Open only half way.
+  - id: top
+    pose: { root_pitch: 62, hip_bend: 80, hip_out: 5, hip_turn: 6, knee_bend: 24, ankle_up: 6, neck_bend: -14, arm_up: 90, arm_round: 104, elbow_bend: 14 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 1
+    breath: out
+    muscles: { main: [upper_back, shoulders], help: [back] }
+    feel: Shoulder blades close, neck long.
+    stuck: Lower your hands a little.
+  - id: lower
+    pose: { root_pitch: 62, hip_bend: 80, hip_out: 5, hip_turn: 6, knee_bend: 24, ankle_up: 6, neck_bend: -14, arm_up: 60, arm_round: 10, elbow_bend: 16 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 3
+    breath: in
+    muscles: { main: [upper_back, shoulders], help: [back] }
+    feel: The backs of your shoulders braking.
+    stuck: Bend your knees and put them down.
+
+keep: ["Back long, not rounded.", Elbows a little bent., Shoulders away from the ears., Breath never held.]
+tempo: { usual: 2-1-3-0, learning: 3-1-4-0, count: "Up, two. Hold. Down, two, three." }
+load:
+  grip: grip
+  path: A wide half circle from under your chest out to the sides.
+  put_down: Bend both knees and set them on the floor before you stand up.
+  let_go: Let your arms hang down, then put them down.
+
+say:
+  set_up:
+    action: Hips back, back long, dumbbells hanging under your shoulders.
+    outside: Push your hips to the wall behind you.
+    inside: Belly firm, knees soft, elbows a little bent.
+    picture: Make your back as flat as a table.
+    feel: Feel your neck long, eyes on the floor.
+  open:
+    action: Open both arms out until your hands reach shoulder height.
+    outside: Send your knuckles to the walls on both sides.
+    inside: Move from your shoulder blades, not your hands.
+    picture: Like a kite opening its wings.
+    feel: Feel the backs of your shoulders lifting.
+  top:
+    action: Hold for one. Arms wide, level with your back.
+    outside: Reach a little further to both walls.
+    inside: Squeeze your shoulder blades together.
+    picture: Like a plane gliding.
+    feel: Feel it in your upper back, not your neck.
+  lower:
+    action: Lower for three until your hands are under your chest.
+    outside: Bring the dumbbells back under your shoulders.
+    inside: Keep the same small bend in your elbows.
+    picture: Like hugging a big round pot.
+    feel: Feel your back stay flat the whole way.
+
+checks:
+  - { id: neck_tight, ask: "Is your neck tight, or your upper back?", no_means: shoulders_shrug }
+  - { id: still_chest, ask: "Does your chest stay still when your arms open?", no_means: stands_up }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: shoulders_shrug, looks: "The shoulders climb up to the ears.", why: "The weights are too heavy.", fix: "Draw your shoulders away from your ears.", moment: top, view: front, pose: { shrug: 28, arm_up: 70, neck_bend: 4 } }
+  - { id: stands_up, looks: "The chest rises as the arms open.", why: "The back is swinging the weights.", fix: "Keep your chest still. Go lighter.", moment: top, view: side, pose: { root_pitch: 34, hip_bend: 52 } }
+  - { id: back_rounds, looks: "The back curls like a hill.", why: "The hips stopped bending, so the back did.", fix: "Push your hips back and lift your chest a little.", moment: set_up, view: side, pose: { root_pitch: 48, hip_bend: 64, low_back_bend: 20, mid_back_bend: 16, chest_bend: 12, arm_up: 94 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both arms, together.", show: { do: show, moment: open, view: front, light: hands } }
+  - { id: how_far, means: "How far do I go?", say: "Until your arms are level with your back.", show: { do: show, moment: top, view: front, light: hands } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as they open. Breathe in as they close.", show: { do: show, moment: open, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Between your shoulder blades, and behind your shoulders.", show: { do: show, moment: top, view: back, light: upper_back } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. The back does not move.", show: { do: show, moment: open, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Bend, let your arms hang, open them like wings. Watch once.", show: { do: show, moment: open, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: is your neck tight?", show: { do: ask, check: neck_tight } }
+  - { id: how_many, means: "How many should I do?", say: "Ten, very light and slow.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Do it lying on your belly, with no weight.", show: { do: change, to: face_down_y_raise, why: "Nothing for the back to hold." } }
+  - { id: how_heavy, means: "How heavy should the weights be?", say: "The lightest pair you have, or water bottles.", show: { do: hold } }
+  - { id: sitting, means: "Can I do it sitting down?", say: "Yes. Sit on a chair and lean your chest forward.", show: { do: show, moment: set_up, view: side, loop: whole } }
+
+views: { default: three_quarter, arms: front, back: side, shoulders: back }
+easier:
+  - { to: face_down_y_raise, why: "Lying down, with no weight." }
+harder:
+  - { to: bent_over_row, why: "Heavier weights, and the big back muscles help." }
+swap:
+  - { to: side_raise, why: "Standing tall, for the outside of the shoulders." }
+caution:
+  - { who: lower_back, do: easier, use: face_down_y_raise }
+  - { who: shoulder, do: ask_doctor }
+  - { who: neck, do: ask_doctor }
+  - { who: high_blood_pressure, do: easier, use: face_down_y_raise }
+  - { who: heart, do: easier, use: face_down_y_raise }
+  - { who: eye_pressure, do: avoid }
+  - { who: pregnant, do: ask_doctor }
+  - { who: balance, do: easier, use: face_down_y_raise }
+not_today: [recent_operation]
+evidence: { back_flat: ours, tempo: ours, cues: ours }

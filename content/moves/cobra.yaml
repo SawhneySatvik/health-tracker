@@ -1,0 +1,121 @@
+id: cobra
+version: 1
+reviewed_by: null
+names: { en: Cobra, hi: भुजंगासन }
+heard_as: [cobra, cobra pose, bhujangasana, bhujangasan, भुजंगासन, कोबरा]
+not_same_as: [superman]
+goal: Lift your chest with your back, hips heavy on the floor, hands only helping.
+group: yoga
+base: face_down
+space: One mat, your full length.
+kit: [mat]
+# A low cobra on purpose, with bent elbows. The tops of the feet rest on the floor, not the toes.
+sides: both
+
+moments:
+  - id: set_up
+    pose: { root_pitch: 92, hip_bend: 17, hip_out: 4, knee_bend: 17, ankle_up: -48, low_back_bend: -4, neck_bend: -14, arm_up: 30, arm_round: 140, elbow_bend: 147, forearm_turn: -80, wrist_bend: -40 }
+    contacts: [{ part: chest, "on": floor }, { part: hand, "on": floor }, { part: shin, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: out
+    muscles: { main: [back], help: [shoulders] }
+    feel: Your belly and the tops of your feet on the floor.
+    stuck: Put a folded towel under your hips.
+  - id: lift
+    pose: { root_pitch: 96, hip_bend: 9, hip_out: 4, knee_bend: 14, ankle_up: -48, low_back_bend: -20, neck_bend: -22, arm_up: 16, arm_round: 60, elbow_bend: 76, forearm_turn: -80, wrist_bend: -38, mid_back_bend: -14, chest_bend: -12 }
+    contacts: [{ part: hand, "on": floor }, { part: shin, "on": floor }]
+    hands: open
+    seconds: 4
+    first: [arm_up, elbow_bend]
+    breath: in
+    muscles: { main: [back], help: [arm_back, buttocks] }
+    feel: Your upper back lifting your chest off the floor.
+    stuck: Lift only your head and your collarbones.
+  - id: stay
+    pose: { root_pitch: 96, hip_bend: 9, hip_out: 4, knee_bend: 14, ankle_up: -48, low_back_bend: -20, neck_bend: -22, arm_up: 16, arm_round: 60, elbow_bend: 76, forearm_turn: -80, wrist_bend: -38, mid_back_bend: -14, chest_bend: -12 }
+    range: { neck_bend: [-30, 0], low_back_bend: [-22, -6], elbow_bend: [60, 110] }
+    contacts: [{ part: hand, "on": floor }, { part: shin, "on": floor }]
+    hands: open
+    seconds: 8
+    breath: easy
+    muscles: { main: [back], help: [chest, arm_back, buttocks] }
+    feel: Your chest open, your lower back at ease.
+    stuck: Come down half way and stay there.
+  - id: lower
+    pose: { root_pitch: 92, hip_bend: 17, hip_out: 4, knee_bend: 17, ankle_up: -48, low_back_bend: -4, neck_bend: -14, arm_up: 30, arm_round: 140, elbow_bend: 147, forearm_turn: -80, wrist_bend: -40 }
+    contacts: [{ part: chest, "on": floor }, { part: hand, "on": floor }, { part: shin, "on": floor }]
+    hands: open
+    seconds: 4
+    first: [low_back_bend, mid_back_bend, chest_bend]
+    breath: out
+    muscles: { main: [back], help: [arm_back] }
+    feel: Your back letting you down slowly.
+    stuck: Bend your elbows more and let your chest follow.
+
+keep: [Hips stay on the floor., Shoulders away from ears., Elbows bent and close., "Low and long, not high."]
+tempo: { usual: "Ten to twenty seconds", learning: "Five seconds", count: "In, and out. In, and out." }
+
+say:
+  set_up:
+    action: Lie on your belly, hands flat beside your lower ribs.
+    outside: Keep your feet a hand's width apart, tops down.
+    inside: Draw your elbows in, close to your sides.
+    picture: Like a snake asleep in the sun.
+    feel: Feel your hips heavy on the mat.
+  lift:
+    action: Breathe in, and lift your chest a hand's height.
+    outside: Slide your chest forward first, then up.
+    inside: Let your back lift you. Hands only help.
+    picture: Like a cobra raising its hood.
+    feel: Feel the muscles along your spine wake up.
+  stay:
+    action: Stay low, elbows bent, and breathe slowly.
+    outside: Roll your shoulders back, away from your ears.
+    inside: Press your hips and the tops of your feet down.
+    picture: Like looking over a low wall.
+    feel: Feel it in your upper back, never pinching below.
+  lower:
+    action: Breathe out, and lower your chest slowly to the mat.
+    outside: Belly first, then ribs, then your forehead.
+    inside: Keep your elbows close as they bend.
+    picture: Like a leaf landing on still water.
+    feel: Feel your lower back soften again.
+
+checks:
+  - { id: back_ok, ask: "Is your lower back free of any pinch?", no_means: too_high }
+  - { id: hands_light, ask: "Could you lift your hands for a moment?", no_means: too_high }
+  - { id: neck_long, ask: "Are your shoulders away from your ears?", no_means: shoulders_up }
+
+mistakes:
+  - { id: too_high, looks: "The arms push the chest up high and the lower back folds.", why: "Trying to get height from the arms.", fix: "Bend your elbows more and come down a little.", moment: stay, view: side, pose: { elbow_bend: 30, arm_up: 34, low_back_bend: -25, mid_back_bend: -20 } }
+  - { id: shoulders_up, looks: "The shoulders climb to the ears and the neck disappears.", why: "Hanging between the arms.", fix: "Pull your shoulders down, away from your ears.", moment: stay, view: front, pose: { shrug: 28 } }
+  - { id: head_back, looks: "The head is thrown back.", why: "Looking for the ceiling to feel higher.", fix: "Look at the floor a little ahead of you.", moment: stay, view: side, pose: { neck_bend: -58, mid_back_bend: -20, chest_bend: -18 } }
+
+asks:
+  - { id: which_side, means: "Which side is this for?", say: "Both sides at once. Press both hands the same.", show: { do: show, moment: stay, view: front, light: back } }
+  - { id: how_far, means: "How high do I lift?", say: "About a hand's height. Your hips stay on the floor.", show: { do: show, moment: stay, view: side, light: back } }
+  - { id: breathe, means: "When do I breathe?", say: "In as you lift, out as you come down.", show: { do: show, moment: lift, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Between your shoulder blades and along your spine.", show: { do: show, moment: stay, view: three_quarter, light: back } }
+  - { id: slower, means: "Go slower.", say: "Slower. Take one more breath.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Hips down, elbows bent, long neck.", show: { do: show, moment: stay, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Lie on your belly and lift your chest a little.", show: { do: show, moment: lift, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "You tell me. Is your lower back free of any pinch?", show: { do: ask, check: back_ok } }
+  - { id: how_long, means: "How long should I stay?", say: "Ten to twenty seconds, then rest your forehead down.", show: { do: show, moment: stay, view: three_quarter } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then cat and cow, on your hands and knees.", show: { do: change, to: cat_cow, why: "The same bend, with your hands and knees holding you." } }
+
+views: { default: three_quarter, back: side, shoulders: front }
+easier:
+  - { to: cat_cow, why: "A smaller bend, on hands and knees." }
+harder:
+  - { to: surya_namaskar, why: "Cobra inside the whole sequence." }
+swap:
+  - { to: bridge, why: "Opens the chest from your back, no weight on the wrists." }
+caution:
+  - { who: pregnant, do: avoid, use: cat_cow }
+  - { who: lower_back, do: easier, use: cat_cow }
+  - { who: neck, do: easier, use: cat_cow }
+  - { who: wrist, do: easier, use: bridge }
+not_today: [recent_operation, just_gave_birth]
+evidence: { low_cobra: expert, angles: ours, hold: ours }

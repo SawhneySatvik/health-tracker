@@ -1,0 +1,131 @@
+id: romanian_deadlift
+version: 1
+reviewed_by: null
+names: { en: Romanian deadlift, hi: रोमानियन डेडलिफ़्ट }
+heard_as: [romanian deadlift, rdl, deadlift, dumbbell deadlift, stiff leg deadlift, रोमानियन डेडलिफ़्ट, डेडलिफ़्ट, आरडीएल]
+not_same_as: [hip_hinge]
+goal: Slide two dumbbells down your thighs by sending your hips back, then stand.
+group: dumbbell
+base: standing
+space: One clear step behind you, and a chair or step to put the dumbbells on.
+kit: [dumbbells]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 20, arm_round: 14, elbow_bend: 6, forearm_turn: -75 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 2
+    breath: easy
+    muscles: { main: [belly, upper_back], help: [buttocks, forearm] }
+    feel: Two weights hanging, shoulders down.
+    stuck: Pick the dumbbells up from a chair.
+  - id: hips_back
+    pose: { hip_out: 4, hip_turn: 6, root_pitch: 64, hip_bend: 82, knee_bend: 22, ankle_up: 4, neck_bend: -14, arm_up: 58, arm_round: 8, elbow_bend: 6, forearm_turn: -75 }
+    range: { hip_bend: [44, 83], root_pitch: [30, 65], knee_bend: [12, 24] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 3
+    first: [hip_bend]
+    breath: in
+    muscles: { main: [thigh_back, buttocks], help: [back, upper_back] }
+    feel: The backs of your thighs stretching.
+    stuck: Stop at your knees. That is far enough.
+  - id: bottom
+    pose: { hip_out: 4, hip_turn: 6, root_pitch: 64, hip_bend: 82, knee_bend: 22, ankle_up: 4, neck_bend: -14, arm_up: 58, arm_round: 8, elbow_bend: 6, forearm_turn: -75 }
+    range: { hip_bend: [44, 83], root_pitch: [30, 65], knee_bend: [12, 24] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 1.5
+    breath: pause
+    muscles: { main: [thigh_back, buttocks], help: [back, upper_back] }
+    feel: Thighs stretched, back quiet.
+    stuck: Come up a hand's width and pause there.
+  - id: stand_up
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 20, arm_round: 14, elbow_bend: 6, forearm_turn: -75 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 2
+    breath: out
+    muscles: { main: [buttocks, thigh_back], help: [back, upper_back] }
+    feel: Your buttocks bringing you up.
+    stuck: Put the weights down and stand without them.
+
+keep: [Back long from head to hips., Dumbbells close to the legs., "Knees soft, never locked.", Breath never held.]
+tempo: { usual: 3-1-2-0, learning: 4-2-3-0, count: "Down, two, three. Hold, two. Up, two." }
+load:
+  grip: grip
+  path: Close to the thighs all the way, from the hips to just below the knees.
+  put_down: Bend your knees and set both on a chair or the floor, back long.
+  let_go: If your back rounds or the pull moves into it, put both down and rest.
+
+say:
+  set_up:
+    action: Stand tall, dumbbells in front of your thighs, palms facing you.
+    outside: Hold the dumbbells close, like they touch your trousers.
+    inside: Shoulders back, belly firm, knees soft.
+    picture: Like carrying two shopping bags in front.
+    feel: Feel the weight in the middle of both feet.
+  hips_back:
+    action: Send your hips back. Dumbbells slide down your thighs.
+    outside: Reach your hips for the wall behind you.
+    inside: Fold at the hips and keep your back long.
+    picture: Like shutting a drawer with your hips.
+    feel: Feel the pull behind your thighs.
+  bottom:
+    action: Pause. Dumbbells just below your knees, back long.
+    outside: Keep both heels heavy.
+    inside: Shoulders away from your ears, belly firm.
+    picture: Like a crane, holding still.
+    feel: Feel it in your thighs, not your back.
+  stand_up:
+    action: Push your hips forward and stand tall.
+    outside: Push the floor down with both feet.
+    inside: Squeeze your buttocks. Arms just hang.
+    picture: Like that drawer opening again.
+    feel: Feel your buttocks lift, not your arms.
+
+checks:
+  - { id: where_pull, ask: "Where is the pull: behind your thighs, or in your back?", no_means: back_rounds }
+  - { id: weights_close, ask: "Did the dumbbells stay close to your legs?", no_means: weights_drift }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: back_rounds, looks: "The back curls like a hill.", why: "Going lower than the hips can fold.", fix: "Stop higher. Hips back, chest proud.", moment: bottom, view: side, pose: { root_pitch: 46, hip_bend: 64, low_back_bend: 24, mid_back_bend: 20, chest_bend: 14, arm_up: 100 } }
+  - { id: weights_drift, looks: "The dumbbells swing away from the legs.", why: "The back lets go of the arms.", fix: "Slide them along your thighs.", moment: bottom, view: side, pose: { arm_up: 86 } }
+  - { id: squatting, looks: "The knees bend a lot and the hips drop.", why: "It has turned into a squat.", fix: "Bend your knees less. Send the hips back.", moment: bottom, view: side, pose: { root_pitch: 40, hip_bend: 104, knee_bend: 92, ankle_up: 28, arm_up: 48, arm_round: 30 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both hands, both legs, together.", show: { do: show, moment: hips_back, view: front, light: hands } }
+  - { id: how_far, means: "How far do I go?", say: "Just below your knees, or sooner if your thighs pull.", show: { do: show, moment: bottom, view: side, light: hands } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe in going down. Breathe out as you stand.", show: { do: show, moment: hips_back, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The backs of your thighs and your buttocks.", show: { do: show, moment: bottom, view: side, light: thigh_back } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Hips go back, back stays long.", show: { do: show, moment: hips_back, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "It is a bow with a long back. Watch me once.", show: { do: show, moment: hips_back, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: where is the pull?", show: { do: ask, check: where_pull } }
+  - { id: how_many, means: "How many should I do?", say: "Eight to ten, slowly.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Put the weights down and learn it with empty hands.", show: { do: change, to: hip_hinge, why: "The same move with empty hands." } }
+  - { id: how_heavy, means: "How heavy should the weights be?", say: "One you could lift twelve times, with your back still long.", show: { do: hold } }
+  - { id: touch_floor, means: "Should the dumbbells touch the floor?", say: "No. Below the knees is plenty.", show: { do: show, moment: bottom, view: side, light: hands } }
+
+views: { default: side, back: side, depth: side, knees: side, hands: front }
+easier:
+  - { to: hip_hinge, why: "The same move with empty hands." }
+  - { to: glute_bridge, why: "Lying down, the floor holds your back." }
+harder:
+  - { to: bent_over_row, why: "Stay folded and pull, so the back holds longer." }
+swap:
+  - { to: one_leg_bridge, why: "Works the same muscles with no weight." }
+caution:
+  - { who: lower_back, do: easier, use: glute_bridge }
+  - { who: balance, do: easier, use: glute_bridge }
+  - { who: high_blood_pressure, do: easier, use: glute_bridge }
+  - { who: eye_pressure, do: easier, use: glute_bridge }
+  - { who: pregnant, do: ask_doctor }
+  - { who: heart, do: ask_doctor }
+  - { who: hip, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { depth: ours, tempo: ours, cues: ours }

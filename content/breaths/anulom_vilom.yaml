@@ -1,0 +1,131 @@
+id: anulom_vilom
+version: 1
+reviewed_by: null
+names: { en: Anulom Vilom, hi: अनुलोम विलोम }
+heard_as: [anulom vilom, anuloma viloma, nadi shodhana, nadi shodhan, alternate nostril breathing, अनुलोम विलोम, नाड़ी शोधन]
+not_same_as: []
+goal: Slow breaths through one side of the nose at a time, in one side and out the other, with nothing held.
+group: breath
+base: seated
+space: A mat, or a firm chair if the floor doesn't suit you.
+kit: [mat]
+# No breath is held anywhere. The words say "thumb side" and "finger side", so they stay true for either hand.
+# The first half is played with the right hand, the usual way. The second half changes hands so the arm can rest; staying with the right hand is just as good.
+# The hand is drawn with the thumb and the first finger near the nose. The body has no separate shape yet for the ring finger closing the other side.
+sides: one_then_other
+
+moments:
+  - id: sit_tall
+    pose: { root_pitch: -2, low_back_bend: 7, mid_back_bend: 3, neck_bend: 3, hip_bend_l: 90, hip_bend_r: 90, hip_out_l: 40, hip_out_r: 43, hip_turn_l: 74, hip_turn_r: 74, knee_bend_l: 126, knee_bend_r: 147, ankle_up_l: -25, ankle_up_r: -30, arm_up_l: 60, arm_round_l: -4, arm_turn_l: -44, elbow_bend_l: 127, forearm_turn_l: 67, wrist_bend_l: -30, arm_up_r: 32, arm_round_r: 42, elbow_bend_r: 44, forearm_turn_r: -70, wrist_bend_r: 14 }
+    contacts: [{ part: hip, "on": floor }]
+    hands: mudra
+    seconds: 4
+    breath: easy
+    muscles: { main: [back], help: [arm_front] }
+    feel: Your elbow hanging down, your fingers resting by your nose.
+    stuck: Rest your elbow on a cushion in your lap.
+  - id: in_open
+    pose: { root_pitch: -2, low_back_bend: 5, mid_back_bend: 2, neck_bend: 5, hip_bend_l: 90, hip_bend_r: 90, hip_out_l: 40, hip_out_r: 43, hip_turn_l: 74, hip_turn_r: 74, knee_bend_l: 126, knee_bend_r: 147, ankle_up_l: -25, ankle_up_r: -30, chest_bend: -2, arm_up_l: 60, arm_round_l: -4, arm_turn_l: -44, elbow_bend_l: 127, forearm_turn_l: 62, wrist_bend_l: -30, arm_up_r: 32, arm_round_r: 42, elbow_bend_r: 44, forearm_turn_r: -70, wrist_bend_r: 14 }
+    contacts: [{ part: hip, "on": floor }]
+    hands: mudra
+    seconds: 4
+    breath: in
+    muscles: { main: [belly], help: [chest] }
+    feel: Cool air on the open side, your belly filling.
+    stuck: Press more lightly, or breathe through both sides.
+  - id: out_thumb
+    pose: { root_pitch: -2, low_back_bend: 7, mid_back_bend: 3, neck_bend: 5, hip_bend_l: 90, hip_bend_r: 90, hip_out_l: 40, hip_out_r: 43, hip_turn_l: 74, hip_turn_r: 74, knee_bend_l: 126, knee_bend_r: 147, ankle_up_l: -25, ankle_up_r: -30, chest_bend: 0, arm_up_l: 60, arm_round_l: -4, arm_turn_l: -42, elbow_bend_l: 127, forearm_turn_l: 74, wrist_bend_l: -30, arm_up_r: 32, arm_round_r: 42, elbow_bend_r: 44, forearm_turn_r: -70, wrist_bend_r: 14 }
+    contacts: [{ part: hip, "on": floor }]
+    hands: mudra
+    seconds: 6
+    breath: out
+    muscles: { main: [belly], help: [chest] }
+    feel: Warm air leaving on the thumb side.
+    stuck: Let the air out faster. There is no prize for slow.
+  - id: in_thumb
+    pose: { root_pitch: -2, low_back_bend: 5, mid_back_bend: 2, neck_bend: 5, hip_bend_l: 90, hip_bend_r: 90, hip_out_l: 40, hip_out_r: 43, hip_turn_l: 74, hip_turn_r: 74, knee_bend_l: 126, knee_bend_r: 147, ankle_up_l: -25, ankle_up_r: -30, chest_bend: -2, arm_up_l: 60, arm_round_l: -4, arm_turn_l: -42, elbow_bend_l: 127, forearm_turn_l: 74, wrist_bend_l: -30, arm_up_r: 32, arm_round_r: 42, elbow_bend_r: 44, forearm_turn_r: -70, wrist_bend_r: 14 }
+    contacts: [{ part: hip, "on": floor }]
+    hands: mudra
+    seconds: 4
+    breath: in
+    muscles: { main: [belly], help: [chest] }
+    feel: Cool air on the thumb side.
+    stuck: Rest your hand and take two easy breaths.
+  - id: out_open
+    pose: { root_pitch: -2, low_back_bend: 7, mid_back_bend: 3, neck_bend: 5, hip_bend_l: 90, hip_bend_r: 90, hip_out_l: 40, hip_out_r: 43, hip_turn_l: 74, hip_turn_r: 74, knee_bend_l: 126, knee_bend_r: 147, ankle_up_l: -25, ankle_up_r: -30, chest_bend: 0, arm_up_l: 60, arm_round_l: -4, arm_turn_l: -44, elbow_bend_l: 127, forearm_turn_l: 62, wrist_bend_l: -30, arm_up_r: 32, arm_round_r: 42, elbow_bend_r: 44, forearm_turn_r: -70, wrist_bend_r: 14 }
+    contacts: [{ part: hip, "on": floor }]
+    hands: mudra
+    seconds: 6
+    breath: out
+    muscles: { main: [belly], help: [chest] }
+    feel: Warm air leaving on the side you began with.
+    stuck: Put your hand down and breathe out through both sides.
+
+keep: [Nothing is held., Press lightly., Out longer than in., So quiet that you can't hear it.]
+tempo: { usual: "Four counts in, six counts out", learning: "Three in, four out", count: "In, two, three, four. Out, two, three, four, five, six." }
+
+say:
+  sit_tall:
+    action: Sit tall, one hand at your nose, one on your knee.
+    outside: Thumb by one nostril, ring finger by the other.
+    inside: Let the lifted elbow hang close to your ribs.
+    picture: Like holding a small flower to your nose.
+    feel: Feel air moving on both sides of your nose.
+  in_open:
+    action: Close the thumb side, breathe in through the other.
+    outside: Press the side of your nose, not the tip.
+    inside: Let the breath go down to your belly.
+    picture: Like drawing a thread in, slow and even.
+    feel: Feel cool air on the open side.
+  out_thumb:
+    action: Close the finger side, breathe out by the thumb side.
+    outside: Lift your thumb just a finger's width from your nose.
+    inside: Let the air leave slowly, longer than it came.
+    picture: The same thread, let out again.
+    feel: Feel warm air on the thumb side.
+  in_thumb:
+    action: Stay there, breathe in by the same thumb side.
+    outside: Your fingers don't move this time.
+    inside: Fill your belly first, then your ribs.
+    picture: Like the tide coming back to the same shore.
+    feel: Feel your ribs open under your raised arm.
+  out_open:
+    action: Close the thumb side, breathe out through the other.
+    outside: That is one round, back where you began.
+    inside: Let your shoulders drop as the air goes.
+    picture: Like a lamp dimming slowly.
+    feel: Feel how quiet your breath has become.
+
+checks:
+  - { id: head_up, ask: "Is your head still up, not bent to your hand?", no_means: head_bent }
+  - { id: arm_easy, ask: "Is your raised arm comfortable?", no_means: elbow_high }
+
+mistakes:
+  - { id: elbow_high, looks: "The lifted elbow sticks out to the side and the shoulder climbs.", why: "Holding the arm up with the neck.", fix: "Let your elbow hang down by your ribs.", moment: in_open, view: front, pose: { arm_up_l: 78, arm_round_l: 26, shrug_l: 26 } }
+  - { id: head_bent, looks: "The head drops down to the hand and the back rounds.", why: "The hand is too low, so the nose goes to it.", fix: "Bring the hand to your nose, not your nose to it.", moment: in_open, view: side, pose: { neck_bend: 28, chest_bend: 8, mid_back_bend: 10, arm_up_r: 42, elbow_bend_r: 62 } }
+
+asks:
+  - { id: which_side, means: "Which hand, and which side first?", say: "Right hand first. In by the finger side, out by the thumb side.", show: { do: show, moment: in_open, view: front, light: hands } }
+  - { id: how_far, means: "How hard do I press?", say: "Just enough to close that side. The nose doesn't bend.", show: { do: show, moment: in_open, view: three_quarter, light: hands } }
+  - { id: breathe, means: "When do I breathe in and out?", say: "Out one side, in the same side, then change.", show: { do: show, moment: out_thumb, view: three_quarter, loop: whole, light: belly } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Air at your nose, and your belly moving.", show: { do: show, moment: in_open, view: side, light: belly } }
+  - { id: slower, means: "Go slower.", say: "Slower. Take one more breath.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Back tall, elbow low.", show: { do: show, moment: in_open, view: side, loop: whole }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop, and put your hand down. Where is it?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "In through one side of your nose, out through the other. Then back.", show: { do: show, moment: in_open, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "You tell me. Is your head still up, and your breath quiet?", show: { do: ask, check: head_up } }
+  - { id: how_long, means: "How long should I do this?", say: "Three minutes with each hand. Stop sooner whenever you like.", show: { do: show, moment: out_open, view: three_quarter, loop: whole } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Then breathe through both sides, hands on your belly.", show: { do: change, to: belly_breath, why: "The same slow breath, with no fingers to think about." } }
+  - { id: blocked_nose, means: "My nose is blocked.", say: "Then leave this one today. Don't pull air through a blocked side.", show: { do: change, to: belly_breath, why: "Nothing to close, so a cold doesn't matter." } }
+  - { id: hold_it, means: "Should I hold my breath in between?", say: "No. Here the breath never stops.", show: { do: show, moment: out_thumb, view: three_quarter, loop: whole } }
+
+views: { default: three_quarter, hands: front, back: side }
+easier:
+  - { to: belly_breath, why: "Both sides of the nose, hands on your belly." }
+harder: []
+swap:
+  - { to: bhramari, why: "A soft hum on the way out." }
+caution:
+  - { who: shoulder, do: easier, use: belly_breath }
+not_today: []
+evidence: { sequence: expert, no_holding: expert, counts: ours, angles: ours }

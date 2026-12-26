@@ -1,0 +1,145 @@
+id: dumbbell_reverse_lunge
+version: 1
+reviewed_by: null
+names: { en: Dumbbell reverse lunge, hi: डंबल रिवर्स लंज }
+heard_as: [dumbbell reverse lunge, weighted lunge, lunge with dumbbells, dumbbell lunge, डंबल रिवर्स लंज, डंबल लंज, वज़न वाला लंज]
+not_same_as: [reverse_lunge, step_up]
+goal: Step back and dip with a dumbbell in each hand, then stand.
+group: dumbbell
+base: standing
+space: Two clear steps behind you, and nothing to trip on.
+kit: [dumbbells]
+sides: alternate
+
+moments:
+  - id: set_up
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 14, arm_round: 85, elbow_bend: 6 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 2
+    breath: easy
+    muscles: { main: [belly, forearm], help: [buttocks, upper_back] }
+    feel: Two weights hanging, body tall.
+    stuck: Use one lighter pair, or none.
+  - id: step_back
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 14, arm_round: 85, elbow_bend: 6, root_pitch: 6, hip_bend_l: 14, knee_bend_l: 12, ankle_up_l: 4, hip_bend_r: -4, knee_bend_r: 50, ankle_up_r: -10 }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }]
+    hands: grip
+    seconds: 1
+    breath: in
+    muscles: { main: [buttocks, thigh_front], help: [belly, forearm] }
+    feel: All of it on the leg that stays.
+    stuck: Take a shorter step.
+  - id: go_down
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 14, arm_round: 85, elbow_bend: 6, root_pitch: 10, hip_bend_l: 92, knee_bend_l: 90, ankle_up_l: 8, hip_bend_r: 0, knee_bend_r: 78, ankle_up_r: 10, toes_up_r: 68 }
+    range: { hip_bend_l: [54, 94], knee_bend_l: [52, 94], knee_bend_r: [44, 80] }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }, { part: ball, side: right, "on": floor }]
+    hands: grip
+    seconds: 2
+    breath: in
+    muscles: { main: [thigh_front, buttocks], help: [thigh_back, calf, belly] }
+    feel: The front thigh and buttock loading.
+    stuck: Go only half way down.
+  - id: push_up
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 14, arm_round: 85, elbow_bend: 6, root_pitch: 6, hip_bend_l: 14, knee_bend_l: 12, ankle_up_l: 4, hip_bend_r: -4, knee_bend_r: 50, ankle_up_r: -10 }
+    contacts: [{ part: heel, side: left, "on": floor }, { part: ball, side: left, "on": floor }]
+    hands: grip
+    seconds: 1.5
+    breath: out
+    muscles: { main: [buttocks, thigh_front], help: [thigh_back, belly] }
+    feel: The front heel pushing you up.
+    stuck: Drop the weights to your sides and stand.
+  - id: stand_tall
+    pose: { hip_out: 4, hip_turn: 6, arm_up: 14, arm_round: 85, elbow_bend: 6 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 1
+    breath: easy
+    muscles: { main: [buttocks], help: [belly, forearm] }
+    feel: Both feet down, dumbbells still.
+    stuck: Rest the dumbbells on a chair.
+
+keep: ["Arms hang straight, dumbbells quiet.", Front foot flat on the floor., Chest stays tall., Breath never held.]
+tempo: { usual: 2-1-2-1, learning: 3-1-3-1, count: "Down, two, three. Up, two. Stand." }
+load:
+  grip: grip
+  path: Straight down beside the hips and straight up, never swinging.
+  put_down: Stand with feet together, bend both knees, and set them down beside your feet.
+  let_go: If you lose your balance, let them drop to the sides and step clear.
+
+say:
+  set_up:
+    action: Stand tall, a dumbbell in each hand by your hips.
+    outside: Let both dumbbells hang straight to the floor.
+    inside: Shoulders down, belly firm, feet under your hips.
+    picture: Like standing with two full buckets.
+    feel: Feel the same weight in both hands.
+  step_back:
+    action: Lift one foot and take a big step back.
+    outside: Reach your toes for the floor behind you.
+    inside: Stand firm on the front leg, shoulders level.
+    picture: Like stepping back from a closing door.
+    feel: Feel the front foot press the floor.
+  go_down:
+    action: Lower the back knee until it is close to the floor.
+    outside: Let the dumbbells go straight down beside you.
+    inside: Bend both knees, chest tall.
+    picture: Like setting two buckets down gently.
+    feel: Feel most of the weight on the front heel.
+  push_up:
+    action: Push through the front heel and bring the foot forward.
+    outside: Push the floor down with your front foot.
+    inside: Squeeze the front buttock, shoulders level.
+    picture: Like climbing a tall stair with your shopping.
+    feel: Feel the front leg do the lifting.
+  stand_tall:
+    action: Feet together again. Let the dumbbells stop, then change legs.
+    outside: Put the foot back exactly where it started.
+    inside: Knees soft, shoulders down.
+    picture: Like a clock's weight coming to rest.
+    feel: Feel steady before the other leg goes.
+
+checks:
+  - { id: front_heel, ask: "Is your front heel heavy on the floor?", no_means: weight_forward }
+  - { id: swinging, ask: "Are the dumbbells hanging still, or swinging?", no_means: weights_swing }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: chest_falls, looks: "The chest tips forward over the thigh.", why: "The weights are pulling you down.", fix: "Lift your chest, or use lighter dumbbells.", moment: go_down, view: side, pose: { root_pitch: 42, hip_bend_l: 118, hip_bend_r: 30, arm_up: 42 } }
+  - { id: knee_caves, looks: "The front knee falls inwards.", why: "The hip is not holding the thigh.", fix: "Point the front knee over your little toe.", moment: go_down, view: front, pose: { hip_out_l: -14, hip_turn_l: -8 } }
+  - { id: short_step, looks: "The front knee shoots far past the toes.", why: "The foot did not go back far enough.", fix: "Take a longer step back.", moment: go_down, view: side, pose: { ankle_up_l: 34, knee_bend_l: 116, hip_bend_r: 16 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "One leg goes back, then the other. They take turns.", show: { do: show, moment: go_down, view: three_quarter, light: knees } }
+  - { id: how_far, means: "How far do I go?", say: "Back knee close to the floor. Half way is fine today.", show: { do: show, moment: go_down, view: side, light: knees } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe in stepping back and down. Breathe out coming up.", show: { do: show, moment: go_down, view: three_quarter, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Front thigh and buttock, on the leg that stays.", show: { do: show, moment: push_up, view: side, light: buttocks } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Dumbbells travel straight down.", show: { do: show, moment: go_down, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Step back, dip the knee, come back. Watch me once.", show: { do: show, moment: step_back, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: is your front heel heavy?", show: { do: ask, check: front_heel } }
+  - { id: how_many, means: "How many should I do?", say: "Six on each leg is a good start.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Put the dumbbells down and do it without them.", show: { do: change, to: reverse_lunge, why: "The same move with no weight." } }
+  - { id: how_heavy, means: "How heavy should the weights be?", say: "Light enough that you never wobble.", show: { do: hold } }
+  - { id: grip_tired, means: "My hands get tired first.", say: "Rest them on a chair between sets.", show: { do: hold } }
+
+views: { default: three_quarter, depth: side, knees: front, back: side, balance: front }
+easier:
+  - { to: reverse_lunge, why: "The same move with no weight." }
+  - { to: split_squat, why: "The feet stay put, so there is less to balance." }
+harder:
+  - { to: step_up, why: "Lift the whole of you onto a step." }
+swap:
+  - { to: goblet_squat, why: "Both feet stay flat, one weight at the chest." }
+caution:
+  - { who: knee, do: easier, use: glute_bridge }
+  - { who: hip, do: easier, use: glute_bridge }
+  - { who: ankle, do: easier, use: glute_bridge }
+  - { who: balance, do: easier, use: sit_to_stand }
+  - { who: lower_back, do: easier, use: glute_bridge }
+  - { who: high_blood_pressure, do: easier, use: sit_to_stand }
+  - { who: heart, do: ask_doctor }
+  - { who: pregnant, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { depth: ours, tempo: ours, step_length: ours }

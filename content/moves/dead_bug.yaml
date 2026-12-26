@@ -1,0 +1,117 @@
+id: dead_bug
+version: 1
+reviewed_by: null
+names: { en: Dead bug, hi: डेड बग }
+heard_as: [dead bug, deadbug, dying bug, डेड बग, उल्टा कीड़ा]
+not_same_as: [leg_raise, bird_dog]
+goal: On your back, reach one arm and the other leg away, back still.
+group: gym
+base: face_up
+space: A mat, and room to stretch your arms and legs out.
+kit: [mat]
+sides: alternate
+
+moments:
+  - id: set_up
+    pose: { root_pitch: -90, hip_bend: 90, hip_out: 3, knee_bend: 90, arm_up: 90, arm_round: 0, elbow_bend: 4 }
+    contacts: [{ part: back, "on": floor }, { part: hip, "on": floor }, { part: head, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: easy
+    muscles: { main: [belly], help: [thigh_front] }
+    feel: Your lower back resting on the mat.
+    stuck: Put your feet on the floor and start there.
+  - id: reach
+    pose: { root_pitch: -90, hip_bend: 90, hip_out: 3, knee_bend: 90, arm_up: 90, arm_round: 0, elbow_bend: 4, hip_bend_r: 14, knee_bend_r: 8, hip_bend_l: 90, knee_bend_l: 90, arm_up_l: 160, arm_round_l: 8, arm_up_r: 90 }
+    contacts: [{ part: back, "on": floor }, { part: hip, "on": floor }, { part: head, "on": floor }]
+    hands: open
+    seconds: 3
+    breath: out
+    muscles: { main: [belly], help: [thigh_front, shoulders] }
+    feel: Your belly working to keep your back down.
+    stuck: Bend the knee and reach less far.
+  - id: far
+    pose: { root_pitch: -90, hip_bend: 90, hip_out: 3, knee_bend: 90, arm_up: 90, arm_round: 0, elbow_bend: 4, hip_bend_r: 14, knee_bend_r: 8, hip_bend_l: 90, knee_bend_l: 90, arm_up_l: 160, arm_round_l: 8, arm_up_r: 90 }
+    contacts: [{ part: back, "on": floor }, { part: hip, "on": floor }, { part: head, "on": floor }]
+    hands: open
+    seconds: 1.5
+    breath: out
+    muscles: { main: [belly], help: [thigh_front, shoulders] }
+    feel: Belly firm, back still flat.
+    stuck: Bring the leg up a little higher.
+  - id: come_back
+    pose: { root_pitch: -90, hip_bend: 90, hip_out: 3, knee_bend: 90, arm_up: 90, arm_round: 0, elbow_bend: 4 }
+    contacts: [{ part: back, "on": floor }, { part: hip, "on": floor }, { part: head, "on": floor }]
+    hands: open
+    seconds: 2
+    breath: in
+    muscles: { main: [belly], help: [thigh_front, shoulders] }
+    feel: Arm and leg coming home together.
+    stuck: Put both feet down and rest.
+
+keep: [Lower back stays on the mat., Only one arm and one leg move., "Neck soft, head down.", Breath never held.]
+tempo: { usual: 3-1-2-0, learning: 4-1-3-0, count: "Down, two, three. Hold, two. Up, two." }
+
+say:
+  set_up:
+    action: On your back, arms up, knees up over your hips.
+    outside: Press your lower back into the mat.
+    inside: Pull your ribs down and firm your belly.
+    picture: Like a beetle lying on its back.
+    feel: Feel no gap under your lower back.
+  reach:
+    action: Lower one arm behind you and stretch the opposite leg.
+    outside: Reach your hand and heel to opposite walls.
+    inside: Open one hip and one shoulder. Ribs stay down.
+    picture: Like opening a long drawer from both ends.
+    feel: Feel your belly tighten as the leg goes.
+  far:
+    action: Pause. Heel a foot and a half up, back flat.
+    outside: Keep pressing the mat with your lower back.
+    inside: Belly firm, other knee still over your hip.
+    picture: Like the hands of a clock at six.
+    feel: Feel your belly, not your back.
+  come_back:
+    action: Bring your arm and knee back above you.
+    outside: Both come back to the ceiling together.
+    inside: Fold the hip and knee, belly still firm.
+    picture: Like shutting that drawer again.
+    feel: Feel your back flat before the other side.
+
+checks:
+  - { id: back_gap, ask: "Could a hand slide under your lower back?", no_means: back_lifts }
+  - { id: neck_soft, ask: "Is your neck soft, head resting?", no_means: head_lifts }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: back_lifts, looks: "The lower back lifts off the mat.", why: "The leg went further than the belly can hold.", fix: "Bend the knee more and reach less far.", moment: far, view: side, pose: { root_pitch: -82, low_back_bend: -20, mid_back_bend: -12, hip_bend_l: 82, hip_bend_r: 6 } }
+  - { id: other_knee_drops, looks: "The waiting knee falls away too.", why: "Losing track of the leg that stays.", fix: "Keep the other knee right over your hip.", moment: far, view: side, pose: { hip_bend_l: 50, knee_bend_l: 70 } }
+  - { id: same_side, looks: "The arm and leg of one side go together.", why: "Mixing up the pairs.", fix: "Send opposite ones: this arm, that leg.", moment: far, view: above, pose: { arm_up_l: 90, arm_round_l: 0, arm_up_r: 160, arm_round_r: 8 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "One arm and the opposite leg. Then the other two.", show: { do: show, moment: reach, view: three_quarter, light: hands } }
+  - { id: how_far, means: "How far do I go?", say: "Only as far as your lower back stays down.", show: { do: show, moment: far, view: back } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as you reach. Breathe in coming back.", show: { do: show, moment: reach, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Your belly, deep and low.", show: { do: show, moment: far, view: side, light: belly } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Watch the back stay on the mat.", show: { do: show, moment: reach, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "This arm and that leg go away, and come back. Watch once.", show: { do: show, moment: reach, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: could a hand slide under your back?", show: { do: ask, check: back_gap } }
+  - { id: how_many, means: "How many should I do?", say: "Six on each side, slowly.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Move only the leg, and keep that knee bent.", show: { do: show, moment: reach, view: side, speed: slow } }
+  - { id: back_hurts, means: "My lower back hurts in this.", say: "Stop there and hug your knees. Then reach less far.", show: { do: hold } }
+
+views: { default: three_quarter, back: side, arms: above, legs: side }
+easier:
+  - { to: glute_bridge, why: "Lying down, both feet on the floor." }
+harder:
+  - { to: leg_raise, why: "Both legs move together." }
+swap:
+  - { to: bird_dog, why: "The same idea, on hands and knees." }
+caution:
+  - { who: pregnant, do: easier, use: bird_dog }
+  - { who: just_gave_birth, do: ask_doctor }
+  - { who: shoulder, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { cues: ours, tempo: ours, depth: ours }

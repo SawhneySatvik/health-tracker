@@ -1,0 +1,127 @@
+id: one_arm_row
+version: 1
+reviewed_by: null
+names: { en: One-arm row, hi: वन आर्म डंबल रो }
+heard_as: [one arm row, single arm row, dumbbell row, one hand row, ek haath row, वन आर्म रो, एक हाथ वाला रो, डंबल रो]
+not_same_as: [bent_over_row]
+goal: Pull a weight up to your hip with one arm, your back still and long.
+group: dumbbell
+base: standing
+space: A firm chair in front of you, against a wall, so it cannot slide.
+kit: [chair, dumbbell]
+sides: one_then_other
+
+moments:
+  - id: set_up
+    pose: { root_pitch: 64, hip_bend: 80, hip_out: 5, hip_turn: 6, knee_bend: 24, ankle_up: 8, neck_bend: -14, arm_up_r: 60, arm_round_r: 12, wrist_bend_r: -70, forearm_turn_r: -80, arm_up_l: 62, arm_round_l: 4, elbow_bend_l: 6 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hand, side: right, "on": chair }]
+    hands: grip
+    seconds: 3
+    breath: easy
+    muscles: { main: [back], help: [thigh_back, belly] }
+    feel: The weight hanging straight down, and your back long.
+    stuck: Bend your knees a little more, or use a higher seat.
+  - id: pull
+    pose: { root_pitch: 64, hip_bend: 80, hip_out: 5, hip_turn: 6, knee_bend: 24, ankle_up: 8, neck_bend: -14, arm_up_r: 60, arm_round_r: 12, wrist_bend_r: -70, forearm_turn_r: -80, arm_up_l: 11, arm_round_l: 95, elbow_bend_l: 100 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hand, side: right, "on": chair }]
+    hands: grip
+    seconds: 1.5
+    breath: out
+    muscles: { main: [upper_back, back], help: [arm_front, shoulders] }
+    feel: The big muscle behind your armpit starting to pull.
+    stuck: Take a lighter weight, or stop lower.
+  - id: top
+    pose: { root_pitch: 64, hip_bend: 80, hip_out: 5, hip_turn: 6, knee_bend: 24, ankle_up: 8, neck_bend: -14, arm_up_r: 60, arm_round_r: 12, wrist_bend_r: -70, forearm_turn_r: -80, arm_up_l: 11, arm_round_l: 95, elbow_bend_l: 100 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hand, side: right, "on": chair }]
+    hands: grip
+    seconds: 1
+    breath: out
+    muscles: { main: [upper_back, back], help: [arm_front, shoulders] }
+    feel: Your shoulder blade squeezing in towards your spine.
+    stuck: Stop a hand-width lower and hold there.
+  - id: lower
+    pose: { root_pitch: 64, hip_bend: 80, hip_out: 5, hip_turn: 6, knee_bend: 24, ankle_up: 8, neck_bend: -14, arm_up_r: 60, arm_round_r: 12, wrist_bend_r: -70, forearm_turn_r: -80, arm_up_l: 62, arm_round_l: 4, elbow_bend_l: 6 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }, { part: hand, side: right, "on": chair }]
+    hands: grip
+    seconds: 3
+    breath: in
+    muscles: { main: [upper_back, back], help: [arm_front] }
+    feel: Your back slowing the weight all the way down.
+    stuck: Let it down faster and rest your arm.
+
+keep: ["Back long, not rounded.", Both shoulders face the floor., Elbow stays near your side., Breath never held.]
+tempo: { usual: 3-1-2-1, learning: 4-1-3-1, count: "Up, two. Hold. Down, two, three." }
+load:
+  grip: grip
+  path: Straight up from under the shoulder to the hip, and the same way down.
+  put_down: Bend both knees and set the weight on the floor beside your foot before you stand up.
+  let_go: If your back rounds or the weight swings, put it down and rest.
+
+say:
+  set_up:
+    action: Free hand on the chair, hips back, weight hanging down.
+    outside: Press the chair away with your flat hand.
+    inside: Bend at your hips and make your back long.
+    picture: Make your back as flat as a table.
+    feel: Feel the weight pull your arm straight down.
+  pull:
+    action: Pull your elbow back until the weight reaches your hip.
+    outside: Slide your elbow along your shirt.
+    inside: Pull with your back. Your hand is only a hook.
+    picture: Like putting your hand into a back pocket.
+    feel: Feel the side of your back pulling, near the armpit.
+  top:
+    action: Hold for one. Elbow level with your back.
+    outside: Point your elbow at the wall behind you.
+    inside: Squeeze your shoulder blade in towards your spine.
+    picture: Like holding a newspaper under your arm.
+    feel: Feel your back work, not your neck.
+  lower:
+    action: Lower the weight for three until your arm hangs long.
+    outside: Send the weight back to the same spot.
+    inside: Open your elbow slowly and keep your chest still.
+    picture: Like letting a full bucket down into a well.
+    feel: Feel the stretch behind your armpit at the end.
+
+checks:
+  - { id: back_or_arm, ask: "Where are you more tired: your back, or your arm?", no_means: pulling_with_arm }
+  - { id: swing, ask: "Is the weight still for a moment at the top?", no_means: swinging }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: back_rounds, looks: "The back curls like a hill.", why: "The hips stopped bending, so the back did.", fix: "Push your hips back and lift your chest a little.", moment: set_up, view: side, pose: { root_pitch: 50, hip_bend: 66, low_back_bend: 20, mid_back_bend: 16, chest_bend: 12, arm_up_l: 96, arm_up_r: 94 } }
+  - { id: body_twists, looks: "The chest turns open to lift the weight.", why: "The weight is too heavy for the back alone.", fix: "Keep both shoulders facing the floor. Go lighter.", moment: top, view: front, pose: { back_twist: 38 } }
+  - { id: elbow_flares, looks: "The elbow swings out to the side.", why: "The arm is lifting, not the back.", fix: "Brush your side with your elbow.", moment: pull, view: front, pose: { arm_up_l: 62, arm_round_l: 96, elbow_bend_l: 95 } }
+  - { id: shoulder_shrugs, looks: "The shoulder climbs up to the ear.", why: "The neck is helping too much.", fix: "Draw your shoulder away from your ear.", moment: top, view: front, pose: { shrug_l: 24, arm_up_l: 24, neck_bend: 6 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "One arm for the whole set, then the other.", show: { do: show, moment: pull, view: three_quarter, light: hands } }
+  - { id: how_far, means: "How far do I go?", say: "Pull until your elbow is level with your back.", show: { do: show, moment: top, view: side, light: elbows } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as you pull. Breathe in as it goes down.", show: { do: show, moment: pull, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The side of your back, behind the armpit.", show: { do: show, moment: top, view: back, light: upper_back } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Watch the elbow slide back.", show: { do: show, moment: pull, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Lean on the chair, pull the weight to your hip. Watch once.", show: { do: show, moment: pull, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so tell me: is your back or arm tired?", show: { do: ask, check: back_or_arm } }
+  - { id: how_many, means: "How many should I do?", say: "Eight slow ones on each arm is plenty.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Take a lighter weight, or do it with no weight at all.", show: { do: show, moment: set_up, view: side, light: hands } }
+  - { id: how_heavy, means: "How heavy should the weight be?", say: "One you could lift twelve times, with the last two hard.", show: { do: hold } }
+  - { id: where_look, means: "Where do I look?", say: "At the floor, a step ahead of the chair.", show: { do: show, moment: set_up, view: side, light: head } }
+  - { id: no_chair, means: "What if I don't have a chair or bench?", say: "A sofa arm, a low table or a bed works too.", show: { do: show, moment: set_up, view: three_quarter, light: hands } }
+
+views: { default: three_quarter, back: side, elbow: side, shoulders: front, depth: side }
+easier:
+  - { to: face_down_y_raise, why: "Lying down, no weight, and nothing for the back to hold." }
+harder:
+  - { to: bent_over_row, why: "Both arms, and no chair to lean on." }
+swap:
+  - { to: superman, why: "Works the back with no weight." }
+caution:
+  - { who: lower_back, do: easier, use: face_down_y_raise }
+  - { who: wrist, do: avoid }
+  - { who: shoulder, do: avoid }
+  - { who: pregnant, do: ask_doctor }
+  - { who: heart, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { path: ours, tempo: ours, depth: ours, weight: ours }

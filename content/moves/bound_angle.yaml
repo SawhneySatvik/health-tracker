@@ -1,0 +1,103 @@
+id: bound_angle
+version: 1
+reviewed_by: null
+names: { en: Bound angle, hi: बद्ध कोणासन }
+heard_as: [bound angle, baddha konasana, baddha konasan, butterfly, butterfly pose, titli, titli asana, बद्ध कोणासन, तितली, तितली आसन]
+not_same_as: []
+goal: Sit with your soles together and let your hips open by themselves, a little each week.
+group: yoga
+base: seated
+space: One mat, and room for your knees on both sides.
+kit: [mat]
+# The second step on the way to lotus. The knees come down by themselves, over weeks. Nobody presses them.
+sides: both
+
+moments:
+  - id: sit_tall
+    pose: { root_pitch: 6, low_back_bend: 7, mid_back_bend: 3, neck_bend: 3, hip_bend: 92, hip_out: 45, hip_turn: 75, knee_bend: 123, ankle_up: 5, arm_up: 38, arm_round: 5, elbow_bend: 10, forearm_turn: -20 }
+    contacts: [{ part: hip, "on": floor }]
+    hands: open
+    seconds: 5
+    breath: easy
+    muscles: { main: [thigh_inner], help: [back] }
+    feel: Both sit bones heavy, the outer edges of your feet on the floor.
+    stuck: Slide your feet a hand's width further away.
+  - id: open
+    pose: { root_pitch: 6, low_back_bend: 5, mid_back_bend: 1, neck_bend: 4, hip_bend: 92, hip_out: 45, hip_turn: 75, knee_bend: 123, ankle_up: 5, arm_up: 38, arm_round: 5, elbow_bend: 10, forearm_turn: -20, chest_bend: -3 }
+    range: { hip_out: [30, 54], hip_bend: [84, 104], low_back_bend: [0, 10] }
+    contacts: [{ part: hip, "on": floor }]
+    hands: open
+    seconds: 10
+    breath: easy
+    muscles: { main: [thigh_inner], help: [back, hips] }
+    feel: A soft stretch along your inner thighs.
+    stuck: Put a cushion under each knee and lean back on a wall.
+  - id: let_go
+    pose: { root_pitch: 6, low_back_bend: 7, mid_back_bend: 3, neck_bend: 3, hip_bend: 92, hip_out: 45, hip_turn: 75, knee_bend: 123, ankle_up: 5, arm_up: 38, arm_round: 5, elbow_bend: 10, forearm_turn: -20 }
+    contacts: [{ part: hip, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: out
+    muscles: { main: [thigh_inner], help: [back] }
+    feel: Your inner thighs letting go.
+    stuck: Lift each knee with your hands and stretch your legs out.
+
+keep: [Knees never pushed or bounced., Back long., Shoulders loose., Breath slow.]
+tempo: { usual: "Thirty to sixty seconds", learning: "Twenty seconds", count: "In, and out. In, and out." }
+
+say:
+  sit_tall:
+    action: Put your soles together, two hands' width from your body.
+    outside: Rest the outer edges of both feet on the floor.
+    inside: Let both knees fall open by their own weight.
+    picture: Like a book lying open on a table.
+    feel: Feel both hips heavy on the floor.
+  open:
+    action: Hold your ankles, sit tall, and breathe out slowly.
+    outside: Lift your chest away from your feet.
+    inside: With each breath out, let your inner thighs soften.
+    picture: Like a butterfly resting with its wings open.
+    feel: Feel the stretch inside your thighs, never in your knees.
+  let_go:
+    action: Breathe out and let both knees rest where they are.
+    outside: Loosen your hands on your ankles.
+    inside: Let your chest settle, with your back still long.
+    picture: Like wings closing slowly.
+    feel: Feel if one thigh is tighter than the other.
+
+checks:
+  - { id: thighs_not_knees, ask: "Is the stretch in your thighs, and not in your knees?", no_means: knees_pushed }
+  - { id: back_long, ask: "Can you lift your chest a little more, easily?", no_means: slumped }
+
+mistakes:
+  - { id: slumped, looks: "The back rounds and the chest falls over the feet.", why: "Pulling the body down with the arms.", fix: "Let go of your feet a little and lift your chest.", moment: open, view: side, pose: { low_back_bend: 22, mid_back_bend: 12, chest_bend: 8, neck_bend: 20, arm_up: 48, elbow_bend: 42 } }
+  - { id: knees_pushed, looks: "The hands or elbows press the knees to the floor.", why: "Wanting to get there today.", fix: "Take your hands off your knees. Let them hang.", moment: open, view: front, pose: { arm_round: 48, elbow_bend: 38, forearm_turn: -70, arm_up: 38, hip_out: 45, hip_turn: 72, knee_bend: 124 } }
+  - { id: shoulders_up, looks: "The shoulders climb to the ears.", why: "The hands are pulling hard on the feet.", fix: "Soften your hands and lower your shoulders.", moment: open, view: front, pose: { shrug: 21, elbow_bend: 9, arm_up: 33, arm_round: 5, forearm_turn: -26 } }
+
+asks:
+  - { id: which_side, means: "Which leg?", say: "Both together, the soles of your feet touching.", show: { do: show, moment: open, view: front, light: feet } }
+  - { id: how_far, means: "How low should my knees go?", say: "Only as low as they fall. Two hands high is common.", show: { do: show, moment: open, view: front, light: knees } }
+  - { id: breathe, means: "How do I breathe here?", say: "Slowly through your nose. Soften your thighs as you breathe out.", show: { do: show, moment: open, view: three_quarter, light: belly } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Along your inner thighs. Never in your knees.", show: { do: show, moment: open, view: front, light: thigh_inner } }
+  - { id: slower, means: "Go slower.", say: "Slower. Take one more breath.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Chest lifted, back long.", show: { do: show, moment: open, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Sit, join the soles of your feet, and hold your ankles.", show: { do: show, moment: sit_tall, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "You tell me. Is the stretch in your thighs, not your knees?", show: { do: ask, check: thighs_not_knees } }
+  - { id: how_long, means: "How long should I stay?", say: "Thirty seconds to a minute. Then stretch your legs out.", show: { do: show, moment: open, view: three_quarter } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Slide your feet further out, or go back to the easy seat.", show: { do: change, to: easy_seat, why: "The easy seat asks much less of the hips." } }
+  - { id: bounce, means: "Should I bounce my knees?", say: "No. Keep them still. Weight and time do the work.", show: { do: show, moment: open, view: front, light: knees } }
+  - { id: lotus_next, means: "When can I try half lotus?", say: "When this feels easy for a minute, with no knee pain.", show: { do: show, moment: open, view: front, light: hips } }
+
+views: { default: three_quarter, depth: front, back: side, knees: front }
+easier:
+  - { to: easy_seat, why: "Shins crossed, much less stretch." }
+harder:
+  - { to: half_lotus, why: "One foot up, and only when this one is easy." }
+swap:
+  - { to: child_pose, why: "Rest on your shins, with the hips folded." }
+caution:
+  - { who: knee, do: easier, use: easy_seat }
+  - { who: hip, do: easier, use: easy_seat }
+not_today: [recent_operation, just_gave_birth]
+evidence: { seat: expert, no_pressing: expert, angles: ours, hold: ours }

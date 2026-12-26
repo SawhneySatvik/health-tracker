@@ -3,7 +3,7 @@ version: 1
 reviewed_by: null
 names: { en: Squat, hi: स्क्वाट }
 heard_as: [squat, skwat, squats, bodyweight squat, स्क्वाट, स्क्वैट]
-not_same_as: [baithak]
+not_same_as: [sit_to_stand]
 goal: Sit down and stand up with your own weight, feet flat, chest proud.
 group: gym
 base: standing

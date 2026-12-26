@@ -1,0 +1,144 @@
+id: jumping_jack
+version: 1
+reviewed_by: null
+names: { en: Jumping jack, hi: जंपिंग जैक }
+heard_as: [jumping jack, jumping jacks, star jump, side straddle hop, जंपिंग जैक, पीटी वाली कूद]
+not_same_as: [high_knees]
+goal: Jump your feet wide as your arms go up, then jump back in.
+group: gym
+base: standing
+space: An arm's length of clear air all round you, and nothing above.
+kit: []
+sides: both
+
+moments:
+  - id: set_up
+    pose: { hip_out: 2, hip_turn: 5, arm_up: 6, arm_round: 80, elbow_bend: 6, knee_bend: 6, hip_bend: 3, ankle_up: 3 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 1
+    breath: easy
+    muscles: { main: [calf], help: [thigh_front, belly] }
+    feel: Light on the balls of your feet.
+    stuck: Step out to the side in place of jumping.
+  - id: jump_out
+    pose: { root_pitch: 7, hip_out: 11, hip_turn: 18, knee_bend: 8, hip_bend: 6, ankle_up: -30, arm_up: 90, arm_round: 84, elbow_bend: 8 }
+    contacts: []
+    hands: open
+    seconds: 0.4
+    breath: in
+    muscles: { main: [calf, thigh_outer], help: [shoulders, thigh_front] }
+    feel: A small, light hop.
+    stuck: Step one foot out, then the other.
+  - id: wide
+    pose: { root_pitch: 6, hip_out: 18, hip_turn: 34, knee_bend: 24, hip_bend: 20, ankle_up: 5, neck_bend: -6, arm_up: 158, arm_round: 78, elbow_bend: 12 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 0.5
+    breath: in
+    muscles: { main: [thigh_outer, thigh_front], help: [shoulders, calf] }
+    feel: Feet landing quietly, knees giving a little.
+    stuck: Make the hop smaller.
+  - id: jump_in
+    pose: { root_pitch: 7, hip_out: 11, hip_turn: 18, knee_bend: 8, hip_bend: 6, ankle_up: -30, arm_up: 90, arm_round: 84, elbow_bend: 8 }
+    contacts: []
+    hands: open
+    seconds: 0.4
+    breath: out
+    muscles: { main: [thigh_inner, calf], help: [shoulders] }
+    feel: Feet snapping back under you.
+    stuck: Step back in, one foot at a time.
+  - id: together
+    pose: { hip_out: 2, hip_turn: 5, arm_up: 6, arm_round: 80, elbow_bend: 6, knee_bend: 6, hip_bend: 3, ankle_up: 3 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 0.5
+    breath: out
+    muscles: { main: [calf], help: [thigh_front, belly] }
+    feel: Soft feet, ready for the next.
+    stuck: March on the spot until your breath settles.
+
+keep: ["Land softly, knees bent.", Knees follow the toes., Shoulders easy., Breath never held.]
+tempo: { usual: 1-0-1-0, learning: 2-0-2-0, count: "Out, and, in." }
+
+say:
+  set_up:
+    action: Stand tall, feet close, arms by your sides, knees soft.
+    outside: Get light on the front of your feet.
+    inside: Belly gently firm, shoulders down.
+    picture: Like the school PT line, ready to start.
+    feel: Feel your heels ready to lift.
+  jump_out:
+    action: Hop your feet apart and swing your arms up.
+    outside: Push the floor away with your toes.
+    inside: Open your hips and shoulders together.
+    picture: Like opening an umbrella.
+    feel: Feel your feet leave the floor for a moment.
+  wide:
+    action: Land with feet wide, knees bent, hands over your head.
+    outside: Land without a sound.
+    inside: Knees bend over your toes.
+    picture: Like a big star.
+    feel: Feel your knees and ankles soften the landing.
+  jump_in:
+    action: Hop your feet back in and bring your arms down.
+    outside: Bring your feet back under your hips.
+    inside: Pull your thighs together, belly firm.
+    picture: Like that umbrella closing.
+    feel: Feel your inner thighs bring you in.
+  together:
+    action: Land softly, feet under your hips, knees soft.
+    outside: Touch down toes first, then heels.
+    inside: Belly firm, chest tall.
+    picture: Like a rubber ball, not a brick.
+    feel: Feel your calves catch you.
+
+checks:
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+  - { id: loud_feet, ask: "Are your feet loud on the floor, or quiet?", no_means: hard_landing }
+  - { id: knees_ok, ask: "Do your knees feel all right as you land?", no_means: hard_landing }
+
+mistakes:
+  - { id: hard_landing, looks: "Landing with straight, stiff legs.", why: "Going too fast to bend.", fix: "Bend your knees as you land. Make it quiet.", moment: wide, view: side, pose: { knee_bend: 0, hip_bend: 2, ankle_up: 0, root_pitch: 0, hip_turn: 12 } }
+  - { id: knees_cave, looks: "The knees fall in as you land.", why: "The hips are not holding the thighs.", fix: "Send your knees out, over your toes.", moment: wide, view: front, pose: { hip_out: 10, hip_turn: -8, knee_bend: 40, hip_bend: 30, ankle_up: 14 } }
+  - { id: arms_half, looks: "The arms stop at the shoulders.", why: "The shoulders are tired or stiff.", fix: "Reach up over your head, or keep them low.", moment: wide, view: front, pose: { arm_up: 84, elbow_bend: 24 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both sides, together.", show: { do: show, moment: jump_out, view: front, loop: whole } }
+  - { id: how_far, means: "How far do I go?", say: "Feet a little wider than your shoulders. Small hops are fine.", show: { do: show, moment: wide, view: front, light: feet } }
+  - { id: breathe, means: "When do I breathe?", say: "In as you open, out as you close. Any easy rhythm works.", show: { do: show, moment: jump_out, view: front, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "Your calves, shoulders and your heart going faster.", show: { do: show, moment: wide, view: front, light: calf } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Watch the knees bend on landing.", show: { do: show, moment: wide, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Open like a star, then close. Watch it slowly.", show: { do: show, moment: jump_out, view: front, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so listen: are your feet loud, or quiet?", show: { do: ask, check: loud_feet } }
+  - { id: how_many, means: "How many should I do?", say: "Twenty, then get your breath back.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Step out and in. No jump at all.", show: { do: show, moment: wide, view: front, speed: slow } }
+  - { id: neighbours, means: "There are people below, I can't jump.", say: "Step it instead of jumping. No noise that way.", show: { do: show, moment: wide, view: front, light: feet } }
+  - { id: leak, means: "I leak a little when I jump.", say: "That happens to many people. Step it, and skip the jump.", show: { do: hold } }
+
+views: { default: front, knees: front, feet: front, back: side }
+easier:
+  - { to: high_knees, why: "One foot always stays on the floor." }
+  - { to: sit_to_stand, why: "No jump, and a chair to catch you." }
+harder:
+  - { to: mountain_climber, why: "Hands on the floor, so the arms and belly work too." }
+swap:
+  - { to: high_knees, why: "One foot always stays on the floor." }
+caution:
+  - { who: knee, do: avoid }
+  - { who: ankle, do: avoid }
+  - { who: hip, do: avoid }
+  - { who: lower_back, do: avoid }
+  - { who: pregnant, do: avoid }
+  - { who: just_gave_birth, do: avoid }
+  - { who: balance, do: avoid }
+  - { who: shoulder, do: easier, use: high_knees }
+  - { who: heart, do: ask_doctor }
+  - { who: high_blood_pressure, do: ask_doctor }
+  - { who: heart_slowing_medicine, do: ask_doctor }
+  - { who: sugar_lowering_medicine, do: ask_doctor }
+  - { who: eye_pressure, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { pace: ours, landing: ours, cues: ours }

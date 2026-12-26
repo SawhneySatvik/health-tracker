@@ -1,0 +1,116 @@
+id: mountain
+version: 1
+reviewed_by: null
+names: { en: Mountain pose, hi: ताड़ासन }
+heard_as: [mountain, mountain pose, tadasana, tadasan, taadasana, samasthiti, ताड़ासन, समस्थिति]
+not_same_as: []
+goal: Stand so well that standing feels like rest.
+group: yoga
+base: standing
+space: Bare feet on an even floor.
+kit: [mat]
+# The standing pose every other standing pose starts from.
+sides: both
+
+moments:
+  - id: set_up
+    pose: { hip_out: 2, arm_up: 8, arm_round: 60, forearm_turn: 10, elbow_bend: 6 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: easy
+    muscles: { main: [feet], help: [thigh_front] }
+    feel: Your weight between your heels and the balls of your feet.
+    stuck: Stand with your back near a wall.
+  - id: grow
+    pose: { hip_out: 2, arm_up: 14, arm_round: 60, forearm_turn: 60, elbow_bend: 3, low_back_bend: -1, chest_bend: -3, neck_bend: 2 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: in
+    muscles: { main: [thigh_front, back], help: [belly, buttocks] }
+    feel: Your spine getting longer, your palms opening.
+    stuck: Look at one point at eye height.
+  - id: stay
+    pose: { hip_out: 2, arm_up: 14, arm_round: 60, forearm_turn: 60, elbow_bend: 3, low_back_bend: -1, chest_bend: -3, neck_bend: 2 }
+    range: { chest_bend: [-8, 4], neck_bend: [-4, 8] }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 10
+    breath: easy
+    muscles: { main: [thigh_front, back], help: [belly, buttocks, feet] }
+    feel: Steady feet, a quiet breath.
+    stuck: Rest one hand on a chair or a wall.
+  - id: let_go
+    pose: { hip_out: 2, arm_up: 8, arm_round: 60, forearm_turn: 10, elbow_bend: 6 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: open
+    seconds: 4
+    breath: out
+    muscles: { main: [feet], help: [back] }
+    feel: Your arms and shoulders loosening.
+    stuck: Shake out your hands and feet.
+
+keep: [Weight even on both feet., "Knees soft, never locked.", Ribs over hips., Shoulders low.]
+tempo: { usual: "Thirty to sixty seconds", learning: "Twenty seconds", count: "In, and out. In, and out." }
+
+say:
+  set_up:
+    action: Stand with your feet a hand's width apart.
+    outside: Point both feet straight ahead.
+    inside: Share your weight between your heels and toes.
+    picture: Like a tree that has stood there for years.
+    feel: Feel four corners of each foot on the floor.
+  grow:
+    action: Breathe in, grow tall, and turn your palms forward.
+    outside: Let your hands hang a hand's width from your thighs.
+    inside: Lift your kneecaps, without locking your knees.
+    picture: As if a thread lifts the top of your head.
+    feel: Feel your chest open and your shoulders fall.
+  stay:
+    action: Stand quietly, and breathe slowly through your nose.
+    outside: Keep your ears over your shoulders.
+    inside: Let your ribs settle over your hips.
+    picture: Like a mountain while clouds go past.
+    feel: Feel the small sway in your feet.
+  let_go:
+    action: Breathe out, and let your arms hang loose.
+    outside: Let your palms turn back to your thighs.
+    inside: Soften your knees a little.
+    picture: Like a coat hanging on its hook.
+    feel: Feel how you stand now.
+
+checks:
+  - { id: weight_even, ask: "Could you lift your toes without tipping?", no_means: leaning_forward }
+  - { id: shoulders_low, ask: "Are your shoulders loose?", no_means: shoulders_up }
+
+mistakes:
+  - { id: leaning_forward, looks: "The hips push forward and the back sways.", why: "Hanging on the hips, not standing on the feet.", fix: "Bring your hips back over your heels.", moment: stay, view: side, pose: { root_pitch: -10, hip_bend: -10, low_back_bend: -14, mid_back_bend: 14, neck_bend: 14 } }
+  - { id: shoulders_up, looks: "The shoulders are pulled up to the ears.", why: "Trying too hard to be tall.", fix: "Grow from your head. Let your shoulders fall.", moment: stay, view: front, pose: { shrug: 28 } }
+  - { id: slumped, looks: "The chest sinks and the head hangs forward.", why: "Long hours of sitting.", fix: "Lift your chest a finger's width.", moment: stay, view: side, pose: { mid_back_bend: 18, chest_bend: 16, neck_bend: 22 } }
+
+asks:
+  - { id: which_side, means: "Which side is this for?", say: "Both sides at once, weight even on both feet.", show: { do: show, moment: stay, view: front, light: feet } }
+  - { id: how_far, means: "How far apart are my feet?", say: "A hand's width. Wider if you feel shaky.", show: { do: show, moment: set_up, view: front, light: feet } }
+  - { id: breathe, means: "How do I breathe here?", say: "Slowly, in and out through your nose.", show: { do: show, moment: stay, view: three_quarter, light: belly } }
+  - { id: where_feel, means: "Where should I feel it?", say: "In your feet, your thighs, and up your spine.", show: { do: show, moment: stay, view: three_quarter, light: thigh_front } }
+  - { id: slower, means: "Go slower.", say: "Slower. Take one more breath.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Ear, shoulder, hip and ankle in one line.", show: { do: show, moment: stay, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or a stretch?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Just stand tall, with your palms facing ahead.", show: { do: show, moment: grow, view: three_quarter, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "You tell me. Could you lift your toes without tipping?", show: { do: ask, check: weight_even } }
+  - { id: how_long, means: "How long should I stay?", say: "Thirty seconds to a minute.", show: { do: show, moment: stay, view: three_quarter } }
+  - { id: too_hard, means: "I can't stand that long.", say: "Then sit. The easy seat asks for the same long back.", show: { do: change, to: easy_seat, why: "The same tall back, sitting down." } }
+  - { id: dizzy, means: "I feel a little dizzy.", say: "Sit down now, and breathe normally.", show: { do: hold } }
+
+views: { default: three_quarter, back: side, feet: front }
+easier:
+  - { to: easy_seat, why: "The same tall back, sitting down." }
+harder:
+  - { to: tree, why: "The same standing, on one leg." }
+swap:
+  - { to: wall_sit, why: "Standing work with your back on a wall." }
+caution:
+  - { who: balance, do: short_hold }
+not_today: [recent_operation]
+evidence: { standing: expert, angles: ours, hold: ours }

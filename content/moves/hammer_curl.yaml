@@ -1,0 +1,125 @@
+id: hammer_curl
+version: 1
+reviewed_by: null
+names: { en: Hammer curl, hi: हैमर कर्ल }
+heard_as: [hammer curl, hammer curls, neutral grip curl, हैमर कर्ल, हथौड़ा कर्ल]
+not_same_as: [biceps_curl]
+goal: Bend your elbows to bring two dumbbells up, palms facing each other.
+group: dumbbell
+base: standing
+space: One small step all round you.
+kit: [dumbbells]
+sides: both
+
+moments:
+  - id: set_up
+    pose: { hip_out: 5, hip_turn: 6, arm_up: 14, arm_round: 80, elbow_bend: 8 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 2
+    breath: easy
+    muscles: { main: [arm_front, forearm], help: [] }
+    feel: Arms long, thumbs in front.
+    stuck: Sit on a chair with no arms.
+  - id: curl
+    pose: { hip_out: 5, hip_turn: 6, arm_up: 14, arm_round: 80, elbow_bend: 130 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 2
+    breath: out
+    muscles: { main: [arm_front, forearm], help: [] }
+    feel: The thumb side of your forearms working.
+    stuck: Do one arm at a time.
+  - id: top
+    pose: { hip_out: 5, hip_turn: 6, arm_up: 14, arm_round: 80, elbow_bend: 130 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 1
+    breath: out
+    muscles: { main: [arm_front, forearm], help: [] }
+    feel: Forearms firm, wrists straight.
+    stuck: Stop a hand's width lower.
+  - id: lower
+    pose: { hip_out: 5, hip_turn: 6, arm_up: 14, arm_round: 80, elbow_bend: 8 }
+    contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
+    hands: grip
+    seconds: 3
+    breath: in
+    muscles: { main: [arm_front], help: [forearm] }
+    feel: Your arms braking the weight.
+    stuck: Let them hang and shake your hands.
+
+keep: [Palms face each other all the way., Elbows stay by your sides., "Body still, no swinging.", Breath never held.]
+tempo: { usual: 2-1-3-0, learning: 3-1-4-0, count: "Up, two. Hold. Down, two, three." }
+load:
+  grip: grip
+  path: A half circle from beside your thighs to the front of your shoulders.
+  put_down: Lower them to your sides, bend your knees and set them down.
+  let_go: Straighten your arms and let them hang.
+
+say:
+  set_up:
+    action: Stand tall, dumbbells by your thighs, palms facing in.
+    outside: Point your thumbs at the wall in front.
+    inside: Elbows touch your ribs, belly firm.
+    picture: Like holding a hammer in each hand.
+    feel: Feel your feet flat and your shoulders low.
+  curl:
+    action: Bend your elbows and bring the dumbbells to your shoulders.
+    outside: Send your thumbs up to your shoulders.
+    inside: Elbows stay by your ribs. Nothing turns.
+    picture: Like drinking tall glasses of lassi with both hands.
+    feel: Feel it from your elbow to your thumb.
+  top:
+    action: Hold for one. Palms still facing each other.
+    outside: Keep your elbows pointing at the floor.
+    inside: Grip firmly and keep your wrists straight.
+    picture: Like a hammer lifted, about to knock.
+    feel: Feel your shoulders stay low and quiet.
+  lower:
+    action: Lower for three until your arms are long again.
+    outside: Bring the dumbbells back beside your thighs.
+    inside: Open your elbows slowly, palms facing in.
+    picture: Like closing a heavy lid without a bang.
+    feel: Feel your arms work on the way down too.
+
+checks:
+  - { id: palms_in, ask: "Are your palms still facing each other at the top?", no_means: palms_turn }
+  - { id: swing, ask: "Is your body still when the dumbbells go up?", no_means: swinging }
+  - { id: can_talk, ask: "Could you say your name out loud right now?", no_means: holding_breath }
+
+mistakes:
+  - { id: swinging, looks: "The body leans back to throw the weights up.", why: "The weights are too heavy.", fix: "Stand still. Take lighter dumbbells.", moment: curl, view: side, pose: { root_pitch: -8, low_back_bend: -14, mid_back_bend: -8 } }
+  - { id: elbows_forward, looks: "The elbows slide forward and up.", why: "The shoulders are taking over.", fix: "Bring your elbows back to your ribs.", moment: top, view: side, pose: { arm_up: 52, arm_round: 14 } }
+  - { id: palms_turn, looks: "The palms turn up on the way.", why: "The habit of the other curl.", fix: "Thumbs lead. Palms face each other.", moment: top, view: three_quarter, pose: { forearm_turn: 88 } }
+
+asks:
+  - { id: which_side, means: "Which side, arm or leg should I use?", say: "Both arms, together. One at a time is fine too.", show: { do: show, moment: curl, view: front, light: hands } }
+  - { id: how_far, means: "How far do I go?", say: "Up to your shoulders, then all the way down.", show: { do: show, moment: top, view: side, light: hands } }
+  - { id: breathe, means: "When do I breathe?", say: "Breathe out as they go up. Breathe in coming down.", show: { do: show, moment: curl, view: side, loop: whole, light: chest } }
+  - { id: where_feel, means: "Where should I feel it?", say: "The front of your arms, and the thumb side of your forearms.", show: { do: show, moment: top, view: three_quarter, light: forearm } }
+  - { id: slower, means: "Go slower.", say: "Slower. Follow my count.", show: { do: pace, to: slower }, quick: true }
+  - { id: from_the_side, means: "Show me from the side.", say: "From the side. Thumbs lead, elbows stay.", show: { do: show, moment: curl, view: side }, quick: true }
+  - { id: it_hurts, means: "Something hurts while I do this.", say: "Stop there. Is it a sharp pain, or hard work?", show: { do: hold } }
+  - { id: dont_understand, means: "I don't understand what to do.", say: "Hold them like hammers, bend your elbows, lower slowly. Watch.", show: { do: show, moment: curl, view: side, speed: slow, loop: whole } }
+  - { id: am_i_right, means: "Am I doing it right?", say: "I can't see you, so check: palms facing each other?", show: { do: ask, check: palms_in } }
+  - { id: how_many, means: "How many should I do?", say: "Ten, slowly. Two rounds is plenty.", show: { do: hold } }
+  - { id: too_hard, means: "This is too hard for me.", say: "Take lighter dumbbells, or do one arm at a time.", show: { do: show, moment: curl, view: side, speed: slow } }
+  - { id: how_heavy, means: "How heavy should the weights be?", say: "One you can lower slowly every time.", show: { do: hold } }
+  - { id: which_is_better, means: "Is this better than a normal curl?", say: "Both are good. This one works the forearms more.", show: { do: show, moment: top, view: side, light: forearm } }
+
+views: { default: three_quarter, elbows: side, back: side, hands: front }
+easier:
+  - { to: wall_push_up, why: "No weights, and the whole arm works." }
+harder:
+  - { to: one_arm_row, why: "The arm and the back pull together." }
+swap:
+  - { to: biceps_curl, why: "Palms up, more for the front of the arm." }
+caution:
+  - { who: elbow, do: avoid }
+  - { who: wrist, do: ask_doctor }
+  - { who: shoulder, do: ask_doctor }
+  - { who: high_blood_pressure, do: ask_doctor }
+  - { who: heart, do: ask_doctor }
+not_today: [recent_operation]
+evidence: { path: ours, tempo: ours, cues: ours }
