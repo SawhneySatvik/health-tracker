@@ -24,10 +24,11 @@ float raw(vec2 p){
   return min(v,room);
 }
 float solid(vec2 p){return clamp(raw(p),0.,1.);}
+// The picture is a square that covers its half and hangs from the top, so a wide half never cuts off a head.
 vec2 uv(vec2 p){
   vec2 b=mix(vec2(S.x*.60,S.y),vec2(S.x,S.y*.50),tall),o=mix(vec2(S.x*.40,0.),vec2(0.),tall);
   float m=max(b.x,b.y);
-  return clamp((p-o-b*.5)/m+.5,0.,1.);
+  return clamp((p-o-vec2(b.x,m)*.5)/m+.5,0.,1.);
 }
 
 // The person keeps their colour, the place falls back: into the dark at night, into the page by day.

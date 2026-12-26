@@ -43,7 +43,8 @@ h1.title { --title-size: var(--headline); line-height: .98; max-width: 6.2em; }
 .note button { text-decoration: underline; text-underline-offset: 4px; padding: 8px 0; margin: -8px 0 -8px 12px; }
 @keyframes blink { 50% { opacity: .25; } }
 
-.languages { position: absolute; left: 0; max-width: min(100%, 520px); bottom: 32px; }
+.languages { max-width: min(100%, 520px); }
+:global(:root[data-js]) .languages { position: absolute; left: 0; bottom: 32px; }
 .languages > div { text-wrap: balance; }
 .languages p { font-size: var(--small); color: var(--soft); min-height: 26px; }
 .languages button { font: 400 var(--small)/1.5 var(--names); color: var(--soft); padding: 5px 0; margin-right: 18px; white-space: nowrap; transition: color .2s; }
@@ -83,7 +84,7 @@ h1.title { --title-size: var(--headline); line-height: .98; max-width: 6.2em; }
   .actions { gap: 10px; }
   .actions > * { flex: 1 1 auto; padding-inline: 8px; }
   :global(:root[data-js]) .scene[data-note] { top: 44%; }
-  .languages { position: static; margin-top: auto; max-width: none; width: 100%; }
+  :global(:root[data-js]) .languages { position: static; margin-top: auto; max-width: none; width: 100%; }
   .languages > div { text-wrap: wrap; }
   .languages button { margin-right: 15px; }
   .note { margin: -6px 0 14px; font-size: 16px; }
@@ -102,4 +103,32 @@ h1.title { --title-size: var(--headline); line-height: .98; max-width: 6.2em; }
   .languages > div { display: flex; overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--side) * -1); padding-right: 24px; }
   .languages button { flex: none; }
   .demo { padding-top: 10px; }
+}
+@media (min-width: 600px) and (max-aspect-ratio: 9/10) {
+  .title { --title-size: min(56px, 5svh); }
+  h1.title { --title-size: min(78px, 6.8svh); }
+  :global(:lang(hi)) .title { --title-size: min(50px, 4.4svh); }
+  :global(:lang(hi)) h1.title { --title-size: min(68px, 5.8svh); }
+  .text { font-size: 20px; margin: 18px 0 26px; }
+  .actions { width: auto; }
+  .actions > * { padding-inline: 24px; }
+  .languages button { margin-right: 20px; }
+}
+/* a phone on its side */
+@media (min-aspect-ratio: 9/10) and (max-height: 560px) {
+  :global(:root[data-js]) .header { top: 10px; }
+  :global(:root[data-js]) .scene { top: 60px; bottom: 8px; justify-content: flex-start; }
+  .title, :global(:lang(hi)) .title { --title-size: 32px; }
+  h1.title, :global(:lang(hi)) h1.title { --title-size: 38px; }
+  .text { font-size: 16px; line-height: 1.38; margin: 8px 0 12px; }
+  .note { font-size: 16px; margin: -4px 0 10px; }
+  :global(:root[data-js]) .languages { position: static; margin-top: auto; max-width: 100%; }
+  .languages p { display: none; }
+  .languages > div { display: flex; overflow-x: auto; scrollbar-width: none; }
+  .languages button { flex: none; }
+  .demo { padding-top: 10px; min-height: 0; font-size: 16px; }
+  .you, .answer { font-size: 17px; }
+  .ask { gap: 8px 16px; }
+  .breathe { gap: 18px; } .breathe b { font-size: 21px; }
+  .small { margin-top: 10px; }
 }
