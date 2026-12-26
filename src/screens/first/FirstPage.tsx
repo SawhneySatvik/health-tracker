@@ -122,13 +122,13 @@ export function FirstPage() {
           {SCENES.map(({ id, title, text, Demo }, i) => {
             const Title = i ? "h2" : "h1";
             return (
-              <article key={id} id={id} className={css.scene} ref={(el) => { scenes.current[i] = el; }} onFocus={() => { if (Math.round(where()) !== i) goTo(i); }}>
+              <article key={id} id={id} className={css.scene} data-note={(i === 0 && !!note) || undefined} ref={(el) => { scenes.current[i] = el; }} onFocus={() => { if (Math.round(where()) !== i) goTo(i); }}>
                 <Title className={css.title}>{say(title)}</Title>
                 <p className={css.text}>{say(text)}</p>
                 {Demo && <Demo on={resting === i} />}
                 {i === 0 && note && (
-                  <p className={css.note} role="status" data-state={state}><i aria-hidden="true" />{say(note)}
-                    {state === "error" && <button type="button" onClick={() => location.reload()}>{say("state.try_again")}</button>}
+                  <p className={css.note} role="status" data-state={state}><i aria-hidden="true" />
+                    <span>{say(note)}{state === "error" && <button type="button" onClick={() => location.reload()}>{say("state.try_again")}</button>}</span>
                   </p>
                 )}
                 {i === 0 && <div className={css.actions}>{tryIt}<Button onClick={() => goTo(1)}>{say("first.watch")}</Button></div>}

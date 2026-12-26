@@ -87,11 +87,10 @@ export function Coach(props: CoachProps) {
     <section ref={panel} className={css.coach} role="dialog" aria-label={say("coach.name")} tabIndex={-1} inert={!open} data-in={open || undefined} data-danger={danger || undefined}>
       <div ref={spot} className={css.spot} />
       <div className={css.words}>
-        <p className={css.state}>{danger && <i aria-hidden="true" />}{say(label(state, mic))}{note && <small>{note}</small>}</p>
-        {!danger && <p className={css.heard}>{heard}</p>}
+        <p className={css.state}>{danger && <i aria-hidden="true" />}{say(label(state, mic))}{note && !danger && <small>{note}</small>}</p>
+        {!danger && <p className={css.heard}>{heard || (canTalk || reply ? "" : say(mic === "none" ? "coach.mic.none" : "coach.mic.refused"))}</p>}
         <p className={css.reply} data-long={reply.length > 150 || undefined}>{words.map((word, i) => <span key={`${i}${words[0]}`}>{word}</span>)}</p>
         {did && !danger && <p className={css.did}><i aria-hidden="true" />{did}</p>}
-        {!canTalk && !danger && !reply && <p className={css.did}>{say(mic === "none" ? "coach.mic.none" : "coach.mic.refused")}</p>}
       </div>
       {/* Said once, when the coach has finished, so a screen reader doesn't read it word by word. */}
       <p className="unseen" role={danger ? "alert" : "status"}>{open && (danger || state === "listening") ? reply : ""}</p>

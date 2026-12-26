@@ -1,0 +1,17 @@
+{
+  "say": {
+    "hello": "Hi, I'm Taal. I can't see you, so you tell me how it feels. Watch one with me first.",
+    "watch": "Just watch with me today. Ask me anything about it.",
+    "your_turn": "Now you. {n}, with me. Say stop any time.",
+    "again": "Good. From the top.",
+    "ready": "Say carry on when you're ready.",
+    "rep": "That's {n}.",
+    "one_more": "One more.",
+    "last_done": "And that's the last one.",
+    "left": "{n} to go.",
+    "left_one": "One to go.",
+    "all_done": "{n} done. Shake your legs out, and breathe."
+  },
+  "numbers": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"],
+  "counts": { "down": "Down", "two": "two", "three": "three", "four": "four", "hold": "Hold", "up": "Up", "lean": "Lean", "stand": "Stand" }
+}
