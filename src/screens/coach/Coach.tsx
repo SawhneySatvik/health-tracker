@@ -1,0 +1,114 @@
+"use client";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useField, type Mood } from "@/field";
+import { Button, IconButton } from "../parts";
+import { Icon } from "../parts/Icon";
+import { useWords, type WordKey } from "../shell/words";
+import css from "./coach.module.css";
+import type { CoachMic, CoachProps, CoachState } from "./types";
+
+const MOOD: Record<CoachState, Mood> = { away: "still", arriving: "still", listening: "listening", thinking: "thinking", speaking: "speaking", showing: "showing", danger: "danger", leaving: "still" };
+const HERE: readonly CoachState[] = ["arriving", "listening", "thinking", "speaking", "showing", "danger"];
+/** The panel's own words come in when the orb is nearly formed, after the page's words have gone into it. */
+const FORMED = 0.78;
+
+/** With no microphone it can't be listening, so it says what to do instead. */
+function label(state: CoachState, mic: CoachMic): WordKey {
+  if (state !== "listening" || mic === "on") return `coach.${state === "away" ? "leaving" : state}`;
+  return mic === "off" ? "coach.mic.off" : "coach.type.only";
+}
+
+/** The orb and its panel. It knows nothing of the network or the microphone: the page tells it what to show. */
+export function Coach(props: CoachProps) {
+  const { state, level, heard, reply = "", did, tries = [], mic = "off", calls = [], note } = props;
+  const field = useField(), { say } = useWords();
+  const panel = useRef<HTMLElement>(null), spot = useRef<HTMLDivElement>(null), input = useRef<HTMLInputElement>(null);
+  const latest = useRef(props);
+  useEffect(() => { latest.current = props; });
+  const [formed, setFormed] = useState(false), [text, setText] = useState("");
+  const here = HERE.includes(state), danger = state === "danger", canTalk = mic === "on" || mic === "off";
+
+  // where the orb is drawn
+  useEffect(() => {
+    if (!field) return;
+    field.orb.place({
+      panel: () => {
+        if (field.tall) return { x: 0, y: 0, w: innerWidth, h: innerHeight, whole: true };
+        const r = panel.current!.getBoundingClientRect();
+        return { x: r.x, y: r.y, w: r.width, h: r.height };
+      },
+      spot: () => { const r = spot.current!.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height * 0.53, r: Math.min(r.width, r.height) * 0.275 }; },
+      body: () => latest.current.body?.() ?? null,
+    });
+    return field.orb.onMove((n) => setFormed(n > FORMED));
+  }, [field]);
+
+  // it comes, and it goes
+  useEffect(() => {
+    if (!field) return;
+    let on = true;
+    const { orb } = field;
+    if (here && orb.here === 0) { const words = latest.current.from?.() ?? []; if (words.length) orb.gather(field.pixels(words)); }
+    if (here || orb.here > 0) void orb.show(here).then(() => { if (on) (here ? latest.current.onArrived : latest.current.onLeft)?.(); });
+    return () => { on = false; };
+  }, [field, here]);
+  useEffect(() => () => { void field?.orb.show(false); }, [field]);
+
+  useEffect(() => { field?.orb.mood(state === "listening" && mic !== "on" ? "still" : MOOD[state]); }, [field, state, mic]);
+  useEffect(() => { field?.orb.level(level === undefined ? null : typeof level === "function" ? level : () => level); }, [field, level]);
+
+  // focus goes into the panel, and back to where it was
+  useEffect(() => {
+    if (!here || !formed) return;
+    const before = document.activeElement instanceof HTMLElement ? document.activeElement : null, el = panel.current;
+    // on a phone this would bring the keyboard up over the coach
+    const typing = !canTalk && matchMedia("(pointer: fine)").matches;
+    (typing ? input.current : el)?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") latest.current.onClose(); };
+    addEventListener("keydown", onKey);
+    return () => { removeEventListener("keydown", onKey); if (!document.activeElement || document.activeElement === document.body || el?.contains(document.activeElement)) before?.focus({ preventScroll: true }); };
+  }, [here, formed, canTalk]);
+
+  // a phone's keyboard covers the page instead of making it smaller, so the panel moves up by as much
+  useEffect(() => {
+    const view = window.visualViewport;
+    if (!here || !view) return;
+    const move = () => panel.current?.style.setProperty("--keyboard", `${Math.max(0, innerHeight - view.height - view.offsetTop)}px`);
+    move();
+    view.addEventListener("resize", move);
+    view.addEventListener("scroll", move);
+    return () => { view.removeEventListener("resize", move); view.removeEventListener("scroll", move); };
+  }, [here]);
+
+  const send = (e: FormEvent) => { e.preventDefault(); const line = text.trim(); if (line) { setText(""); props.onSend?.(line); } };
+  const words = reply ? reply.split(/(?<=\s)/) : [], open = here && formed;
+
+  return (
+    <section ref={panel} className={css.coach} role="dialog" aria-label={say("coach.name")} tabIndex={-1} inert={!open} data-in={open || undefined} data-danger={danger || undefined}>
+      <div ref={spot} className={css.spot} />
+      <div className={css.words}>
+        <p className={css.state}>{danger && <i aria-hidden="true" />}{say(label(state, mic))}{note && <small>{note}</small>}</p>
+        {!danger && <p className={css.heard}>{heard}</p>}
+        <p className={css.reply} data-long={reply.length > 150 || undefined}>{words.map((word, i) => <span key={`${i}${words[0]}`}>{word}</span>)}</p>
+        {did && !danger && <p className={css.did}><i aria-hidden="true" />{did}</p>}
+        {!canTalk && !danger && !reply && <p className={css.did}>{say(mic === "none" ? "coach.mic.none" : "coach.mic.refused")}</p>}
+      </div>
+      {/* Said once, when the coach has finished, so a screen reader doesn't read it word by word. */}
+      <p className="unseen" role={danger ? "alert" : "status"}>{open && (danger || state === "listening") ? reply : ""}</p>
+      {danger && calls.length > 0 && (
+        <div className={css.calls}>
+          {calls.map(({ name, number }, i) => <a key={number} href={`tel:${number.replace(/[^\d+]/g, "")}`} data-main={i === 0 || undefined} aria-label={say("coach.call", { name, number })}><Icon name="call" size={18} /><b>{number}</b><span>{name}</span></a>)}
+        </div>
+      )}
+      {!danger && tries.length > 0 && <div className={css.tries}>{tries.map((t) => <button key={t.id} type="button" onClick={() => props.onTry?.(t.id)}>{t.name}</button>)}</div>}
+      <form className={css.bar} onSubmit={send}>
+        <IconButton icon="mic" round live={mic === "on"} disabled={!canTalk} name={say(mic === "on" ? "coach.mic.on" : canTalk ? "coach.mic.off" : mic === "none" ? "coach.mic.none" : "coach.mic.refused")} onClick={props.onMic} />
+        <span className={css.type}>
+          <input ref={input} value={text} onChange={(e) => setText(e.target.value)} aria-label={say("coach.type.label")} placeholder={say(canTalk ? "coach.type" : "coach.type.only")} enterKeyHint="send" autoComplete="off" />
+          {text.trim() && <button type="submit" aria-label={say("coach.send")}><Icon name="send" size={18} /></button>}
+        </span>
+        <Button onClick={props.onClose}>{say("coach.done")}</Button>
+      </form>
+    </section>
+  );
+}

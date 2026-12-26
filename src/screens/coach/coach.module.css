@@ -1,0 +1,58 @@
+/* On a laptop it takes the page's half, so the person stays in view. The orb and the light round the edge are drawn by the field. */
+.coach {
+  position: fixed; z-index: 3; left: 16px; top: 16px; bottom: 16px; width: min(43vw + 8px, 640px);
+  padding: 0 calc(var(--side) - 16px) 40px; display: flex; flex-direction: column; border-radius: 14px;
+  visibility: hidden; transition: visibility 0s .3s; outline: none;
+}
+.coach[data-in] { visibility: visible; transition: none; }
+.coach > * { opacity: 0; translate: 0 8px; transition: opacity .3s, translate .4s var(--settle); }
+.coach[data-in] > * { opacity: 1; translate: 0 0; }
+
+.spot { flex: 0 1 min(46svh, 400px); min-height: 150px; }
+.words { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.state { color: var(--lit); font-size: 17px; min-height: 26px; display: flex; align-items: center; gap: 10px; }
+.state small { margin-left: auto; font-size: var(--small); font-weight: 400; color: var(--soft); }
+.heard { font-size: 21px; line-height: 1.4; color: var(--soft); min-height: 30px; margin-top: 6px; }
+.reply { font-size: var(--coach); line-height: 1.25; letter-spacing: -.02em; font-weight: 500; margin-top: 10px; min-height: 3.75em; text-wrap: pretty; }
+.reply[data-long] { font-size: calc(var(--coach) * .8); line-height: 1.34; letter-spacing: -.012em; }
+:global(:lang(hi)) .reply { letter-spacing: 0; line-height: 1.4; }
+.reply span { animation: say .28s linear both; }
+@keyframes say { from { opacity: 0; } }
+.did { min-height: 26px; margin-top: 14px; font-size: 17px; color: var(--soft); display: flex; gap: 10px; align-items: center; }
+.did i { width: 10px; height: 10px; flex: none; background: var(--lit); }
+
+.tries { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 16px; }
+.tries button { height: 42px; padding: 2px 15px 0; border-radius: var(--corner); font-size: 16.5px; box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .2s; }
+.tries button:hover { box-shadow: inset 0 0 0 1px var(--lit); }
+.bar { display: flex; gap: 10px; margin-top: 14px; }
+.words + p + .bar { margin-top: auto; }
+.type { position: relative; flex: 1; min-width: 0; }
+.type input { width: 100%; height: var(--tap); border-radius: var(--corner); padding: 2px 48px 0 18px; background: var(--lift); box-shadow: inset 0 0 0 1px var(--line); }
+.type input::placeholder { color: var(--soft); opacity: 1; }
+.type input:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--lit); }
+.type button { position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; display: grid; place-items: center; color: var(--lit); }
+
+/* Danger is still, grey and plain: what to do, and who to call. */
+.coach[data-danger] .spot { flex-basis: min(30svh, 260px); }
+.coach[data-danger] .state { color: var(--stop); font-weight: 500; }
+.coach[data-danger] .state i { width: 12px; height: 12px; background: var(--stop); }
+.calls { display: grid; gap: 10px; margin-top: 22px; }
+.calls a { min-height: 62px; padding: 6px 20px; border-radius: var(--corner); display: flex; align-items: center; gap: 14px; box-shadow: inset 0 0 0 1px var(--open); }
+.calls b { font-size: 24px; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
+.calls span { margin-left: auto; text-align: right; font-size: 17px; line-height: 1.25; }
+.calls a[data-main] { background: var(--ink); color: var(--page); box-shadow: none; }
+
+@media (max-width: 760px), (max-aspect-ratio: 9/10) {
+  .coach { left: 0; right: 0; width: auto; top: 36svh; bottom: var(--keyboard, 0px); padding: 0 28px max(26px, env(safe-area-inset-bottom)); border-radius: 0; }
+  .spot { flex-basis: 20svh; min-height: 84px; }
+  .heard { font-size: 17.5px; min-height: 25px; margin-top: 2px; }
+  .reply { min-height: 3.75em; margin-top: 6px; }
+  .did { margin-top: 8px; font-size: 16px; }
+  .tries { padding-top: 10px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -28px; padding-right: 28px; }
+  .tries button { flex: none; padding: 2px 13px 0; font-size: 16px; }
+  .bar { gap: 8px; margin-top: 12px; }
+  .coach[data-danger] { top: 24svh; }
+  .coach[data-danger] .spot { flex-basis: 15svh; }
+  .calls { margin-top: 14px; }
+  .calls a { min-height: 56px; }
+}

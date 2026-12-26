@@ -17,7 +17,7 @@ void main(){
   vec2 c=floor(p/g),at=g<2.?p:(c+.5)*g;
   float sc=clamp(solid(at)-push*.75,0.,1.),on=1.,square=1.;
   if(g>1.){
-    on=sc>0.&&h(c*1.7+g)<pow(min(sc*1.1,1.),1.35)?1.:0.;
+    on=step(h(c*1.7+g)+.0002,pow(min(sc*1.1,1.),1.35))*step(.001,sc);
     vec2 f=abs(fract(p/g)-.5);
     square=step(max(f.x,f.y),.5-mix(.04,.22,h(c+5.))*(.35+g/16.));
   }
