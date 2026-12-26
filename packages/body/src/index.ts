@@ -9,3 +9,4 @@ export { measure, type Measured } from "./measure.ts";
 export { LIMITS } from "./limits.ts";
 export { degreesOf, type Degrees, type Pose } from "./turns.ts";
 export { GARMENTS, type Garment } from "./cloth.ts";
+export { faults, repStart, bellAt } from "./faults.ts";

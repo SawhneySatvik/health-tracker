@@ -13,7 +13,7 @@ sides: both
 
 moments:
   - id: set_up
-    pose: { hip_out: 9, hip_turn: 12, arm_up: 8, arm_round: 60, elbow_bend: 8 }
+    pose: { hip_out: 7, hip_turn: 12, arm_up: 8, arm_round: 60, elbow_bend: 8 }
     range: { hip_out: [4, 20] }
     contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
     hands: open
@@ -23,7 +23,7 @@ moments:
     feel: Your weight spread over your whole foot.
     stuck: Stand near a wall or hold a table.
   - id: go_down
-    pose: { root_pitch: 30, hip_bend: 104, hip_out: 14, hip_turn: 14, knee_bend: 98, ankle_up: 24, low_back_bend: 2, chest_bend: -4, neck_bend: -12, arm_up: 84, arm_round: 6, elbow_bend: 8 }
+    pose: { root_pitch: 37, hip_bend: 121, hip_out: 12, hip_turn: 10, knee_bend: 115, ankle_up: 32, low_back_bend: 4, chest_bend: 0, neck_bend: -16, arm_up: 116, arm_round: 6, elbow_bend: 8 }
     range: { knee_bend: [45, 115], hip_bend: [50, 122], ankle_up: [12, 32], root_pitch: [14, 40] }
     contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
     hands: open
@@ -34,7 +34,7 @@ moments:
     feel: The front of your thighs and your buttocks slowly loading.
     stuck: Stop at this height and stand up. This is your depth today.
   - id: bottom
-    pose: { root_pitch: 30, hip_bend: 104, hip_out: 14, hip_turn: 14, knee_bend: 98, ankle_up: 24, low_back_bend: 2, chest_bend: -4, neck_bend: -12, arm_up: 88, arm_round: 4, elbow_bend: 6 }
+    pose: { root_pitch: 37, hip_bend: 121, hip_out: 12, hip_turn: 10, knee_bend: 115, ankle_up: 32, low_back_bend: 4, chest_bend: 0, neck_bend: -16, arm_up: 122, arm_round: 4, elbow_bend: 8 }
     range: { knee_bend: [45, 115], hip_bend: [50, 122], ankle_up: [12, 32], root_pitch: [14, 40] }
     contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
     hands: open
@@ -44,7 +44,7 @@ moments:
     feel: Your weight over the middle of your feet, heels heavy.
     stuck: Put your hands on your thighs, push, and stand.
   - id: drive_up
-    pose: { hip_out: 9, hip_turn: 12, arm_up: 14, arm_round: 40, elbow_bend: 8 }
+    pose: { hip_out: 7, hip_turn: 12, arm_up: 14, arm_round: 40, elbow_bend: 8 }
     contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
     hands: open
     seconds: 2
@@ -54,7 +54,7 @@ moments:
     feel: The floor pushing back, and your buttocks working near the top.
     stuck: Push harder through your heels and breathe out.
   - id: stand_tall
-    pose: { hip_out: 9, hip_turn: 12, arm_up: 8, arm_round: 60, elbow_bend: 8 }
+    pose: { hip_out: 7, hip_turn: 12, arm_up: 8, arm_round: 60, elbow_bend: 8 }
     contacts: [{ part: heel, "on": floor }, { part: ball, "on": floor }]
     hands: open
     seconds: 1

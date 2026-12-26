@@ -102,6 +102,7 @@ export function onTheWay(plan: Plan, index: number, through: number, life?: Part
   const { stands, rest } = plan, b = stands[index], a = stands[(index + stands.length - 1) % stands.length], t = clamp(through, 0, 1), s = ease(t);
   const pace = (k: DegreeKey) => (!b.first.size ? s : ease(b.first.has(k) ? t / (1 - LEAD) : (t - LEAD) / (1 - LEAD)));
   const degrees = Object.fromEntries(DEGREE_KEYS.map((k) => [k, a.degrees[k] + (b.degrees[k] - a.degrees[k]) * pace(k) + (life?.[k] ?? 0)])) as Degrees;
+  leanWithTheLegs(degrees, a, b, s);
   let local = localTurns(rest, degrees, b.hand);
   if (a.hand !== b.hand) { const was = localTurns(rest, degrees, a.hand); local = Object.fromEntries(Object.entries(local).map(([k, q]) => [k, between(was[k], q, s)])); }
 
@@ -116,6 +117,16 @@ export function onTheWay(plan: Plan, index: number, through: number, life?: Part
   const moves = skinMoves(rest, free.bones), aims = new Map<Pin, number[]>();
   for (const p of [...leaving, ...landing]) aims.set(p, pullsOf(p, rest, surfaceOf(plan, p.on)).map((x) => { const now = reading(x, rest, moves); return now + (x.to - now) * weight(p); }));
   return fit(plan, local, root, all, tilt, (p) => aims.get(p) ?? null).bones;
+}
+/**
+ * With a foot flat on the floor the trunk's lean isn't free: it is what hip, knee and ankle leave over. So when one of them
+ * leads, the trunk goes with it. Without this, a squat that starts at the hips would fall backwards half way down.
+ */
+function leanWithTheLegs(d: Degrees, a: Stand, b: Stand, s: number) {
+  const pins = [...a.pins, ...b.pins], flat = (["l", "r"] as const).filter((x) => [a, b].every((st) => ["heel", "ball"].every((p) => st.pins.some((q) => q.key === `${p}_${x}:floor`))));
+  if (!flat.length || b.first.has("root_pitch") || pins.some((p) => limbOf(p)?.startsWith("arm") || TRUNK.includes(p.part))) return;
+  const legs = (g: Degrees) => flat.reduce((sum, x) => sum + g[`hip_bend_${x}`] - g[`knee_bend_${x}`] + g[`ankle_up_${x}`], 0) / flat.length, over = (st: Stand) => st.degrees.root_pitch - legs(st.degrees);
+  d.root_pitch = legs(d) + over(a) * (1 - s) + over(b) * s;
 }
 const same = (p: Pin, q: Pin) => p.held!.every((x, i) => Math.abs(x - q.held![i]) < 1e-6);
 
