@@ -2,12 +2,14 @@ import "server-only";
 import type { BodyMoment } from "@taal/body";
 import { check, type Card, type Language, type Order } from "@taal/cards";
 import { fixed, help, sort, type Sign } from "@taal/rules";
+import { whyResting } from "@taal/sarvam-router";
 import type { TurnEvent } from "@/turn.ts";
 import { isEcho, isOwnLine } from "@/voice/echo.ts";
-import { ladder } from "./ladder.ts";
+import { ladder, wordsFor } from "./ladder.ts";
 import { Sentences } from "./sentences.ts";
 
-export interface Until { signal: AbortSignal; /** Milliseconds since 1970. */ deadline: number }
+/** Both times are in milliseconds since 1970. The first piece has to be there by `firstBy`. */
+export interface Until { signal: AbortSignal; deadline: number; firstBy?: number }
 export type Piece = { order: unknown } | { text: string };
 /** What a turn needs from the outside. The real one is Sarvam; tests use their own. */
 export interface Voices {
@@ -31,6 +33,8 @@ export interface Turn {
 export const FIRST_SOUND = 4_000;
 /** What is kept back for turning the words into sound. */
 const FOR_VOICE = 1_100;
+/** Once the coach is talking it may finish, up to here. */
+const LONGEST = 12_000;
 
 /** A line of events that several workers fill and one reader empties. */
 class Line {
@@ -91,7 +95,7 @@ export async function* turn(t: Turn, v: Voices, now = Date.now): AsyncGenerator<
       const say = (s: string) => {
         const k = n++; sentences.push(s);
         // Each sentence goes to the voice at once. They are handed over in order.
-        const sound = t.aloud ? collect(v.speak(s, language, k ? { signal: stop.signal, deadline: now() + 6_000 } : u)) : null;
+        const sound = t.aloud ? collect(v.speak(s, language, { signal: stop.signal, deadline: start + LONGEST, firstBy: k ? undefined : deadline })) : null;
         voices = voices.then(async () => { line.push({ is: "say", n: k, words: s }); if (sound) for await (const s of sound) line.push({ is: "sound", n: k, ...s }); }).catch(() => undefined);
       };
       const act = (order: Order) => { if (order.do === "stop_for_safety") line.push(inDanger(SIGNS_OF[order.sign] ?? "sharp_pain")); else line.push({ is: "do", order }); };
@@ -100,29 +104,32 @@ export async function* turn(t: Turn, v: Voices, now = Date.now): AsyncGenerator<
       await voices;
     }
 
+    /** True when something was said. The body moves once at most: a second order would undo the first. */
     async function think(words: string, act: (o: Order) => void, say: (s: string) => void): Promise<boolean> {
-      const own = new AbortController(), late = setTimeout(() => own.abort(), Math.max(0, deadline - FOR_VOICE - now()));
-      const until = { signal: AbortSignal.any([stop.signal, own.signal]), deadline: deadline - FOR_VOICE };
-      let wrong: { order: unknown; allowed: string[] } | undefined, spoke = 0, ended = false;
+      const own = new AbortController(), firstBy = deadline - FOR_VOICE, late = setTimeout(() => own.abort(), Math.max(0, firstBy - now()));
+      const until = { signal: AbortSignal.any([stop.signal, own.signal]), deadline: start + LONGEST, firstBy };
+      let wrong: { order: unknown; allowed: string[] } | undefined, spoke = 0, done: Order | undefined;
+      const speak = (all: string[]) => { for (const s of all) { clearTimeout(late); say(s); spoke++; } };
       try {
         for (let tries = 0; tries < 2; tries++) {
-          const cut = new Sentences(); wrong = tries ? wrong : undefined; let bad = false;
+          const cut = new Sentences(); let again = false;
           for await (const p of v.answer(words, until, wrong)) {
             if ("credits" in p) { credits += p.credits; continue; }
-            if ("order" in p) {
-              const c = check(p.order, t.card);
-              const change = c.ok && c.order.do === "change" && !t.mayChange(c.order.to);
-              if (!c.ok || change) { wrong = { order: p.order, allowed: c.ok ? [...t.card.easier, ...t.card.harder, ...t.card.swap].map((x) => x.to).filter(t.mayChange) : c.allowed }; bad = true; break; }
-              act(c.order); ended = c.order.do === "stop_for_safety";
-              if (ended) return true;
-            } else for (const s of cut.add(p.text)) { say(s); spoke++; }
+            if ("text" in p) { speak(cut.add(p.text)); continue; }
+            if (done) continue;
+            const c = check(p.order, t.card), barred = c.ok && c.order.do === "change" && !t.mayChange(c.order.to);
+            if (c.ok && !barred) { done = c.order; act(done); if (done.do === "stop_for_safety") return true; continue; }
+            wrong = { order: p.order, allowed: c.ok ? [...t.card.easier, ...t.card.harder, ...t.card.swap].map((x) => x.to).filter(t.mayChange) : c.allowed };
+            // Words already on their way can't be taken back, so then there is no second try.
+            again = !spoke; break;
           }
-          if (bad) continue;
-          for (const s of cut.end()) { say(s); spoke++; }
-          return spoke > 0;
+          if (again) continue;
+          speak(cut.end());
+          break;
         }
-        return false;
-      } catch { return spoke > 0; } finally { clearTimeout(late); }
+      } catch { /* whatever was said and done so far stands */ } finally { clearTimeout(late); }
+      if (!spoke && done) { const s = wordsFor(done, t.card); if (s) say(s); return true; }
+      return spoke > 0;
     }
 
     async function* collect(it: AsyncIterable<{ mime: string; bytes: Uint8Array } | { credits: number }>) {
@@ -137,7 +144,4 @@ export async function* turn(t: Turn, v: Voices, now = Date.now): AsyncGenerator<
 
 const SIGNS_OF: Record<string, Sign> = { emergency: "emergency", dizzy: "dizzy", low_sugar: "low_sugar", sharp_pain: "sharp_pain", despair: "despair" };
 /** A limit was reached. Not a fault, and it says so. */
-function resting(e: unknown): TurnEvent | null {
-  const why = (e as { resting?: unknown })?.resting;
-  return why === "visitor" || why === "day" || why === "all" ? { is: "resting", why } : null;
-}
+function resting(e: unknown): TurnEvent | null { const why = whyResting(e); return why ? { is: "resting", why } : null; }

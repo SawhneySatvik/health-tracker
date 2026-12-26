@@ -17,3 +17,17 @@ export function ladder(card: Card, now: BodyMoment | null, tried: string[], mayC
   if (easier) return { order: { do: "change", to: easier.to, why: easier.why }, words: easier.why };
   return { order: { do: "show", moment: card.moments[0].id, speed: "slow", loop: "whole" }, words: say.action! };
 }
+
+/** The card's own words for something the body is doing, when the model moved it and said nothing. */
+export function wordsFor(order: Order, card: Card): string {
+  const action = (id: string) => card.say[id]?.action ?? card.say[card.moments[0].id].action!;
+  switch (order.do) {
+    case "show": return card.asks.find((a) => a.show.do === "show" && order.light && a.show.moment === order.moment && a.show.light === order.light)?.say ?? action(order.moment);
+    case "explain": return card.say[order.moment]?.[order.style] ?? action(order.moment);
+    case "show_mistake": return card.mistakes.find((m) => m.id === order.id)?.fix ?? "";
+    case "ask": return card.checks.find((c) => c.id === order.check)?.ask ?? "";
+    case "change": return [...card.easier, ...card.harder, ...card.swap].find((c) => c.to === order.to)?.why ?? "";
+    case "pace": return card.asks.find((a) => a.show.do === "pace" && a.show.to === order.to)?.say ?? "";
+    default: return "";
+  }
+}

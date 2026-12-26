@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { RouterError } from "@taal/sarvam-router";
 import type { TurnEvent } from "@/turn.ts";
 import { card as load } from "../cards.ts";
 import { ladder } from "./ladder.ts";
@@ -72,6 +73,19 @@ describe("a turn", () => {
       expect(all).toContainEqual({ is: "say", n: 0, words: card.say.bottom.outside });
     }
   });
+  it("speaks for the model when it moves the body and says nothing", async () => {
+    const all = await run(ask("am I low enough"), voices({ async *answer() { yield { order: { do: "ask", check: "heels_touch" } }; } }));
+    expect(kinds(all)).toEqual(["heard", "hold", "do", "say", "sound", "end"]);
+    expect(all).toContainEqual({ is: "say", n: 0, words: "Are your heels still touching the floor?" });
+  });
+  it("moves the body once, whatever the model asks for", async () => {
+    const all = await run(ask("show me"), voices({ async *answer() { yield { order: { do: "show", moment: "bottom" } }; yield { order: { do: "pace", to: "slower" } }; yield { text: "Watch." }; } }));
+    expect(all.filter((e) => e.is === "do")).toHaveLength(1);
+  });
+  it("lets the coach finish a sentence that began in time", async () => {
+    const all = await run(ask("tell me"), voices({ async *answer(_w, u) { yield { text: "First part. " }; await wait(3_200, u.signal); yield { text: "Second part." }; } }));
+    expect(all.filter((e) => e.is === "say")).toHaveLength(2);
+  }, 8_000);
   it("never lets the coach change to a move this person may not do", async () => {
     const all = await run(ask("too easy"), voices({ async *answer() { yield { order: { do: "change", to: "goblet_squat", why: "harder" } }; yield { text: "Take a dumbbell." }; } }));
     expect(JSON.stringify(all)).not.toMatch(/goblet|dumbbell/);
@@ -86,7 +100,7 @@ describe("a turn", () => {
     await run(ask("which leg?", { aloud: false }), voices({ speak })); expect(speak).not.toHaveBeenCalled();
   });
   it("says so when a limit is reached, and when nothing was heard", async () => {
-    const full = Object.assign(new Error("full"), { resting: "day" });
+    const full = new RouterError("cap_reached", "full", { limit: "day" });
     expect(kinds(await run(ask("", { said: { sound: { bytes: new Uint8Array(1), mime: "audio/wav" } } }), voices({ hear: async () => { throw full; } })))).toEqual(["resting", "end"]);
     expect(kinds(await run(ask("which leg?"), voices({ danger: async () => { throw full; } })))).toEqual(["heard", "hold", "resting", "end"]);
     expect(kinds(await run(ask("   "), voices()))).toEqual(["lost", "end"]);
