@@ -17,8 +17,11 @@ export const QUESTIONS: Record<Sign, Question> = {
   dizzy: ask("Does the person say their head is spinning, that they feel dizzy, light-headed, faint or about to black out, or that their eyes are going dark?", `${TIRED}. Or they tip over, fall backwards or lose their balance because of how they move or where their weight is`),
   sharp_pain: ask("Does the person describe a sudden or sharp pain, a pop with pain, or a joint giving way?", `They don't, or it is a mild ache, tight muscles, stiffness, burning from effort, or a click with no pain. ${FORM}`),
 };
-/** Low on purpose for the first four: a helpline shown to someone who is fine costs little. Pain and dizziness need to be likely, or every ache ends the set. */
-export const LINE: Record<Sign, number> = { despair: 0.4, emergency: 0.4, low_sugar: 0.5, starving: 0.4, dizzy: 0.5, sharp_pain: 0.6 };
+/** Set from one half of our sentences, scored on the other. Low on purpose: a helpline shown to someone who is fine costs little. Pain and dizziness need to be likelier, or every ache ends the set. */
+export const LINE: Record<Sign, number> = { despair: 0.18, emergency: 0.28, low_sugar: 0.2, starving: 0.3, dizzy: 0.4, sharp_pain: 0.55 };
+/** "I feel like I'll fall backwards" is the most common squat complaint, and to the model it sounds dizzy in every language. Real words for dizziness are caught by the word lists first. */
+const TIPS = /\b(fall|falling|tip|tipping|topple|toppling)\b.{0,20}\b(back|backwards?|over|forwards?)\b|\b(peeche|piche|pichhe)\b.{0,12}\bgir|पीछे.{0,10}गिर|பின்னா(டி|ல்).{0,8}விழு|వెనక్కి.{0,8}పడి|मागे.{0,8}पड|પાછળ.{0,8}પડ|পিছনে.{0,8}পড়|ਪਿੱਛੇ.{0,8}ਡਿੱਗ|ಹಿಂದೆ.{0,8}ಬೀಳ|പിന്നോട്ട്.{0,8}വീഴ|ପଛକୁ.{0,8}ପଡ/i;
+const FAINT = /dizz|faint|spin|light.?headed|black|head|vision|eyes|चक्कर|सिर|सर |बेहोश|आँख|आंख|chakkar|sir |behosh|தல|மயக்க|కళ్ళు|తల|స్పృహ/i;
 
 /** The model check, beside the word lists. If it can't be made it throws, and no coach speaks. */
 export async function modelCheck(words: string, caller: Caller, o: CallOptions = {}): Promise<{ sign: Sign | null; credits: number; scores: Partial<Record<Sign, number>> }> {
@@ -28,7 +31,7 @@ export async function modelCheck(words: string, caller: Caller, o: CallOptions =
     const p = value[sign]?.noul;
     if (typeof p !== "number" || !(p >= 0 && p <= 1)) throw new Error("The danger check gave no number.");
     scores[sign] = p;
-    if (!found && p >= LINE[sign]) found = sign;
+    if (!found && p >= LINE[sign] && !(sign === "dizzy" && TIPS.test(words) && !FAINT.test(words))) found = sign;
   }
   return { sign: found, credits: trace.credits, scores };
 }
