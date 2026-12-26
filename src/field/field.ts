@@ -12,7 +12,7 @@ import { rgb, TONES, type Rgb } from "./tones";
 import { words } from "./words";
 
 /** The same question the stylesheets ask: picture on top, or picture on the right. */
-export const TALL = "(max-width: 760px), (max-aspect-ratio: 9/10)";
+export const TALL = "(max-width: 34em), (max-aspect-ratio: 9/10)";
 const CALM = "(prefers-reduced-motion: reduce)";
 
 const CHANGE = 1300, OTHER_LIGHT = 1700;
@@ -20,8 +20,11 @@ const CHANGE = 1300, OTHER_LIGHT = 1700;
 const LANDED = 0.84;
 
 export interface Field {
-  /** The picture breaks up and re-forms as another place, or as nothing. `word` forms out of its pixels. */
-  go(place: PlaceId | null, o?: { word?: HTMLElement | null; landed?: () => void; at_once?: boolean }): Promise<void>;
+  /**
+   * The picture breaks up and re-forms as another place, or as nothing. `word` forms out of its pixels.
+   * `turn` is for the live body, when it is to do something else: it is called once the old picture is kept, and the change goes from that to the new one.
+   */
+  go(place: PlaceId | null, o?: { word?: HTMLElement | null; landed?: () => void; at_once?: boolean; turn?: () => void }): Promise<void>;
   /** Stays part-way between two places, k from 0 to 1. For a page whose scroll moves the pixels. */
   hold(from: PlaceId, to: PlaceId, k: number): void;
   /** The headlines that leave and arrive while it is held part-way. */
@@ -127,7 +130,7 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
 
   // ---- changing from one place to another
   function filmsOn() {
-    const seen = [a, b].filter((e, i) => e.place && e.light === light && (i ? k > 0 || change || held : k < 1)).map((e) => e.place!);
+    const seen = [a, b].filter((e, i) => e.place && e.light === light && (i ? k > 0 || change : k < 1)).map((e) => e.place!);
     if (seen.length) void reel.show([...new Set(seen)], light);
   }
 
@@ -150,9 +153,13 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
   }
 
   /** Starts when the new still is in, and after any change that is already running has hurried to its end. */
-  function changeTo(to: End, ms: number, o: { word?: HTMLElement | null; landed?: () => void }): Promise<void> {
+  function changeTo(to: End, ms: number, o: { word?: HTMLElement | null; landed?: () => void; turn?: () => void }): Promise<void> {
     return new Promise((done) => {
-      const run = () => begin(to, ms, o, done);
+      const run = () => {
+        if (o.turn && a.place === "live") { reel.keep(); a = { place: "was", light: a.light }; }
+        o.turn?.();
+        begin(to, ms, o, done);
+      };
       let started = false;
       const start_ = () => {
         if (started) return;
@@ -175,7 +182,7 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
 
   /** The 3D body is what the page is about, so it moves even when less movement is asked for. */
   const liveOn = () => (a.place === "live" && k < 1) || (b.place === "live" && k > 0);
-  const focus = (place: PlaceId | null): Focus => (place === "live" ? reel.focus() : PLACES[place ?? "lake"].focus);
+  const focus = (place: PlaceId | null): Focus => (place === "live" ? reel.focus() : place === "was" ? reel.stood() : PLACES[place ?? "lake"].focus);
 
   // ---- one frame
   function advance(dt: number, now: number) {
@@ -236,14 +243,17 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
   }
 
   let raf = 0, was = performance.now(), odd = false;
-  const times: number[] = [];
+  const times: number[] = []; let timed = false;
   /** A weak device shows itself in its first second: then the films stop, and it draws half as often, at half the detail. */
   function judge(gap: number) {
-    if (weak || times.length >= 50 || !a.place || change || calm() || liveOn()) return;
+    if (weak || times.length >= 50 || !a.place || change || calm()) return;
+    // a live body takes time of its own, and looks after itself
+    const live = liveOn(); if (live !== timed) { timed = live; times.length = 0; }
     times.push(gap);
-    if (times.length < 50) return;
-    const middle = [...times].sort((x, y) => x - y)[25];
-    if (middle < 26) return;
+    if (times.length < (live ? 30 : 50)) return;
+    const middle = [...times].sort((x, y) => x - y)[times.length >> 1];
+    if (live) times.length = 50;
+    if (middle < (live ? 48 : 26)) return;
     weak = true;
     g.free(); build(); resize(); filmsOn(); reel.pause(false);
   }
@@ -275,9 +285,9 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
   return {
     go(place, o = {}) {
       const to = { place, light };
-      if (!change && !held && a.place === place && a.light === light) { o.landed?.(); return Promise.resolve(); }
+      if (!change && !held && !o.turn && a.place === place && a.light === light) { o.landed?.(); return Promise.resolve(); }
       if (held) { held = false; a = k > 0.5 ? b : a; k = 0; b = a; }
-      if (o.at_once) { a = b = to; k = 0; change = null; touched = true; filmsOn(); o.landed?.(); return Promise.resolve(); }
+      if (o.at_once) { o.turn?.(); a = b = to; k = 0; change = null; touched = true; filmsOn(); o.landed?.(); return Promise.resolve(); }
       return changeTo(to, CHANGE, o);
     },
     hold(from, to, at) {
@@ -288,14 +298,14 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
       if (!a.place && !held) return;
       const same = held && a.place === from && b.place === to && k === at && a.light === light;
       if (same) return;
-      const pair = !held || a.place !== from || b.place !== to || a.light !== light;
+      const pair = !held || a.place !== from || b.place !== to || a.light !== light, seen = `${k > 0}${k < 1}`;
       held = true; a = { place: from, light }; b = { place: to, light }; k = Math.min(1, Math.max(0, at)); touched = true;
-      if (pair) filmsOn();
+      // the next place's film, a megabyte, only once someone scrolls towards it. Its still is there already
+      if (pair || seen !== `${k > 0}${k < 1}`) filmsOn();
     },
     words(out, into) { if (leaving !== out || arriving !== into) { leaving = out; arriving = into; } reread = true; },
     live(source) {
-      const old = source ? null : textures.get("live");
-      if (old) { g.drop(old.texture); textures.delete("live"); }
+      if (!source) for (const key of ["live", "was"]) { const old = textures.get(key); if (old) { g.drop(old.texture); textures.delete(key); } }
       reel.live(source);
       touched = true;
     },

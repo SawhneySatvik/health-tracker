@@ -1,5 +1,5 @@
 // Makes the places the live body stands in: a still and a short film that loops, day and night, into public/stage.
-// The sources are our own drawings, filmed with nobody in them, and stay out of git (research/looks/empty).
+// The sources are our own drawings, filmed with nobody in them, and stay out of git, in .films/empty.
 //   node tools/stage-places.mjs [name]
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const root = new URL("../", import.meta.url).pathname, from = join(root, "research/looks/empty"), to = join(root, "public/stage");
+const root = new URL("../", import.meta.url).pathname, from = join(root, ".films/empty"), to = join(root, "public/stage");
 const sharp = createRequire(realpathSync(join(root, "node_modules/next/package.json")))("sharp");
 const run = (...args) => execFileSync("ffmpeg", ["-v", "error", "-y", ...args]);
 const FILM_KB = { lake: 1300, gym: 700, temple: 900 }, LONG = 5.5, FADE = 0.8;

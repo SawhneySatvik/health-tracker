@@ -5,19 +5,27 @@ import type { Card, Order, Side, View } from "@taal/cards";
 import type { Focus, Light, Live } from "@/field";
 import { Player, type Frame, type Tick } from "@/voice/player";
 import { OVER, bodies, makeFigure, shader, type Figure, type Uniforms } from "./figure";
+import { Kit } from "./kit";
 import { PLACES, film, still, type PlaceName, type V3 } from "./looks";
 import { bonesOf, known } from "./parts";
+import { Pixels } from "./pixels";
+import { touched, type Skin, type Touched } from "./pick";
 import { BACK_F, BACK_V, FLOOR_F, FLOOR_V } from "./shaders";
 import { mistaken, partsOf } from "./wrong";
 
-export type Quality = "full" | "light";
-const SIZE = { full: { side: 1200, grains: 270000, smooth: 1, shade: 1280 }, light: { side: 860, grains: 95000, smooth: 0, shade: 768 } } as const;
+/** `flat` is for a device with no 3D: the same person and the same movement, in small pixels on a plain canvas. */
+export type Quality = "full" | "light" | "flat";
+const SIZE = { full: { side: 1200, grains: 270000, smooth: 1, shade: 1280 }, light: { side: 860, grains: 95000, smooth: 0, shade: 768 }, flat: { side: 360, grains: 26000, smooth: 0, shade: 1 } } as const;
 /** Where the films were taken from. */
 const EYE = { yaw: 0.98, pitch: 0.05, far: 5.3, mid: 0.95, wide: 30 };
 const TOWARDS = Math.PI / 2 - EYE.yaw;
 /** How far the body is turned from facing us. It faces right, towards the moon, unless its left side is the one that works. */
 const ROUND: Record<View, number> = { front: 0, three_quarter: 0.72, side: Math.PI / 2, back: Math.PI, above: 0.35 };
-const GLIDE = 0.42, STEP = 1 / 30;
+const GLIDE = 0.42, STEP = 1 / 30, FLAT_STEP = 1 / 20;
+/** Milliseconds between pictures, all along, that no smaller picture will mend. */
+const HOPELESS = 65;
+/** This device has shown that 3D is not for it. The next page doesn't try again. */
+let pixelsOnly = false;
 
 const ease = (rate: number, dt: number) => 1 - Math.exp(-rate * dt);
 const soft = (t: number) => t * t * (3 - 2 * t);
@@ -36,25 +44,28 @@ function between(a: Skeleton, b: Skeleton, t: number): Skeleton {
 }
 
 export class LiveStage implements Stage {
-  readonly canvas: HTMLCanvasElement;
+  canvas: HTMLCanvasElement;
   player: Player | null = null;
-  private renderer: THREE.WebGLRenderer; private world = new THREE.Scene(); private back = new THREE.Scene(); private floor = new THREE.Scene(); private casts = new THREE.Scene();
+  private renderer: THREE.WebGLRenderer | null = null; private pixels: Pixels | null = null; private world = new THREE.Scene(); private back = new THREE.Scene(); private floor = new THREE.Scene(); private casts = new THREE.Scene();
   private camera = new THREE.PerspectiveCamera(EYE.wide, 1, 0.05, 60); private plain = new THREE.Camera(); private sunCam = new THREE.OrthographicCamera(-1.35, 1.35, 1.35, -1.35, 0.5, 9);
   private shadeMap: THREE.WebGLRenderTarget; private quality: Quality;
   private U: Uniforms; private B: Uniforms;
-  private figure: Figure | null = null; private person: Person | null = null; private card: Card | null = null; private place: PlaceName = "lake"; private lightNow: Light = "night";
+  private kit: Kit; private figure: Figure | null = null; private person: Person | null = null; private card: Card | null = null; private place: PlaceName = "lake"; private lightNow: Light = "night";
   private yaw = turnTo(0, TOWARDS + ROUND.three_quarter); private drag = 0; private above = 0; private crop = { x: 0, y: 0, size: 1 };
   private shown: Skeleton | null = null; private from: Skeleton | null = null; private glide = 1; private last = ""; private lastThrough = 0; private breath = 0; private glow: Record<string, number> = {}; private echo = 0;
   private listeners: Record<"moment" | "rep" | "set_done", Set<(m: BodyMoment) => void>> = { moment: new Set(), rep: new Set(), set_done: new Set() }; private ticks = new Set<(t: Tick) => void>();
   private pictures = new Map<string, Picture>(); private raf = 0; private was = 0; private stale = true; private closed = false; private spot: [number, number, number, number] = [0.5, 0.5, 0.4, 0.8];
-  private touches: THREE.Vector4[] = Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 0.1, 0)); private lamps: Record<string, THREE.Vector3>; private lampsTo: Record<string, V3> = {}; private slow = 0; private cut = 0;
+  private touches: THREE.Vector4[] = Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 0.1, 0)); private lamps: Record<string, THREE.Vector3>; private lampsTo: Record<string, V3> = {}; private slow = { ms: 0, frames: 0 }; private cut = 0; private leaving = false;
 
   constructor(quality: Quality = "full") {
     this.quality = quality;
     const size = SIZE[quality];
     this.canvas = document.createElement("canvas");
-    this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: false, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: true });
-    this.renderer.setPixelRatio(1); this.renderer.setSize(size.side, size.side, false); this.renderer.autoClear = false;
+    if (quality === "flat") this.pixels = new Pixels(this.canvas, size.side);
+    else {
+      this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: false, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: true });
+      this.renderer.setPixelRatio(1); this.renderer.setSize(size.side, size.side, false); this.renderer.autoClear = false;
+    }
     this.shadeMap = new THREE.WebGLRenderTarget(size.shade, size.shade, { depthTexture: new THREE.DepthTexture(size.shade, size.shade, THREE.UnsignedIntType), minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
     const eye = new THREE.Vector3(Math.cos(EYE.yaw) * Math.cos(EYE.pitch), Math.sin(EYE.pitch), Math.sin(EYE.yaw) * Math.cos(EYE.pitch)).multiplyScalar(EYE.far); eye.y += EYE.mid;
     this.camera.position.copy(eye); this.camera.lookAt(0, EYE.mid, 0); this.camera.updateMatrixWorld();
@@ -69,6 +80,7 @@ export class LiveStage implements Stage {
     const quad = new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
     const behind = new THREE.Mesh(quad, shader(BACK_V, BACK_F, this.B, { depthTest: false, depthWrite: false })); behind.frustumCulled = false; this.back.add(behind);
     const disc = new THREE.Mesh(new THREE.CircleGeometry(2.5, 48).rotateX(-Math.PI / 2), shader(FLOOR_V, FLOOR_F, this.U, { ...OVER, depthTest: false })); disc.frustumCulled = false; this.floor.add(disc);
+    this.kit = new Kit(this.U); this.world.add(this.kit.solid); this.casts.add(this.kit.shade);
     this.raf = requestAnimationFrame(this.tick);
   }
 
@@ -99,9 +111,9 @@ export class LiveStage implements Stage {
     for (const [key, x] of this.pictures) x.play(key === `${place}-${light}`);
     this.stale = true;
   }
-  play(card: Card, o: { reps: number; sets?: number; rest?: number; side?: Side; speed?: number; range?: Record<string, number> }) {
+  play(card: Card, o: { reps: number; sets?: number; rest?: number; side?: Side; speed?: number; range?: Record<string, number>; hold?: { moment: string; seconds: number } }) {
     this.card = card;
-    this.player = new Player({ card, reps: o.reps, sets: o.sets ?? 1, rest: o.rest ?? 30, side: o.side, speed: o.speed }, (t) => {
+    this.player = new Player({ card, reps: o.reps, sets: o.sets ?? 1, rest: o.rest ?? 30, side: o.side, speed: o.speed, hold: o.hold }, (t) => {
       for (const tell of this.ticks) tell(t);
       const name = t.tick === "moment" || t.tick === "rep" || t.tick === "set_done" ? t.tick : null;
       if (name && this.player) for (const tell of this.listeners[name]) tell(this.player.now());
@@ -109,12 +121,25 @@ export class LiveStage implements Stage {
     Object.assign(this.player.range, o.range ?? {});
     this.drag = 0; this.stale = true;
   }
+  /** Another movement in another place, at once. The field keeps the old picture and breaks it up into this one. */
+  become(card: Card, place: PlaceName) { this.lighting(place, this.lightNow, true); this.shown = this.from = null; this.play(card, { reps: 999 }); this.player!.start(); }
+  /** Gets the picture of a place ready before it is needed. */
+  async soon(place: PlaceName) { await this.picture(place, this.lightNow).ready; }
+  /** Where the body stands now. */
+  get where() { return this.place; }
   obey(order: Order) { if ("view" in order && order.view) this.drag = 0; this.player?.obey(order); }
   now(): BodyMoment { return this.player?.now() ?? { move: "", moment: "", through: 0, rep: 0, side: "both", view: "three_quarter", speed: 1, holding: true, at: Date.now() }; }
   on(what: "moment" | "rep" | "set_done", tell: (m: BodyMoment) => void) { this.listeners[what].add(tell); return () => void this.listeners[what].delete(tell); }
   onTick(tell: (t: Tick) => void) { this.ticks.add(tell); return () => void this.ticks.delete(tell); }
   /** Turns the body under a finger or a mouse. It stays turned until the coach asks for a side. */
   turn(by: number) { this.drag += by; this.stale = true; }
+  /** What is drawn at a spot of the picture, from 0 to 1 from its top left corner. `around` is how far to look when nothing is right there. */
+  touch(u: number, v: number, around = 0): Touched | null {
+    if (!this.figure || this.U.uRise.value < 1) return null;
+    const skins = this.figure.solid.children.map((m): Skin => { const { attributes: a, index } = (m as THREE.Mesh).geometry; return { positions: a.position.array, normals: a.normal.array, joints: a.joints.array, weights: a.weights.array, indices: index!.array }; });
+    const hit = touched(skins, this.figure.bones.data, (this.U.uView.value as THREE.Matrix4).elements, u * 2 - 1, 1 - v * 2, around * 2);
+    return hit && { ...hit, joints: restOf(this.person!).joints };
+  }
   /** How much of the picture, from its top, the page can show. The rest breaks up into the page. */
   room(seen: number) { this.seen = Math.max(0.45, Math.min(1, seen)); }
   private seen = 1;
@@ -131,15 +156,31 @@ export class LiveStage implements Stage {
     const ms = Math.min(250, t - this.was); this.was = t;
     if (!document.hidden) { this.player?.step(ms); this.judge(ms); }
   };
-  /** A screen that can't keep up gets a smaller picture, once or twice, and never goes back and forth. */
+  /** Two slow seconds in all, and a screen that can't keep up gets a smaller picture, once or twice, and never goes back and forth. One that is hopeless gets the pixels. */
   private judge(ms: number) {
-    this.slow = ms > 24 && ms < 200 ? this.slow + 1 : Math.max(0, this.slow - 0.5);
-    if (this.slow < 80 || this.cut > 1) return;
-    this.slow = 0; this.cut++;
+    const { slow } = this;
+    if (ms > 24) { slow.ms += ms; slow.frames++; } else if (slow.ms > 8) { slow.ms -= 8; slow.frames *= slow.ms / (slow.ms + 8); }
+    if (slow.ms < 2_000 || slow.frames < 12 || this.leaving) return;
+    const each = slow.ms / slow.frames; this.slow = { ms: 0, frames: 0 };
+    if (this.renderer && this.shown && each > HOPELESS) { this.leaving = true; void this.plainer(); return; }
+    if (this.cut > 1) return;
+    this.cut++;
     const side = Math.round(SIZE[this.quality].side * (1 - 0.2 * this.cut));
-    this.renderer.setSize(side, side, false);
+    this.renderer?.setSize(side, side, false); this.pixels?.size(side);
     if (this.figure) this.figure.grains.geometry.setDrawRange(0, Infinity);
     this.stale = true;
+  }
+
+  /** Leaves 3D behind. The movement goes on where it was, on another canvas. */
+  private async plainer() {
+    const place = new Picture(still(this.place, this.lightNow), null, () => {}); await place.ready;
+    if (this.closed || !this.renderer) return place.close();
+    const old = this.renderer; pixelsOnly = true; this.renderer = null; this.quality = "flat"; this.cut = 0;
+    this.canvas = document.createElement("canvas"); this.pixels = new Pixels(this.canvas, SIZE.flat.side); this.live.canvas = this.canvas;
+    for (const p of this.pictures.values()) p.close();
+    this.pictures.clear(); this.pictures.set(`${this.place}-${this.lightNow}`, place); this.B.tA.value = null; this.lighting(this.place, this.lightNow, true);
+    old.dispose(); old.forceContextLoss(); this.leaving = false;
+    if (this.person) { const at = this.shown; await this.wear(this.person); this.shown = at; }
   }
 
   private skeleton(frame: Frame, card: Card, dt: number): { now: Skeleton; right: Skeleton | null } {
@@ -163,14 +204,17 @@ export class LiveStage implements Stage {
       low = [Math.min(low[0], p.x - room), Math.min(low[1], p.y - room)]; high = [Math.max(high[0], p.x + room), Math.max(high[1], p.y + room)];
     };
     for (const stand of plan.stands) for (const [name, b] of Object.entries(stand.bones)) if (name !== "Root") see((b as { at: readonly number[] }).at, (name === "head" ? 0.17 : 0.06) * tall);
+    for (const at of this.kit.corners) see(at, 0);
     const low0 = low[1], body = { x: (low[0] + high[0]) / 2, y: (low[1] + high[1]) / 2 - (PLACES[this.place].ground === "water" ? 0.09 : 0.02), w: high[0] - low[0], h: high[1] - low[1] };
     let size = Math.max(0.6, Math.min(1, Math.max(body.w, body.h) * 0.5 * 1.3)), x = body.x, y = body.y;
     if (part.length && this.shown) { low = [9, 9]; high = [-9, -9]; for (const b of part) if (this.shown[b]) see(this.shown[b].at, 0.1); const mid = [(low[0] + high[0]) / 2, (low[1] + high[1]) / 2]; size = Math.max(0.5, size * 0.72); x = x + (mid[0] - x) * 0.7; y = y + (mid[1] - y) * 0.7; }
-    const { seen } = this, moon = PLACES[this.place].ground === "water" && !part.length && size > 0.68;
-    // Standing on the lake, the moon stays in the picture. Where only the top of it can be seen, we step back until the feet are in that part.
+    const { seen } = this, moon = PLACES[this.place].ground === "water" && !part.length && size > 0.68 && body.h > body.w * 0.75;
+    // Standing or sitting up on the lake, the moon stays in the picture. Someone lying down is looked at from closer. Where only the top of it can be seen, we step back until the feet are in that part.
     if (moon) size = Math.max(size, 0.88, seen < 1 ? (0.5 - low0 * 0.5) / (seen - 0.02) : 0); else if (seen < 1) size = size / (seen + 0.08);
     size = Math.min(1.18, size); // any wider and a second moon comes in from the side
-    const middle = seen < 1 ? 0.43 : 0.57, y0 = moon ? (seen < 1 ? 0 : 0.015) : 0.5 - y * 0.5 - (size * seen) / 2, x0 = x * 0.5 + 0.5 - size * middle;
+    // Beside the words the left of the picture melts away, so a wide movement stands further to the right and a little smaller.
+    const wide = seen < 1 ? 0 : soft(Math.max(0, Math.min(1, (body.w * 0.5 / size - 0.42) / 0.2))); size = Math.min(1.18, Math.max(size, wide * body.w * 0.5 / 0.66));
+    const middle = seen < 1 ? 0.43 : 0.57 + 0.08 * wide, y0 = moon ? (seen < 1 ? 0 : 0.015) : 0.5 - y * 0.5 - (size * seen) / 2, x0 = x * 0.5 + 0.5 - size * middle;
     const to = { x: seen < 1 ? x0 : Math.max(-0.09, Math.min(1 - size, x0)), y: Math.max(0, seen < 1 ? y0 : Math.min(1 - size, y0)), size }, k = this.stale ? 1 : ease(2.4, dt);
     this.crop.x += (to.x - this.crop.x) * k; this.crop.y += (to.y - this.crop.y) * k; this.crop.size += (to.size - this.crop.size) * k;
     const q = this.crop, at = (v: number, o: number) => (v - o) / q.size;
@@ -199,6 +243,7 @@ export class LiveStage implements Stage {
     const { now, right } = this.skeleton(frame, card, dt);
     figure.bones.set(figure.person, now, this.yaw);
     if (right) figure.ghost.set(figure.person, right, this.yaw);
+    this.kit.set(card, figure.person, frame.clock.side, frame.range, now, this.yaw);
     this.echo += ((right ? 1 : 0) - this.echo) * ease(5, dt); U.uEcho.value = this.echo; figure.echo.visible = this.echo > 0.02;
     const lit: Record<string, number> = {};
     if (frame.mistake) for (const p of partsOf(card, frame.mistake)) lit[p] = 1; else { if (frame.phase === "moving" || frame.phase === "held") for (const m of moment.muscles.main) lit[m] = 0.7; if (frame.light) lit[frame.light] = 1; }
@@ -211,11 +256,12 @@ export class LiveStage implements Stage {
     const low = ["foot_l", "foot_r", "hand_l", "hand_r", "pelvis", "spine_03"], c = Math.cos(this.yaw), s = Math.sin(this.yaw);
     low.forEach((name, i) => { const at = now[name].at, toe = i < 2 ? now[i ? "ball_r" : "ball_l"].at : at, x = (at[0] + toe[0]) / 2, z = (at[2] + toe[2]) / 2, near = Math.max(0, 1 - at[1] / (i > 3 ? 0.42 : 0.22)); this.touches[i].set(c * x + s * z, c * z - s * x, i > 3 ? 0.26 : 0.13, near); });
     // the shadow, then the picture from back to front
-    const r = this.renderer, side = r.domElement.width, { x, y, size } = this.crop;
+    const r = this.renderer, side = this.canvas.width, { x, y, size } = this.crop;
     this.sunCam.position.copy(this.lamps.sun).multiplyScalar(4.5).add(new THREE.Vector3(0, 0.8, 0)); this.sunCam.lookAt(0, 0.8, 0); this.sunCam.updateMatrixWorld(); (U.uShadeM.value as THREE.Matrix4).multiplyMatrices(this.sunCam.projectionMatrix, this.sunCam.matrixWorldInverse);
     cam.setViewOffset(1, 1, x, y, size, size); cam.updateProjectionMatrix(); (U.uView.value as THREE.Matrix4).multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); (B.uCrop.value as THREE.Vector3).set(x, y, size);
     U.uPx.value = side / (2 * Math.tan((EYE.wide * Math.PI) / 360)) / size; U.uMin.value = 1;
-    figure.mirror.visible = U.uFloor.value < 0.5 && this.above < 0.3; figure.solid.visible = U.uRise.value > 0.95;
+    figure.mirror.visible = U.uFloor.value < 0.5 && this.above < 0.3; figure.solid.visible = this.kit.solid.visible = this.kit.shade.visible = U.uRise.value > 0.95;
+    if (!r) { this.pixels!.draw({ figure, kit: this.kit.solid, U, B, crop: this.crop }); this.stale = false; return true; }
     r.setRenderTarget(this.shadeMap); r.clear(); r.render(this.casts, this.plain); r.setRenderTarget(null);
     r.clear(); r.render(this.back, this.plain); r.render(this.floor, this.plain); r.render(this.world, this.plain);
     this.stale = false;
@@ -225,10 +271,12 @@ export class LiveStage implements Stage {
   private drawnAt = 0;
   /** Sets up `live` once: the field asks it for a new picture each frame. */
   static make(quality: Quality): LiveStage {
-    const stage = new LiveStage(quality);
+    let stage: LiveStage;
+    // a browser can have 3D and still refuse one more picture
+    try { stage = new LiveStage(pixelsOnly ? "flat" : quality); } catch (e) { if (quality === "flat") throw e; stage = new LiveStage("flat"); }
     (stage as { live: Live }).live = {
       canvas: stage.canvas, focus: () => stage.spot as Focus,
-      fresh: () => { const t = performance.now(), dt = Math.min(0.1, (t - stage.drawnAt) / 1000); if (dt < STEP / 2.2) return false; stage.drawnAt = t; return stage.draw(dt); },
+      fresh: () => { const t = performance.now(), dt = Math.min(0.1, (t - stage.drawnAt) / 1000); if (dt < (stage.pixels ? FLAT_STEP : STEP / 2.2)) return false; stage.drawnAt = t; return stage.draw(dt); },
     };
     return stage;
   }
@@ -238,13 +286,13 @@ export class LiveStage implements Stage {
   private picture(place: PlaceName, light: Light): Picture {
     const key = `${place}-${light}`;
     let p = this.pictures.get(key);
-    if (!p) this.pictures.set(key, (p = new Picture(still(place, light), film(place, light), () => { this.stale ||= !this.shown; })));
+    if (!p) this.pictures.set(key, (p = new Picture(still(place, light), this.pixels ? null : film(place, light), () => { this.stale ||= !this.shown; })));
     return p;
   }
   close() {
     this.closed = true; cancelAnimationFrame(this.raf);
-    this.figure?.close(); for (const p of this.pictures.values()) p.close();
-    this.shadeMap.dispose(); this.renderer.dispose(); this.renderer.forceContextLoss();
+    this.figure?.close(); this.kit.close(); for (const p of this.pictures.values()) p.close();
+    this.shadeMap.dispose(); this.renderer?.dispose(); this.renderer?.forceContextLoss();
     for (const s of Object.values(this.listeners)) s.clear();
     this.ticks.clear();
   }
@@ -253,19 +301,19 @@ export class LiveStage implements Stage {
 /** A place: its still first, then its film. */
 class Picture {
   readonly map: THREE.Texture; readonly ready: Promise<void>;
-  private video: HTMLVideoElement | null = null; private wanted = true; private filmed = false;
-  constructor(src: string, private filmSrc: string, private changed: () => void) {
+  private video: HTMLVideoElement | null = null; private wanted = true; private filmed = false; private shut = false;
+  constructor(src: string, private filmSrc: string | null, private changed: () => void) {
     this.map = new THREE.Texture(); this.map.minFilter = this.map.magFilter = THREE.LinearFilter; this.map.generateMipmaps = false;
     const img = new Image(); img.src = src;
-    this.ready = img.decode().then(() => { if (!this.filmed) { this.map.image = img; this.map.needsUpdate = true; changed(); } this.roll(); }).catch(() => {});
+    this.ready = img.decode().then(() => { if (!this.filmed) { this.map.image = img; this.map.needsUpdate = true; changed(); } /* the person first, then the moving water */ void bodies().catch(() => {}).then(() => this.roll()); }).catch(() => {});
   }
   private roll() {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (this.shut || !this.filmSrc || (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const v = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.preload = "auto"; v.src = this.filmSrc;
     v.addEventListener("playing", () => { v.width = v.videoWidth; v.height = v.videoHeight; this.filmed = true; this.map.dispose(); this.map.image = v; this.changed(); }, { once: true });
     this.video = v; if (this.wanted) void v.play().catch(() => {});
   }
   play(on: boolean) { this.wanted = on; if (this.video) { if (on) void this.video.play().catch(() => {}); else this.video.pause(); } }
   refresh() { if (this.filmed && this.wanted && this.video && this.video.readyState >= 2) this.map.needsUpdate = true; }
-  close() { this.video?.pause(); this.video?.removeAttribute("src"); this.map.dispose(); }
+  close() { this.shut = true; this.video?.pause(); this.video?.removeAttribute("src"); this.map.dispose(); }
 }

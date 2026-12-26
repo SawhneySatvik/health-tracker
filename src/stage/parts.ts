@@ -22,29 +22,34 @@ const PARTS: Record<string, readonly Spot[]> = {
   arm_front: [{ bones: upper, by: 1, way: FRONT }], arm_back: [{ bones: upper, by: 1, way: BEHIND }], forearm: [{ bones: fore, by: 1 }],
   left_leg: [{ bones: /^(hip_[bc]|leg_top|leg_mid|thigh|knee_[abc]|calf|ankle|foot|ball)_l$/, by: 0.9 }], right_leg: [{ bones: /^(hip_[bc]|leg_top|leg_mid|thigh|knee_[abc]|calf|ankle|foot|ball)_r$/, by: 0.9 }],
   left_arm: [{ bones: /^(arm_top|arm_mid|upperarm|elbow_[abc]|lowerarm|forearm_[abc]|wrist|hand)_l$/, by: 0.9 }], right_arm: [{ bones: /^(arm_top|arm_mid|upperarm|elbow_[abc]|lowerarm|forearm_[abc]|wrist|hand)_r$/, by: 0.9 }],
+  ankles: [{ bones: /^ankle_/, by: 1 }], arms: [{ bones: upper, by: 1 }],
   left_foot: [{ bones: /^(ankle|foot|ball)_l$/, by: 1 }], right_foot: [{ bones: /^(ankle|foot|ball)_r$/, by: 1 }],
 };
-export const known = (part: string) => part in PARTS;
+/** `left:knees` is the left one only. A part in the middle of the body has no side, and lights as it is. */
+const side = (part: string): [name: string, mine: (bone: string) => boolean] => { const [, s, name] = /^(left|right):(.+)$/.exec(part) ?? [null, null, part]; return [name, (bone) => !s || !/_[lr]$/.test(bone) || bone.endsWith(s === "left" ? "_l" : "_r")]; };
+export const known = (part: string) => side(part)[0] in PARTS;
 
 /** For each bone: how brightly it lights, and which way. Four numbers a bone. */
 export function lightOn(lit: Record<string, number>, out: Float32Array): Float32Array {
   out.fill(0);
-  for (const [part, amount] of Object.entries(lit)) for (const spot of PARTS[part] ?? []) SKIN_BONES.forEach((name, i) => {
+  for (const [asked, amount] of Object.entries(lit)) { const [part, mine] = side(asked); for (const spot of PARTS[part] ?? []) SKIN_BONES.forEach((name, i) => {
     const by = spot.by * amount;
-    if (by <= out[i * 4] || !spot.bones.test(name)) return;
+    if (by <= out[i * 4] || !spot.bones.test(name) || !mine(name)) return;
     out[i * 4] = by;
     for (let a = 0; a < 3; a++) out[i * 4 + 1 + a] = spot.way?.[a] ?? 0;
-  });
+  }); }
   return out;
 }
 
 /** A bone stands where its joint is, so a part between two joints needs both. */
 const pair = (...names: string[]) => names.flatMap((n) => [`${n}_l`, `${n}_r`]);
 const JOINTS: Record<string, string[]> = {
+  ankles: pair("foot"), arms: pair("upperarm", "lowerarm"),
   knees: pair("calf"), elbows: pair("lowerarm"), wrists: pair("hand"), calf: pair("calf", "foot"), shin: pair("calf", "foot"), shoulders: pair("upperarm"), hips: ["pelvis"], buttocks: ["pelvis"], thigh_outer: pair("thigh", "calf"),
   thigh_front: pair("thigh", "calf"), thigh_back: pair("thigh", "calf"), thigh_inner: pair("thigh", "calf"), arm_front: pair("upperarm", "lowerarm"), arm_back: pair("upperarm", "lowerarm"), forearm: pair("lowerarm", "hand"),
 };
 /** The joints of a part, so the camera knows where to look. */
 export function bonesOf(part: string): string[] {
-  return JOINTS[part] ?? BONES.filter((name) => (PARTS[part] ?? []).some((s) => s.bones.test(name)));
+  const [name, mine] = side(part);
+  return (JOINTS[name] ?? BONES.filter((bone) => (PARTS[name] ?? []).some((s) => s.bones.test(bone)))).filter(mine);
 }

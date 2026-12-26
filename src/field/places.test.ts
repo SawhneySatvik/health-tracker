@@ -12,7 +12,7 @@ describe("the places' files", () => {
   it("has every film it names, each about a megabyte or less, and under 20 MB together", () => {
     const films = FILMED.flatMap((p) => lights.map((l) => film(p, l))).filter((f) => f !== null);
     const sizes = films.map((f) => { expect(size(f), f).not.toBeNull(); return size(f)!; });
-    expect(films.length).toBe(8);
+    expect(films.length).toBe(10);
     expect(Math.max(...sizes)).toBeLessThan(1.05e6);
     expect(sizes.reduce((a, b) => a + b, 0)).toBeLessThan(20e6);
   });

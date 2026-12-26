@@ -4,7 +4,7 @@
 //   node src/field/make-places.mjs --stills   only the stills
 //   node src/field/make-places.mjs lake --from=/tmp/films    sources found there are used first
 // The lake needs --from: its first films show him standing still at night. Film it again with film-lake.mjs before remaking it.
-// The filmed sources stay out of git (research/looks/home). They already loop: the last frame leads into the first.
+// The filmed sources stay out of git, in .films/home. They already loop: the last frame leads into the first.
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdtemp, realpath, rm, stat, writeFile } from "node:fs/promises";
@@ -15,11 +15,11 @@ import { promisify } from "node:util";
 
 const run = promisify(execFile);
 const root = new URL("../../", import.meta.url).pathname;
-const from = join(root, "research/looks/home"), to = join(root, "public/places");
+const from = join(root, ".films/home"), to = join(root, "public/places");
 const sharp = createRequire(await realpath(join(root, "node_modules/next/package.json")))("sharp");
 
 /** Our name, the source's name, and the film's size in KB (none for a place that is only a still). */
-const PLACES = [["lake", "squat2", 900], ["gym", "gym", 1000], ["bank", "mind", 800], ["temple", "yoga", 1000]];
+const PLACES = [["lake", "squat2", 900], ["gym", "gym", 1000], ["thali", "food", 0], ["bank", "mind", 800], ["reeds", "health", 800], ["temple", "yoga", 1000]];
 const STILL_KB = 60;
 const newer = process.argv.find((a) => a.startsWith("--from="))?.slice(7);
 const source = (file) => (newer && existsSync(join(newer, file)) ? join(newer, file) : join(from, file));

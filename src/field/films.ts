@@ -26,7 +26,7 @@ export function films(host: HTMLElement, options: { moving: () => boolean }) {
 
   /** Resolves true once the still can be drawn. A failure is tried once more, then given up until asked again. */
   function load(place: PlaceId, light: Light): Promise<boolean> {
-    if (place === "live") return Promise.resolve(live.has());
+    if (place === "live" || place === "was") return Promise.resolve(live.has());
     const r = reel(place, light);
     return (r.waiting ??= (async () => {
       for (let go = 0; go < 2 && !closed; go++) {
@@ -84,10 +84,12 @@ export function films(host: HTMLElement, options: { moving: () => boolean }) {
   addEventListener("pointerdown", settle, { passive: true });
 
   return {
-    shot: (place: PlaceId, light: Light): Shot => (place === "live" ? live.shot : reel(place, light)),
+    shot: (place: PlaceId, light: Light): Shot => (place === "live" ? live.shot : place === "was" ? live.was : reel(place, light)),
     live: (source: Live | null) => live.set(source),
     look: live.look,
     focus: live.focus,
+    keep: live.keep,
+    stood: live.stood,
     load,
     /** The places on screen. Their stills come at once, their films when the stills are in. */
     async show(places: PlaceId[], light: Light) {
@@ -98,13 +100,13 @@ export function films(host: HTMLElement, options: { moving: () => boolean }) {
       for (const p of places) {
         await load(p, light);
         if (playing !== wanted || closed) return;
-        if (p !== "live") await open(reel(p, light));
+        if (p !== "live" && p !== "was") await open(reel(p, light));
       }
     },
     speed(n: number) { rate = n; settle(); },
     pause(on: boolean) { paused = on; settle(); },
     /** After a lost context, everything has to be sent again. */
-    refresh() { for (const r of [...reels.values(), live.shot]) r.fresh = r.source !== null; },
+    refresh() { for (const r of [...reels.values(), live.shot, live.was]) r.fresh = r.source !== null; },
     close() {
       closed = true;
       removeEventListener("pointerdown", settle);

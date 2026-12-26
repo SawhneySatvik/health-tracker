@@ -43,4 +43,14 @@ describe("a live place", () => {
     live.set(source({ focus: () => [0.1, 0.2, 0.3, 0.4] }));
     expect(live.focus()).toEqual([0.1, 0.2, 0.3, 0.4]);
   });
+  it("keeps the last picture and where the person stood, while the body becomes something else", () => {
+    const drawImage = vi.fn(); vi.stubGlobal("document", { createElement: () => ({ width: 0, height: 0, getContext: () => ({ drawImage }) }) });
+    const live = liveShot(), one = source({ focus: () => [0.1, 0.2, 0.3, 0.4] });
+    live.keep(); expect(live.was.source).toBeNull(); // nothing to keep yet
+    live.set(one); live.keep();
+    expect(drawImage).toHaveBeenCalledWith(one.canvas, 0, 0); expect(live.was).toMatchObject({ fresh: true, source: { width: 512, height: 512 } });
+    live.set(source({ focus: () => [0.9, 0.9, 0.9, 0.9] })); expect(live.stood()).toEqual([0.1, 0.2, 0.3, 0.4]);
+    live.set(null); expect(live.was.source).toBeNull();
+    vi.unstubAllGlobals();
+  });
 });

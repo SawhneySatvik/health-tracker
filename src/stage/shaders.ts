@@ -94,3 +94,25 @@ export const FLOOR_V = HEAD + PROJECT + /* glsl */ `out vec3 vP; void main(){ vP
 export const FLOOR_F = HEAD + LIGHT + /* glsl */ `in vec3 vP; uniform vec4 uTouch[6]; uniform float uFloor; layout(location = 0) out vec4 o;
   void main(){ float j = h1(dot(floor(gl_FragCoord.xy), vec2(1., 57.31)) * .017), dark = 0.; for (int i = 0; i < 4; i++) dark += .16 * (1. - shadow_(vP + vec3(0., .004, 0.), j * 71. + float(i) * 13., .003)); float near = 0.; for (int i = 0; i < 6; i++) { vec2 d = vP.xz - uTouch[i].xy; near = max(near, uTouch[i].w * exp(-dot(d, d) / (uTouch[i].z * uTouch[i].z))); }
     float a = clamp(dark * uFloor + near * mix(.30, .62, uFloor), 0., .82) * smoothstep(2.4, 1.4, length(vP.xz)); o = vec4(vec3(.012, .012, .016) * a, a); }`;
+
+/** Furniture and weights: the same lamps and the same grain as the body, on something hard. */
+export const KIT_V = HEAD + PROJECT + /* glsl */ `out vec3 vP, vN, vO; out vec2 vU; void main(){ vec4 q = modelMatrix * vec4(position, 1.); vP = q.xyz; vN = mat3(modelMatrix) * normal; vO = position; vU = uv; gl_Position = uView * q; }`;
+export const KIT_SHADE_V = HEAD + PROJECT + /* glsl */ `void main(){ gl_Position = uView * modelMatrix * vec4(position, 1.); }`;
+const HARD = /* glsl */ `
+  vec3 hard(vec3 al, vec3 p, vec3 n, vec3 v, float sh, float shine){
+    vec3 kd = normalize(v + vec3(0., .60, 0.) + cross(v, vec3(0., 1., 0.)) * -.80); float k = max(dot(n, kd), 0.);
+    vec3 L = uSunC * uSunny * max(dot(n, uSun), 0.) * sh + uSkyC * (.55 + .45 * n.y) + uGndC * (.5 - .5 * n.y) * 1.4 + uKeyC * k * k * 1.5;
+    return al * L + (uSunC * uSunny * sh * pow(max(dot(n, normalize(uSun + v)), 0.), 24.) + uKeyC * pow(max(dot(n, normalize(kd + v)), 0.), 24.)) * shine; }`;
+export const KIT_F = HEAD + LIGHT + HARD + /* glsl */ `
+  uniform vec3 uColour; in vec3 vP, vN, vO; layout(location = 0) out vec4 o;
+  void main(){ float j = h1(dot(floor(gl_FragCoord.xy), vec2(1., 57.31)) * .017); vec3 n = normalize(vN), v = normalize(uCam - vP);
+    vec3 cell = vP / .0072, cb = floor(cell); float cr = h1(dot(cb, vec3(1.7, 27.3, 61.9))), bead = smoothstep(.5, .3, length(cell - cb - .5) * (1.05 - .3 * cr));
+    vec3 c = hard(uColour * (.75 + .5 * cr), vP, n, v, shadow_(vP + n * .012, j * 71., .0045), .10) * mix(.62, 1.05, bead); o = vec4(tone(c), 1.); }`;
+/** A wall that breaks up into squares at its edges. Seen from behind, only some of them stay, so it never hides the body. */
+export const WALL_F = HEAD + LIGHT + HARD + /* glsl */ `
+  in vec3 vP, vN, vO; in vec2 vU; layout(location = 0) out vec4 o;
+  void main(){ vec2 g = vO.xy / .036, b = floor(g), f = abs(fract(g) - .5); float r = h1(dot(b, vec2(7.13, 41.7))); vec2 e = min(vU, 1. - vU); float whole = smoothstep(.0, .30, min(e.x, e.y * 1.25 + .06));
+    if (!gl_FrontFacing) { if (r > .16 * whole || max(f.x, f.y) > .22) discard; }
+    else if (r > whole * 1.25 || max(f.x, f.y) > .30 + .2 * smoothstep(.35, .95, whole)) discard;
+    float j = h1(dot(floor(gl_FragCoord.xy), vec2(1., 57.31)) * .017); vec3 n = normalize(vN), v = normalize(uCam - vP); if (!gl_FrontFacing) n = -n;
+    vec3 c = hard(vec3(.36, .35, .33) * (.82 + .34 * h1(r * 77.)), vP, n, v, shadow_(vP + n * .012, j * 71., .0045), 0.); o = vec4(tone(c), 1.); }`;

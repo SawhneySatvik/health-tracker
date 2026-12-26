@@ -1,6 +1,6 @@
 // Films the squat on the lake again from our own 3D sketch: the first night film caught him standing still, and the camera
 // swung far enough to show the boat's sawn-off end.
-//   node research/looks/serve.mjs                               the sketch, on port 3210
+// The sketch has to be running on port 3210.
 //   node src/field/film-lake.mjs /tmp/films
 //   node src/field/make-places.mjs lake --from=/tmp/films       turns it into public/places
 import { spawn } from "node:child_process";
