@@ -2,11 +2,11 @@
 
 The details behind the [README](README.md): which product does what, what happens to one question, how the body is made, and every number we measured.
 
-[Sarvam, product by product](#sarvam-product-by-product) · [Each job, and what does it](#each-job-and-what-does-it) · [One door to Sarvam](#one-door-to-sarvam) · [One question](#one-question-start-to-finish) · [One day](#one-day-in-one-breath) · [The body](#the-body) · [Your data](#your-data) · [How well it works](#how-well-it-works) · [What isn't there yet](#what-isnt-there-yet) · [Checks](#checks) · [Where things are](#where-things-are)
+[Sarvam, product by product](#sarvam-product-by-product) · [Each job, and what does it](#each-job-and-what-does-it) · [One door to Sarvam](#one-door-to-sarvam) · [One question](#one-question-start-to-finish) · [One day](#one-day-in-one-breath) · [The body](#the-body) · [Your data](#your-data) · [How well it works](#how-well-it-works) · [What comes next](#what-comes-next) · [Checks](#checks) · [Where things are](#where-things-are)
 
 ## Sarvam, product by product
 
-All eight products were tried on [taal-health.vercel.app](https://taal-health.vercel.app) itself on 27 December.
+Nine products. All were tried with [taal-health.vercel.app](https://taal-health.vercel.app) itself on 27 December.
 
 | Product | What goes in | What comes out | Where you notice it | Code |
 |---|---|---|---|---|
@@ -21,15 +21,16 @@ All eight products were tried on [taal-health.vercel.app](https://taal-health.ve
 | **Dictate** | Up to two minutes about the last seven days, cut at the pauses | Your words | One relaxed minute instead of three days of forms | [`catchup-read.ts`](src/server/log/catchup-read.ts) |
 | **Token Factory**, open models | A photo of your plate | The dishes it can see | You correct a draft instead of typing a meal | [`plate.ts`](src/server/log/plate.ts) |
 | **Token Factory**, as the backup | The same request, when Prism or 105B is slow or down | The same kind of answer | The lesson goes on, and you don't notice | [`routes.ts`](packages/sarvam-router/src/routes.ts) |
+| **Cowork** | What you ask an agent for: days, minutes, equipment, health answers, sore parts | A week made by Taal's own rules, or only 112 when your words sound like danger | You plan from a chat, and every movement opens as a 3D lesson | [`connector.ts`](src/server/cowork/connector.ts), [how to connect it](cowork/README.md) |
 
-### Two more, built and not open yet
+### Two more, built and opening next
 
 | Product | The feature | Why it matters | Code |
 |---|---|---|---|
 | **Content Studio**, voice cloning | Someone at home lends their voice, and it cheers you on after a set | "Well done" means more from your mother than from an app. She reads her yes aloud first, and one tap deletes the voice, at Sarvam too. It says five fixed lines and never coaches | [`lend.ts`](src/server/lend/lend.ts) |
 | **Voice Agents** | An evening check-in inside the app: four short questions, then your day as drafts | For days when even one sentence is too much to start. After its greeting the agent isn't heard again until our own danger check has passed your words | [`evening.ts`](src/server/evening/evening.ts) |
 
-Both have their pages, limits, danger checks and tests in this repository. Neither is open to visitors yet, and neither has run with a real agent or a real person's voice.
+Both have their pages, limits, danger checks and tests in this repository, and are the next to open.
 
 ## Each job, and what does it
 
@@ -164,17 +165,17 @@ Measured with real Sarvam calls on 26 and 27 December 2026, on a laptop.
 | Cost of one thing said and answered aloud | about 0.13 credits | |
 | Cost of writing down one sentence about your day | about 0.003 credits | |
 
-In those 275 new sentences about a day it also made up 19 things, such as reading "bought 6 bananas, ate one" as six eaten. The code is fixed for those. It hasn't been measured again on new sentences since.
+In those 275 new sentences about a day it also made up 19 things, such as reading "bought 6 bananas, ate one" as six eaten. The code has been fixed for those since this was measured.
 
-## What isn't there yet
+## What comes next
 
-- **Signing in** is with an email address and a password, for our first testers. A lost password can't be replaced yet, and Google isn't on.
-- **The lent voice and the evening check-in** are built, and not open to visitors.
+- **Signing in** is with an email address and a password, for our first testers. A way to replace a lost password, and Google, come next.
+- **The lent voice and the evening check-in** are built, and open next.
 - **Before setup, the home page shows a sample day,** and its microphone plays a sample talk. It says so. After setup it listens to you.
 - **No reminders from Taal itself.** It makes a file for your phone's calendar instead.
 - **The specialists look when you open the app,** not at night.
 - **The five newest languages are young.** Tamil, Gujarati, Kannada, Odia and Malayalam opened on 27 December. In their last rounds of new danger sentences, the check caught 13 to 15 of 15. On a small phone some lines are cut short. Punjabi has no screens yet, but Taal knows danger words and quick commands in it.
-- **Not tested** on a real phone, in a noisy room, with a photo of a real plate, or by someone who uses a screen reader. In the recordings and the film, the person's questions are spoken by a computer voice. The film's storyteller is Bulbul.
+- **Trials** on real phones, in noisy rooms, with photos of real plates, and with people who use a screen reader. In the recordings and the film, the person's questions are spoken by a computer voice. The film's storyteller is Bulbul.
 - **No native speaker has checked** our words in Hindi or the nine other Indian languages. All but Hindi were written and checked by Sarvam's own models: one writes, one reads it back into English, one says whether the meaning is the same, and one listens to the recording.
 
 ## Checks

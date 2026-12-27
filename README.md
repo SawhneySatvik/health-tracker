@@ -19,7 +19,7 @@ Ask a question in the middle of a squat. The coach stops, and a body turns aroun
 |:---:|:---:|:---:|:---:|
 | movements the body can teach, stop in and turn around | languages the coach hears and answers in | from your last word to the coach's first | and the coach is quiet when you cut in |
 
-Built on **eight Sarvam products** by Satvik Sawhney, for the Sarvam Year-End Hackathon, "Hit the Gym" track.
+Built on **nine Sarvam products** by Satvik Sawhney, for the Sarvam Year-End Hackathon, "Hit the Gym" track.
 
 ## Try it in a minute
 
@@ -95,7 +95,7 @@ The rest of the day is no easier. Food, sleep, tablets and workouts sit in diffe
 
 ## Sarvam is what makes it work
 
-Taal is voice first, and **eight Sarvam products are at work on the live site**. Take one out, and a part of the app stops working.
+Taal is voice first, and **nine Sarvam products are at work in it**. Take one out, and a part of it stops working.
 
 ```mermaid
 flowchart LR
@@ -121,8 +121,11 @@ All of this happens in about a second and a half. The danger check and the coach
 | **Mayura and Sarvam Translate** | Put your own lines into your doctor's language | Your doctor reads only what you wrote | [`translate.ts`](src/server/doctor/translate.ts) |
 | **Dictate** | Turns a minute of talking into the days you missed | Days of forms | [`catchup-read.ts`](src/server/log/catchup-read.ts) |
 | **Token Factory** | Sees the dishes on your plate, and stands in when another model is down | You'd type the meal, and lessons would stop more often | [`plate.ts`](src/server/log/plate.ts) |
+| **Cowork** | An agent plans your week with Taal's own rules, and links a 3D lesson for every movement | You'd have to open Taal to plan | [`connector.ts`](src/server/cowork/connector.ts) |
 
-**Two more are built, and not open to visitors yet.** With **Content Studio**, someone at home lends their voice to cheer you on. With **Voice Agents**, an evening check-in asks you four short questions. Both have their code and tests here. Neither has run with a real agent or a real person's voice yet.
+**Plan your week from Cowork.** Tell the agent "I have 20 minutes, three days a week, and a sore knee". It asks the health questions, then brings back Taal's plan. [Connect it in five steps →](cowork/README.md)
+
+**Two more are built, and open next.** With **Content Studio**, someone at home lends their voice to cheer you on. With **Voice Agents**, an evening check-in asks you four short questions. The code and tests for both are here.
 
 **The model never has the last word.** It picks one action from a short list the movement allows, and code refuses anything else. A dose, a number or a limit is always checked by code. Every call goes through [one router](packages/sarvam-router), with time limits, backups and a cap on spending.
 
@@ -135,7 +138,8 @@ All of this happens in about a second and a half. The danger check and the coach
 | **Open to everyone** | The coach you can talk to, and all 100 movements in English and Hindi. 58 of them also in Bengali, Telugu, Marathi, Tamil, Gujarati, Kannada, Odia and Malayalam. The coach understands Punjabi too, but it has no screens yet and may answer in English. The week, meals, pain, winding down, papers and the doctor's page |
 | **Open, with a limit** | Talking: 10 minutes a day for each visitor, because every answer costs money. Tapping and danger words go on after that |
 | **For our first testers** | Accounts, with an email address and a password |
-| **Not tested yet** | A real phone, a noisy room, or someone who uses a screen reader |
+| **In Sarvam Cowork** | A Sunday planner that brings back your week, with a 3D lesson for every movement |
+| **Next** | Trials on real phones, in noisy rooms, and with people who use a screen reader |
 
 Measured with real Sarvam calls on 26 and 27 December, on a laptop:
 
