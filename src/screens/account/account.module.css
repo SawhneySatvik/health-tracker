@@ -5,6 +5,12 @@
 .main .note { font-size: var(--small); line-height: 1.45; margin: 20px 0 0; }
 .main .stop { color: var(--stop); }
 .main .as + p { margin-top: 14px; }
+.enter .note { margin-top: 8px; }
+.enter .why { margin: 16px 0 0; padding-left: 14px; box-shadow: inset 2px 0 0 var(--lit); font-size: 1.0625rem; line-height: 1.45; color: var(--ink); }
+.enter > div:has(> [type="submit"]) { margin-top: 20px; }
+.enter .more { margin-top: 18px; }
+/* a long button goes onto a second line instead of over the side */
+.main :is(form, div) > :is(a, button) { max-width: 100%; white-space: normal; text-align: left; }
 .what { margin: 20px 0 4px; }
 .what > div { padding: 11px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 16px; }
 .what dt { font-weight: 500; font-size: 1.0625rem; line-height: 1.45; }

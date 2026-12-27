@@ -1,5 +1,5 @@
 /** What our server says about whoever is signed in. */
-export interface Answer { ready?: boolean; in: boolean; gone?: boolean; id?: string; name?: string | null; agreed?: boolean; logs?: number; things?: number }
+export interface Answer { ready?: boolean; /** The ways to sign in that are on. */ google?: boolean; email?: boolean; in: boolean; gone?: boolean; id?: string; name?: string | null; agreed?: boolean; logs?: number; things?: number }
 /** What this device holds. `local`: it was never joined to an account. `gone`: it heard that its account was deleted. The sign-in is told that only once. */
 export interface Here { local: boolean; id: string; name: string | null; empty: boolean; gone?: boolean }
 

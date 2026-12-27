@@ -21,15 +21,22 @@ const PATIENCE = 8_000;
 export class Unreachable extends Error { constructor() { super("The record can't be reached."); } }
 const away = (e: { name?: string; status?: number } | null) => Boolean(e) && (e!.name === "AuthRetryableFetchError" || (e!.status ?? 0) >= 500);
 
-const looked = globalThis as unknown as { taalGoogle?: { url: string; until: number; on: boolean } };
-/** Whether the Google switch is on, as Supabase says it. Asked once a minute at most. */
-export async function googleOn({ url, key }: Record_, send: typeof fetch = fetch): Promise<boolean> {
+/** The ways to sign in that work right now. */
+export interface Ways { google: boolean; email: boolean }
+const looked = globalThis as unknown as { taalGoogle?: { url: string; until: number; on: Ways } };
+/**
+ * Which switches are on, as Supabase says it. Asked once a minute at most.
+ * Email counts only while Supabase asks for no proof by mail. Its own sender writes to nobody outside our team, so people would wait for a mail that never comes.
+ */
+export async function waysIn({ url, key }: Record_, send: typeof fetch = fetch): Promise<Ways> {
   const old = looked.taalGoogle; if (old?.url === url && old.until > Date.now()) return old.on;
-  const on = await send(`${url}/auth/v1/settings`, { headers: { apikey: key }, signal: AbortSignal.timeout(3_000), cache: "no-store" })
-    .then(async (r) => (r.ok ? ((await r.json()) as { external?: { google?: unknown } }).external?.google === true : null), () => null);
-  looked.taalGoogle = { url, until: Date.now() + (on === null ? 5_000 : 60_000), on: on === true };
-  return on === true;
+  type Settings = { external?: { google?: unknown; email?: unknown }; mailer_autoconfirm?: unknown; disable_signup?: unknown };
+  const s = await send(`${url}/auth/v1/settings`, { headers: { apikey: key }, signal: AbortSignal.timeout(3_000), cache: "no-store" }).then(async (r) => (r.ok ? ((await r.json()) as Settings) : null)).catch(() => null);
+  const on = { google: s?.external?.google === true, email: s?.external?.email === true && s.mailer_autoconfirm === true && s.disable_signup !== true };
+  looked.taalGoogle = { url, until: Date.now() + (s ? 60_000 : 5_000), on };
+  return on;
 }
+export const googleOn = async (record: Record_, send: typeof fetch = fetch) => (await waysIn(record, send)).google;
 
 const PERSON = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 /** Only a token signed with a published key can be checked here. Any other kind isn't ours, and isn't worth asking about. */
@@ -61,6 +68,14 @@ export function visit(req: Request, env: Env = process.env, send: typeof fetch =
       const c = read.data?.claims; if (!c || c.role !== "authenticated" || c.is_anonymous === true || !PERSON.test(c.sub)) return null;
       return { id: c.sub, name: typeof c.email === "string" && c.email ? c.email : null };
     },
+    /** In with an email address and a password, or a new account with them. Null when it worked, else why not in a word. Neither is written down anywhere. */
+    async enter(how: "in" | "new", email: string, password: string): Promise<Why | null> {
+      const { data, error } = await (how === "new" ? client.auth.signUp({ email, password }) : client.auth.signInWithPassword({ email, password }));
+      if (away(error)) throw new Unreachable();
+      if (error) return error.status === 429 ? "often" : error.code === "user_already_exists" || error.code === "email_exists" ? "taken" : how === "in" ? "wrong" : "check";
+      // Supabase began to ask for proof by mail a moment ago, or hides that the address is taken.
+      return data.session ? null : "taken";
+    },
     /** For the minutes of talk. Only once the record itself has answered for them. */
     pass(person: Person) { const p = passFor(person.id, env); if (p) put(PASS, p, PASS_MINUTES * 60); },
     /** Takes the sign-in out of this browser. The proof for Google's way back stays: another tab may be signing in right now. */
@@ -71,6 +86,8 @@ export function visit(req: Request, env: Env = process.env, send: typeof fetch =
     carry(r: Response) { for (const c of back.values()) r.headers.append("set-cookie", c); r.headers.set("cache-control", "private, no-store"); return r; },
   };
 }
+/** Why someone can't come in: the two don't go together, the address has an account, one of them isn't usable, or too many tries. */
+export type Why = "wrong" | "taken" | "check" | "often";
 export type Visit = NonNullable<ReturnType<typeof visit>>;
 
 /** What the record said no with, in a word for the app and a line for the person. The message itself is never passed on: it could quote what was sent. */

@@ -108,7 +108,7 @@ There is also a place to talk about how you feel. What you say there is never ke
 
 *The last one: someone said in Telugu that they felt dizzy. The lesson stopped, and the answer came in Telugu with 112 to call.*
 
-The screens are in English, Hindi, Bengali, Telugu and Marathi. The coach hears and answers in eleven languages, and knows danger words and quick commands in all of them. The people in these pictures are made up.
+The screens are in ten languages: English, Hindi, Bengali, Telugu, Marathi, Tamil, Gujarati, Kannada, Odia and Malayalam. The coach hears and answers in eleven languages, and knows danger words and quick commands in all of them. The people in these pictures are made up.
 
 ## How Taal uses Sarvam
 
@@ -139,7 +139,7 @@ All eight were tried on [taal-health.vercel.app](https://taal-health.vercel.app)
 | **Content Studio**, voice cloning | Someone at home lends their voice, and it cheers you on after a set | "Well done" means more from your mother than from an app. She reads her yes aloud first, and one tap deletes the voice, at Sarvam too. It says five fixed lines and never coaches | [`lend.ts`](src/server/lend/lend.ts) |
 | **Voice Agents** | An evening check-in inside the app: four short questions, then your day as drafts | For days when even one sentence is too much to start. After its greeting the agent isn't heard again until our own danger check has passed your words | [`evening.ts`](src/server/evening/evening.ts) |
 
-Both have their pages, limits, danger checks and tests in this repository. They need signing in, so they open to visitors after Google sign-in does.
+Both have their pages, limits, danger checks and tests in this repository. They need signing in, so they open to visitors after that does.
 
 ### Each job, and what does it
 
@@ -289,7 +289,7 @@ In those 275 new sentences about a day it also made up 19 things, such as readin
 
 ## What is open, and what isn't yet
 
-**On [taal-health.vercel.app](https://taal-health.vercel.app) the whole app is open:** every page, the coach you can talk to, all 100 movements in English and Hindi, and 58 of them in Bengali, Telugu and Marathi.
+**On [taal-health.vercel.app](https://taal-health.vercel.app) the whole app is open:** every page, the coach you can talk to, all 100 movements in English and Hindi, and 58 of them in Bengali, Telugu, Marathi, Tamil, Gujarati, Kannada, Odia and Malayalam.
 
 ![The first page: "Chalo, one squat with me"](media/first-page.jpg)
 
@@ -297,13 +297,13 @@ In those 275 new sentences about a day it also made up 19 things, such as readin
 
 Not there yet:
 
-- **Nobody can sign in yet.** Accounts and a second device work with test people. The switch for Google isn't on. The lent voice and the evening check-in wait for it.
+- **Signing in is opening for our first testers,** with an email address and a password. A lost password can't be replaced yet, and Google isn't on. The lent voice and the evening check-in come after it.
 - **Before setup, the home page shows a sample day,** and its microphone plays a sample talk. It says so. After setup it listens to you.
 - **No reminders from Taal itself.** It makes a file for your phone's calendar instead.
 - **The specialists look when you open the app,** not at night.
-- **Six languages have no screens yet:** Tamil, Gujarati, Kannada, Malayalam, Odia and Punjabi. Taal knows danger words and quick commands in them, and they open one by one, each when it is whole and tested.
+- **The five newest languages are young.** Tamil, Gujarati, Kannada, Odia and Malayalam opened on 27 December. In their last rounds of new danger sentences, the check caught 13 to 15 of 15. On a small phone some lines are cut short. Punjabi has no screens yet, but Taal knows danger words and quick commands in it.
 - **Not tested** on a real phone, in a noisy room, with a photo of a real plate, or by someone who uses a screen reader. In the recordings and the film, the person's questions are spoken by a computer voice. The film's storyteller is Bulbul.
-- **No native speaker has checked** our words in Hindi or the nine other Indian languages. Bengali, Telugu and Marathi were written and checked by Sarvam's own models: one writes, one reads it back into English, one says whether the meaning is the same, and one listens to the recording.
+- **No native speaker has checked** our words in Hindi or the nine other Indian languages. All but Hindi were written and checked by Sarvam's own models: one writes, one reads it back into English, one says whether the meaning is the same, and one listens to the recording.
 
 ## Run it
 

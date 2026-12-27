@@ -59,7 +59,7 @@ describe("who is signed in", () => {
   it("is whoever Supabase signed for, checked with its published keys", async () => {
     const r = await account(ask(cookie(token())));
     const pass = cookiesOf(r).find((c) => c.startsWith(PASS))!;
-    expect(await read(r)).toEqual({ status: 200, ready: true, in: true, id: ME, name: "meena@example.com", agreed: false, logs: 0, things: 0 });
+    expect(await read(r)).toEqual({ status: 200, ready: true, google: true, email: false, in: true, id: ME, name: "meena@example.com", agreed: false, logs: 0, things: 0 });
     expect(pass).toMatch(/HttpOnly/i); expect(pass).toMatch(/SameSite=Lax/i); expect(pass).toMatch(/Path=\/api/i); expect(pass).not.toMatch(/Secure/i);
     expect(signedInCode(new Request("http://x", { headers: { cookie: pass.split(";")[0] } }), process.env)).toBe(codeOf(ME));
     expect(r.headers.get("cache-control")).toBe("private, no-store");
@@ -94,7 +94,7 @@ describe("who is signed in", () => {
   });
   it("someone deleted is told so, and gets no more minutes", async () => {
     answers["/rest/v1/rpc/my_account"] = () => Response.json({ ...standing, here: false });
-    const r = await account(ask(cookie(token()))); expect(await read(r)).toEqual({ status: 200, ready: true, in: false, gone: true });
+    const r = await account(ask(cookie(token()))); expect(await read(r)).toEqual({ status: 200, ready: true, google: true, email: false, in: false, gone: true });
     expect(cookiesOf(r).every((c) => /Max-Age=0/i.test(c))).toBe(true);
   });
 });
@@ -162,5 +162,44 @@ describe("signing in with Google", () => {
     const r = await back(ask(proof, {}, "/api/account/back?code=good&next=https://bad.example")); expect(r.headers.get("location")).toBe("/account");
     const signed = cookiesOf(r).filter((c) => !/Max-Age=0/i.test(c)).map((c) => c.split(";")[0]).join("; ");
     expect(await read(await account(ask(signed)))).toMatchObject({ in: true, id: ME });
+  });
+});
+
+describe("in with an email address and a password", () => {
+  const open = () => { answers["/auth/v1/settings"] = () => Response.json({ external: { google: false, email: true }, mailer_autoconfirm: true, disable_signup: false }); };
+  const session = () => Response.json({ access_token: token(), refresh_token: "r2", expires_in: 3600, expires_at: inAnHour(), token_type: "bearer", user: { id: ME, email: "meena@example.com" } });
+  const enter = (how: "in" | "new", more = {}, headers = {}) => tell(post({ do: how, email: "meena@example.com", password: "a-long-secret", ...more }, undefined, "/api/account", headers));
+  it("is offered only while Supabase asks for no proof by mail, because that mail wouldn't come", async () => {
+    open(); expect(await read(await account(ask()))).toEqual({ status: 200, ready: true, google: false, email: true, in: false });
+    for (const no of [{ mailer_autoconfirm: false }, { disable_signup: true }, { external: { google: false, email: false } }]) {
+      delete (globalThis as { taalGoogle?: unknown }).taalGoogle; answers["/auth/v1/settings"] = () => Response.json({ external: { google: false, email: true }, mailer_autoconfirm: true, disable_signup: false, ...no });
+      expect(await read(await account(ask())), JSON.stringify(no)).toMatchObject({ ready: false, email: false }); calls = [];
+      expect(await read(await enter("new"))).toMatchObject({ status: 409, why: "off" }); expect(tos().filter((t) => /signup|token/.test(t))).toEqual([]);
+    }
+  });
+  it("a new account, and coming back to it: signed in at once, in cookies no script can read", async () => {
+    open(); answers["/auth/v1/signup"] = session; answers["/auth/v1/token"] = session;
+    for (const [how, to] of [["new", "/auth/v1/signup"], ["in", "/auth/v1/token"]] as const) {
+      calls = []; const r = await enter(how), said = JSON.stringify([...cookiesOf(r)]), body = await read(r);
+      expect(body).toMatchObject({ status: 200, in: true, id: ME, name: "meena@example.com", agreed: false }); expect(tos()).toContain(to);
+      const held = cookiesOf(r).filter((c) => c.startsWith(COOKIE) && !c.includes("code-verifier")); expect(held.length).toBeGreaterThan(0); for (const c of held) { expect(c).toMatch(/HttpOnly/i); expect(c).toMatch(/Path=\/api/i); }
+      expect(said + JSON.stringify(body)).not.toContain("a-long-secret");
+      expect(await read(await account(ask(held.map((c) => c.split(";")[0]).join("; "))))).toMatchObject({ in: true, id: ME });
+    }
+  });
+  it("says why it didn't work, in a word, and writes neither the address nor the password down", async () => {
+    open(); const seen: string[] = [], logs = (["log", "error", "warn", "info"] as const).map((k) => vi.spyOn(console, k).mockImplementation((...a) => { seen.push(a.map(String).join(" ")); }));
+    const no = (status: number, error_code: string) => () => Response.json({ error_code, msg: `meena@example.com ${error_code}` }, { status });
+    for (const [how, status, code, why] of [["in", 400, "invalid_credentials", "wrong"], ["new", 422, "user_already_exists", "taken"], ["new", 422, "weak_password", "check"], ["new", 400, "email_address_invalid", "check"], ["in", 429, "over_request_rate_limit", "often"], ["new", 503, "down", "away"]] as const) {
+      answers["/auth/v1/signup"] = answers["/auth/v1/token"] = no(status, code);
+      const r = await enter(how), text = await r.clone().text(); expect(await read(r), code).toMatchObject({ why }); expect(r.ok, code).toBe(false); expect(text, code).not.toMatch(/meena|a-long-secret/); expect(cookiesOf(r).filter((c) => c.startsWith(`${COOKIE}=`) && !/Max-Age=0/i.test(c)), code).toEqual([]);
+    }
+    expect(seen.join(" ")).not.toMatch(/meena|a-long-secret/); logs.forEach((l) => l.mockRestore());
+  });
+  it("an account that still waits for proof by mail isn't in", async () => { open(); answers["/auth/v1/signup"] = () => Response.json({ id: ME, email: "meena@example.com", identities: [] }); expect(await read(await enter("new"))).toMatchObject({ status: 409, why: "taken" }); });
+  it("another site can't sign anyone in, and what isn't an address or a password is refused before Supabase is asked", async () => {
+    open(); expect((await enter("in", {}, { origin: "https://evil.example" })).status).toBe(403);
+    for (const bad of [{ email: "meena" }, { email: "" }, { password: "short" }, { password: "x".repeat(73) }, { more: 1 }]) expect((await enter("new", bad)).status, JSON.stringify(bad)).toBe(400);
+    expect(tos().filter((t) => /signup|token/.test(t))).toEqual([]);
   });
 });

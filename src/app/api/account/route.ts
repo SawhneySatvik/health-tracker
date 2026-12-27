@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { googleOn, recordAt, refusal, Unreachable, visit, type Visit } from "@/server/account.ts";
+import { recordAt, refusal, Unreachable, visit, waysIn, type Visit } from "@/server/account.ts";
 import { failed, ours, refuse, within } from "@/server/http.ts";
 import { goWithAccount, sweepNowAndThen } from "@/server/lend/lend.ts";
 
@@ -9,14 +9,14 @@ const away = (e: unknown) => (e instanceof Unreachable ? Response.json({ error: 
 
 /** How the account stands: whether signing in works at all, who is signed in, whether they said yes, and how much their record holds. */
 async function standing(v: Visit): Promise<Response> {
-  const person = await v.who();
-  if (!person) { v.forget(); return v.answer({ ready: await googleOn(v.record), in: false }); }
-  const { data, error } = await v.client.rpc("my_account"); if (error) return refusal(v, error.code);
+  const person = await v.who(), out = async (more = {}) => { v.forget(); const ways = await waysIn(v.record); return v.answer({ ready: ways.google || ways.email, ...ways, in: false, ...more }); };
+  if (!person) return out();
+  const [{ data, error }, ways] = await Promise.all([v.client.rpc("my_account"), waysIn(v.record)]); if (error) return refusal(v, error.code);
   const { here, ...held } = data as { here: boolean; agreed: boolean; logs: number; things: number };
   // The sign-in was deleted on another device. Its token would live on for a while, so it goes now.
-  if (!here) { v.forget(); return v.answer({ ready: await googleOn(v.record), in: false, gone: true }); }
+  if (!here) return out({ gone: true });
   v.pass(person);
-  return v.answer({ ready: true, in: true, ...person, ...held });
+  return v.answer({ ready: true, ...ways, in: true, ...person, ...held });
 }
 
 export async function GET(req: Request) {
@@ -31,6 +31,9 @@ const Ask = z.discriminatedUnion("do", [
   /** Yes to keeping health data in the account. `words` is which text they said yes to. */
   z.strictObject({ do: z.literal("yes"), words: z.string().min(1).max(40) }),
   z.strictObject({ do: z.literal("no") }), z.strictObject({ do: z.literal("out") }),
+  /** An email address and a password. Supabase uses no more than 72 letters of a password. */
+  z.strictObject({ do: z.literal("in"), email: z.email().max(254), password: z.string().min(1).max(72) }),
+  z.strictObject({ do: z.literal("new"), email: z.email().max(254), password: z.string().min(8).max(72) }),
 ]);
 export async function POST(req: Request) {
   try {
@@ -38,6 +41,11 @@ export async function POST(req: Request) {
     const v = visit(req), body = await within(req, 1_000); if (!v || !recordAt(process.env)) return refuse("There are no accounts here yet.", 501);
     let ask; try { ask = Ask.safeParse(JSON.parse(new TextDecoder().decode(body ?? undefined))); } catch { return refuse("Send JSON."); }
     if (!ask.success) return refuse("That request isn't in the right shape.");
+    if (ask.data.do === "in" || ask.data.do === "new") {
+      if (!(await waysIn(v.record)).email) return v.answer({ error: "Signing in with email isn't on.", why: "off" }, 409);
+      const why = await v.enter(ask.data.do, ask.data.email, ask.data.password);
+      return why ? v.answer({ error: "That didn't work.", why }, why === "often" ? 429 : 409) : await standing(v);
+    }
     if (ask.data.do === "out") {
       // Only this browser. If Supabase can't be told, its half of the sign-in is worth nothing without the cookie that goes here.
       await v.client.auth.signOut({ scope: "local" }).catch(() => {});

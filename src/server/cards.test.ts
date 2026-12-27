@@ -10,7 +10,7 @@ describe("the library", () => {
     const en = card("squat")!, hi = card("squat", "hi")!;
     expect(hi.say.go_down.action).toMatch(/कूल्हे/);
     expect(hi.moments).toEqual(en.moments);
-    expect(card("squat", "ta")!.say.go_down.action).toBe(en.say.go_down.action);
+    expect(card("squat", "xx" as never)!.say.go_down.action).toBe(en.say.go_down.action);
   });
   it("has nothing for a move nobody wrote", () => { expect(card("backflip")).toBeNull(); expect(card("../../.env")).toBeNull(); });
 });

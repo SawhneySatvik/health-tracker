@@ -45,7 +45,7 @@ const sum = (t: Record<string, number>) => Object.values(t).reduce((a, b) => a +
 function pay(part: string, credits: number) { spent[part] = (spent[part] ?? 0) + credits; save(purse, spent); }
 /** Evenly spread, a little under what the router lets through, so that its own queue never refuses one and sends it to another model. */
 const beat = (perMinute: number) => { let next = 0; return async () => { const at = Math.max(Date.now(), next); next = at + 60_000 / perMinute; await sleep(at - Date.now()); }; };
-const BEATS = { chat: beat(40), decide: beat(Number(process.env.DECIDE ?? 80)), tts: beat(95), stt: beat(95) };
+const BEATS = { chat: beat(Number(process.env.CHAT ?? 40)), decide: beat(Number(process.env.DECIDE ?? 80)), tts: beat(95), stt: beat(95) };
 let gone = false;
 /** Everybody's building credits of the day count, not only the ones spent here: at TAAL_CEILING (136) nothing new is started. */
 const CEILING = Number(process.env.TAAL_CEILING ?? 136), usedToday = () => json<{ today?: { building?: number } }>(".ledger/ledger.json", {}).today?.building ?? 0;
@@ -237,17 +237,19 @@ const listens = (x: Line, by: Record<string, string>): Line => {
 function heeded(near: string, text: string): string | null { const missing = [...(near.match(/the app listens for (.*)$/)?.[1] ?? "").matchAll(/"([^"]+)" \(/g)].map((m) => m[1]).filter((w) => !text.includes(w)); return missing.length ? `It has to have the word "${missing[0]}", exactly: the app listens for it.` : null; }
 const FOOD = "content/food/dishes.json", SMALL = "content/food/small.json";
 type Table = Record<string, string>;
-/** The app's words, the coach's lines, the food names it hasn't got yet, and the movements said yes to. */
+/** The app's words, the coach's lines, the food names it hasn't got yet, and the movements said yes to. Of those only the ones Telugu has, the first 58, unless ALL_MOVES is set: the later 42 are in English and Hindi so far. */
 function everything(lang: New): Record<"words" | "lines" | "food" | "moves", Line[]> {
   const en = json<Table>("content/words/en.json", {}), hi = json<Table>("content/words/hi.json", {});
   const a = json<Record<string, Table | string[]>>("content/words/lines.en.json", {}), b = json<Record<string, Table | string[]>>("content/words/lines.hi.json", {});
   const dishes = json<{ dishes: { id: string; names: Table }[] }>(FOOD, { dishes: [] }).dishes, small = json<{ ideas: { id: string; words: Table }[] }>(SMALL, { ideas: [] }).ideas;
   const by = heard(lang);
+  // English and Hindi have 100 movements, these languages 58, so this line keeps its own numbers. Its new English is never written from.
+  Object.assign(en, { "first.ask.text": "It stops, turns and slows down for the part you asked about. 24 moves with no equipment, 15 with dumbbells, and the full Surya Namaskar." }); Object.assign(hi, { "first.ask.text": "जो पूछा, उसी जगह रुकता है, घूमता है, धीमा होता है। 24 कसरतें बिना सामान के, 15 डंबल के साथ, और पूरा सूर्य नमस्कार।" });
   return {
     words: Object.keys(en).map((k) => listens({ id: k, en: en[k], hi: hi[k], near: NEAR[k] ?? (k.startsWith("unit.") ? `a measure of food, after a number: 1 ${en[k]}` : k.replace(/[._]/g, " ")), kind: "screen" }, by)),
     lines: Object.entries(a).flatMap(([part, all]) => Object.entries(all).map(([k, v]) => listens({ id: `${part}.${k}`, en: v as string, hi: (b[part] as Table)[k], near: NEAR[`${part}.${k}`] ?? near[part] ?? "the coach", kind: "coach" }, by))),
     food: [...dishes.filter((d) => !d.names[lang]).map((d) => ({ id: `dishes.${d.id}`, en: d.names.en, hi: d.names.hi ?? "", near: "the name of an Indian dish, as people call it", kind: "screen" as const })), ...small.map((s) => ({ id: `small.${s.id}`, en: s.words.en, hi: s.words.hi, near: "one small idea about food", kind: "screen" as const }))],
-    moves: Object.entries(json<Record<string, { say: string }>>("content/approved.json", {})).filter(([, v]) => v.say === "yes").flatMap(([id]) => moveLines(id)),
+    moves: Object.entries(json<Record<string, { say: string }>>("content/approved.json", {})).filter(([id, v]) => v.say === "yes" && (process.env.ALL_MOVES || existsSync(`${place(id)}.te.yaml`))).flatMap(([id]) => moveLines(id)),
   };
 }
 const FROM = () => `content/words/from.${l}.json`;

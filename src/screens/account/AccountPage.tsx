@@ -2,23 +2,27 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { again, clearHere, deleteAll, downloadAll, join, keepHere, sayYes, sendLast, signIn, signOut, takeBack, useAccount } from "@/device/account";
+import { again, clearHere, deleteAll, downloadAll, join, keepHere, sayYes, sendLast, signIn, signInWith, signOut, takeBack, useAccount } from "@/device/account";
 import { giveFile } from "@/device/calendar";
 import { useField } from "@/field";
 import { GoesToo } from "../lend/GoesToo";
 import { Button, ButtonLink, LightSwitch, Mark } from "../parts";
 import { useWords, type WordKey } from "../shell/words";
 import soon from "../soon/soon.module.css";
+import { EmailForm, type How } from "./EmailForm";
 import css from "./account.module.css";
 
 /** What someone is asked to say yes to a second time, because it can't be undone or takes something away. */
 type Sure = "not_mine" | "out" | "stop" | "drop" | "clear" | "delete";
 const ASKED = [["account.ask.what", "account.ask.what.text"], ["account.ask.where", "account.ask.where.text"], ["account.ask.who", "account.ask.who.text"], ["account.ask.back", "account.ask.back.text"]] as const satisfies readonly (readonly [WordKey, WordKey])[];
 
+/** What is said when an email address and a password didn't work. */
+const NO: Record<string, WordKey> = { wrong: "account.wrong", taken: "account.taken", check: "account.check", often: "account.often" };
+
 /** Signing in, the yes for health data, joining a device, and every way out of it again. One question at a time. */
 export function AccountPage() {
   const field = useField(), { say } = useWords(), router = useRouter(), { stage, away, answer, owner, store } = useAccount(true), words = useRef<HTMLElement>(null), title = useRef<HTMLHeadingElement>(null);
-  const [sure, setSure] = useState<Sure | null>(null), [busy, setBusy] = useState(false), [note, setNote] = useState<WordKey | null>(null), [ticked, setTicked] = useState(false), [asking, setAsking] = useState(false), [left, setLeft] = useState(0);
+  const [sure, setSure] = useState<Sure | null>(null), [busy, setBusy] = useState(false), [note, setNote] = useState<WordKey | null>(null), [ticked, setTicked] = useState(false), [asking, setAsking] = useState(false), [left, setLeft] = useState(0), [how, setHow] = useState<How | null>(null);
   useLayoutEffect(() => {
     if (!field) return;
     void field.go("lake");
@@ -34,18 +38,25 @@ export function AccountPage() {
     const ok = await what().then((r) => r !== false, () => false);
     setBusy(false); setSure(null); setTicked(false); setAsking(false); if (!ok) setNote("you.failed"); title.current?.focus();
   };
+  const enter = async (as: How, email: string, password: string) => {
+    setBusy(true); setNote(null);
+    const why = await signInWith(as, email, password).catch(() => "away");
+    setBusy(false); if (!why) { title.current?.focus(); return; }
+    setNote(NO[why] ?? "account.away"); if (why === "taken") setHow("in");
+  };
   const ask = (s: Sure) => { setNote(null); setSure(s); };
   // What waits is sent first, so that the question says how much would really be lost.
   const askOut = async () => { setBusy(true); const n = await sendLast().catch(() => waiting); setBusy(false); setLeft(n); ask("out"); };
   const copy = () => act(async () => { const f = await downloadAll(); giveFile(f.name, f.type, f.text); if (!f.whole) setTimeout(() => setNote("account.part")); });
 
+  const formed = Boolean(answer?.email) && !sure && (shown === "out" || shown === "ended");
   const page = (h: string, inside: ReactNode) => (
     <div className={soon.page}>
       <header><Mark href="/home" /><LightSwitch /></header>
       <main id="words" ref={words} className={css.main} key={`${shown} ${sure}`} aria-busy={busy}>
         <h1 ref={title} tabIndex={-1}>{h}</h1>
         {inside}
-        {note && <p className={css.note} role="status">{say(note)}</p>}
+        {note && !formed && <p className={css.note} role="status">{say(note)}</p>}
       </main>
     </div>
   );
@@ -53,6 +64,13 @@ export function AccountPage() {
   const twice = (text: string, no: WordKey, yes: WordKey, go: () => Promise<unknown>, lost = true) => <div role="alert"><p className={lost ? css.stop : undefined}>{text}</p><div className={soon.do}><Button main disabled={busy} onClick={() => setSure(null)}>{say(no)}</Button><Button disabled={busy} onClick={() => void act(go)}>{say(yes)}</Button></div></div>;
   const more = (...all: ReactNode[]) => <div className={css.more}>{all}</div>, link = (key: WordKey, go: () => void) => <button key={key} type="button" disabled={busy} onClick={go}>{say(key)}</button>;
   const as = <p className={css.as}>{say("account.as", { name })}</p>, home = <ButtonLink href="/home">{say("account.not_now")}</ButtonLink>, lent = <Link key="lent" href="/account/voice" prefetch={false}>{say("lend.title")}</Link>;
+
+  /** Google's button, the form, or both, whichever are on. `usual`: what someone here most likely has. */
+  const ways = (usual: How, beside: ReactNode) => { const as = how ?? usual, google = Boolean(answer?.google); return <>
+    {google && <div className={soon.do}><Button main onClick={signIn}>{say("account.google")}</Button>{!answer?.email && beside}</div>}
+    {answer?.email && <EmailForm how={as} set={(h) => { setNote(null); setHow(h); }} busy={busy} main={!google} send={(email, password) => void enter(as, email, password)} note={note && say(note)} beside={beside} />}
+    {google && <p className={css.note}>{say("account.out.google")}</p>}
+  </>; };
 
   if (away && (!shown || shown === "off" || shown === "out")) return page(say("account.away"), <><p>{say("account.away.text")}</p><div className={soon.do}><Button main disabled={busy} onClick={() => void act(again)}>{say("state.try_again")}</Button><ButtonLink href="/home">{say("account.without")}</ButtonLink></div></>);
   if (sure === "delete") return page(say("you.delete"), <><GoesToo />{twice(say("account.delete.sure"), "you.delete.no", "you.delete.yes", async () => { await deleteAll(); router.push("/"); })}</>);
@@ -66,8 +84,7 @@ export function AccountPage() {
     case "off": return page(say("account.off"), <><p>{say("account.off.text")}</p><div className={soon.do}><ButtonLink main href="/home">{say("account.without")}</ButtonLink></div></>);
     case "out": return page(say("account.out"), <>
       <p>{say("account.out.text")}</p>
-      <div className={soon.do}><Button main onClick={signIn}>{say("account.google")}</Button><ButtonLink href="/home">{say("account.without")}</ButtonLink></div>
-      <p className={css.note}>{say("account.out.google")}</p>
+      {ways("new", <ButtonLink href="/home">{say("account.without")}</ButtonLink>)}
     </>);
     case "ask": return page(say("account.ask"), <>
       {as}
@@ -97,7 +114,7 @@ export function AccountPage() {
     </>);
     case "ended": return page(say("account.ended"), <>
       <p>{say("account.ended.text", { name: owner ?? "" })} {waiting > 0 && say("account.waiting", { n: waiting })}</p>
-      <div className={soon.do}><Button main onClick={signIn}>{say("account.google")}</Button><Button disabled={busy} onClick={() => ask("clear")}>{say("account.clear")}</Button></div>
+      {ways("in", <Button disabled={busy} onClick={() => ask("clear")}>{say("account.clear")}</Button>)}
     </>);
     case "gone": return page(say("account.gone"), <><p>{say("account.gone.text")}</p><div className={soon.do}><Button main disabled={busy} onClick={() => void act(keepHere)}>{say("account.gone.keep")}</Button><Button disabled={busy} onClick={() => ask("clear")}>{say("account.clear")}</Button></div></>);
     case "other": return page(say("account.other"), <><p>{say("account.other.text", { owner: owner ?? "?", name })}</p><div className={soon.do}><Button main disabled={busy} onClick={() => void act(signOut)}>{say("account.out.do")}</Button><Button disabled={busy} onClick={() => ask("clear")}>{say("account.clear")}</Button></div></>);

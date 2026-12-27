@@ -28,6 +28,8 @@ function senderFor(person: string): Sender {
   };
 }
 
+/** Which ways in there are doesn't change with who is signed in. */
+const ways = () => ({ google: answer?.google, email: answer?.email });
 let answer: Answer | null = null, away = false, count = 0, ticking = false;
 const tellers = new Set<() => void>(), tell = () => { count++; tellers.forEach((t) => t()); }, watch = (t: () => void) => { tellers.add(t); return () => void tellers.delete(t); };
 const stageIn = (s: DeviceStore, a: Answer): Stage => { const h = s.holds(); return stageOf(a, { ...s.person(), name: s.account()?.name ?? null, gone: s.account()?.gone, empty: h.logs + h.things === 0 }); };
@@ -38,7 +40,7 @@ async function look(say?: object): Promise<boolean> {
   // Where there are no accounts at all, such as the public preview, the address itself is missing.
   const next = !r ? null : r.ok || r.status === 401 || r.status === 410 ? await (r.json() as Promise<Answer & { why?: string }>).catch(() => null) : r.status === 404 || r.status === 501 ? { ready: false, in: false } : null;
   away = !next;
-  if (next) { answer = "why" in next ? { ready: true, in: false, gone: next.why === "gone" } : next; await settle(s, answer); }
+  if (next) { answer = "why" in next ? { ...ways(), ready: true, in: false, gone: next.why === "gone" } : next; await settle(s, answer); }
   tell(); return !away;
 }
 /** Joins or parts, whichever the answer means. Anything that needs asking waits for the page. */
@@ -86,6 +88,12 @@ export function useAccount(ask = false): Account & { store: DeviceStore | null }
 
 /** A whole new page, because Google's own page comes next. */
 export const signIn = () => { window.location.href = "/api/account/google"; }; // eslint-disable-line @next/next/no-location-assign-relative-destination -- our server sends them on from there
+/** With an email address and a password. Null when it worked, else why not, in a word. */
+export async function signInWith(how: "in" | "new", email: string, password: string): Promise<string | null> {
+  const s = await openTaal(), r = await fetch("/api/account", json({ do: how, email, password })).catch(() => null), said = r ? await (r.json() as Promise<Answer & { why?: string }>).catch(() => null) : null;
+  if (!r?.ok || !said) return said?.why ?? (r?.status === 400 ? "check" : "away");
+  answer = said; away = false; store = s; await settle(s, answer); tell(); return null;
+}
 export const again = () => look();
 export const sayYes = () => look({ do: "yes", words: WORDS });
 /** A voice from home goes with it: the server deletes it, and its sounds leave this device. */
@@ -105,7 +113,7 @@ export async function sendLast(): Promise<number> { const s = await openTaal(); 
 export async function signOut(): Promise<boolean> {
   const s = await openTaal(), stage = answer && stageIn(s, answer), r = await fetch("/api/account", json({ do: "out" })).catch(() => null); if (!r?.ok) return false;
   if (s.person().local) await s.saveAccount(null); else if (stage !== "other") await s.leave(true);
-  await forgetLent(); answer = { ready: answer?.ready ?? true, in: false }; tell(); void look(); return true;
+  await forgetLent(); answer = { ...ways(), ready: answer?.ready ?? true, in: false }; tell(); void look(); return true;
 }
 /** Clears a device that holds someone else's days, or those of an account that is no more. The sign-in stays. */
 export async function clearHere() { const s = await openTaal(); await s.leave(true); await look(); }
@@ -113,7 +121,7 @@ export async function clearHere() { const s = await openTaal(); await s.leave(tr
 export async function keepHere() {
   const s = await openTaal(), stage = answer && stageIn(s, answer);
   await s.keepHereOnly(stage === "gone" || !answer?.in ? undefined : senderFor(answer.id!));
-  if (stage !== "gone") answer = { ready: answer?.ready, in: false };
+  if (stage !== "gone") answer = { ...ways(), ready: answer?.ready, in: false };
   await forgetLent();
   tell(); await look();
 }
@@ -130,5 +138,5 @@ export async function deleteAll() {
   const stage = answer && stageIn(s, answer);
   if (stage === "ended" || stage === "other") throw new Refused("out");
   if (stage === "gone") await s.leave(true); else await s.deleteEverything(answer?.in ? senderFor(answer.id!) : undefined);
-  await forgetLent(); answer = { ready: answer?.ready, in: false }; tell();
+  await forgetLent(); answer = { ...ways(), ready: answer?.ready, in: false }; tell();
 }

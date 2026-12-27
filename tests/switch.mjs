@@ -1,9 +1,9 @@
 // A plan made in English, with movements another language has no words for yet. Then the language is changed: nothing may vanish, break or stand there in English.
-//   VERCEL=1 pnpm build, then: node tests/switch.mjs [http://127.0.0.1:3320] [te bn mr]     costs nothing
+//   VERCEL=1 pnpm build, then: node tests/switch.mjs [http://127.0.0.1:3320] [te bn ta]     costs nothing
 import { readdirSync, readFileSync } from "node:fs";
 import { openBrowser, settle, windowFor } from "./pictures.browser.mjs";
 
-const url = process.argv[2] ?? "http://127.0.0.1:3320", want = process.argv.slice(3), langs = want.length ? want : ["te", "bn", "mr"], browser = await openBrowser(); let missed = 0;
+const url = process.argv[2] ?? "http://127.0.0.1:3320", want = process.argv.slice(3), langs = want.length ? want : ["te", "bn", "mr", "ta", "gu", "kn", "od", "ml"], browser = await openBrowser(); let missed = 0;
 const all = readdirSync("content/moves").filter((f) => /^[a-z0-9_]+\.yaml$/.test(f)).map((f) => f.slice(0, -5)), have = (l) => new Set(readdirSync("content/moves").filter((f) => f.endsWith(`.${l}.yaml`)).map((f) => f.split(".")[0]));
 const names = Object.fromEntries(all.map((id) => [id, /en: *([^,}]+)/.exec(readFileSync(`content/moves/${id}.yaml`, "utf8"))[1].trim()]));
 const OURS = /Taal|Sarvam|Google|Supabase|WhatsApp|English/g;
