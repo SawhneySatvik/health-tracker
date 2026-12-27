@@ -1,7 +1,7 @@
 /** Every language we will speak, by its own name. `ready` ones have their words in content/words. */
 export const LANGUAGES = [
   { id: "en", name: "English", ready: true }, { id: "hi", name: "हिन्दी", ready: true }, { id: "bn", name: "বাংলা", ready: true },
-  { id: "ta", name: "தமிழ்", ready: false }, { id: "te", name: "తెలుగు", ready: true }, { id: "mr", name: "मराठी", ready: false },
+  { id: "ta", name: "தமிழ்", ready: false }, { id: "te", name: "తెలుగు", ready: true }, { id: "mr", name: "मराठी", ready: true },
   { id: "gu", name: "ગુજરાતી", ready: false }, { id: "kn", name: "ಕನ್ನಡ", ready: false }, { id: "ml", name: "മലയാളം", ready: false },
   { id: "pa", name: "ਪੰਜਾਬੀ", ready: false }, { id: "od", name: "ଓଡ଼ିଆ", ready: false },
 ] as const;

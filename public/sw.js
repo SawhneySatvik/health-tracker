@@ -6,7 +6,7 @@ const FOR_GOOD = /^\/_next\/static\/|^\/lines\/.*\.mp3$/;
 /** Files of ours under a fixed name. The kept one is used, and a fresh one fetched behind it. Films are left out: without them the still picture stands. */
 const OURS = /^\/(body|stage|places|fonts|lines|vad)\/.*(?<!\.mp4)$|^\/(icon|manifest)/;
 /** What the pages read: the movements, the food words, and the coach's own lines. Fresh when there is signal. */
-const READ = /^\/api\/(cards|food)\//, SPOKEN = /^\/api\/line\//;
+const READ = /^\/api\/(cards|food|lesson)\//, SPOKEN = /^\/api\/line\//;
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => e.waitUntil((async () => {

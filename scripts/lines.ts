@@ -25,7 +25,9 @@ for (const l of rest.filter((x) => taught(x as Language)) as Taught[]) {
   console.log(`${l}: ${all.length} lines, ${missing.length} to record, ${size} characters, about ${(size * 0.002).toFixed(2)} credits`);
   if (what !== "make") continue;
   mkdirSync(dir, { recursive: true });
-  const save = () => writeFileSync(index, JSON.stringify(Object.fromEntries(all.filter((w) => kept[w]).map((w) => [w, kept[w]])), null, 1));
+  // Asked about some movements only, it leaves what the others have.
+  const stay = process.env.TAAL_MOVES ? [...new Set([...Object.keys(kept), ...all])] : all;
+  const save = () => writeFileSync(index, JSON.stringify(Object.fromEntries(stay.filter((w) => kept[w]).map((w) => [w, kept[w]])), null, 1));
   // Four at a time: quick, and well under the limit.
   const queue = [...missing];
   await Promise.all(Array.from({ length: 4 }, async () => {

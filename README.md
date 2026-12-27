@@ -37,6 +37,7 @@ The coach shows the movement once, then counts with you. Say "slower", "stop", "
 *Asked "What does the wrong way look like?", the body does it wrong, then right.*
 
 - **58 movements:** 24 without equipment, 15 with dumbbells, 15 yoga poses with the whole Surya Namaskar as one flow, and 4 breaths.
+- **42 more are made,** each with the same coaching in English and Hindi. The app doesn't show them until a person has looked at each one.
 - **175 mistakes it can show,** each next to the right way.
 - **A woman or a man** shows it. You choose.
 - **Whole workouts:** sets, rests, holds, sides and flows, with every set written down as you finish it.
@@ -65,7 +66,13 @@ Rules in code make the week, not a model. They fit it to your days, your minutes
 | ![A knee is chosen on the body, and lit up](media/pain.jpg) | ![Eight quiet minutes before sleep, beside a lake at night](media/calm.jpg) | ![What would you like more of?](media/setup.jpg) |
 | Tap where it hurts. Today's plan goes easy on it | A few words, slow breaths, then silence and a dark screen | Ten short questions, by talking or tapping |
 
-There is also a page to print for your doctor, made only from what you told it, and a place to talk about how you feel. What you say there is never kept.
+There is also a place to talk about how you feel. What you say there is never kept.
+
+### It saves you the typing
+
+- **A photo of a prescription or a diet chart** fills in your medicines and meal times. Each medicine waits for your own yes, and next to it stands what the paper says. Taal never fills in a dose. A name it can't read, it says it can't read.
+- **A page for your doctor, in the language your doctor reads.** Eleven languages, on one sheet. Names, medicines, numbers and dates stay on your device and never change. If a line can't be translated for certain, the doctor sees what you wrote.
+- **Days you missed, by talking.** Say what happened since Thursday, for a minute, and it comes back as one draft for each day. Nothing is kept before your yes.
 
 ### On a phone, in Hindi, and when something is wrong
 
@@ -78,7 +85,7 @@ There is also a page to print for your doctor, made only from what you told it, 
 
 *The last one: someone said in Telugu that they felt dizzy. The lesson stopped, and the answer came in Telugu with 112 to call.*
 
-The screens are in English and Hindi. The coach hears and answers in eleven languages, and knows danger words and quick commands in all of them. The people in these pictures are made up.
+The screens are in English, Hindi, Bengali, Telugu and Marathi. The coach hears and answers in eleven languages, and knows danger words and quick commands in all of them. The people in these pictures are made up.
 
 ## How Taal uses Sarvam
 
@@ -94,20 +101,18 @@ Taal is voice first, so Sarvam isn't an extra on top. Take any one of these out 
 | **Sarvam 105B**, for your day | One spoken sentence about food, sleep, tablets and exercise, in any mix of languages | Each piece, marked by what it is | "Do roti, dal, aur raat 6 ghante soya" becomes two lines |
 | **Sarvam 105B**, for the plan | The facts of your day, and the changes the rules allow | A suggestion from each of four specialists | A short night makes today lighter, and says so |
 | **Bulbul**, text to speech | The coach's sentences | A warm voice, streamed as it is made, with a voice chosen for each language | The answer starts before the whole sentence is ready. It also recorded the counting and the teaching lines |
+| **Document AI** | A photo of a prescription or a diet chart | The words on the paper | Our own rules pick out the medicines, and each waits for your yes |
+| **Mayura and Sarvam Translate** | Only the lines you wrote yourself, without names, medicines or numbers | The same lines in your doctor's language | The page for your doctor. **Prism** then checks that each line still means the same |
+| **Dictate** | Up to two minutes about the last seven days, cut at the pauses | Your words | One relaxed minute instead of three days of forms |
 | **Token Factory**, open models | A photo of your plate | The dishes it can see | You correct a draft instead of typing a meal |
 | **Token Factory**, as the backup | The same request, when Prism or 105B is slow or down | The same kind of answer | The lesson goes on, and you don't notice |
 
-### Being built now
+### Built, and waiting for a yes
 
-The router already has a function for each of these. The screens that use them are what we are working on.
-
-| Product | The feature | Why it's worth having |
+| Product | The feature | What it waits for |
 |---|---|---|
-| **Document AI** | Take a photo of a prescription or a diet chart, and it fills in your setup | Medicine names are the hardest thing to type. Each one still waits for your yes, and Taal never fills in a dose by itself |
-| **Sarvam Translate and Mayura** | The page for your doctor, in the language your doctor reads | You speak Tamil, and the doctor reads Hindi or English |
-| **Dictate** | Catch up on the days you missed by just talking | People skip days. One relaxed minute is easier than filling in three |
-
-The router also has functions for Voice Agents (a check-in call to someone who asked for one), Managed Agents (a weekly review), Content Studio (dubbing, and a lent voice with its owner's consent) and embeddings. No feature uses those yet.
+| **Voice cloning** in Content Studio | Someone at home lends their voice, and it cheers you on after a set. It says a few fixed lines and never coaches | A real person's recorded yes. It has only been tried with a stand-in |
+| **Voice Agents** | An evening check-in inside the app: four short questions, then your day as drafts | The agent itself, which is made on Sarvam's own page. It has only been tried with a stand-in |
 
 ### Each job, and what does it
 
@@ -118,6 +123,8 @@ The router also has functions for Voice Agents (a check-in call to someone who a
 | `converse_json`: coach, home, setup | Sarvam 105B, the conversation version | Gemma on Token Factory |
 | `structure_log`: your day into lines | Sarvam 105B | GLM on Token Factory |
 | `coach_propose`: the four specialists | Sarvam 105B | GLM on Token Factory |
+| `read_document`: a prescription or a diet chart | Document AI | You can type it instead |
+| `translate`: the doctor's page | Sarvam Translate | Mayura, then the line stays as you wrote it |
 | `speak_stream`: answers, live | Bulbul, the fast version | The Bulbul before it, then words on the screen |
 | `speak`: lines recorded once | Bulbul | The Bulbul before it |
 | `read_plate` | Gemma on Token Factory | GLM on Token Factory |
@@ -227,21 +234,23 @@ Everything on the screen is one field of small squares. The picture breaks up in
 
 ## Your data
 
-- **Your record stays on your device.** Take a copy, or delete all of it, on the page called You.
+- **Your record stays on your device,** unless you sign in and say yes to keeping it in your account. Then it is on your other devices too. Take a copy, or delete all of it, on the page called You.
+- **Accounts are a choice.** Our server asks Supabase who is signed in, and the database lets each person reach only their own rows.
 - **What you say or type goes to Sarvam** to be understood and answered. Our server keeps none of it.
-- **Never kept:** sound, photos of plates, and what you say in Mind.
+- **Never kept by Taal:** sound, photos of plates and papers, and what you say in Mind. Sarvam may keep the photo of a paper for some weeks, and the app says so before you send it.
 - **It works with no signal** after one visit. A saved workout runs, and what you type is kept and read later.
 
 ## How well it works
 
-Measured with real Sarvam calls on 26 December 2026, on a laptop.
+Measured with real Sarvam calls on 26 and 27 December 2026, on a laptop.
 
 | | Result | What we want |
 |---|---|---|
 | From your last word to the coach's first | 1.4 to 1.5 s in English, 1.5 to 1.7 s in Hindi | 1.5 s |
 | The coach goes quiet when you start talking | 0.11 to 0.17 s | 0.2 s |
 | Right answers to squat questions it had never seen | 86% | 90% |
-| New danger sentences it caught | 56 of 60 | all |
+| Right answers about the six other open movements, on questions it had never seen | 93% (111 of 120) | 90% |
+| Danger sentences that stop the coach: 120 we had worked on, and 14 new ones | 134 of 134, twice | all |
 | New sentences about a day, read fully right | 84% | 90% |
 | Setup answers understood | 55 of 56 | |
 | Cost of one thing said and answered aloud | about 0.13 credits | |
@@ -261,12 +270,12 @@ In those 275 new sentences about a day it also made up 19 things, such as readin
 
 Not there yet:
 
-- **No accounts and no second device.** The tables and the syncing are written and tested, but nobody can sign in.
+- **Nobody can sign in yet.** Accounts and a second device work with test people. The switch for Google isn't on.
 - **No reminders from Taal itself.** It makes a file for your phone's calendar instead.
 - **The specialists look when you open the app,** not at night.
-- **Nine languages have no screens.** In those, the coach hears and answers, and the screens stay in English or Hindi.
+- **Six languages have no screens yet.** In those, the coach hears and answers, and the screens stay in a language you can choose.
 - **Not tested** on a real phone, in a noisy room, with a photo of a real plate, or by someone who uses a screen reader. In the recordings and the film, the person's questions are spoken by a computer voice. The film's storyteller is Bulbul.
-- **No native speaker has checked** our words in Hindi or the nine other Indian languages.
+- **No native speaker has checked** our words in Hindi or the nine other Indian languages. Bengali, Telugu and Marathi were written and checked by Sarvam's own models: one writes, one reads it back into English, one says whether the meaning is the same, and one listens to the recording.
 
 ## Run it
 
@@ -298,7 +307,7 @@ Without a key everything still opens. The coach teaches and counts, and made-up 
 
 | Command | What it does | Spends credits |
 |---|---|---|
-| `pnpm check` | Types, style, about 1,900 tests, and a search for keys in every file and every commit | No |
+| `pnpm check` | Types, style, about 2,900 tests, and a search for keys in every file and every commit | No |
 | `pnpm pictures` | Draws every page in four sizes, day and night, and looks for faults | No |
 | `pnpm access` | Keyboard, large letters, small windows, less movement | No |
 | `node tests/states.mjs` | Every page with no signal, no microphone, a failing server and more | No |
@@ -326,7 +335,7 @@ src/
   screens/          One folder for each page
   device/           What is kept on your device, and what works with no signal
   server/           The coach, home, setup, logs, the specialists, the keys. Never sent to the browser
-supabase/           Six database files, with rules so that people can only reach their own rows
+supabase/           The database files, with rules so that people can only reach their own rows
 scripts/  tests/  tools/
 ```
 

@@ -13,6 +13,7 @@ const load: Record<Exclude<Taught, "en">, () => Promise<{ default: Partial<Words
   hi: () => import("../../../content/words/hi.json"),
   te: () => import("../../../content/words/te.json"),
   bn: () => import("../../../content/words/bn.json"),
+  mr: () => import("../../../content/words/mr.json"),
 };
 const wordsOf = (l: LanguageId) => (load as Partial<Record<LanguageId, () => Promise<{ default: Partial<Words> }>>>)[l];
 

@@ -5,11 +5,11 @@ import { shownNow } from "./languages";
 import { DATA, later, PAGES } from "./pages";
 
 const LIGHTS = ["day", "night"] as const;
-/** Still pictures of every place, the two bodies, and the coach's recorded lines in English, Hindi and the language on screen. About 4 MB, once. */
+/** Still pictures of every place, the two bodies, the coach's recorded lines in English, Hindi and the language on screen, and the first lesson in that language. About 4 MB, once. */
 async function files(): Promise<string[]> {
   const { PLACES, still } = await import("@/stage/looks"), stages = Object.keys(PLACES) as (keyof typeof PLACES)[];
   const lines = await Promise.all([...new Set(["en", "hi", shownNow()])].map(async (l) => { const all = await fetch(`/lines/${l}/index.json`).then((r) => r.json() as Promise<Record<string, string>>); return [`/lines/${l}/index.json`, ...Object.values(all).map((f) => `/lines/${l}/${f}`)]; })).catch(() => []);
-  return [...LIGHTS.flatMap((l) => [...stages.map((p) => still(p, l)), ...FILMED.map((p) => filmed(p, l))]), "/body/person.bin", "/body/person.json", ...DATA, ...lines.flat()];
+  return [...LIGHTS.flatMap((l) => [...stages.map((p) => still(p, l)), ...FILMED.map((p) => filmed(p, l))]), "/body/person.bin", "/body/person.json", ...DATA, ...(["en", "hi"].includes(shownNow()) ? [] : [`/api/lesson/${shownNow()}`]), ...lines.flat()];
 }
 /**
  * Lets the app open with no signal. `public/sw.js` keeps our own files, never anything about the person.

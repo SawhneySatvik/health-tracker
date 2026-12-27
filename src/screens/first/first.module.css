@@ -142,6 +142,17 @@ h1.title { --title-size: var(--headline); line-height: .98; max-width: 6.2em; }
   .actions > * { padding-inline: 24px; }
   .languages button { margin-right: 20px; }
 }
+/* A laptop's window is often this short. The words then stand between the header and the languages, and the line about who checked them goes before anything touches. */
+@media (min-aspect-ratio: 9/10) and (max-height: 52em) {
+  :global(:root[data-js]) .scene:has(.languages p:not(:empty)) { padding: 64px 0 140px; }
+  :global(:root[data-js]) .languages { bottom: 22px; }
+}
+@media (min-aspect-ratio: 9/10) and (max-height: 43em) {
+  .languages p { display: none; }
+  :global(:root[data-js]) .scene:has(.languages) { padding: 60px 0 96px; }
+  :global(:not(:lang(en))) h1.title { --title-size: min(calc(var(--headline) * (.84 - .5 * var(--tall))), 8.6svh); }
+  .text { margin: 18px 0 24px; }
+}
 /* a phone on its side */
 @media (min-aspect-ratio: 9/10) and (max-height: 35em) {
   :global(:root[data-js]) .header { top: 10px; }

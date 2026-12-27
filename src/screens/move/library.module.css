@@ -50,6 +50,7 @@
   .all { padding-top: 0; }
   .find input { font-size: 1.75rem; padding-bottom: 6px; }
   .find small { font-size: 0.9062rem; }
+  :global(:lang(en)) .find input { flex-basis: 52%; }
   .groups { flex-wrap: nowrap; overflow: auto hidden; scrollbar-width: none; margin: 6px calc(var(--side) * -1) 0; padding: 0 var(--side); font-size: 1.0625rem; }
   .groups button { white-space: nowrap; }
   .list > li > button { font-size: 1.125rem; min-height: 48px; gap: 12px; }

@@ -176,18 +176,18 @@ async function write(lines: Line[], lang: New, n: number, again: (Made | undefin
 Use these words. ${A.words}.${n > 1 ? "\nSay each line more simply than it was: short, everyday words." : ""}`,
     messages: [{ role: "user", content: ask(numbered(FIRST)) }, { role: "assistant", content: answered(firsts(A)) },
       { role: "user", content: `The same lines in Hindi, and where they stand, only to show what is meant:\n${lines.map((x, k) => `${k + 1}. ${x.hi} [seen here, not to be translated: ${(x.near ?? x.id).replace(/[{}]/g, "")}]`).join("\n")}${refused.length ? `\n\nEarlier tries that were wrong:\n${refused.join("\n")}` : ""}\n\n${ask(numbered(lines.map((x) => x.en)))}` }] }, me));
-  return lines.map((_, k) => { const t = got?.[`l${k + 1}`]; return t ? ending(lines[k].en, t.replace(/\bTaal\b/g, ABOUT[lang].taal).replace(/^\s*(l?\d+[.:]\s+|\([a-z][\w.]*\)\s*)(?=\S)/i, "").replace(/\s*\([^)]*[\u0900-\u097f][^)]*\)\s*$/u, (x) => (lang === "mr" ? x : ""))) : null; });
+  return lines.map((_, k) => { const t = got?.[`l${k + 1}`]; return t ? ending(lines[k].en, t.replace(/\bTaal\b/g, ABOUT[lang].taal).replace(/^\s*(l?\d+[.:]\s+|\([a-z][\w.]*\)\s*)(?=\S)/i, "").replace(/\s*\([^)]*[\u0900-\u097f][^)]*\)\s*$/u, (x) => (lang === "mr" ? x : "")), lang) : null; });
 }
 /** A button has no full stop when the English has none. */
-const ending = (en: string, line: string) => (/[.!?…”]$/.test(en) ? tidy(line) : tidy(line).replace(/(?<!\.)[.।]$/u, ""));
+const ending = (en: string, line: string, lang: New) => { const s = lang === "mr" ? tidy(line).replaceAll("।", ".") : tidy(line); return en.endsWith(".") && /[\p{L}\p{M}\d}]$/u.test(s) ? s + (lang === "bn" ? "।" : ".") : /[.!?…”]$/.test(en) ? s : s.replace(/(?<!\.)[.।]$/u, ""); };
 type Memory = Record<string, Made>;
 const keyOf = (x: Source) => hash(`${x.kind}|${x.en}|${x.hi}`), memoryOf = (lang: New) => json<Memory>(`${HOME}/${lang}.json`, {});
 const SIZE = Number(process.env.SIZE ?? 24);
 /** Writes and checks until every line has passed, three times at most. The first no gets a rewrite with the reason. After a second no the line goes on the list for a person, and gets simpler. */
-async function make(lines: Line[], lang: New, tries = 3): Promise<{ made: Memory; stuck: Line[] }> {
+async function make(lines: Line[], lang: New, tries = Number(process.env.TRIES ?? 3)): Promise<{ made: Memory; stuck: Line[] }> {
   const made = memoryOf(lang), hands = json<Record<string, string>>(`research/languages/hand.${lang}.json`, {}), hand = (x: Source) => hands[(x as Line).id] ?? hands[x.en], only = [...new Map(lines.map((x) => [keyOf(x), x])).values()];
   // A line that passed before a rule was added has to pass that rule too, and one that a hand has changed is made again.
-  for (const x of only) { const m = made[keyOf(x)]; if (m?.ok && !(m.sure && m.text === hand(x))) { const text = ending(x.en, m.text), why = hand(x) && hand(x) !== m.hand && hand(x) !== text ? "Changed by hand." : letters(text, x, lang) ?? drift(x.en, m.back ?? "", x.kind) ?? strange(x, text, m.back ?? "") ?? (m.score && Math.max(m.score[0], m.score[1]) > LIMIT.wrong ? "It would make the person do something different." : null); made[keyOf(x)] = why ? { text: m.text, tries: m.tries, ok: false, why } : { ...m, text }; } }
+  for (const x of only) { const m = made[keyOf(x)]; if (m?.ok && !(m.sure && m.text === hand(x))) { const text = ending(x.en, m.text, lang), why = hand(x) && hand(x) !== m.hand && hand(x) !== text ? "Changed by hand." : letters(text, x, lang) ?? drift(x.en, m.back ?? "", x.kind) ?? strange(x, text, m.back ?? "") ?? (m.score && Math.max(m.score[0], m.score[1]) > LIMIT.wrong ? "It would make the person do something different." : null); made[keyOf(x)] = why ? { text: m.text, tries: m.tries, ok: false, why } : { ...m, text }; } }
   // Words on a button that say too little for a machine to judge ("of 5"). Never a line the coach says or teaches.
   const sure = new Set(json<string[]>(`research/languages/sure.${lang}.json`, []));
   for (const x of only) { const text = hand(x), was = made[keyOf(x)]; if (text && (x.kind === "screen" || (x as Line).near === near.numbers) && (sure.has(x.en) || sure.has((x as Line).id)) && !letters(text, x, lang) && !heeded((x as Line).near ?? "", text) && !(was?.ok && was.text === text)) made[keyOf(x)] = { text, ok: true, tries: was?.tries ?? 0, hand: text, sure: true }; }
@@ -293,7 +293,7 @@ async function fillIn(parts: string[], count: boolean) {
 // ---- the voice ----
 /**
  * Records what the coach says in every lesson: its greetings, its counts and its safety lines, under the names scripts/lines.ts gives them.
- * What a movement says is made the first time somebody opens it, by /api/line, in the same voice.
+ * What any movement but the squat says is made the first time somebody opens it, by /api/line, in the same voice.
  */
 const forget = (text: string, lang: New) => { for (const x of ["mp3", "txt"]) rmSync(`${HOME}/sound/${lang}/${hash(`${VOICE[lang]}:${text}`)}.${x}`, { force: true }); };
 async function record() {
@@ -303,7 +303,9 @@ async function record() {
   const start = (k: "next_move" | "name_only") => lineOf(k, as, { name: "@" }), names = cards.flatMap((c) => [start("next_move"), start("name_only")].map((w) => w.replace("@", nameOf(c, as)))), taps = [5, ...cards.map((c) => rowOf(c.id)?.seconds?.[0] ?? 5)].flatMap((n) => (["your_turn_tap", "your_turn_time_tap", "your_turn_breath_tap", "ready_tap", "watch_tap"] as const).map((k) => lineOf(k, as, { n: numberOf(n, as) })));
   const later = (w: string) => names.includes(w) || taps.includes(w);
   const lesson = (id: string) => { const long = rowOf(id)?.seconds?.[0]; return { sets: 1, ...(long ? { seconds: long } : { reps: 5 }) }; };
-  const all = [...new Set([...toRecord(cards, as, 5), ...cards.flatMap((c) => linesFor(c, lesson(c.id), as))])].filter((w) => !own.has(w) && !later(w)), index = json<Table>(`${dir}/index.json`, {}); let low = 0;
+  // The first lesson has to teach with no signal, so all that it says is here.
+  const first = new Set(cards.filter((c) => c.id === "squat").flatMap((c) => [...toRecord([c], as, 5), ...linesFor(c, lesson(c.id), as)]));
+  const all = [...new Set([...toRecord(cards, as, 5), ...cards.flatMap((c) => linesFor(c, lesson(c.id), as))])].filter((w) => first.has(w) || (!own.has(w) && !later(w))), index = json<Table>(`${dir}/index.json`, {}); let low = 0;
   mkdirSync(dir, { recursive: true }); console.log(`${all.length} lines, ${all.join("").length} letters`);
   await pool(all, 6, async (w) => {
     const name = `${createHash("sha256").update(`${VOICE[l]}:${w}`).digest("hex").slice(0, 12)}.mp3`; if (index[w] === name && existsSync(`${dir}/${name}`)) return;
