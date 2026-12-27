@@ -37,7 +37,7 @@
 .list[data-short] { columns: 9em; column-gap: 1.5em; }
 .list li { break-inside: avoid; }
 
-@media (max-width: 34em) { .header { gap: 16px; } .header > button { padding: 2px 14px 0; } }
+@media (max-width: 34em) { .header { gap: 16px; } .header > button { flex: 0 1 auto; min-width: 0; height: auto; min-height: 44px; padding: 5px 14px 3px; white-space: normal; line-height: 1.25; } }
 @media (prefers-reduced-motion: reduce) { .now[data-busy]::before { animation: none; } }
 
 /* One sheet of A4, in any script: some of them need half as much room again as English. */

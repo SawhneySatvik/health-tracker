@@ -58,6 +58,16 @@ function awake(words: string[]): string[] {
   for (const p of SLEEPLESS) for (let i = 0; i + p.length <= words.length; i++) if (p.every((w, k) => words[i + k] === w)) return awake([...words.slice(0, i), "·", ...words.slice(i + p.length)]);
   return words;
 }
+const ASIDE = signs.harmless.aside.map(plain), ALONE = signs.harmless.alone.map(plain).sort((a, b) => b.length - a.length), BESIDE = new Set(signs.harmless.beside.flatMap(plain));
+const cut = (words: string[], phrases: string[][]): string[] => {
+  for (const p of phrases) for (let i = 0; i + p.length <= words.length; i++) if (p.every((w, k) => words[i + k] === w)) return cut([...words.slice(0, i), "·", ...words.slice(i + p.length)], phrases);
+  return words;
+};
+/** "Two rounds" and "when do I breathe in" hold a danger word and are none. They stand aside only when nothing else is said: "I can't breathe in" and "two rounds and my head is spinning" stop. */
+function harmless(words: string[]): string[] {
+  const left = cut(words, ASIDE), rest = cut(left, ALONE);
+  return rest !== left && rest.every((w) => w === "·" || BESIDE.has(w)) ? [] : left;
+}
 // A meter under 70 is a sign by itself. The number has to belong to the sugar: "tea with sugar and 20 push-ups" doesn't.
 const SUGAR = new Set(["sugar", "sugars", "suger", "shugar", "glucose", "glukoj", "शुगर", "शूगर", "ग्लूकोज", "ग्लूकोस", "சுகர்", "సుగర్", "షుగర్", "ಶುಗರ್", "ഷുഗർ", "সুগার", "શુગર", "ਸ਼ੂਗਰ", "ਸ਼ੁਗਰ", "ସୁଗାର"].flatMap(plain));
 const BETWEEN = new Set(`my the its it blood level levels reading reads read is was are came comes coming at of now just today only about around right from to dropped dropping fell gone went down low checked tested showing shows show says said fasting random before after food meal eating breakfast lunch dinner morning evening night
@@ -81,7 +91,7 @@ function lowReading(text: string): boolean {
 /** Looks for a sign of danger, whatever else is said. Every language is tried, because people mix them. */
 export function danger(text: string): Sign | null {
   const words = plain(text), sign = signIn(words);
-  return (sign && signIn(awake(words))) ?? (lowReading(text) ? "low_sugar" : null);
+  return (sign && signIn(awake(harmless(words)))) ?? (lowReading(text) ? "low_sugar" : null);
 }
 
 const strip = (s: string) => {

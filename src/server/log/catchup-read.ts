@@ -27,12 +27,13 @@ export const sarvamEars = (caller: Caller): Ears => ({
   async hear(s, names, u) { const { value } = await router().catchUp(s, caller, { ...u, ...(names.length && { vocabulary: names.map((word) => ({ word })) }) }); return { heard: value.heard, text: value.text || value.heard }; },
 });
 
-const HEAR_BY = 20_000, CHECK_BY = 5_000, AT_ONCE = 4, MOST_AGAIN = 6;
+/** A long story asks for more checks at once than a minute has places for, so here they may wait longer than on the home page. Nothing is shown before they have all passed. */
+const HEAR_BY = 20_000, CHECK_BY = 10_000, AT_ONCE = 4, MOST_AGAIN = 6;
 const signOf = (sign: Sign, w: Who, words: string): Sign => help(sign, w.language, w.lowers_sugar || lowersSugar(w.medicines), words).sign;
-/** The same two checks as on the home page: our word lists, then the model. Throws when the model can't tell. */
-async function danger(all: string[], w: Who, check: Outside["danger"], signal: AbortSignal): Promise<Sign | null> {
+/** The same two checks as on the home page: our word lists, then the model. Throws when the model can't tell. `once` is looked at as a whole besides, and gets no second call, because the others hold every word of it. */
+async function danger(all: string[], w: Who, check: Outside["danger"], signal: AbortSignal, once?: string): Promise<Sign | null> {
   for (const words of all) { const s = sort(words, w.language); if (s.is === "danger") return signOf(s.sign, w, words); }
-  const found = await Promise.all(all.map((words) => check(words, { signal, deadline: Date.now() + CHECK_BY }))), k = found.findIndex(Boolean);
+  const found = await Promise.all(all.map((words) => check(words, { signal, deadline: Date.now() + CHECK_BY, both: words !== once }))), k = found.findIndex(Boolean);
   return k < 0 ? null : signOf(found[k]!, w, all[k]);
 }
 /** Runs with a stop button that is pressed at the end, whatever happens, or when the person leaves. */
@@ -62,7 +63,8 @@ type Asked = Omit<z.infer<typeof ReadAsk>, "now"> & { now: Date };
 /** What was told, day by day, as drafts. Danger first: until the checks have passed for all of it, nothing is given back. */
 export const readDays = (ask: Asked, caller: Caller, signal?: AbortSignal, eyes: Eyes = sarvam(caller)): Promise<ReadBack> => stoppable(signal, async (signal) => {
   const today = dayOf(ask.now, ask.zone), { day } = ask;
-  const checking = danger([ask.words, ...windows(ask.words).filter((w) => w !== ask.words)], ask, eyes.danger, signal);
+  // The second call for danger is asked about the windows, which together hold every word, and not again for the whole or for each day. Else a long story takes more places than a minute has.
+  const parts = windows(ask.words), whole = parts.length > 1 ? ask.words : undefined, checking = danger([...(whole ? [whole] : []), ...parts], ask, eyes.danger, signal, whole);
   const cut = !day ? cutDays(ask.words, ask) : day <= today && day >= addDays(today, -BACK) ? { days: [forDay(ask.words, day, ask)], unclear: [], left: [] } : { days: [], unclear: [{ why: "too_old" as const, words: ask.words, maybe: [] }], left: [] };
   // Read beside the check, to save time. Nobody sees any of it before the check has passed. What has no day yet is read as if it were today, only to see whether there is anything in it to ask about.
   const doubts = cut.unclear.filter((u) => u.maybe?.length !== 0), jobs = [...cut.days, ...doubts.map((u) => forDay(u.words, today, ask))], queue = [...jobs.keys()], done: Day[] = [];
@@ -98,7 +100,7 @@ async function one(told: Told, a: Asked, caller: Caller, eyes: Eyes, again: bool
 }
 /** One day, through the reader home uses, with its own danger check. */
 async function read(told: Told, a: Asked, caller: Caller, eyes: Eyes): Promise<Day> {
-  const r = await readLog({ words: told.words, language: a.language, now: told.now, zone: a.zone, medicines: a.medicines, ...(a.usual && { usual: a.usual }), ...(a.meals && { meals: a.meals }) }, caller, eyes);
+  const r = await readLog({ words: told.words, language: a.language, now: told.now, zone: a.zone, medicines: a.medicines, ...(a.usual && { usual: a.usual }), ...(a.meals && { meals: a.meals }) }, caller, { ...eyes, danger: (words, u) => eyes.danger(words, { ...u, deadline: Date.now() + CHECK_BY, both: false }) });
   if ("danger" in r) return { danger: r.danger.sign };
   if ("unread" in r) return r.resting ? "resting" : r.checked ? "failed" : "held";
   const here = (l: { kind: string; happened_at: string }) => { const d = dayOf(l.happened_at, a.zone); return d === told.day || (l.kind === "sleep" && d === addDays(told.day, 1)); };

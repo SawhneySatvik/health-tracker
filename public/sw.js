@@ -1,6 +1,6 @@
 // Keeps Taal's own files on this device, so that it opens with no signal. It never keeps anything a person said, typed or logged:
 // those are sent with POST, and only GET is looked at here. The person's record lives in the browser's own database.
-const FILES = "taal-files-1", PAGES = "taal-pages-1", MOST = 700;
+const FILES = "taal-files-1", PAGES = "taal-pages-1", MOST = 2000;
 /** Their names change when they change, so what is kept stays true. The coach's lines are among them: asking our server for one again would tell it what was just said to someone. */
 const FOR_GOOD = /^\/_next\/static\/|^\/lines\/.*\.mp3$/;
 /** Files of ours under a fixed name. The kept one is used, and a fresh one fetched behind it. Films are left out: without them the still picture stands. */

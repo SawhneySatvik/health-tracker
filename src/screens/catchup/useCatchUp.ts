@@ -15,9 +15,11 @@ import { orEnglish } from "../shell/languages";
 /** One day on the page. Only a yes writes it down, and `kept` holds what can be taken back. */
 export interface Card { id: number; day: string; lines: { line: LogLine; off: boolean }[]; ask: ToldDay["ask"]; left: string[]; kept: string[] | null; busy: boolean; failed: boolean }
 export interface Doubt { id: number; why: Why; words: string; maybe?: string[]; busy: boolean; failed: boolean }
-export type Trouble = "nothing" | "unread" | "offline" | "resting" | "lost" | "some" | "refused" | "missing";
+export type Trouble = "nothing" | "unread" | "offline" | "resting" | "lost" | "long" | "some" | "refused" | "missing";
 export type Step = "start" | "type" | "waiting" | "talk" | "reading" | "days" | Trouble;
 
+/** More letters than this ask for so many danger checks at once that a minute can run out of places for them. */
+const LONG = 600;
 const NONE: Shown = { words: "", waiting: 0, failed: 0, stopped: null };
 /** The talk about missed days, from the first word to the last yes. Everything lives in this page until then: nothing is stored, and closing it forgets all of it. */
 export function useCatchUp({ held, language, online, words, onDanger }: { held: Held; language: string; online: boolean; words: (l: { kind: string; data: unknown }) => string; onDanger: (sign: string) => void }) {
@@ -44,7 +46,7 @@ export function useCatchUp({ held, language, online, words, onDanger }: { held: 
     const sorted = sort(words, orEnglish(now.current.language)); if (sorted.is === "danger") return danger(sorted.sign);
     setStep("reading"); const mine = (stop.current ??= new AbortController()), r = await ask(words); if (mine.signal.aborted) return;
     if (r.is === "danger") return danger(r.sign);
-    if (r.is !== "days") return setStep(r.is === "held" ? "lost" : r.is);
+    if (r.is !== "days") return setStep(r.is === "held" ? (words.length > LONG ? "long" : "lost") : r.is);
     const days = r.days.filter(some); setUnread(r.unread); if (!days.length && !r.unclear.length) { setPlans(r.left); return setStep("unread"); }
     setCards(days.map(cardOf)); setDoubts(r.unclear.map((u) => ({ ...u, id: ++ids.current, busy: false, failed: false }))); setPlans(r.left); setStep("days");
   };

@@ -1,5 +1,6 @@
 import { dayOf } from "@taal/store";
 import { HomeAsk } from "@/home-turn.ts";
+import { orEnglish } from "@/screens/shell/languages.ts";
 import { cards } from "@/server/cards.ts";
 import { homeTurn } from "@/server/home/turn.ts";
 import { homeVoices } from "@/server/home/voices.ts";
@@ -17,7 +18,7 @@ export async function POST(req: Request) {
     const { ask, said } = got;
     let today: string;
     try { today = dayOf(new Date(ask.now), ask.zone); } catch { return refuse("That time zone isn't one we know."); }
-    const events = homeTurn({ ask, said, cards: cards(), today, gone: req.signal }, homeVoices(callerOf(req), ask));
+    const events = homeTurn({ ask, said, cards: cards(orEnglish(ask.language)), today, gone: req.signal }, homeVoices(callerOf(req), ask));
     return streamed(events);
   } catch (e) { return failed(e); }
 }

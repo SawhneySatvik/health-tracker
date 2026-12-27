@@ -1,15 +1,14 @@
 // The movements we ship, the plan's table of amounts, and the coach's words have to agree with each other.
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { readCard, type Card } from "@taal/cards";
 import { forHold, holdsShort, JUMPS, LIBRARY, timeOf } from "@taal/rules";
 import { describe, expect, it } from "vitest";
 import { countsRep, countWord } from "../src/coach/lines";
 import { isFlow, playOf } from "../src/coach/parts";
+import { TAUGHT } from "../src/screens/shell/languages";
 import { isApproved } from "../src/server/approved";
 import en from "../content/words/lines.en.json";
 import hi from "../content/words/lines.hi.json";
-import pageEn from "../content/words/en.json";
-import pageHi from "../content/words/hi.json";
 
 const read = (dir: string) => readdirSync(`content/${dir}`).filter((f) => /^[a-z0-9_]+\.yaml$/.test(f)).map((f) => readCard(readFileSync(`content/${dir}/${f}`, "utf8"), f.slice(0, -5)));
 const cards: Card[] = [...read("moves"), ...read("breaths")], each = cards.map((c) => [c.id, c] as const);
@@ -19,10 +18,11 @@ const person = (what: string) => ({ facts: { pain: [] }, concerns: [{ id: "x", k
 const COMING: readonly string[] = [];
 
 describe("the library", () => {
-  // The first page promises only what Satvik has said yes to.
-  it("is as big as the first page says", () => {
-    const many = (g: Card["group"]) => cards.filter((c) => c.group === g && isApproved(c)).length;
-    for (const words of [pageEn, pageHi]) expect(words["first.ask.text"].match(/\d+/g)!.map(Number)).toEqual([many("gym"), many("dumbbell")]);
+  // The first page promises only what Satvik has said yes to, and in each language only what has words in it.
+  it.each(TAUGHT)("is as big as the first page says in %s", (l) => {
+    const words = JSON.parse(readFileSync(`content/words/${l}.json`, "utf8")) as Record<string, string>;
+    const many = (g: Card["group"]) => cards.filter((c) => c.group === g && isApproved(c) && (l === "en" || existsSync(`content/moves/${c.id}.${l}.yaml`))).length;
+    expect(words["first.ask.text"].match(/\d+/g)!.map(Number)).toEqual([many("gym"), many("dumbbell")]);
   });
   it("has an amount for every movement, and no amount for one that isn't there", () => {
     expect(cards.map((c) => c.id).filter((id) => !LIBRARY[id])).toEqual([]);

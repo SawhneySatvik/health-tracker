@@ -63,6 +63,21 @@ describe("the days that were told", () => {
     for (const w of [TOLD.replace("Today", "Yesterday I had chest pain. Today"), `I have chest pain. ${TOLD}`]) expect(await readDays(ask(w), me, undefined, eyes())).toEqual({ is: "danger", sign: "emergency" });
     expect(await readDays(ask(`Something odd. ${TOLD}`), me, undefined, eyes(async (w) => (w.includes("odd") ? "emergency" : null)))).toEqual({ is: "danger", sign: "emergency" });
   });
+  it("asks the second call about parts that hold every word, once, and not again for the whole or a day", async () => {
+    const long = Array.from({ length: 7 }, (_, d) => ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][d]).map((d, i) => `On ${d} I walked for thirty minutes, word${i}a. Then I ate two rotis, word${i}b. After that I slept for five hours, word${i}c.`).join(" ");
+    for (const words of [TOLD, long, Array.from({ length: 300 }, (_, i) => `w${i}`).join(" ")]) {
+      const e = eyes(); await readDays(ask(words), me, undefined, e).catch(() => {}); const calls = vi.mocked(e.danger).mock.calls, twice = calls.filter((c) => c[1].both !== false).map((c) => c[0]);
+      expect(twice).toEqual(windows(words)); expect(calls.map((c) => c[0])).toContain(words); let at = 0;
+      // Walking through the words from the start, each one is in a part, in its place.
+      for (const part of twice) { const from = words.indexOf(part.slice(0, 40), Math.max(0, at - 320)); expect(from, part.slice(0, 40)).toBeGreaterThanOrEqual(0); expect(words.slice(at, Math.max(at, from)).trim()).toBe(""); expect(words.slice(from, from + part.length)).toBe(part); at = Math.max(at, from + part.length); } expect(words.slice(at).trim()).toBe("");
+    }
+  });
+  it("gives nothing when any one check of a long story fails: the whole, a part or a day", async () => {
+    const long = Array.from({ length: 6 }, () => TOLD).join(" "), n = windows(long).length; expect(n).toBeGreaterThan(1);
+    for (let bad = 0; bad <= n; bad++) { let k = 0; expect(await readDays(ask(long), me, undefined, eyes(async () => { if (k++ === bad) throw new Error("down"); return null; })), `${bad}`).toEqual({ is: "held" }); }
+    expect(await readDays(ask(long), me, undefined, eyes(async () => null))).not.toEqual({ is: "held" });
+    expect(await readDays(ask(TOLD), me, undefined, eyes(async (w) => { if (w !== TOLD && !w.includes("Friday")) throw new Error("down"); return null; }))).toEqual({ is: "held" });
+  });
   it("gives nothing when the check couldn't be made", async () => { expect(await readDays(ask(TOLD), me, undefined, eyes(() => Promise.reject(new Error("down"))))).toEqual({ is: "held" }); expect(await readDays(ask(TOLD), me, undefined, eyes(resting))).toEqual({ is: "resting" }); });
   it("reads a sentence again by itself when nothing came of it, and shows it when nothing comes then either", async () => {
     // Really happened: one whole day came back empty because it began with something that was not done.

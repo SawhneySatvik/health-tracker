@@ -36,9 +36,14 @@ for (const l of rest.filter((x) => taught(x as Language)) as Taught[]) {
       const { value, trace } = await router().speak(w, { visitor: "owner", purse: "building" }, { language: l, voice: VOICE[l], backup: BACKUP });
       if (trace.fallback || trace.sample) { console.log(`Not kept: another voice answered for "${w.slice(0, 40)}"`); continue; }
       used += trace.credits; writeFileSync(`${dir}/${name(w)}`, tidy(Buffer.from(value.base64, "base64"))); kept[w] = name(w);
+      // Kept after each one, so that a stop halfway never means paying twice.
+      save();
     }
   }));
   save();
+  // What a phone keeps for when there is no signal: only the movements anyone can open, or it would be six times as much.
+  const open = ["sit_to_stand", ...OPEN_MOVES].map((id) => card(id, l)!), first = new Set([...toRecord(open, l, REPS), ...open.flatMap((c) => linesFor(c, lesson(c.id), l))]);
+  writeFileSync(`${dir}/first.json`, JSON.stringify([...first].filter((w) => kept[w]).map((w) => kept[w]), null, 1));
   // Recordings of lines that were reworded are of no more use.
   const wanted = new Set(Object.values(JSON.parse(readFileSync(index, "utf8")) as Record<string, string>));
   for (const f of readdirSync(dir)) if (f.endsWith(".mp3") && !wanted.has(f)) rmSync(`${dir}/${f}`);

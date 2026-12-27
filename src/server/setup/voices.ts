@@ -14,7 +14,8 @@ export const setupVoices = (caller: Caller, asking: Asking): SetupVoices => ({
   // A short answer makes no sense to the check without its question: "type 1" read as low sugar, "bas itna hi" as giving up.
   // A longer one is also checked as talk at home is, because that wording catches more. Either of them stops.
   async danger(words, u) {
-    const o = { signal: u.signal, deadline: u.deadline }, all = await Promise.all([modelCheck(beside(asking, words), caller, o, "setup"), ...(words.trim().split(/\s+/).length > 3 ? [modelCheck(words, caller, o, "home")] : [])]);
+    const o = { signal: u.signal, deadline: u.deadline }, long = words.trim().split(/\s+/).length > 3;
+    const all = await Promise.all([modelCheck(beside(asking, words), caller, o, "setup", !long), ...(long ? [modelCheck(words, caller, o, "home")] : [])]); // The added questions are asked once.
     return { sign: SIGNS.find((x) => all.some((a) => a.sign === x)) ?? null, credits: all.reduce((n, a) => n + a.credits, 0) };
   },
   speak: (words, language, u) => speak(caller, words, language, u),

@@ -1,7 +1,9 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { allSaid, isApproved, keepSaid, lookOf, onlyTo, type Said } from "./approved.ts";
 import { card, cards, ids } from "./cards.ts";
+import { lessonIn } from "./lesson.ts";
+import { TAUGHT } from "../screens/shell/languages.ts";
 
 afterEach(() => vi.unstubAllEnvs());
 /** As on the live site, where the files are read once. */
@@ -20,8 +22,19 @@ describe("which movements the live site has", () => {
     const here = ids(); for (const c of cards()) expect([...c.easier, ...c.harder, ...c.swap].map((x) => x.to).concat(c.caution.flatMap((x) => x.use ?? [])).filter((id) => !here.includes(id)), c.id).toEqual([]);
   });
   it("offers no movement in a language it has no words in, and no way to one", () => {
-    live(); expect(cards("te").map((c) => c.id)).toEqual(ids()); // Punjabi comes last
-    expect(cards("pa")).toEqual([]); vi.unstubAllEnvs(); expect(cards("pa").length).toBeGreaterThan(50);
+    live(); const all = ids(), worded = (l: string) => all.filter((id) => ["moves", "breaths"].some((f) => existsSync(`content/${f}/${id}.${l}.yaml`)));
+    for (const l of TAUGHT.filter((x) => x !== "en")) {
+      const here = worded(l); expect(cards(l).map((c) => c.id), l).toEqual(here); expect(here.length, l).toBeGreaterThanOrEqual(58);
+      for (const c of [...cards(l), ...here.map((id) => card(id, l)!), ...Object.values(lessonIn(["squat"], l))]) {
+        expect(here, l).toContain(c.id); expect(c.names[l], `${l} ${c.id}`).toBeTruthy();
+        expect([...c.easier, ...c.harder, ...c.swap].map((x) => x.to).concat(c.caution.flatMap((x) => x.use ?? [])).filter((id) => !here.includes(id)), `${l} ${c.id}`).toEqual([]);
+      }
+    }
+    // English and Hindi have them all.
+    expect(worded("hi")).toEqual(all);
+    // The live coach speaks languages the screens don't have. There a lesson is in English, whole, and while we work every card is there.
+    for (const id of all.filter((x) => !worded("te").includes(x))) expect(card(id, "te")!.goal, id).toBe(card(id)!.goal);
+    vi.unstubAllEnvs(); expect(cards("te").length).toBe(cards().length);
   });
   it("takes nothing from the site itself", () => { vi.stubEnv("VERCEL", "1"); const before = readFileSync("content/approved.json", "utf8"); expect(() => keepSaid(squat, "yes")).toThrow(); expect(readFileSync("content/approved.json", "utf8")).toBe(before); });
 });

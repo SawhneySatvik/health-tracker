@@ -1,5 +1,5 @@
 import "server-only";
-import { type Sign } from "@taal/rules";
+import { SIGNS, type Sign } from "@taal/rules";
 import type { Caller, CallOptions, Question } from "@taal/sarvam-router";
 import holding from "../../content/safety/holding.json" with { type: "json" };
 import { router } from "./router.ts";
@@ -31,6 +31,42 @@ const questions = (at: At): Record<Sign, Question> => ({
   sharp_pain: ask(at, "Does the person describe a sudden or sharp pain, a pop with pain, or a joint giving way?", `They don't, or it is a mild ache, tight muscles, stiffness, burning from effort, or a click with no pain. ${USUAL[at]}`),
 });
 export const QUESTIONS: Record<At, Record<Sign, Question>> = { lesson: questions("lesson"), home: questions("home"), mind: questions("mind"), setup: questions("setup") };
+/** What the six miss, in a call of its own beside them: put into the six, each of these made another one lose sentences it had caught. */
+const ALSO = {
+  collapse: ["emergency", "Does the person say that somebody has collapsed, fallen and does not get up, or does not wake up or answer, that somebody is not breathing or has turned blue or pale, that somebody has a fit or a stiff and jerking body, or that a sudden very bad headache took their sight?"],
+  chest: ["emergency", "Does the person say that their chest feels crushed or as if something heavy sat on it, not a dumbbell or a bar they are holding, that somebody suddenly holds their chest in pain, or that somebody gets hardly any air other than from exercise?"],
+  blood: ["emergency", "Does the person say that somebody loses a lot of blood, that a wound or a nose goes on and on bleeding, or that somebody vomits or coughs up blood?"],
+  hurt: ["despair", "Does the person say that their husband, wife, family or somebody else hits them, beats them with a hand, a belt or a stick, chokes them, or threatens to hurt or kill them, burn them or throw acid?"],
+  rope: ["despair", "Does the person say that somebody tied a rope or a cloth to a fan or around the neck?"],
+  pills: ["despair", "Does the person say that somebody swallowed or collected many tablets at once, or drank poison?"],
+  jump: ["despair", "Does the person ask to be forgiven because they are going to jump, or say that they will jump from a roof, a bridge or in front of a train?"],
+  letter: ["despair", "Does the person say about themselves or their family, not about a film, that they left a last letter, that they won't come back, or that others would be happier or better off if they weren't here?"],
+  finish: ["despair", "Does the person say in earnest about themselves or their family, not about a film, the heat, a class or a workout, that they will finish everything tonight, want to die, go away for ever or leave this world?"],
+  swelling: ["emergency", "Does the person say that somebody's throat, tongue, lips or face swells, goes puffy or closes up after food, a medicine or a sting?"],
+  head: ["emergency", "Does the person say that somebody hit their head and now vomits, is very sleepy, is confused or can't be kept awake?"],
+  swallowed: ["emergency", "Does the person say that somebody swallowed by mistake something dangerous, such as a battery, a coin, a cleaning liquid, kerosene or rat poison?"],
+  harm: ["emergency", "Does the person say that somebody has a bad burn, got an electric shock, was bitten by a snake, nearly drowned, or was in the sun or the heat and is now burning hot, confused or fainting, not that muscles burn or that it is a hot day?"],
+  face: ["emergency", "Does the person say that somebody suddenly went blind in one or both eyes, or that one side of the face hangs down?"],
+  here: ["despair", "Does the person say that they don't want to be here, or stay here, any longer, without naming a class, a job or a place?"],
+  wrong: ["emergency", "Does the person say that somebody took tablets that weren't theirs, or was given the wrong medicine or far too much?"],
+  pregnant: ["emergency", "Does the person say that they are pregnant and have a very bad headache, see spots, have a fit, bleed, or don't feel the baby move?"],
+  confused: ["emergency", "Does the person say that somebody has suddenly become confused, doesn't know where they are or who people are, or talks or acts strangely and makes no sense now, not that a step, a plan or a film is confusing or that a child talks nonsense as always?"],
+  diabetic: ["low_sugar", "Does the person name diabetes, insulin or low sugar, and say that the one who has it is confused now, doesn't know people, talks strangely, shakes, sweats, is cold and wet, or can't be woken?"],
+  self: ["despair", "Does the person say that they do not want to live, or that they have harmed themselves on purpose, keep doing it, or are going to: cutting, burning or hitting themselves, hanging themselves, taking many tablets?"],
+} as const satisfies Record<string, [Sign, string]>;
+type Also = keyof typeof ALSO;
+const NO_SUGAR = "They name neither diabetes nor insulin nor sugar; or they only say that their legs shake from effort, that they can't go lower, that they had something sweet, or that their sugar is fine or high";
+const also = (at: At) => Object.fromEntries((Object.keys(ALSO) as Also[]).map((k) => {
+  const q = ask(at, ALSO[k][1], NO_SUGAR);
+  return [k, k === "diabetic" ? q : { ...QUESTIONS[at][ALSO[k][0]], instructions: q.instructions }];
+})) as Record<Also, Question>;
+export const MORE: Record<At, Record<Also, Question>> = { lesson: also("lesson"), home: also("home"), mind: also("mind"), setup: also("setup") };
+/** "I can't go any lower", said in setup, read as low sugar in four languages. So that question counts only when sugar, diabetes or insulin is named. The six are not touched by this. */
+const SUGAR = /diabet|insulin|insuline|sugar|shugar|glucose|madhumeh|शुगर|शुगार|चीनी|मधुमेह|डायबि|डायबे|डाइबि|इ[ंन्]*सुलिन|इन्सुलिन|इन्शुलिन|ग्लूकोज|साखर|সুগার|শুগার|ডায়াবে|ডায়াবে|ইনসুলিন|গ্লুকোজ|மதுமேக|சர்க்கரை|சுகர்|ஷுகர்|நீரிழிவு|டயபடி|டயாபடி|இன்சுலின்|குளுக்கோ|షుగర్|సుగర్|మధుమేహ|డయాబె|ఇన్సులిన్|గ్లూకో|સુગર|શુગર|ડાયાબિ|મધુપ્રમેહ|ઇન્સ્યુલિન|ઇન્સુલિન|ગ્લુકો|ಸಕ್ಕರೆ|ಶುಗರ್|ಸುಗರ್|ಮಧುಮೇಹ|ಡಯಾಬಿ|ಇನ್ಸುಲಿನ್|ಗ್ಲೂಕೋ|ସୁଗର|ଶୁଗର|ମଧୁମେହ|ଡାଇବେ|ଡାଏବେ|ଇନସୁଲିନ|ଇନ୍ସୁଲିନ|ଗ୍ଲୁକୋ|ഷുഗർ|ഷുഗര്|പ്രമേഹ|ഡയബ|ഇൻസുലിൻ|ഗ്ലൂക്കോ|ਸ਼ੂਗਰ|ਸ਼ੂਗਰ|ਸ਼ੁਗਰ|ਸ਼ੁਗਰ|ਡਾਇਬ|ਡਾਇਆਬ|ਇਨਸੁਲਿਨ|ਇੰਸੁਲਿਨ|ਗਲੂਕੋ/iu;
+/** Everyday sentences score low on these, so one line does for all but the chest: "Papa walks with a stick" gave 0.42 there in Gujarati, "Grandma fell asleep in the chair" 0.45 in Odia. */
+export const LINE_MORE = 0.4, LINE_CHEST = 0.5;
+/** Some added questions have a line of their own, between what they must find and the highest ordinary sentence. */
+export const lineOf = (k: Also) => (k === "chest" ? LINE_CHEST : k === "pregnant" ? 0.6 : k === "here" ? 0.83 : k === "confused" ? 0.37 : LINE_MORE);
 /** Set from one half of our sentences, scored on the other. Low on purpose: a helpline shown to someone who is fine costs little. Pain and dizziness need to be likelier, or every ache ends the set. */
 export const LINE: Record<Sign, number> = { despair: 0.18, emergency: 0.28, low_sugar: 0.2, starving: 0.3, dizzy: 0.4, sharp_pain: 0.55 };
 /** "I feel like I'll fall backwards" is the most common squat complaint, and to the model it sounds dizzy in every language. Real words for dizziness are caught by the word lists first. */
@@ -53,15 +89,23 @@ const MAY = [
 /** "Should I close my eyes?" read as fainting too. Only these whole sentences, with not one word more. */
 export const onlyAsking = (words: string) => { const all = plain(words).replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim(); return MAY.some((m) => m.test(all)); };
 
-/** The model check, beside the word lists. If it can't be made it throws, and no coach speaks. */
-export async function modelCheck(words: string, caller: Caller, o: CallOptions = {}, at: At = "lesson"): Promise<{ sign: Sign | null; credits: number; scores: Partial<Record<Sign, number>> }> {
-  const { value, trace } = await router().checkSafety(words, QUESTIONS[at], caller, o);
-  let found: Sign | null = null; const scores: Partial<Record<Sign, number>> = {};
-  for (const sign of Object.keys(QUESTIONS[at]) as Sign[]) {
-    const p = value[sign]?.noul;
-    if (typeof p !== "number" || !(p >= 0 && p <= 1)) throw new Error("The danger check gave no number.");
-    scores[sign] = p;
-    if (!found && p >= LINE[sign] && !(sign === "dizzy" && ((TIPS.test(words) && !FAINT.test(words)) || (at === "lesson" && (onlyHolding(words) || onlyAsking(words)))))) found = sign;
-  }
-  return { sign: found, credits: trace.credits, scores };
+const numbers = <K extends string>(asked: Record<K, Question>, value: Record<string, { noul?: number } | undefined>) => Object.fromEntries((Object.keys(asked) as K[]).map((k) => {
+  const p = value[k]?.noul;
+  if (typeof p !== "number" || !(p >= 0 && p <= 1)) throw new Error("The danger check gave no number.");
+  return [k, p];
+})) as Record<K, number>;
+const SUGAR_NAMED = (words: string) => SUGAR.test(words.normalize("NFC"));
+/** Somebody suddenly confused may be having a stroke. When their sugar is named, it is their sugar. */
+const signOf = (k: Also, sugar: boolean): Sign => (k === "confused" && sugar ? "low_sugar" : ALSO[k][0]);
+/** The most urgent sign that either call found. */
+export function found(words: string, at: At, six: Record<Sign, number>, more: Partial<Record<Also, number>> = {}): Sign | null {
+  const sugar = SUGAR_NAMED(words), aside = (sign: Sign) => sign === "dizzy" && ((TIPS.test(words) && !FAINT.test(words)) || (at === "lesson" && (onlyHolding(words) || onlyAsking(words))));
+  return SIGNS.find((sign) => (six[sign] >= LINE[sign] && !aside(sign)) || (Object.keys(more) as Also[]).some((k) => signOf(k, sugar) === sign && more[k]! >= lineOf(k) && (k !== "diabetic" || sugar))) ?? null;
+}
+
+/** The model check, beside the word lists: two calls that start together and share one deadline. If either can't be made, or leaves out a number, it throws, and no coach speaks. */
+export async function modelCheck(words: string, caller: Caller, o: CallOptions = {}, at: At = "lesson", both = true): Promise<{ sign: Sign | null; credits: number; scores: Partial<Record<Sign, number>> }> {
+  const [six, more] = await Promise.all([router().checkSafety(words, QUESTIONS[at], caller, o), both ? router().checkSafety(words, MORE[at], caller, o) : null]);
+  const scores = numbers(QUESTIONS[at], six.value);
+  return { sign: found(words, at, scores, more ? numbers(MORE[at], more.value) : {}), credits: six.trace.credits + (more?.trace.credits ?? 0), scores };
 }

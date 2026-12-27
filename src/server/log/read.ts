@@ -10,16 +10,18 @@ import type { Asked, Read, Thing } from "./shape.ts";
 export type { Ask, Asked, Draft, Lines, Logged, Read, Usual } from "./shape.ts";
 
 export interface Until { signal: AbortSignal; deadline: number }
+/** `both` is false for words whose every part the second call is asked about elsewhere, at the same time. */
+export type Check = Until & { both?: boolean };
 /** What reading needs from the outside. The real one is Sarvam; tests use their own. */
 export interface Outside {
-  /** Throws when it can't tell. */ danger(words: string, u: Until): Promise<Sign | null>;
+  /** Throws when it can't tell. */ danger(words: string, u: Check): Promise<Sign | null>;
   /** Null when there is no real answer to read. */ mark(a: Asked, u: Until): Promise<Thing[] | null>;
 }
 /** Nobody waits longer than this for the danger check, or for the lines. */
 const CHECK_BY = 5_000, READ_BY = 15_000;
 
 export const sarvam = (caller: Caller): Outside => ({
-  async danger(words, u) { return (await modelCheck(words, caller, u, "home")).sign; },
+  async danger(words, { both, ...u }) { return (await modelCheck(words, caller, u, "home", both)).sign; },
   async mark(a, u) {
     return (await marks(a, caller, u)).things;
   },

@@ -3,9 +3,9 @@ import type { Card } from "@taal/cards";
 import type { Small } from "@taal/rules";
 import { addDays, dayOf, type DeviceStore, type Entry, type PlanItem, type Profile } from "@taal/store";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { orEnglish } from "@/screens/shell/languages";
+import { orEnglish, shownNow } from "@/screens/shell/languages";
 import { useWords } from "@/screens/shell/words";
-import { newWeek, remake, weekChanges, weekIsOver, type Held } from "./person";
+import { newWeek, onlyHere, remake, weekChanges, weekIsOver, type Held } from "./person";
 
 // One store for the whole app, opened the first time a page needs it. The try page never does, so it saves nothing.
 let store: DeviceStore | null = null, opening: Promise<DeviceStore> | null = null, count = 0, failed: Taal["failed"] = false;
@@ -75,7 +75,12 @@ export function usePlan(held: Held | null, taal: Taal) {
   useEffect(() => {
     if (!held || !taal.store || !held.profile.ready_at || making) return;
     const day = dayOf(held.now, held.zone);
-    if (!weekIsOver(taal.plan, day)) return;
+    if (!weekIsOver(taal.plan, day)) {
+      // Not while the movements are still those of the language before.
+      const own = shelves.get(shownNow()) === held.cards ? onlyHere(held, taal.plan) : null;
+      if (own) { making = true; void taal.store.savePlan(own).finally(() => { making = false; }); }
+      return;
+    }
     if (!newWeek(held).length) return; // nothing is approved yet. Saving an empty week would ask for a new one at once
     making = true;
     const s = taal.store;

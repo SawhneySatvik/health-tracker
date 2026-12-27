@@ -2,7 +2,17 @@
   "anulom_vilom": {
     "say": "yes",
     "of": "a25847ac3d83",
-    "on": "2026-12-26"
+    "on": "2026-12-27"
+  },
+  "arm_circles": {
+    "say": "yes",
+    "of": "afec3e00a783",
+    "on": "2026-12-27"
+  },
+  "arnold_press": {
+    "say": "yes",
+    "of": "ac14737f37bf",
+    "on": "2026-12-27"
   },
   "belly_breath": {
     "say": "yes",
@@ -29,6 +39,11 @@
     "of": "eb31f7079998",
     "on": "2026-12-26"
   },
+  "bicycle_crunch": {
+    "say": "yes",
+    "of": "77bf9e5d09b2",
+    "on": "2026-12-27"
+  },
   "bird_dog": {
     "say": "yes",
     "of": "99becdc47ca6",
@@ -49,6 +64,11 @@
     "of": "5cdd75cb4e89",
     "on": "2026-12-26"
   },
+  "bulgarian_split_squat": {
+    "say": "yes",
+    "of": "a8daaef8936c",
+    "on": "2026-12-27"
+  },
   "calf_raise": {
     "say": "yes",
     "of": "b82882d2c2b0",
@@ -58,6 +78,11 @@
     "say": "yes",
     "of": "f2c85753cfa5",
     "on": "2026-12-26"
+  },
+  "chest_fly": {
+    "say": "yes",
+    "of": "f88090ed261d",
+    "on": "2026-12-27"
   },
   "child_pose": {
     "say": "yes",
@@ -69,6 +94,26 @@
     "of": "9930cfcf401d",
     "on": "2026-12-26"
   },
+  "concentration_curl": {
+    "say": "yes",
+    "of": "f865fab40220",
+    "on": "2026-12-27"
+  },
+  "cossack_squat": {
+    "say": "yes",
+    "of": "458666462925",
+    "on": "2026-12-27"
+  },
+  "crunch": {
+    "say": "yes",
+    "of": "e3eddbb889d9",
+    "on": "2026-12-27"
+  },
+  "curtsy_lunge": {
+    "say": "yes",
+    "of": "27c4a51d218f",
+    "on": "2026-12-27"
+  },
   "dand": {
     "say": "yes",
     "of": "017c4e7dd68f",
@@ -79,6 +124,16 @@
     "of": "fbbf4ad10df7",
     "on": "2026-12-26"
   },
+  "diamond_push_up": {
+    "say": "yes",
+    "of": "03be61739342",
+    "on": "2026-12-27"
+  },
+  "donkey_kick": {
+    "say": "yes",
+    "of": "95a5484d6b0e",
+    "on": "2026-12-27"
+  },
   "downward_dog": {
     "say": "yes",
     "of": "aa35f2d2e60e",
@@ -88,6 +143,11 @@
     "say": "yes",
     "of": "1e7a28e3d3c2",
     "on": "2026-12-26"
+  },
+  "dumbbell_sumo_squat": {
+    "say": "yes",
+    "of": "8c0c514216e8",
+    "on": "2026-12-27"
   },
   "easy_seat": {
     "say": "yes",
@@ -104,10 +164,30 @@
     "of": "4e7cf6401d7a",
     "on": "2026-12-26"
   },
+  "fire_hydrant": {
+    "say": "yes",
+    "of": "8f061d0767b6",
+    "on": "2026-12-27"
+  },
   "floor_press": {
     "say": "yes",
     "of": "9ae5fa15961d",
     "on": "2026-12-26"
+  },
+  "forward_lunge": {
+    "say": "yes",
+    "of": "efb2c36918e4",
+    "on": "2026-12-27"
+  },
+  "frog_pump": {
+    "say": "yes",
+    "of": "e383c7f46825",
+    "on": "2026-12-27"
+  },
+  "front_raise": {
+    "say": "yes",
+    "of": "de287056a5c5",
+    "on": "2026-12-27"
   },
   "glute_bridge": {
     "say": "yes",
@@ -118,6 +198,16 @@
     "say": "yes",
     "of": "77ca1af5da9a",
     "on": "2026-12-26"
+  },
+  "good_morning": {
+    "say": "yes",
+    "of": "b46c714d4a33",
+    "on": "2026-12-27"
+  },
+  "half_kneeling_hip_rock": {
+    "say": "yes",
+    "of": "19e85d02ace3",
+    "on": "2026-12-27"
   },
   "half_lotus": {
     "say": "yes",
@@ -139,10 +229,35 @@
     "of": "e0fa7a65a58a",
     "on": "2026-12-26"
   },
+  "hollow_hold": {
+    "say": "yes",
+    "of": "2ccd23f6b6b4",
+    "on": "2026-12-27"
+  },
+  "incline_push_up": {
+    "say": "yes",
+    "of": "ac503cd75f00",
+    "on": "2026-12-27"
+  },
+  "jump_squat": {
+    "say": "yes",
+    "of": "2e287cef757d",
+    "on": "2026-12-27"
+  },
   "jumping_jack": {
     "say": "yes",
     "of": "77f858c62fcb",
     "on": "2026-12-26"
+  },
+  "kickstand_deadlift": {
+    "say": "yes",
+    "of": "4aeabce80b52",
+    "on": "2026-12-27"
+  },
+  "knee_drive_step_up": {
+    "say": "yes",
+    "of": "ad5a10259277",
+    "on": "2026-12-27"
   },
   "knee_push_up": {
     "say": "yes",
@@ -154,6 +269,11 @@
     "of": "2b4088c646c1",
     "on": "2026-12-26"
   },
+  "leg_swings": {
+    "say": "yes",
+    "of": "7e727a6d54aa",
+    "on": "2026-12-27"
+  },
   "mountain": {
     "say": "yes",
     "of": "95bf7e17ac66",
@@ -164,15 +284,40 @@
     "of": "6265df9edb9c",
     "on": "2026-12-26"
   },
+  "neck_side_stretch": {
+    "say": "yes",
+    "of": "71552cb4535f",
+    "on": "2026-12-27"
+  },
   "one_arm_row": {
     "say": "yes",
     "of": "59eec5218b34",
     "on": "2026-12-26"
   },
+  "one_leg_balance": {
+    "say": "yes",
+    "of": "2b5ae39241ff",
+    "on": "2026-12-27"
+  },
   "one_leg_bridge": {
     "say": "yes",
     "of": "309d4d3a970b",
     "on": "2026-12-26"
+  },
+  "one_leg_calf_raise": {
+    "say": "yes",
+    "of": "fa9810789a71",
+    "on": "2026-12-27"
+  },
+  "one_leg_deadlift": {
+    "say": "yes",
+    "of": "3ef32bd3f31c",
+    "on": "2026-12-27"
+  },
+  "open_book": {
+    "say": "yes",
+    "of": "687ae3ed93fa",
+    "on": "2026-12-27"
   },
   "overhead_triceps": {
     "say": "yes",
@@ -183,6 +328,11 @@
     "say": "yes",
     "of": "4591e713cd04",
     "on": "2026-12-26"
+  },
+  "push_press": {
+    "say": "yes",
+    "of": "7d434a5ef0fd",
+    "on": "2026-12-27"
   },
   "push_up": {
     "say": "yes",
@@ -204,6 +354,11 @@
     "of": "1cdd08ad7733",
     "on": "2026-12-26"
   },
+  "russian_twist": {
+    "say": "yes",
+    "of": "9797e1eaa580",
+    "on": "2026-12-27"
+  },
   "shavasana": {
     "say": "yes",
     "of": "9a6d32ed8d7c",
@@ -214,10 +369,25 @@
     "of": "f92b0ce7fda9",
     "on": "2026-12-26"
   },
+  "shrug": {
+    "say": "yes",
+    "of": "3c165ad1a9a9",
+    "on": "2026-12-27"
+  },
+  "side_bend": {
+    "say": "yes",
+    "of": "8ba981d2824d",
+    "on": "2026-12-27"
+  },
   "side_lunge": {
     "say": "yes",
     "of": "26cc868d80a0",
     "on": "2026-12-26"
+  },
+  "side_plank": {
+    "say": "yes",
+    "of": "ec18a56a9a2f",
+    "on": "2026-12-27"
   },
   "side_raise": {
     "say": "yes",
@@ -229,6 +399,11 @@
     "of": "db1f88873a2d",
     "on": "2026-12-26"
   },
+  "skater_hop": {
+    "say": "yes",
+    "of": "72d33e968cfc",
+    "on": "2026-12-27"
+  },
   "split_squat": {
     "say": "yes",
     "of": "26ddebfb5758",
@@ -239,10 +414,25 @@
     "of": "0610ed08dd80",
     "on": "2026-12-26"
   },
+  "squat_calf_raise": {
+    "say": "yes",
+    "of": "7e947f22bdd7",
+    "on": "2026-12-27"
+  },
+  "squat_to_stand": {
+    "say": "yes",
+    "of": "8db29e39e566",
+    "on": "2026-12-27"
+  },
   "step_up": {
     "say": "yes",
     "of": "2f0004989159",
     "on": "2026-12-26"
+  },
+  "suitcase_carry": {
+    "say": "yes",
+    "of": "22cf1f78a345",
+    "on": "2026-12-27"
   },
   "sumo_squat": {
     "say": "yes",
@@ -259,6 +449,11 @@
     "of": "7045ead47b8b",
     "on": "2026-12-26"
   },
+  "thruster": {
+    "say": "yes",
+    "of": "321e39c450fc",
+    "on": "2026-12-27"
+  },
   "tree": {
     "say": "yes",
     "of": "e3bffc4c571e",
@@ -268,6 +463,11 @@
     "say": "yes",
     "of": "6acd45c1aae3",
     "on": "2026-12-26"
+  },
+  "triceps_kickback": {
+    "say": "yes",
+    "of": "4564d4d49766",
+    "on": "2026-12-27"
   },
   "vajrasana": {
     "say": "yes",
@@ -279,6 +479,11 @@
     "of": "793a3c0ee9f4",
     "on": "2026-12-26"
   },
+  "wall_shoulder_stretch": {
+    "say": "yes",
+    "of": "65b64c685aff",
+    "on": "2026-12-27"
+  },
   "wall_sit": {
     "say": "yes",
     "of": "470a7e4d0dcc",
@@ -288,5 +493,10 @@
     "say": "yes",
     "of": "56243bda33cb",
     "on": "2026-12-26"
+  },
+  "zottman_curl": {
+    "say": "yes",
+    "of": "871fd406f7da",
+    "on": "2026-12-27"
   }
 }

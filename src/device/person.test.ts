@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { readCard } from "@taal/cards";
 import { NOBODY, type Entry, type Profile } from "@taal/store";
 import { describe, expect, it } from "vitest";
-import { changePlan, cycleStart, forLesson, newWeek, overUntil, personOf, planToday, remake, swapsFor, weekChanges, weekIsOver, type Held } from "./person";
+import { changePlan, cycleStart, forLesson, newWeek, onlyHere, overUntil, personOf, planToday, remake, swapsFor, weekChanges, weekIsOver, type Held } from "./person";
 
 const cards = ["squat", "sit_to_stand"].map((id) => readCard(readFileSync(`content/moves/${id}.yaml`, "utf8"), id)), now = new Date("2026-12-26T06:00:00Z");
 const held = (profile: Partial<Profile> = {}, entries: Entry[] = []): Held => ({ profile: { ...NOBODY, ...profile, setup: { screen: [false, false, false, false, false, false, false, true], goal: "stronger", ...profile.setup } }, entries, now, zone: "Asia/Kolkata", cards });
@@ -25,6 +25,15 @@ describe("the plan on this device", () => {
     const line = (id: string, what: string) => ({ id, day: "2026-12-26", slot: "morning", kind: "move", what, why: [], state: "to_do" as const, entry_id: null });
     const t = planToday(held({}, [entry("pain", { part: "knee" })]), [line("jacks", "jumping_jack 2x20"), line("squats", "squat 3x8")]);
     expect(t.items.map((i) => [i.id, i.what.split(" ")[0]])).toEqual([["squats", "sit_to_stand"]]);
+  });
+  it("puts another in the place of a movement that the language on screen doesn't have, and leaves the rest alone", () => {
+    const line = (id: string, what: string, state = "to_do" as "to_do" | "done", day = "2026-12-27") => ({ id, day, slot: "18:00", kind: "move", what, why: ["goal:stronger"], state, entry_id: null });
+    const plan = [line("past", "cossack_squat 2x8", "to_do", "2026-12-20"), line("did", "cossack_squat 2x8", "done"), line("gone", "cossack_squat 2x8"), line("press", "arnold_press 2x8"), line("stays", "sit_to_stand 2x8", "to_do", "2026-12-29")], next = onlyHere(held(), plan)!;
+    expect(next.map((i) => i.id)).toEqual(["past", "did", "gone", "stays"]); expect(next[2]).toMatchObject({ day: "2026-12-27", why: ["goal:stronger"], state: "to_do" }); expect(next[2].what).toMatch(/^(squat|sit_to_stand) 2x/);
+    expect([next[0], next[1], next[3]]).toEqual([plan[0], plan[1], plan[4]]);
+    // Never two hard days for the same legs: then it goes, and nothing takes its place.
+    expect(onlyHere(held(), [line("gone", "cossack_squat 2x8"), line("stays", "sit_to_stand 2x8", "to_do", "2026-12-28")])!.map((i) => i.id)).toEqual(["stays"]);
+    expect(onlyHere(held(), next)).toBeNull(); expect(onlyHere({ ...held(), cards: [] }, plan)).toBeNull(); expect(onlyHere(held(), newWeek(held()))).toBeNull();
   });
   it("gives no workout to someone who skipped the health questions", () => expect(newWeek({ ...held(), profile: NOBODY }).filter((i) => i.kind === "move")).toEqual([]));
   it("tells the lesson what to be careful of, and not why", () => {

@@ -3,7 +3,7 @@
 .week > li > button { width: 100%; min-height: 48px; display: grid; grid-template-columns: 46px 12px minmax(0, 1fr) auto; gap: 16px; align-items: center; text-align: left; font-size: 1.1875rem; line-height: 1.3; }
 .week b { font-weight: 500; font-size: 1.0625rem; color: var(--soft); }
 .week b[data-today] { color: var(--lit); }
-.week button > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.week button > span { min-width: 0; text-wrap: pretty; }
 .week > li small { margin: 0; font-size: var(--small); color: var(--soft); white-space: nowrap; }
 .week button > i { width: 12px; height: 12px; box-shadow: inset 0 0 0 1.5px var(--open); transition: background .2s; }
 .week button:hover > i, .week [data-open] button > i { background: var(--lit); box-shadow: none; }

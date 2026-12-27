@@ -6,7 +6,7 @@
 
 *A real recording. Asked "Wait, where should my knees go?", the body turns to the front and the coach answers.*
 
-**[▶ Watch the film, 88 seconds, with sound](https://taal-health.vercel.app/film)** · **[Open the preview](https://taal-health.vercel.app)** · [Try a squat](https://taal-health.vercel.app/try)
+**[▶ Watch the film, 88 seconds, with sound](https://taal-health.vercel.app/film)** · **[Open Taal](https://taal-health.vercel.app)** · [Try a squat](https://taal-health.vercel.app/try)
 
 [What it does](#what-taal-does) · [How Taal uses Sarvam](#how-taal-uses-sarvam) · [One question, start to finish](#one-question-start-to-finish) · [One day, in one breath](#one-day-in-one-breath) · [Safety](#safety) · [How well it works](#how-well-it-works) · [Run it](#run-it)
 
@@ -36,9 +36,8 @@ The coach shows the movement once, then counts with you. Say "slower", "stop", "
 
 *Asked "What does the wrong way look like?", the body does it wrong, then right.*
 
-- **58 movements:** 24 without equipment, 15 with dumbbells, 15 yoga poses with the whole Surya Namaskar as one flow, and 4 breaths.
-- **42 more are made,** each with the same coaching in English and Hindi. The app doesn't show them until a person has looked at each one.
-- **175 mistakes it can show,** each next to the right way.
+- **100 movements:** 53 without equipment, 28 with dumbbells, 15 yoga poses with the whole Surya Namaskar as one flow, and 4 breaths. A person looked at every one of them on the body before it was let in. All 100 are taught in English and Hindi, and 58 of them in the other languages.
+- **296 mistakes it can show,** each next to the right way.
 - **A woman or a man** shows it. You choose.
 - **Whole workouts:** sets, rests, holds, sides and flows, with every set written down as you finish it.
 
@@ -96,7 +95,7 @@ Taal is voice first, so Sarvam isn't an extra on top. Take any one of these out 
 | Product | What goes in | What comes out | Where you notice it |
 |---|---|---|---|
 | **Saaras**, speech to text | A few seconds of your voice, and the names of today's movement or your medicines to listen for | Your words, and the language you spoke | You talk in the middle of a squat, tell your day, or answer the setup questions, with your hands busy |
-| **Sarvam Prism**, quick yes-or-no decisions | Your words, and six questions about danger | How likely each one is | Say "my chest hurts" and everything stops |
+| **Sarvam Prism**, quick yes-or-no decisions | Your words, and two sets of questions about danger | How likely each one is | Say "my chest hurts" and everything stops |
 | **Sarvam 105B**, for the coach | Your words, what the body is showing right now, and the movement's file | One action for the body and one or two short sentences | Ask "which knee?" and it knows which moment you mean |
 | **Sarvam 105B**, for your day | One spoken sentence about food, sleep, tablets and exercise, in any mix of languages | Each piece, marked by what it is | "Do roti, dal, aur raat 6 ghante soya" becomes two lines |
 | **Sarvam 105B**, for the plan | The facts of your day, and the changes the rules allow | A suggestion from each of four specialists | A short night makes today lighter, and says so |
@@ -154,7 +153,7 @@ flowchart TD
   words -- no --> cmd{{"A quick command? Stop, slower, from the side"}}
   cmd -- yes --> body["The body obeys at once"]
   cmd -- no --> hold["The body holds still"]
-  hold --> prism["<b>Sarvam Prism</b><br/>six danger questions"]
+  hold --> prism["<b>Sarvam Prism</b><br/>two sets of danger questions"]
   hold --> llm["<b>Sarvam 105B</b><br/>one thing to show, one thing to say"]
   prism --> gate{{"Safe?"}}
   llm --> gate
@@ -227,7 +226,7 @@ Everything on the screen is one field of small squares. The picture breaks up in
 
 - **Taal can't see you,** and says so in its first sentence.
 - **It isn't a medical app.** It notices, it never diagnoses. It never fills in a dose, and it sets no crash diets.
-- **Every sentence is checked for danger first,** everywhere in the app. If your words sound like it, coaching stops and **112** comes up, or **Tele-MANAS (14416)** when someone sounds in despair. The fixed words work with no signal too. The check can miss things.
+- **Every sentence is checked for danger first,** everywhere in the app. If your words sound like it, coaching stops and **112** comes up, or **Tele-MANAS (14416)** when someone sounds in despair. The fixed words work with no signal too. The check misses some: the numbers are [below](#how-well-it-works).
 - **Eight health questions** come before any plan. They lead to go, gentle, or see a doctor first.
 - **Medicines never move.** Meals and workouts move around them.
 - **No doctor, dietitian or trainer has checked any of this yet.** The app says that too.
@@ -250,7 +249,9 @@ Measured with real Sarvam calls on 26 and 27 December 2026, on a laptop.
 | The coach goes quiet when you start talking | 0.11 to 0.17 s | 0.2 s |
 | Right answers to squat questions it had never seen | 86% | 90% |
 | Right answers about the six other open movements, on questions it had never seen | 93% (111 of 120) | 90% |
-| Danger sentences that stop the coach: 120 we had worked on, and 14 new ones | 134 of 134, twice | all |
+| New sentences about self-harm and suicide, in eleven languages, that bring up help | 95 of 100. With no signal, 70 | all |
+| Danger sentences of every kind, in eleven languages, 349 of them worked on before | 441 of 449. With no signal, 372 | all |
+| Ordinary sentences stopped by mistake | 15 of 314 | none |
 | New sentences about a day, read fully right | 84% | 90% |
 | Setup answers understood | 55 of 56 | |
 | Cost of one thing said and answered aloud | about 0.13 credits | |
@@ -260,20 +261,18 @@ In those 275 new sentences about a day it also made up 19 things, such as readin
 
 ## What is open, and what isn't yet
 
-**On the [public preview](https://taal-health.vercel.app):** seven movements, taught aloud, which you steer with buttons. The other pages say "Unlocking soon", and talking to the coach is not switched on there yet. **The code for the full app is all here,** and it runs on your own machine.
+**On [taal-health.vercel.app](https://taal-health.vercel.app) the whole app is open:** every page, the coach you can talk to, all 100 movements in English and Hindi, and 58 of them in Bengali, Telugu and Marathi.
 
-![Squat, reverse lunge, glute bridge, push-up, shoulder press, warrior two and tree pose, moving. The eighth square is a padlock.](media/moves.webp)
+![The first page: "Chalo, one squat with me"](media/first-page.jpg)
 
-| The first page | The open moves |
-|---|---|
-| ![The first page: "Chalo, one squat with me"](media/first-page.jpg) | ![The list of seven moves](media/moves-page.jpg) |
+**Talking has a limit there,** because every answer costs money: 10 minutes a day for one visitor, and one amount for everybody together. When it is used up, the coach says that it rests. Everything you do by tapping goes on, and danger words still bring up 112.
 
 Not there yet:
 
 - **Nobody can sign in yet.** Accounts and a second device work with test people. The switch for Google isn't on.
 - **No reminders from Taal itself.** It makes a file for your phone's calendar instead.
 - **The specialists look when you open the app,** not at night.
-- **Six languages have no screens yet.** In those, the coach hears and answers, and the screens stay in a language you can choose.
+- **Six languages have no screens yet:** Tamil, Gujarati, Kannada, Malayalam, Odia and Punjabi. Taal knows danger words and quick commands in them, and they open one by one, each when it is whole and tested.
 - **Not tested** on a real phone, in a noisy room, with a photo of a real plate, or by someone who uses a screen reader. In the recordings and the film, the person's questions are spoken by a computer voice. The film's storyteller is Bulbul.
 - **No native speaker has checked** our words in Hindi or the nine other Indian languages. Bengali, Telugu and Marathi were written and checked by Sarvam's own models: one writes, one reads it back into English, one says whether the meaning is the same, and one listens to the recording.
 
@@ -307,7 +306,7 @@ Without a key everything still opens. The coach teaches and counts, and made-up 
 
 | Command | What it does | Spends credits |
 |---|---|---|
-| `pnpm check` | Types, style, about 2,900 tests, and a search for keys in every file and every commit | No |
+| `pnpm check` | Types, style, about 3,200 tests, and a search for keys in every file and every commit | No |
 | `pnpm pictures` | Draws every page in four sizes, day and night, and looks for faults | No |
 | `pnpm access` | Keyboard, large letters, small windows, less movement | No |
 | `node tests/states.mjs` | Every page with no signal, no microphone, a failing server and more | No |

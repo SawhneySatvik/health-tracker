@@ -65,7 +65,8 @@ export function CatchUp({ held, dish, online, canHear, top, foot, onDanger, onCl
               {told}<div className={css.do}><Button onClick={it.restart}>{say("catch.more")}</Button></div>
             </>
           : <>{head(say("catch.title"))}<p role="alert">{say(`catch.${step satisfies Exclude<Step, "start" | "type" | "waiting" | "talk" | "reading" | "days">}`)}</p>
-              {step === "unread" && told}
+              {/* It says the words are still here, so they are shown, and a story too long to check can be made shorter. While sound is still waiting to be sent, that comes first. */}
+              {(step === "unread" || (["lost", "long", "offline", "resting"].includes(step) && !it.shown.failed)) && told}
               <div className={css.do}>
                 {step === "refused" || step === "missing" ? type(true) : step === "nothing" ? <>{talk(true, say("state.try_again"))}{type()}</> : step === "unread" ? talk(true, say("catch.more")) : again}
                 {step === "some" && <Button onClick={it.without}>{say("catch.go_on")}</Button>}

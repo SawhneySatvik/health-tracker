@@ -24,8 +24,9 @@ export const ids = (): string[] => { if (!isLive()) return written(); const yes 
 /** One card, in one language. An id nobody wrote a card for gives null, and so does one that isn't approved on the live site. */
 export function card(id: string, language: Language = "en"): Card | null {
   if (!isLive()) return read(id, language);
-  const yes = approved(), c = yes.has(id) ? read(id, language) : null;
-  return c && onlyTo(c, (x) => yes.has(x));
+  const yes = approved(), c = yes.has(id) ? read(id, language) : null, own = spoken(id, language);
+  // A lesson in a language never leads to a movement that has no words in it. One that has none itself is given in English, whole.
+  return c && onlyTo(c, (x) => yes.has(x) && (!own || spoken(x, language)));
 }
 function read(id: string, language: Language): Card | null {
   const key = `${id}.${language}`;
@@ -40,7 +41,8 @@ function read(id: string, language: Language): Card | null {
 }
 
 /** The words of a card are there in this language. */
-const spoken = (id: string, language: Language) => language === "en" || files().some((f) => f.name === `${id}.${language}.yaml`);
+const spoken = (id: string, language: Language) => { if (language === "en") return true; const all = names ?? new Set(files().map((f) => f.name)); if (process.env.NODE_ENV === "production") names = all; return all.has(`${id}.${language}.yaml`); };
+let names: Set<string> | null = null;
 /**
  * Every card in one language. While we work, one that is half written is left out; a build stops on it.
  * On the live site one without words in this language is left out too, so that nobody gets half a lesson in English.

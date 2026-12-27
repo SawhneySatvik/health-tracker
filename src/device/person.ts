@@ -62,6 +62,23 @@ export function swapsFor(held: Held, plan: readonly PlanItem[], item: PlanItem):
     .toSorted((a, b) => rowOf(a.id)!.level - rowOf(b.id)!.level).slice(0, 5);
 }
 
+/**
+ * The plan when some of what is still to come isn't in this language, as after someone changes it: another for the same part of the body takes its place, or it goes. Null when all of it is there.
+ * Without this it would be left out of the day without a word, or stand there in English.
+ */
+export function onlyHere(held: Held, plan: readonly PlanItem[]): PlanItem[] | null {
+  const today = dayOf(held.now, held.zone), here = new Set(held.cards.map((c) => c.id)), lost = plan.filter((i) => i.day >= today && i.state === "to_do" && (i.kind === "move" || i.kind === "breath") && !here.has(readDose(i.what)?.id ?? ""));
+  if (!lost.length || !here.size) return null;
+  let next = [...plan];
+  for (const item of lost) {
+    const id = readDose(item.what)?.id, level = (id && rowOf(id)?.level) || 1, to = swapsFor(held, next, item).toSorted((a, b) => Math.abs(rowOf(a.id)!.level - level) - Math.abs(rowOf(b.id)!.level - level))[0];
+    const made = to && changePlan(held, next, { on: item.kind as PlanChange["on"], do: "swap", what: id!, to: to.id }, item.day);
+    // Nobody asked for this one, so it keeps the reasons it had.
+    next = made?.verdict.ok ? made.plan.map((i) => (i.id === item.id ? { ...i, why: item.why } : i)) : next.filter((i) => i.id !== item.id);
+  }
+  return next;
+}
+
 /** What the coach may know in a lesson: careful points, never a diagnosis and never the reason someone gave. */
 export function forLesson(held: Held): { gate: Person["facts"]["gate"]; careful: string[]; conditions: string[]; lowersSugar: boolean; name?: string; goal?: string } {
   const who = personOf(held), conditions = [...conditionsOf(who)].map(String);
