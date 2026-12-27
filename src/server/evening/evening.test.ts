@@ -50,8 +50,9 @@ describe("the address", () => {
   });
   it("comes once a day, also when ten ask at once", async () => { const all = await Promise.all(Array.from({ length: 10 }, () => ask())); expect(all.filter((r) => r.status === 200)).toHaveLength(1); expect(all.filter((r) => r.status === 409)).toHaveLength(9); expect(asked).toHaveLength(1); expect(await is()).toBe("done"); expect(await spent()).toBe(7); await over(); expect((await ask()).status).toBe(409); });
   it("the next day it comes again, from 4 in the morning in India", async () => {
-    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-27T17:00:00Z") }); expect((await ask()).status).toBe(200);
-    vi.setSystemTime(new Date("2026-12-27T22:20:00Z")); expect(await is()).toBe("done"); vi.setSystemTime(new Date("2026-12-27T22:31:00Z")); expect(await is()).toBe("ready"); sarvam(); expect((await ask()).status).toBe(200);
+    const day = Date.now() + 86_400_000, at = (h: number, m: number) => new Date(day).setUTCHours(h, m, 0, 0); // tomorrow, always ahead of the real clock
+    vi.useFakeTimers({ toFake: ["Date"], now: at(17, 0) }); expect((await ask()).status).toBe(200);
+    vi.setSystemTime(at(22, 20)); expect(await is()).toBe("done"); vi.setSystemTime(at(22, 31)); expect(await is()).toBe("ready"); sarvam(); expect((await ask()).status).toBe(200);
   });
   it("Sarvam says no: nothing is spent, and today's talk isn't used up", async () => { for (const status of [401, 404, 500]) { sarvam({}, () => new Response("{}", { status })); expect((await ask()).ok, String(status)).toBe(false); expect(await is()).toBe("ready"); } expect(await spent()).toBe(0); });
   it("a limit is reached: refused before Sarvam is asked, and today's talk isn't used up", async () => {
@@ -67,7 +68,8 @@ describe("the check of their words", () => {
   it("a day's limit that is reached is an error too, never a pass", async () => { await ask(); sarvam({}, undefined, new MemoryBudget({ total: 0, perDay: { public: 0, building: 0 }, perVisitor: 0, talk: { guest: 0, signedIn: 0 } })); const r = await told("I walked"); expect(r.ok).toBe(false); });
   it("only while a talk goes on, and only for so long; danger is found even then", async () => {
     expect((await told("I walked")).status).toBe(409); expect(await (await told("my chest hurts")).json()).toMatchObject({ found: "danger" });
-    vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-27T14:00:00Z") }); await ask(); vi.setSystemTime(new Date("2026-12-27T14:02:20Z")); expect((await told("I walked")).status).toBe(200); vi.setSystemTime(new Date("2026-12-27T14:02:31Z")); expect((await told("I walked")).status).toBe(409);
+    // Noon tomorrow, always ahead of the real clock: the limits don't refill when time runs backwards.
+    const noon = new Date(Date.now() + 86_400_000).setUTCHours(6, 30, 0, 0); vi.useFakeTimers({ toFake: ["Date"], now: noon }); await ask(); vi.setSystemTime(noon + 140_000); expect((await told("I walked")).status).toBe(200); vi.setSystemTime(noon + 151_000); expect((await told("I walked")).status).toBe(409);
   });
   it("a program that asks and asks is stopped", async () => { await ask(); let ok = 0; for (let n = 0; n < 80; n++) ok += Number((await told("I walked")).ok); expect(ok).toBe(60); });
   it("refuses what isn't words", async () => { await ask(); for (const body of [{}, { words: "" }, { words: "x".repeat(2001) }, { words: "a", more: 1 }]) expect((await check(req("/check", { body }))).status).toBe(400); });

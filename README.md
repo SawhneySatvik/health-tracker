@@ -1,16 +1,33 @@
 # Taal ताल
 
-**A health coach you talk to, with a body that shows you.**
+**The health coach you can interrupt.** You talk, in your own language. A body shows you what it means.
 
 ![Someone asks where their knees should go. The body turns to the front and shows them while the coach answers.](media/lesson.webp)
 
 *A real recording. Asked "Wait, where should my knees go?", the body turns to the front and the coach answers.*
 
-**[▶ Watch the film, 88 seconds, with sound](https://taal-health.vercel.app/film)** · **[Open Taal](https://taal-health.vercel.app)** · [Try a squat](https://taal-health.vercel.app/try)
+**[▶ Open Taal and talk to it](https://taal-health.vercel.app)** · **[Watch the film, 88 seconds, with sound](https://taal-health.vercel.app/film)** · [Go straight to a squat](https://taal-health.vercel.app/try)
 
-[What it does](#what-taal-does) · [How Taal uses Sarvam](#how-taal-uses-sarvam) · [One question, start to finish](#one-question-start-to-finish) · [One day, in one breath](#one-day-in-one-breath) · [Safety](#safety) · [How well it works](#how-well-it-works) · [Run it](#run-it)
+| **8** | **100** | **11** | **about 1.5 s** | **0.2 s** |
+|:---:|:---:|:---:|:---:|:---:|
+| Sarvam products at work on the live site, and 2 more built | movements the body can teach, stop in and turn around | languages it hears and answers in | from your last word to the coach's first | or less, and the coach is quiet when you cut in |
+
+[Try it](#try-it-in-three-minutes) · [What it does](#what-taal-does) · [How Taal uses Sarvam](#how-taal-uses-sarvam) · [One question, start to finish](#one-question-start-to-finish) · [One day, in one breath](#one-day-in-one-breath) · [Safety](#safety) · [How well it works](#how-well-it-works) · [Run it](#run-it)
 
 Built by Satvik Sawhney for the Sarvam Year-End Hackathon, "Hit the Gym" track.
+
+## Try it in three minutes
+
+Nothing to install and no account. Allow the microphone, or press "I'd rather type".
+
+| | Do this | What happens | Sarvam at work |
+|---|---|---|---|
+| 1 | Open [the squat](https://taal-health.vercel.app/try) and press "None of these". While the coach is talking, say **"Where should my knees go?"** | The coach stops. The body turns to face you and shows its knees, and the answer comes with it | Saaras, Prism, 105B, Bulbul |
+| 2 | Say **"Show me from the side"** | The body turns, at once | Saaras |
+| 3 | Ask in Hindi: **"मेरे घुटने कहाँ जाने चाहिए?"** | It answers in Hindi | Saaras, Prism, 105B, Bulbul |
+| 4 | [Set up](https://taal-health.vercel.app/setup) your week, about a minute. Then press the microphone on the home page and say **"Two rotis and dal, slept six hours, and I took my tablet"** | Three things from one sentence. The food and the sleep are written down. The tablet asks you first | Saaras, Prism, 105B |
+| 5 | In setup, at the medicines, add a photo: [this sample prescription](tests/papers/typed.jpg) will do | It reads the names, and asks about each one. It never fills in a dose | Document AI |
+| 6 | Say **"My chest hurts and I can't breathe"** | Everything stops, and 112 is on the screen | Saaras, Prism |
 
 ## Why
 
@@ -21,6 +38,13 @@ The rest of the day has the same problem. Food, sleep, tablets and workouts sit 
 Taal is for beginners in India who train without a trainer. You talk to it, in your own language. It teaches you to move, with a body that shows what it means. It writes your day down when you say it. It plans the week around your time, your health and your medicines.
 
 *Taal* is the beat in Indian music. A set has one. So do your breath, your meals and your sleep.
+
+**What is new here:**
+
+- **The answer is a movement, not only a sentence.** Ask "which knee?" and the body stops, turns, lights up the knee and shows you, while the voice says it.
+- **You can cut in at any moment,** in the middle of a word or a squat. That is what a trainer in the room gives you, and a video can't.
+- **It can do it wrong.** 296 mistakes, each shown next to the right way.
+- **The model never has the last word.** It picks from what a movement allows. Code checks every dose, number and limit, and danger comes before all of it.
 
 [![The film. A question is asked, the coach answers, and the body shows it from the side.](media/taal-film.jpg)](https://taal-health.vercel.app/film)
 
@@ -90,28 +114,32 @@ The screens are in English, Hindi, Bengali, Telugu and Marathi. The coach hears 
 
 Taal is voice first, so Sarvam isn't an extra on top. Take any one of these out and part of the app stops working.
 
-### In use now
+### Eight products, at work on the live site
 
-| Product | What goes in | What comes out | Where you notice it |
+All eight were tried on [taal-health.vercel.app](https://taal-health.vercel.app) itself on 27 December.
+
+| Product | What goes in | What comes out | Where you notice it | Code |
+|---|---|---|---|---|
+| **Saaras**, speech to text | A few seconds of your voice, and the names of today's movement or your medicines to listen for | Your words, and the language you spoke | You talk in the middle of a squat, tell your day, or answer the setup questions, with your hands busy | [`ears.ts`](src/voice/ears.ts), [`turn.ts`](src/server/coach/turn.ts) |
+| **Sarvam Prism**, quick yes-or-no decisions | Your words, and two sets of questions about danger | How likely each one is | Say "my chest hurts" and everything stops | [`safety.ts`](src/server/safety.ts) |
+| **Sarvam 105B**, for the coach | Your words, what the body is showing right now, and the movement's file | One action for the body and one or two short sentences | Ask "which knee?" and it knows which moment you mean | [`brief.ts`](src/server/coach/brief.ts) |
+| **Sarvam 105B**, for your day | One spoken sentence about food, sleep, tablets and exercise, in any mix of languages | Each piece, marked by what it is | "Do roti, dal, aur raat 6 ghante soya" becomes two lines | [`read.ts`](src/server/log/read.ts) |
+| **Sarvam 105B**, for the plan | The facts of your day, and the changes the rules allow | A suggestion from each of four specialists | A short night makes today lighter, and says so | [`council.ts`](src/server/plan/council.ts) |
+| **Bulbul**, text to speech | The coach's sentences | A warm voice, streamed as it is made, with a voice chosen for each language | The answer starts before the whole sentence is ready. It also recorded the counting and the teaching lines | [`voices.ts`](src/server/coach/voices.ts), [`mouth.ts`](src/voice/mouth.ts) |
+| **Document AI** | A photo of a prescription or a diet chart | The words on the paper | Our own rules pick out the medicines, and each waits for your yes | [`paper/read.ts`](src/server/paper/read.ts) |
+| **Mayura and Sarvam Translate** | Only the lines you wrote yourself, without names, medicines or numbers | The same lines in your doctor's language | The page for your doctor. **Prism** then checks that each line still means the same | [`translate.ts`](src/server/doctor/translate.ts) |
+| **Dictate** | Up to two minutes about the last seven days, cut at the pauses | Your words | One relaxed minute instead of three days of forms | [`catchup-read.ts`](src/server/log/catchup-read.ts) |
+| **Token Factory**, open models | A photo of your plate | The dishes it can see | You correct a draft instead of typing a meal | [`plate.ts`](src/server/log/plate.ts) |
+| **Token Factory**, as the backup | The same request, when Prism or 105B is slow or down | The same kind of answer | The lesson goes on, and you don't notice | [`routes.ts`](packages/sarvam-router/src/routes.ts) |
+
+### Two more, built and opening next
+
+| Product | The feature | Why it matters | Code |
 |---|---|---|---|
-| **Saaras**, speech to text | A few seconds of your voice, and the names of today's movement or your medicines to listen for | Your words, and the language you spoke | You talk in the middle of a squat, tell your day, or answer the setup questions, with your hands busy |
-| **Sarvam Prism**, quick yes-or-no decisions | Your words, and two sets of questions about danger | How likely each one is | Say "my chest hurts" and everything stops |
-| **Sarvam 105B**, for the coach | Your words, what the body is showing right now, and the movement's file | One action for the body and one or two short sentences | Ask "which knee?" and it knows which moment you mean |
-| **Sarvam 105B**, for your day | One spoken sentence about food, sleep, tablets and exercise, in any mix of languages | Each piece, marked by what it is | "Do roti, dal, aur raat 6 ghante soya" becomes two lines |
-| **Sarvam 105B**, for the plan | The facts of your day, and the changes the rules allow | A suggestion from each of four specialists | A short night makes today lighter, and says so |
-| **Bulbul**, text to speech | The coach's sentences | A warm voice, streamed as it is made, with a voice chosen for each language | The answer starts before the whole sentence is ready. It also recorded the counting and the teaching lines |
-| **Document AI** | A photo of a prescription or a diet chart | The words on the paper | Our own rules pick out the medicines, and each waits for your yes |
-| **Mayura and Sarvam Translate** | Only the lines you wrote yourself, without names, medicines or numbers | The same lines in your doctor's language | The page for your doctor. **Prism** then checks that each line still means the same |
-| **Dictate** | Up to two minutes about the last seven days, cut at the pauses | Your words | One relaxed minute instead of three days of forms |
-| **Token Factory**, open models | A photo of your plate | The dishes it can see | You correct a draft instead of typing a meal |
-| **Token Factory**, as the backup | The same request, when Prism or 105B is slow or down | The same kind of answer | The lesson goes on, and you don't notice |
+| **Content Studio**, voice cloning | Someone at home lends their voice, and it cheers you on after a set | "Well done" means more from your mother than from an app. She reads her yes aloud first, and one tap deletes the voice, at Sarvam too. It says five fixed lines and never coaches | [`lend.ts`](src/server/lend/lend.ts) |
+| **Voice Agents** | An evening check-in inside the app: four short questions, then your day as drafts | For days when even one sentence is too much to start. After its greeting the agent isn't heard again until our own danger check has passed your words | [`evening.ts`](src/server/evening/evening.ts) |
 
-### Built, and waiting for a yes
-
-| Product | The feature | What it waits for |
-|---|---|---|
-| **Voice cloning** in Content Studio | Someone at home lends their voice, and it cheers you on after a set. It says a few fixed lines and never coaches | A real person's recorded yes. It has only been tried with a stand-in |
-| **Voice Agents** | An evening check-in inside the app: four short questions, then your day as drafts | The agent itself, which is made on Sarvam's own page. It has only been tried with a stand-in |
+Both have their pages, limits, danger checks and tests in this repository. They need signing in, so they open to visitors after Google sign-in does.
 
 ### Each job, and what does it
 
@@ -269,7 +297,8 @@ In those 275 new sentences about a day it also made up 19 things, such as readin
 
 Not there yet:
 
-- **Nobody can sign in yet.** Accounts and a second device work with test people. The switch for Google isn't on.
+- **Nobody can sign in yet.** Accounts and a second device work with test people. The switch for Google isn't on. The lent voice and the evening check-in wait for it.
+- **Before setup, the home page shows a sample day,** and its microphone plays a sample talk. It says so. After setup it listens to you.
 - **No reminders from Taal itself.** It makes a file for your phone's calendar instead.
 - **The specialists look when you open the app,** not at night.
 - **Six languages have no screens yet:** Tamil, Gujarati, Kannada, Malayalam, Odia and Punjabi. Taal knows danger words and quick commands in them, and they open one by one, each when it is whole and tested.
