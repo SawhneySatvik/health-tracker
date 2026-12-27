@@ -23,7 +23,7 @@ const config: NextConfig = {
     { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }, { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self'" }] },
   ],
   // These read the movement cards from disk while they run, so the files go along with them.
-  outputFileTracingIncludes: Object.fromEntries(["/api/turn", "/api/line/*", "/api/home"].map((r) => [r, ["./content/moves/*", "./content/breaths/*", "./content/approved.json"]])),
+  outputFileTracingIncludes: Object.fromEntries(["/api/turn", "/api/line/*", "/api/home", "/api/mcp"].map((r) => [r, ["./content/moves/*", "./content/breaths/*", "./content/approved.json"]])),
 };
 
 export default config;

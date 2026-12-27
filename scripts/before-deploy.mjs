@@ -16,7 +16,7 @@ for (const at of [...files].filter((f) => basename(f) === ".vc-config.json")) {
   for (const f of Object.values(map)) files.add(f);
 }
 // Whoever teaches or plans at run time reads the cards and the approvals from disk.
-for (const r of ["turn", "home", "line/[language]"]) {
+for (const r of ["turn", "home", "line/[language]", "mcp"]) {
   const at = `${OUT}/functions/api/${r}.func/.vc-config.json`, has = existsSync(at) ? Object.keys(JSON.parse(readFileSync(at, "utf8")).filePathMap ?? {}) : [];
   if (!has.includes("content/approved.json") || !["moves", "breaths"].every((f) => has.some((k) => k.startsWith(`content/${f}/`)))) stop(`/api/${r} is missing the movement cards or the approvals.`);
 }
