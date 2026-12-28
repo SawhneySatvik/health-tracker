@@ -62,8 +62,11 @@ It's January, and you mean it. You put on a video and start your first squat. Th
 | [Get a week that fits](https://taal-health.vercel.app/setup) | Your days, minutes, room and health become a plan, and every part says why it is there |
 | [Change anything](https://taal-health.vercel.app/week) | Swap, fewer sets, another day, take out, add, undo |
 | [Do today's workout](https://taal-health.vercel.app/move/now) | The coach shows, counts and answers. Hard sets make the next one lighter |
+| [Train in a place with its own light](https://taal-health.vercel.app/try) | Sun falls through the gym's window, and rings spread on the lake where you do yoga. Each has its night |
 | **EAT** | |
 | [Get a week of meals you know](https://taal-health.vercel.app/meals) | 245 Indian dishes, for the way you eat, with your allergies left out |
+| [See your real meal on the plate](https://taal-health.vercel.app/meals) | The plate holds the meal you are about to eat. Tap a dish to see what is in it, swap it or write it down |
+| [Take a shopping list along](https://taal-health.vercel.app/meals/list) | Made on your device from your week, with amounts for one person. Tick, or share it |
 | [Photograph your plate](https://taal-health.vercel.app/plate) | Taal names the dishes, and you say how much |
 | [Say your day](https://taal-health.vercel.app/home) | *"Do roti, dal, aur raat 6 ghante soya"* becomes your food and your sleep, with every guess marked as a guess |
 | **SLEEP** | |
@@ -99,12 +102,24 @@ It's January, and you mean it. You put on a video and start your first squat. Th
 
 <p align="center">
 <img src="media/week.jpg" width="49%" alt="A week of workouts. Saturday is open, with buttons to swap a movement, do fewer sets, move it to another day or take it out.">
-<img src="media/meals.jpg" width="49%" alt="A week of Indian meals, each with: I ate this, and: Swap.">
+<img src="media/shopping-list.jpg" width="49%" alt="The shopping list, by kind of food, with amounts. Three things on it are ticked.">
 <img src="media/calm.jpg" width="49%" alt="The calm page: Wind down. Eight quiet minutes before you sleep.">
 <img src="media/pain.jpg" width="49%" alt="The body with both knees lit up, and the question: How bad is it?">
 </p>
 
-*Move, eat, sleep, health: a week with Saturday tapped open, a week of meals, the calm page, and tapping where it hurts.*
+*Move, eat, sleep, health: a week with Saturday tapped open, the shopping list, the calm page, and tapping where it hurts.*
+
+### Your real meal, on the plate
+
+<p align="center"><img src="media/meals.jpg" width="80%" alt="Wednesday's lunch on a brass plate: palak paneer, roti, bhindi and buttermilk. Beside it the same four dishes as a list."></p>
+
+*The meals page, with a made-up person's Wednesday lunch.*
+
+- **The plate is the plan.** Each dish of your next meal lies on it, drawn by us, by day and by night.
+- **Tap a dish.** You see what is in it as an estimate, swap that one dish, or tap *I ate this*. The old and the new stand side by side, with one tap to undo.
+- **The week becomes a shopping list.** It counts what is still to come, and stays on your device until you share it.
+
+[How the plate and the list work →](doc/FEATURES.md#eat)
 
 ### Stick to it, together
 
@@ -172,19 +187,19 @@ So you can ask anything, and the movement stays inside what the file allows. On 
 
 ## Eleven Sarvam products, each with a job
 
-| Product and model | Its job in Taal | Where |
-|---|---|---|
-| **1. Saaras**<br>`saaras:v4` | Turns your voice into words in 11 languages, also mixed. It gets a list of words to expect, such as this movement's names or your medicines | **Live**<br>Lesson, home, setup |
-| **2. Sarvam Prism**<br>`sarvam-prism` | Looks at every sentence for danger. The coach's answer waits until it has passed | **Live**<br>Everywhere you talk or type |
-| **3. Sarvam 105B**<br>`sarvam-105b-conversations` to coach, `sarvam-105b` to think | As a coach, it chooses one thing to show and one thing to say. As a thinker, it turns your spoken day into lines, and speaks for four specialists: Move, Food, Health and Mind | **Live**<br>Lesson, home, setup, week |
-| **4. Bulbul**<br>`bulbul:v4-flash`, with `bulbul:v3` as its backup | Speaks the answer while it is still being written, with one voice for each language. It also recorded 2,128 lines for counting and teaching | **Live**<br>Lesson, home, setup, calm |
-| **5. Document AI**<br>`sarvam-vision-v1` | Reads a photo of a prescription or a diet chart | **Live**<br>Setup |
-| **6. Dictate**<br>`dictate-v1-2026-11-05` | Listens to up to two minutes about your last seven days | **Live**<br>Catch up |
-| **7. Sarvam Translate and Mayura**<br>`sarvam-translate:v1`, with `mayura:v1` as its backup | Put your own lines into your doctor's language. Prism then checks that each one still means the same | **Live**<br>Doctor's page |
-| **8. Token Factory**<br>`gemma4`<br>`glm5.3-flash`<br>`clef` | `gemma4` sees the dishes on your plate. All three step in when another model is slow | **Live**<br>Plate, and behind the coach |
-| **9. Cowork**<br>Taal's own connector, `/api/mcp` | An agent asks your days, minutes and health questions, and gets back Taal's own plan | **Live**<br>Sarvam Cowork |
-| **10. Content Studio**<br>`instant-voice-cloning` | Someone at home lends their voice to cheer you on with five fixed lines | **Built, opens next**<br>After a set |
-| **11. Voice Agents**<br>`web-call` | An evening check-in inside the app: four short questions | **Built, opens next**<br>Evening |
+| Product, model and where it works | Its job in Taal |
+|---|---|
+| **1. Saaras**<br>`saaras:v4`<br>**Live**: lesson, home, setup | Turns your voice into words in 11 languages, also mixed. It gets a list of words to expect, such as this movement's names or your medicines |
+| **2. Sarvam Prism**<br>`sarvam-prism`<br>**Live**: everywhere you talk or type | Looks at every sentence for danger. The coach's answer waits until it has passed |
+| **3. Sarvam 105B**<br>`sarvam-105b-conversations` to coach, `sarvam-105b` to think<br>**Live**: lesson, home, setup, week | As a coach, it chooses one thing to show and one thing to say. As a thinker, it turns your spoken day into lines, and speaks for four specialists: Move, Food, Health and Mind |
+| **4. Bulbul**<br>`bulbul:v4-flash`, with `bulbul:v3` as its backup<br>**Live**: lesson, home, setup, calm | Speaks the answer while it is still being written, with one voice for each language. It also recorded 2,128 lines for counting and teaching |
+| **5. Document AI**<br>`sarvam-vision-v1`<br>**Live**: setup | Reads a photo of a prescription or a diet chart |
+| **6. Dictate**<br>`dictate-v1-2026-11-05`<br>**Live**: catch up | Listens to up to two minutes about your last seven days |
+| **7. Sarvam Translate and Mayura**<br>`sarvam-translate:v1`, with `mayura:v1` as its backup<br>**Live**: doctor's page | Put your own lines into your doctor's language. Prism then checks that each one still means the same |
+| **8. Token Factory**<br>`gemma4`<br>`glm5.3-flash`<br>`clef`<br>**Live**: plate, and behind the coach | `gemma4` sees the dishes on your plate. All three step in when another model is slow |
+| **9. Cowork**<br>Taal's own connector, `/api/mcp`<br>**Live**: Sarvam Cowork | An agent asks your days, minutes and health questions, and gets back Taal's own plan |
+| **10. Content Studio**<br>`instant-voice-cloning`<br>**Built, opens next**: after a set | Someone at home lends their voice to cheer you on with five fixed lines |
+| **11. Voice Agents**<br>`web-call`<br>**Built, opens next**: evening | An evening check-in inside the app: four short questions |
 
 *Mayura and Sarvam Translate share one job, so they count as one. All model names live in one file, [`routes.ts`](packages/sarvam-router/src/routes.ts).*
 
@@ -262,14 +277,14 @@ Saaras, Prism, 105B and Bulbul work together in every spoken answer. The danger 
 | How often is the answer right, on new questions? | **147 of 162**: 36 of 42 on the squat, 111 of 120 on six other movements | [Answers](doc/TESTING.md#right-answers)<br>26–27 Dec 2026 |
 | How often does it hear despair, in 11 languages? | **95 of 100** new sentences brought up help | [Danger](doc/TESTING.md#danger)<br>27 Dec 2026 |
 | How often do ordinary sentences pass? | **299 of 314** went straight on | [Danger](doc/TESTING.md#danger)<br>27 Dec 2026 |
-| How many movements pass every body check? | **96 of 100**, on five body shapes | [Movements](doc/TESTING.md#movements)<br>28 Dec 2026 |
-| How much is tested on every push to main? | **More than 4,100 tests**, free to run | [Run them](doc/TESTING.md#run-it)<br>28 Dec 2026 |
+| How many movements pass every body check? | **96 of 100**, on five body shapes | [Moves](doc/TESTING.md#movements)<br>28 Dec 2026 |
+| How much is tested on every push to main? | **More than 4,200 tests**, free to run | [Run them](doc/TESTING.md#run-it)<br>29 Dec 2026 |
 | What does one spoken answer cost? | **About 0.13 credits** | [Costs](doc/SARVAM.md#what-it-costs)<br>26 Dec 2026 |
 
 | Content | Engineering |
 |---|---|
 | **100** movements in English and Hindi, **58** in the other eight languages, **296** drawn mistakes | **53** bones, **11** movement checks |
-| **245** Indian dishes | **11** Sarvam products, with every model in **1** table |
+| **245** Indian dishes, **63** drawings of food | **11** Sarvam products, with every model in **1** table |
 | **10** languages on screen and aloud, **11** understood | **2,128** recorded coach lines |
 
 *Speed, answers and danger were measured with real Sarvam calls, on a laptop. We wrote the questions with a machine's help and marked the answers ourselves. [All results, and everything still to be tested →](doc/TESTING.md)*
@@ -282,9 +297,9 @@ Taal grows in phases. Each part is built behind its own switch, checked, and the
 |---|---|---|
 | **1. The coach** | The squat you can interrupt, the danger check, 100 movements, ten languages, the whole day in one place | **Live** |
 | **2. The company** | The camera for the squat, the buddy, nudges, moving together, notifications, the week as a picture | **Live** |
-| **3. The story** | A first page told in seven scenes, a body you come closer to and take through a movement by hand, help one tap away on every page | **Built**, in this code, opens next |
-| **4. Closer to home** | A voice lent by someone at home, an evening check-in, sleep read from a watch, a reminder by phone | **Built**, in this code, opens next |
-| **5. The places and the plate** | Light and air in every place the body stands in, your real meal on the plate dish by dish, a shopping list from your week | **Finished**, joins this code next |
+| **3. The places and the plate** | Light and air in every place the body stands in, your real meal on the plate dish by dish, a shopping list from your week | **Live** |
+| **4. The story** | A first page told in seven scenes, a body you come closer to and take through a movement by hand, help one tap away on every page | **Built**, in this code, opens next |
+| **5. Closer to home** | A voice lent by someone at home, an evening check-in, sleep read from a watch, a reminder by phone | **Built**, in this code, opens next |
 | **6. More for the camera** | Counting five more movements: sit to stand, reverse lunge, biceps curl, shoulder press, jumping jack | **Begun**, and joins once real people have tried the squat camera |
 | **7. Side by side** | Your outline beside the coach's, a whole workout led by voice, and a look back at your own movement | **Planned** |
 
@@ -320,7 +335,7 @@ Put your key in `.env`, and open http://localhost:3000/try. The pages, the body 
 
 | To see | Do this |
 |---|---|
-| Everything one person can use on the live site | In `.env`, take the `#` away in front of `CAMERA`, `WELCOME`, `REPLAN`, `AMMA`, `FRONT` and `CARD`, and start it again |
+| Everything one person can use on the live site | In `.env`, take the `#` away in front of `CAMERA`, `WELCOME`, `REPLAN`, `AMMA`, `FRONT`, `CARD`, `PLACES` and `MEALS`, and start it again |
 | The buddy, notifications and moving together | Add a database and keys of your own, then `BUDDY`, `PUSH` and `TOGETHER`. The file says which keys |
 | That it all holds | `pnpm check` |
 

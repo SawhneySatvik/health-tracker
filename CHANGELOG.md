@@ -4,6 +4,13 @@ How Taal grew, day by day, from its own commits. The times are India's. Before a
 
 What comes next is on the [roadmap](doc/ROADMAP.md).
 
+## 29 December 2026: the places and the plate
+
+**Night**
+- The plate shows your real meal. Tap a dish to see it, swap it or write it down, and the week makes a shopping list on your device ([`34d4c09`](https://github.com/SawhneySatvik/health-tracker/commit/34d4c09))
+- The gym and the lake have their own light and air: sun through the window, polished boards, rings on the water, mist ([`9359ffb`](https://github.com/SawhneySatvik/health-tracker/commit/9359ffb))
+- In the largest letters nothing is cut off any more, and the page of what you can do names the buddy ([`a1b8be4`](https://github.com/SawhneySatvik/health-tracker/commit/a1b8be4))
+
 ## 28 December 2026: the company
 
 **Night**
