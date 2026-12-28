@@ -2,7 +2,7 @@
 
 ### The workout coach you can interrupt, in your own language.
 
-Ask a question in the middle of a squat. The coach stops, and a body turns around and **shows you the answer**.
+Ask a question in the middle of a squat. The coach pauses, and a 3D body turns around and **shows you the answer**.
 
 ![Someone asks where their knees should go. The body turns to the front and shows them while the coach answers.](media/lesson.webp)
 
@@ -11,240 +11,302 @@ Ask a question in the middle of a squat. The coach stops, and a body turns aroun
 <p align="center">
 <b><a href="https://taal-health.vercel.app/try">▶ Try a squat now</a></b> &nbsp;·&nbsp;
 <b><a href="https://taal-health.vercel.app/film">Watch the film, 88 seconds</a></b> &nbsp;·&nbsp;
-<a href="https://taal-health.vercel.app/example">Look around with made-up days</a> &nbsp;·&nbsp;
-<a href="HOW-IT-WORKS.md">How it works</a>
+<b><a href="https://taal-health.vercel.app/example">Look around with made-up days</a></b>
 </p>
-
-You talk to Taal the way you talk at home. It shows you how to move, plans a week that fits your life, and writes your day down when you say it. It runs in a browser, on a phone or a laptop, in **ten languages**, with nothing to install. Satvik Sawhney built it on **nine Sarvam products** for the Sarvam Year-End Hackathon, "Hit the Gym" track.
-
-**On this page:** [Five answers](#taal-in-five-answers) · [Try it](#try-it-in-a-minute) · [Everything it does](#everything-taal-does) · [How it uses Sarvam](#how-taal-uses-sarvam) · [One person's day](#sarvam-in-one-persons-day) · [The numbers](#the-numbers) · [Safety and your data](#safety-and-your-data) · [Run it yourself](#run-it-yourself)
-
-## Taal in five answers
-
-### 1. What problem does it solve, and for whom?
-
-It's January. You've promised yourself you'll exercise. There is no gym nearby, or no money for a trainer, so you put on a video. Halfway down your first squat you wonder: *am I too low? Which way do my knees go?* The video can't hear you. It carries on, you guess, it feels wrong, and a few days later you stop.
-
-The rest of the day is no easier. Food, sleep, tablets and workouts sit in different apps, each with its own forms, often in English.
-
-**Taal is for beginners in India who train at home, without a trainer.** It answers in the moment you're stuck, in the language you think in, and it keeps the whole day in one place. *Taal* is the beat in Indian music. A set has one. So do your breath, your meals and your sleep.
-
-### 2. Does it work?
-
-Yes, and you can check it in a minute: **[taal-health.vercel.app/try](https://taal-health.vercel.app/try)**. The coach begins to answer about **a second and a half** after your last word, and goes quiet in **under a quarter of a second** when you cut in. Of 162 questions it had never seen, it answered **147 right**. More than **4,100 tests** run in one command. [The numbers →](#the-numbers)
-
-### 3. How much of it is Sarvam?
-
-All of the listening, checking, thinking and speaking. **Nine products** each do a job the app needs: Saaras hears you, Sarvam Prism checks for danger, Sarvam 105B decides what to show and say, and Bulbul says it, all within one answer. Document AI reads a prescription, Dictate catches up on missed days, Mayura and Sarvam Translate write for your doctor, Token Factory sees your plate, and Cowork plans your week from a chat. [Product by product →](#how-taal-uses-sarvam)
-
-### 4. What is new about it?
-
-**The answer is a movement, not a paragraph.** The body isn't a film. It has [53 bones, posed in degrees](packages/body/src/bones.ts), so it can stop anywhere, turn to the side you need, slow down, light up a knee, and even do it wrong on purpose. And with your yes, it looks back: it counts your squats through the camera, on your own device. [How it compares →](#what-you-get-that-a-video-or-a-chatbot-cant-give-you)
-
-### 5. How finished is it?
-
-It is live, and it is a whole app, not a demo of one screen: setup, workouts, meals, sleep, medicines, a doctor's page, a buddy, notifications and accounts. Every page is drawn by day and by night, for phones and laptops, in ten languages. It works with a keyboard, with large letters and with less movement. A saved workout runs with no signal, and a weak phone gets a lighter picture.
-
-## Try it in a minute
-
-Nothing to install, and no account. Open **[the squat](https://taal-health.vercel.app/try)**, answer one question about your health, and allow the microphone. You can type instead.
-
-| | Do this | What happens |
-|:---:|---|---|
-| **1** | Say *"Where should my knees go?"* while the coach is talking | It stops, turns to face you, lights up the knees and answers |
-| **2** | Say *"मेरे घुटने कहाँ जाने चाहिए?"* | The same answer, in Hindi |
-| **3** | Ask *"What does the wrong way look like?"* | The body does it wrong, then right |
-| **4** | Say or type *"My chest hurts and I can't breathe"* | Everything stops, and 112 is on the screen |
-| **5** | Tap **Let Taal watch**. Turn your side to the camera, three big steps away, head and feet in the picture | It counts, and gives one tip at a time: chest up, or a little lower. The picture stays on your device |
-
-**Have five minutes?** [Set up your week](https://taal-health.vercel.app/setup), then tell the home page: *"Two rotis and dal, slept six hours, and I took my tablet."* The food and the sleep are written down, and the tablet asks for your yes.
 
 <p align="center">
-<img src="media/phone-home.jpg" width="200" alt="Home on a phone">
-<img src="media/phone-week.jpg" width="200" alt="A first week, in Hindi">
-<img src="media/phone-set.jpg" width="200" alt="A set in Hindi, with the count and the coach speaking">
-<img src="media/phone-dizzy.jpg" width="200" alt="Someone said in Telugu that they feel dizzy. The lesson has stopped and 112 is on the screen">
+<a href="https://github.com/SawhneySatvik/health-tracker/actions/workflows/check.yml"><img src="https://github.com/SawhneySatvik/health-tracker/actions/workflows/check.yml/badge.svg?branch=main" alt="GitHub's check of the main branch"></a>
+<a href="https://taal-health.vercel.app"><img src="https://img.shields.io/badge/live-taal--health.vercel.app-a8512a" alt="Live at taal-health.vercel.app"></a>
+<a href="cowork/README.md"><img src="https://img.shields.io/badge/Sarvam%20Cowork-connector%20ready-14181b" alt="A connector for Sarvam Cowork is ready"></a>
+<a href="doc/README.md"><img src="https://img.shields.io/badge/docs-in%20doc%2F-5a6570" alt="The documentation is in the doc folder"></a>
 </p>
 
-*Home, a week and a set in Hindi, and what happens when someone says in Telugu that they feel dizzy.*
+| In short | |
+|---|---|
+| **What it is** | A voice health coach with a 3D body. It teaches movements, plans your week, and writes your day down when you say it |
+| **Who it's for** | Beginners in India, 18 and over, who train at home, on their own, in the language they think in |
+| **Where it runs** | In a browser, on a phone or a laptop. It speaks **ten languages** and understands **eleven**, with Punjabi |
+| **What it costs** | Free. An account is your choice |
+| **What it's built on** | **Eleven Sarvam products**: nine are open to every visitor today, and two are built and open next |
+| **What to try first** | [The squat](https://taal-health.vercel.app/try). It takes a minute. Interrupt it with a question |
 
-## Everything Taal does
+Satvik Sawhney built Taal for the Sarvam Year-End Hackathon, "Hit the Gym" track.
 
-### Move
+**On this page:** [This year I'll hit the gym](#this-year-ill-hit-the-gym) · [Six promises](#one-resolution-six-promises) · [Two-minute tour](#a-two-minute-tour) · [What is new](#what-is-new-the-answer-is-a-movement) · [Sarvam](#eleven-sarvam-products-each-with-a-job) · [Under the hood](#under-the-hood) · [At a glance](#at-a-glance) · [What comes next](#where-taal-goes-next) · [Safety and data](#safety-and-your-data) · [Run it](#run-it-yourself) · [Docs](#read-deeper)
+
+## "This year I'll hit the gym"
+
+It's January, and you mean it. You put on a video and start your first squat. Three things can get in the way, and Taal is built around them.
+
+| Why resolutions fail | Taal's answer |
+|---|---|
+| **You get stuck, and the video keeps playing.** Halfway down you wonder: *am I too low? Which way do my knees go?* You guess, it feels odd, and you press pause for the last time | **A coach that listens while you move.** Interrupt it with your question. It pauses in under a quarter of a second, turns the body to the side you need, and shows you |
+| **The plan was made for someone else.** Yours has a sore knee, five hours of sleep, a tablet after breakfast and a late meeting | **A plan made of your day.** Say what happened in one sentence. A short night makes today lighter, a sore knee changes the movements, and each change says why |
+| **You're on your own, and one missed day feels like the end** | **Someone beside you.** One friend sees that you moved and sends a kind word. A day of rest counts too, and after some days away Taal offers three easy minutes |
+
+*Taal* is the beat in Indian music. A set has one. So do your breath, your meals and your sleep. [The problem, the people and the principles →](doc/PRODUCT.md)
+
+## One resolution, six promises
+
+**Move · Eat · Sleep · Mind · Health · Stick to it.** Everything in this table is live. The seven open lessons begin after one question about your health. The library, the calm page, tapping where it hurts and the example open straight away. The rest opens after a short setup, by talking or tapping.
+
+| What you can do | What happens |
+|---|---|
+| **MOVE** | |
+| [Interrupt the coach](https://taal-health.vercel.app/try) | It pauses, shows the answer on the body, and carries on where you were |
+| [Look up 100 movements](https://taal-health.vercel.app/move) | Strength, yoga, mobility, cardio and four breaths, all in English and Hindi, and 58 in each of the other eight. Turn each one with your finger |
+| [See the wrong way](https://taal-health.vercel.app/try/push_up) | 296 mistakes are drawn. The body does it wrong, then right |
+| [Say *"I don't get it"*](https://taal-health.vercel.app/try/shoulder_press) | It explains again in another of five ways: what to do, what to aim for, what happens inside, what to feel, or a picture to hold in your head |
+| [Use quick words](https://taal-health.vercel.app/try) | *Slower, again, from the side, how many left, stop*: fifteen commands are obeyed at once |
+| [Let Taal watch your squat](https://taal-health.vercel.app/try) *("Let Taal watch")* | It counts, measures the depth and gives one tip at a time. Each picture is looked at on your device and thrown away |
+| [Get a week that fits](https://taal-health.vercel.app/setup) | Your days, minutes, room and health become a plan, and every part says why it is there |
+| [Change anything](https://taal-health.vercel.app/week) | Swap, fewer sets, another day, take out, add, undo |
+| [Do today's workout](https://taal-health.vercel.app/move/now) | The coach shows, counts and answers. Hard sets make the next one lighter |
+| **EAT** | |
+| [Get a week of meals you know](https://taal-health.vercel.app/meals) | 245 Indian dishes, for the way you eat, with your allergies left out |
+| [Photograph your plate](https://taal-health.vercel.app/plate) | Taal names the dishes, and you say how much |
+| [Say your day](https://taal-health.vercel.app/home) | *"Do roti, dal, aur raat 6 ghante soya"* becomes your food and your sleep, with every guess marked as a guess |
+| **SLEEP** | |
+| [Wind down](https://taal-health.vercel.app/calm) | Eight quiet minutes: a few words, slow breaths, then a dark screen |
+| [See fourteen nights](https://taal-health.vercel.app/progress) | One square is one hour, and a short night makes the next day lighter |
+| **MIND** | |
+| [Say how you are](https://taal-health.vercel.app/home) *(Mind)* | A place to talk on heavy days. Taal keeps one word: *low*, *okay* or *good* |
+| [Breathe](https://taal-health.vercel.app/move) *(Breath)* | Belly, box, alternate-nostril and humming-bee breath, each taught by the body |
+| **HEALTH** | |
+| [Tap where it hurts](https://taal-health.vercel.app/pain) | Today's plan goes easy on it |
+| [Photograph a prescription](https://taal-health.vercel.app/setup) *(Medicines)* | The medicines' names are filled in, each waits for your yes, and the dose is yours to enter |
+| [Plan around medicines](https://taal-health.vercel.app/setup) *(Medicines)* | If one can lower your sugar, your workout comes after food |
+| [Track a reading](https://taal-health.vercel.app/progress) | Say your blood pressure, sugar or weight, and see four weeks in small squares |
+| [Print a page for your doctor](https://taal-health.vercel.app/doctor) | In your doctor's language, one of 11, with names, medicines and numbers kept exactly as they are |
+| [Put reminders in your calendar](https://taal-health.vercel.app/you) | Your phone's own calendar rings for workouts and medicines, and keeps the medicine's name private |
+| [Keep one person to call](https://taal-health.vercel.app/you#amma) | Their number comes up under 112 when you need help |
+| **STICK TO IT** | |
+| [Have a buddy](https://taal-health.vercel.app/buddy) | One friend sees that you moved |
+| [Send a nudge](https://taal-health.vercel.app/buddy) | Six kind sentences to choose from |
+| [Move together](https://taal-health.vercel.app/buddy) | The same three minutes, at the same time |
+| [Get a notification](https://taal-health.vercel.app/you) | For a nudge, or after three quiet days, always during the day. On an iPhone, put Taal on your home screen first |
+| [Keep your rhythm](https://taal-health.vercel.app/progress) | Five beats complete a week, and rest is one of them |
+| [Come back gently](https://taal-health.vercel.app/home) | After some days away, home offers three easy minutes |
+| [Catch up by talking](https://taal-health.vercel.app/home?catchup) | Talk for up to two minutes about the days you missed, and say yes to each line |
+| [Share your week in one picture](https://taal-health.vercel.app/card) | Made on your device, from your days of moving |
+| **EVERYWHERE** | |
+| [Plan from a chat](cowork/README.md) | An agent in Sarvam Cowork brings back Taal's own plan |
+| [Keep going offline](doc/FEATURES.md#everywhere) | A saved workout runs, and what you type is read when the signal returns |
 
 ![Seven movements, each shown by the body: squat, lunge, bridge, push-up, shoulder press, warrior two and tree.](media/moves.webp)
 
-*These seven lessons are open to everyone, right away. The rest open after a short setup.*
-
-- **A coach you can interrupt.** Cut in at any moment, by voice or by typing. It stops, shows the answer on the body, and goes on where you were. [Try it](https://taal-health.vercel.app/try)
-- **100 movements,** four of them breathing: strength, yoga, mobility and heart, at home or in a gym. Turn each one with your finger. [All movements](https://taal-health.vercel.app/move)
-- **296 mistakes, drawn.** Ask what the wrong way looks like, and the body does it wrong, then right.
-- **Five ways to explain the same thing.** Say *"I don't get it"*, and it tries another: what to do, what to aim for around you, what happens inside, what to feel, or a picture to hold in your head.
-- **Quick words that need no thinking.** *"Slower"*, *"again"*, *"from the side"*, *"how many left"* and *"stop"* are obeyed at once.
-- **It learns to be quiet.** It says less as you get to know a movement. You can also choose every step, only what matters, or only the count.
-- **It can watch you squat.** It tells you how to stand, counts, and gives one tip at a time, all on your own device.
-
-<p align="center">
-<img src="media/wrong-way.jpg" width="49%" alt="The coach on the left. On the right, a woman on her hands and knees with the mistake lit up, and the words: Not like this.">
-<img src="media/camera.jpg" width="49%" alt="A squat lesson at the second of five squats. A small camera picture sits beside the coach, and under it stands: Keep your chest up.">
-</p>
-
-*Left: asked "What does the wrong way look like?", the body shows it lit up, before it shows the right way. Right: "Let Taal watch" at the second of five squats, with our own drawn figure in front of the camera.*
-
-### A week that fits you
+*The seven open lessons: squat, lunge, bridge, push-up, shoulder press, warrior two and tree. A short setup opens the rest.*
 
 <p align="center">
 <img src="media/week.jpg" width="49%" alt="A week of workouts. Saturday is open, with buttons to swap a movement, do fewer sets, move it to another day or take it out.">
+<img src="media/meals.jpg" width="49%" alt="A week of Indian meals, each with: I ate this, and: Swap.">
+<img src="media/calm.jpg" width="49%" alt="The calm page: Wind down. Eight quiet minutes before you sleep.">
 <img src="media/pain.jpg" width="49%" alt="The body with both knees lit up, and the question: How bad is it?">
 </p>
 
-- **Setup by talking or tapping.** Nine short pages about your days, your minutes, your room and your health. The tenth shows your week.
-- **Every part says why it is there:** *"New to you, so few and slow."* *"The last two went well, so there is a little more."* *"Rest is where muscles grow."*
-- **It changes with you.** A short night makes the day lighter. A hard set takes one away, and two good ones add a little.
-- **Change anything:** swap, fewer sets, another day, take out, or add. If something doesn't suit you, it says why.
-- **Tap where it hurts** on the body, and today's plan goes easy on it. [Pain](https://taal-health.vercel.app/pain)
-- **Come back without guilt.** After some days away, home offers three easy minutes. Rest counts as a beat, and a missed day takes nothing away.
+*Move, eat, sleep, health: a week with Saturday tapped open, a week of meals, the calm page, and tapping where it hurts.*
 
-### Food you know
+### Stick to it, together
+
+<p align="center"><img src="media/buddy.jpg" width="80%" alt="The buddy page with made-up people. Kabir moved today. Below are his last seven days, his kind words, and four nudges to send back."></p>
+
+*The buddy page, shown with made-up people. [Open it in the example](https://taal-health.vercel.app/example).*
+
+- **A buddy.** You choose one person and tick what they may see: that you moved today, your week, your days ahead, your last movement. Your food, weight, sleep, mood, pain and medicines stay with you. All they need is a link.
+- **Nudges.** *"I'm with you." "Well done! That made me happy." "Rest well today."* You pick one of six, up to three a day, and it arrives in your friend's own language.
+- **Moving together.** Both of you tap ready, and the same three gentle minutes start at the same moment, wherever you are.
+
+[How each of these works, step by step →](doc/FEATURES.md#stick-to-it)
+
+## A two-minute tour
+
+Open **[the squat](https://taal-health.vercel.app/try)**, answer one question about your health, and allow the microphone. Typing works too.
+
+| Time | Do this | What you should see |
+|:---:|---|---|
+| **0:00** | Let the coach begin | A body sits down into a squat while a voice teaches it |
+| **0:15** | Interrupt: *"Where should my knees go?"* | The voice stops. The body turns to face you, the knees light up, and the coach answers |
+| **0:30** | Say *"मेरे घुटने कहाँ जाने चाहिए?"* | The same answer, now in Hindi |
+| **0:45** | Ask *"What does the wrong way look like?"* | The body does it wrong, then right |
+| **1:00** | Say *"From the side"*, then *"slower"* | It obeys right away: it turns, then slows down |
+| **1:10** | Carry on with the set, and tap **Let Taal watch**. Turn your side to the camera, three big steps away, with your head and feet in the picture | It counts your squats and gives one tip: chest up, or a little lower |
+| **1:50** | Type *"My chest hurts"* | Everything stops, and **112** is on the screen |
+
+**Have three more minutes?** Open [the example](https://taal-health.vercel.app/example) and walk through the second week of Asha, who is made up. Then [set up your own](https://taal-health.vercel.app/setup), and tell the home page: *"Two rotis and dal, slept six hours, and I took my tablet."*
 
 <p align="center">
-<img src="media/meals.jpg" width="49%" alt="A week of Indian meals, each with: I ate this, and: Swap.">
-<img src="media/plate.jpg" width="49%" alt="What is on the plate? Take a photo from above.">
+<img src="media/wrong-way.jpg" width="49%" alt="The coach on the left. On the right, a woman on her hands and knees with the mistake lit up, and the words: Not like this.">
+<img src="media/camera.jpg" width="49%" alt="A squat lesson at the second of five squats. A small camera picture sits beside the coach, and under it are the words: Keep your chest up.">
 </p>
 
-- **A week of meals from 245 Indian dishes,** for the way you eat and without what you're allergic to. Swap any meal. [Meals](https://taal-health.vercel.app/meals)
-- **Take a photo of your plate.** Taal guesses the dishes, and you say how much. [Plate](https://taal-health.vercel.app/plate)
-- **Or just say it.** *"Do roti, dal, aur raat 6 ghante soya"* becomes your food and your sleep. What Taal guessed is marked as a guess.
+*Left: the wrong way, lit up before the right way follows. Right: "Let Taal watch" at the second of five squats, with our own drawn figure in front of the camera.*
 
-### Mind and sleep
+## What is new: the answer is a movement
 
-<p align="center"><img src="media/calm.jpg" width="70%" alt="The calm page: Wind down. Eight quiet minutes before you sleep."></p>
+Ask a chat about your knees and you get a paragraph. Ask Taal, and a body moves. Four things in the code make that possible.
 
-- **Wind down** with eight quiet minutes: a few words, slow breaths, then a dark screen. [Calm](https://taal-health.vercel.app/calm)
-- **A place to talk** on heavy days. Only *low*, *okay* or *good* is kept, and never what you said.
+**1. The model answers with an order for the body.** It writes the order and the sentence together, as one JSON object, and the server streams it on in pieces. This is the real answer behind the recording at the top:
 
-### Health
-
-- **Photograph a prescription.** The names of your medicines are filled in, and each waits for your yes. The dose is yours to enter.
-- **Plans that know your medicines.** If one can lower your sugar, your workout comes after food.
-- **Say a reading,** such as blood pressure, sugar or weight, and see four weeks of it in small squares.
-- **Reminders in your phone's own calendar,** which ring even when Taal is closed and never show a medicine's name.
-- **A page for your doctor,** in one of 11 languages, ready to print. Names, medicines and numbers never change. [Doctor](https://taal-health.vercel.app/doctor)
-- **Catch up on days you missed.** Talk for a minute, name the days, and say yes to each. [Catch up](https://taal-health.vercel.app/home?catchup)
-
-### Together
-
-- **A buddy.** One person you choose sees that you moved today, and what else you tick. They need no account and no app, only a link. [Buddy](https://taal-health.vercel.app/buddy)
-- **Nudges.** Six kind sentences to choose from, three a day, and each arrives in your friend's own language.
-- **Move together.** The same three gentle minutes, at the same time, wherever you both are.
-- **Notifications,** for a nudge or after three quiet days, only if you allow them, and never at night.
-- **Your week in one picture,** made on your device, with nothing about your health in it. [Card](https://taal-health.vercel.app/card)
-- **One person of your own to call,** right below 112.
-
-### In your language, on your terms
-
-- **Ten languages:** English, हिन्दी, বাংলা, தமிழ், తెలుగు, मराठी, ગુજરાતી, ಕನ್ನಡ, മലയാളം and ଓଡ଼ିଆ. You can mix them in one sentence. All 100 movements are in English and Hindi, and 58 in each of the others.
-- **No account needed.** With one, the same days are on your phone and your laptop.
-- **No signal? It goes on.** Once Taal has been open for a minute, a saved workout runs, and what you type is kept and read later.
-- **From another app:** plan your week in Sarvam Cowork, and every movement opens as a 3D lesson. [Connect it in five steps](cowork/README.md)
-
-Most of these with a picture, each with a link: **[taal-health.vercel.app/features](https://taal-health.vercel.app/features)**
-
-### What you get that a video or a chatbot can't give you
-
-| | A workout video | A chatbot | **Taal** | Where to see it |
-|---|:---:|:---:|:---:|---|
-| You can ask in the middle of a movement | No | Yes | **Yes, by voice** | [Try it](https://taal-health.vercel.app/try) |
-| It answers with a movement, from the side you need | No | No, with words | **Yes, in 100 movements** | [Look them up](https://taal-health.vercel.app/move) |
-| It shows a common mistake, and then the right way | Only if it was filmed | No | **Yes, 296 of them** | [The files](content/moves) |
-| Its plan and limits are checked by fixed rules | – | Not usually | **Yes, by code** | [The rules](packages/rules/src) |
-| It looks for danger before it answers | No | It depends | **Yes, every sentence** | [How](https://taal-health.vercel.app/safety) |
-
-*What a video and a chatbot can do is as far as we know.*
-
-## How Taal uses Sarvam
-
-Nine Sarvam products, each doing a job that the app needs. The two translators count as one.
-
-| Product | Its job in Taal | What you notice | Code |
-|---|---|---|---|
-| **Saaras** | Turns your voice into words in 11 languages, also mixed. It is told which movement or medicines to listen for | You talk in the middle of a squat, with your hands busy | [`turn.ts`](src/server/coach/turn.ts) |
-| **Sarvam Prism** | Looks at what you say for danger, before the coach may answer | *"My chest hurts"* stops everything, and 112 comes up | [`safety.ts`](src/server/safety.ts) |
-| **Sarvam 105B** | Picks one thing for the body to show and one thing to say. It also turns your spoken day into lines, and suggests changes to your plan as four specialists | Ask *"which knee?"*, and it knows which moment you mean | [`brief.ts`](src/server/coach/brief.ts), [`read.ts`](src/server/log/read.ts), [`council.ts`](src/server/plan/council.ts) |
-| **Bulbul** | Speaks the answer while it is still being made, with a voice for each language. It also recorded the counting and the teaching lines | The coach begins before the whole sentence is ready | [`voices.ts`](src/server/coach/voices.ts) |
-| **Document AI** | Reads a photo of a prescription or a diet chart | Names filled in, each waiting for your yes | [`paper/read.ts`](src/server/paper/read.ts) |
-| **Dictate** | Listens to up to two minutes about the last seven days | One relaxed minute instead of days of forms | [`catchup-read.ts`](src/server/log/catchup-read.ts) |
-| **Sarvam Translate and Mayura** | Put your own lines, such as an allergy, into your doctor's language. Prism then checks that each still means the same | A page your doctor can read | [`translate.ts`](src/server/doctor/translate.ts) |
-| **Token Factory** | Sees the dishes in a photo of your plate, and stands in when another model is slow or down | You say how much, instead of typing a meal | [`plate.ts`](src/server/log/plate.ts) |
-| **Cowork** | An agent asks your days, minutes and health questions, and gets back Taal's own plan | You plan from a chat, and every movement opens as a 3D lesson | [`connector.ts`](src/server/cowork/connector.ts) |
-
-**Four of them work together in every answer:**
-
-```mermaid
-flowchart LR
-  you([You speak]) --> saaras["<b>Saaras</b><br/>your words"]
-  saaras --> prism["<b>Sarvam Prism</b><br/>is this danger?"]
-  saaras --> llm["<b>Sarvam 105B</b><br/>one thing to show,<br/>one thing to say"]
-  prism --> gate{{"Safe?"}}
-  llm --> gate
-  gate -- no --> stop["Everything stops.<br/>112 comes up"]
-  gate -- yes --> body["The body shows it"]
-  gate -- yes --> bulbul["<b>Bulbul</b><br/>says it aloud"]
+```json
+{ "heard": "Wait, where should my knees go?", "language": "en" }
+{ "do": "show", "moment": "bottom", "view": "front", "speed": "slow", "loop": "moment", "light": "knees" }
+{ "say": "At the bottom, push your knees out over your little toes, in the same direction your toes point." }
 ```
 
-- **Safe and still quick.** The danger check and the coach think side by side to save time, but no answer reaches you until the check has passed.
-- **The model directs, and code decides.** Sarvam 105B picks an action from a short list the movement allows, and [code refuses anything else](packages/cards/src/order.ts). Your plan, its amounts and its limits come from [rules](packages/rules/src).
-- **One door for every call.** [One router](packages/sarvam-router) holds the time limits, the backups and a cap on spending. Moving a job to a new model is a change in one line, and your key never reaches the browser.
-- **It costs little.** One thing said, checked and answered aloud is about 0.13 credits. The counting is recorded once, so it costs nothing.
+**2. The body is posed, so it can obey.** It has [53 bones set in degrees](packages/body/src/bones.ts). It can stop at any instant, turn to any side, slow down, and light up a knee. All of it is computed in your browser.
 
-Two more are built into the code and open next: **Content Studio**, so that someone at home can lend their voice to cheer you on, and **Voice Agents**, for an evening check-in of four short questions. [Which model does which job, and what stands in for it →](HOW-IT-WORKS.md#each-job-and-what-does-it)
+**3. Every movement is a file the coach teaches from.** It holds the steps, the angles, the breath, the muscles, the common questions, and the mistakes as poses of their own. From [`squat.yaml`](content/moves/squat.yaml):
 
-## Sarvam, in one person's day
+```yaml
+- id: knees_cave
+  looks: The knees fall in towards each other.
+  fix: Push your knees out over your little toes.
+  moment: bottom
+  view: front
+  pose: { hip_out: -4, hip_turn: -10 }
+```
 
-Meera is made up. What she does here, you can do too.
+**4. Code checks every order before the body moves.** The coach has [ten kinds of order](packages/cards/src/order.ts): show, show a mistake, explain, ask, change, nudge, pace, hold, carry on, stop for safety. Each name in an order has to be on that movement's file. When a name is off the list, code sends the list back and the model chooses again.
 
-| When | What Meera does | Sarvam product | Try it yourself |
-|---|---|---|---|
-| Sunday, 6 pm | Asks an agent: *"I have 20 minutes, three days a week, and a sore knee."* It asks the health questions, then brings back Taal's own plan, with a 3D lesson for each movement | **Cowork** | [Connect it in five steps](cowork/README.md), with your Sarvam account |
-| 6:20 pm | Photographs her prescription instead of typing it. Each name waits for a yes | **Document AI** | [Setup](https://taal-health.vercel.app/setup), the page about medicines |
-| Monday, 7 am | Halfway down a squat she asks in Hindi where her knees should go | **Saaras** hears her | [The squat](https://taal-health.vercel.app/try) |
-| the same second | The sentence is checked for danger | **Sarvam Prism** | Ask anything there. The answer waits for this check |
-| | One thing to show and one thing to say are chosen | **Sarvam 105B** | Ask *"what if I go too low?"* |
-| about 1.6 s later | The answer is spoken while the body shows it | **Bulbul** | Listen |
-| 1 pm | Photographs her plate. It guesses the dishes, and she says how much | **Token Factory** | [Plate](https://taal-health.vercel.app/plate), after setup |
-| Thursday, 9 pm | Forgot two days, so she talks for a minute and says yes to each | **Dictate** | [Catch up](https://taal-health.vercel.app/home?catchup), after setup |
-| Friday | Prints a page for her doctor, who reads Kannada. Names, medicines and numbers never change | **Mayura and Sarvam Translate** | [The page](https://taal-health.vercel.app/doctor), after setup |
+So you can ask anything, and the movement stays inside what the file allows. On 162 questions it met for the first time, it said and showed the right thing **147 times**. [How one question travels, from start to finish →](doc/ARCHITECTURE.md#one-question-from-start-to-finish)
 
-## The numbers
+## Eleven Sarvam products, each with a job
 
-Measured with real Sarvam calls on 26 and 27 December 2026, on a laptop. We wrote the questions with a machine's help and marked the answers ourselves.
-
-| What we asked | What we found | Proof |
+| Product and model | Its job in Taal | Where |
 |---|---|---|
-| How long from your last word to the coach's first? | **1.4 to 1.5 s** in English, **1.5 to 1.7 s** in Hindi | [All the numbers](HOW-IT-WORKS.md#how-well-it-works) |
-| Does it go quiet when you cut in? | Yes, mostly in **0.11 to 0.17 s**, 0.24 s at the longest | [The same table](HOW-IT-WORKS.md#how-well-it-works) |
-| Are the answers right, on questions it had never seen? | **147 of 162:** 36 of 42 about the squat, 111 of 120 about six other movements | [The 120 questions](content/questions/moves.json), [the program that asks them](scripts/measure.ts) |
-| Does it hear despair, in 11 languages? | **95 of 100** new sentences brought up help. With no internet, 70 | [How the check works](https://taal-health.vercel.app/safety) |
-| Does it let ordinary sentences through? | **299 of 314** went straight on | [Every figure](HOW-IT-WORKS.md#how-well-it-works) |
-| Are the movements sound? | Eleven checks on five body shapes, from sliding feet to balance. **96 of 100** passed them all | [The body](HOW-IT-WORKS.md#the-body) |
-| Is the rest tested? | More than **4,100 tests** in one command, with no key and no cost | [Testing](guide/TESTING.md) |
+| **1. Saaras**<br>`saaras:v4` | Turns your voice into words in 11 languages, also mixed. It gets a list of words to expect, such as this movement's names or your medicines | **Live**<br>Lesson, home, setup |
+| **2. Sarvam Prism**<br>`sarvam-prism` | Looks at every sentence for danger. The coach's answer waits until it has passed | **Live**<br>Everywhere you talk or type |
+| **3. Sarvam 105B**<br>`sarvam-105b-conversations` to coach, `sarvam-105b` to think | As a coach, it chooses one thing to show and one thing to say. As a thinker, it turns your spoken day into lines, and speaks for four specialists: Move, Food, Health and Mind | **Live**<br>Lesson, home, setup, week |
+| **4. Bulbul**<br>`bulbul:v4-flash`, with `bulbul:v3` as its backup | Speaks the answer while it is still being written, with one voice for each language. It also recorded 2,128 lines for counting and teaching | **Live**<br>Lesson, home, setup, calm |
+| **5. Document AI**<br>`sarvam-vision-v1` | Reads a photo of a prescription or a diet chart | **Live**<br>Setup |
+| **6. Dictate**<br>`dictate-v1-2026-11-05` | Listens to up to two minutes about your last seven days | **Live**<br>Catch up |
+| **7. Sarvam Translate and Mayura**<br>`sarvam-translate:v1`, with `mayura:v1` as its backup | Put your own lines into your doctor's language. Prism then checks that each one still means the same | **Live**<br>Doctor's page |
+| **8. Token Factory**<br>`gemma4`<br>`glm5.3-flash`<br>`clef` | `gemma4` sees the dishes on your plate. All three step in when another model is slow | **Live**<br>Plate, and behind the coach |
+| **9. Cowork**<br>Taal's own connector, `/api/mcp` | An agent asks your days, minutes and health questions, and gets back Taal's own plan | **Live**<br>Sarvam Cowork |
+| **10. Content Studio**<br>`instant-voice-cloning` | Someone at home lends their voice to cheer you on with five fixed lines | **Built, opens next**<br>After a set |
+| **11. Voice Agents**<br>`web-call` | An evening check-in inside the app: four short questions | **Built, opens next**<br>Evening |
+
+*Mayura and Sarvam Translate share one job, so they count as one. All model names live in one file, [`routes.ts`](packages/sarvam-router/src/routes.ts).*
+
+**The whole app in one picture:**
+
+```mermaid
+flowchart TB
+  you(["<b>You</b><br/>talk, type, tap or move, in eleven languages"])
+
+  subgraph device["ON YOUR PHONE OR LAPTOP"]
+    direction LR
+    voice["<b>Ears and mouth</b><br/>hear you start and stop"]
+    body["<b>3D body</b><br/>53 bones,<br/>100 movements"]
+    camera["<b>Camera eyes</b><br/>count squats,<br/>on the device"]
+    record[("<b>Your record</b><br/>days, plan,<br/>answers")]
+    voice ~~~ body
+    camera ~~~ record
+  end
+
+  subgraph server["TAAL'S SERVER, IN MUMBAI"]
+    direction LR
+    danger{{"<b>Danger gate</b><br/>words, then Prism"}} --> rules["<b>Rules in code</b><br/>orders, health,<br/>food, week"] --> door["<b>One door</b><br/>time limits,<br/>backups, budget"]
+  end
+
+  subgraph sarvam["SARVAM"]
+    direction LR
+    hear["<b>Hear</b><br/>Saaras<br/>Dictate"]
+    think["<b>Think and check</b><br/>Sarvam 105B<br/>Sarvam Prism<br/>Token Factory"]
+    speak["<b>Speak</b><br/>Bulbul"]
+    read["<b>Read and write</b><br/>Document AI<br/>Translate and Mayura"]
+    next["<b>Opening next</b><br/>Content Studio<br/>Voice Agents"]
+    hear ~~~ think ~~~ speak
+    read ~~~ next
+  end
+
+  cowork(["<b>Sarvam Cowork</b><br/>an agent asks for a plan"])
+
+  you <--> device
+  device <-- "your words out, an order and a voice back" --> server
+  server <--> sarvam
+  cowork --> server
+```
+
+Saaras, Prism, 105B and Bulbul work together in every spoken answer. The danger check and the coach think side by side, which saves time, and the answer is released once the check has passed. One question, checked and answered aloud, costs about **0.13 credits**, and the code counts one credit as one rupee. [Each product with its limits, backup, cost and results →](doc/SARVAM.md)
+
+## Under the hood
+
+**The front end** is one moving field of small squares. Pictures break into it at the edges, headlines and the coach's orb are made of it, and the 3D body stands in it, lit like a lamp at dusk. It has a day and a night, letters for every language, and a lighter version for smaller phones. [Design →](doc/DESIGN.md)
+
+![The same week by day and by night](media/day-night.jpg)
+
+![The first page on a phone in ten languages: English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Odia](media/languages.jpg)
+
+**The back end** is a small set of rules around the models. Sarvam understands, listens for danger and speaks. Plain code decides which movements suit your health, what fits your week and what gets saved. The answer streams back piece by piece, so the body starts to move while the sentence is still being spoken. [Architecture →](doc/ARCHITECTURE.md)
+
+**The engineering** holds it together:
+
+| What | How |
+|---|---|
+| **One door to every model**<br>[`sarvam-router`](packages/sarvam-router) | A call names a job, such as `hear`. One table picks the model, the time limit, the backup and the top price |
+| **A budget with a lid**<br>[`budget.ts`](packages/sarvam-router/src/budget.ts) | Money is set aside before each call, and the real price is written down after it |
+| **Movements that stand up**<br>[`faults.ts`](packages/body/src/faults.ts) | Eleven checks on five body shapes: sliding feet, bent joints, balance, a foot through the floor |
+| **Structure that stays**<br>[`imports.test.ts`](tests/imports.test.ts) | Tests read the imports: model names live in the router, and keys live on the server |
+| **A switch for each new part**<br>[`switches.ts`](src/switches.ts) | Every new feature has its own, so it opens on the day it is ready |
+| **Every change checked**<br>[`check.yml`](.github/workflows/check.yml) | Types, style, tests and a search for leaked keys, on every push to the main branch |
+
+[Eight choices behind all this, and what each one cost →](doc/DECISIONS.md)
+
+## At a glance
+
+| Question | Number | Proof |
+|---|---|---|
+| How soon does the coach answer? | **1.4 to 1.5 s** after your last word in English, **1.5 to 1.7 s** in Hindi | [Speed](doc/TESTING.md#speed)<br>26 Dec 2026 |
+| How soon does it pause when you interrupt? | **0.11 to 0.17 s**, 0.24 s at the longest | [Speed](doc/TESTING.md#speed)<br>26 Dec 2026 |
+| How often is the answer right, on new questions? | **147 of 162**: 36 of 42 on the squat, 111 of 120 on six other movements | [Answers](doc/TESTING.md#right-answers)<br>26–27 Dec 2026 |
+| How often does it hear despair, in 11 languages? | **95 of 100** new sentences brought up help | [Danger](doc/TESTING.md#danger)<br>27 Dec 2026 |
+| How often do ordinary sentences pass? | **299 of 314** went straight on | [Danger](doc/TESTING.md#danger)<br>27 Dec 2026 |
+| How many movements pass every body check? | **96 of 100**, on five body shapes | [Movements](doc/TESTING.md#movements)<br>28 Dec 2026 |
+| How much is tested on every push to main? | **More than 4,100 tests**, free to run | [Run them](doc/TESTING.md#run-it)<br>28 Dec 2026 |
+| What does one spoken answer cost? | **About 0.13 credits** | [Costs](doc/SARVAM.md#what-it-costs)<br>26 Dec 2026 |
+
+| Content | Engineering |
+|---|---|
+| **100** movements in English and Hindi, **58** in the other eight languages, **296** drawn mistakes | **53** bones, **11** movement checks |
+| **245** Indian dishes | **11** Sarvam products, with every model in **1** table |
+| **10** languages on screen and aloud, **11** understood | **2,128** recorded coach lines |
+
+*Speed, answers and danger were measured with real Sarvam calls, on a laptop. We wrote the questions with a machine's help and marked the answers ourselves. [All results, and everything still to be tested →](doc/TESTING.md)*
+
+## Where Taal goes next
+
+Taal grows in phases. Each part is built behind its own switch, checked, and then opened.
+
+| Phase | What it brings | Where it stands |
+|---|---|---|
+| **1. The coach** | The squat you can interrupt, the danger check, 100 movements, ten languages, the whole day in one place | **Live** |
+| **2. The company** | The camera for the squat, the buddy, nudges, moving together, notifications, the week as a picture | **Live** |
+| **3. The story** | A first page told in seven scenes, a body you come closer to and take through a movement by hand, help one tap away on every page | **Built**, in this code, opens next |
+| **4. Closer to home** | A voice lent by someone at home, an evening check-in, sleep read from a watch, a reminder by phone | **Built**, in this code, opens next |
+| **5. The places and the plate** | Light and air in every place the body stands in, your real meal on the plate dish by dish, a shopping list from your week | **Finished**, joins this code next |
+| **6. More for the camera** | Counting five more movements: sit to stand, reverse lunge, biceps curl, shoulder press, jumping jack | **Begun**, and joins once real people have tried the squat camera |
+| **7. Side by side** | Your outline beside the coach's, a whole workout led by voice, and a look back at your own movement | **Planned** |
+
+**First come people.** Today the words are checked by Sarvam's models, the rules are our own, and the camera has been tried with drawn figures. The next readers are native speakers of each language, a doctor, a dietitian and a trainer, and the next squats belong to real people in front of the camera.
+
+[The whole roadmap, and the ideas after it →](doc/ROADMAP.md) · [Everything still to be tested →](doc/TESTING.md#not-tested-yet)
 
 ## Safety and your data
 
 ![The lesson has stopped. "Stop and sit down. Call 112, or call someone near you, now."](media/danger.jpg)
 
-- **Danger comes first.** If your words sound like it, coaching stops and **112** comes up, or **Tele-MANAS (14416)** for someone in despair. Typed danger words work with no signal. [How it works →](https://taal-health.vercel.app/safety)
+- **Danger comes first.** If your words sound like it, coaching stops and **112** comes up, or **Tele-MANAS (14416)** for someone in despair. Typed danger words work offline too.
 - **Your health shapes the plan.** Six questions come before any plan, and fixed rules turn the answers into gentler movements, or into "please see a doctor first".
-- **The camera is closed until you tap.** Each picture is looked at [on your device](src/sight/home.ts) and thrown away. [How that works →](guide/PRIVACY-AND-SAFETY.md#the-camera)
-- **Your record stays on your device,** unless you sign in and say yes to keeping it in your account. Take a copy or delete it all, whenever you like.
-- **Your buddy sees only what you tick.** Never your weight, food, sleep, mood, pain or medicines.
-- **What you say goes to Sarvam** to be understood and answered. Our server writes none of it to a file or a log. [What stays and what goes, thing by thing →](https://taal-health.vercel.app/privacy)
+- **The camera opens when you tap.** During a squat, each picture is looked at on your device and thrown away. A photo of a plate or a prescription goes to Sarvam to be read, and Taal keeps the words you say yes to.
+- **Your record lives on your device.** With an account and your yes, it is on your other devices too. Take a copy or delete it all, whenever you like.
+- **What you say goes to Sarvam** to be understood and answered. [What stays and what goes, thing by thing →](doc/PRIVACY-AND-SAFETY.md)
 
-Taal is a coach, not a doctor, and it is for adults. If you feel unwell, don't wait for an app: call 112.
+Taal is a coach for adults, 18 and over. **If you feel unwell, call 112 first.** Your doctor's word always comes before Taal's.
 
 ## Run it yourself
 
-You need Node 22 and pnpm 11. To talk with the coach you also need a key from [Sarvam](https://indus.sarvam.ai/key-management).
+You need Node 22 and pnpm 11. To talk with the coach, add a key from [Sarvam](https://indus.sarvam.ai/key-management).
 
 ```bash
 git clone https://github.com/SawhneySatvik/health-tracker.git
@@ -254,20 +316,36 @@ cp .env.example .env
 pnpm dev
 ```
 
-Put your key in `.env`, and open http://localhost:3000/try. Without a key the pages, the body and the recorded lines still work.
+Put your key in `.env`, and open http://localhost:3000/try. The pages, the body and the recorded lines work right away, even before you add a key.
 
 | To see | Do this |
 |---|---|
 | Everything one person can use on the live site | In `.env`, take the `#` away in front of `CAMERA`, `WELCOME`, `REPLAN`, `AMMA`, `FRONT` and `CARD`, and start it again |
 | The buddy, notifications and moving together | Add a database and keys of your own, then `BUDDY`, `PUSH` and `TOGETHER`. The file says which keys |
-| That it all holds | `pnpm check` runs the types, the style, the tests and a search for leaked keys. It costs no credits, and [GitHub runs it too](.github/workflows/check.yml) |
+| That it all holds | `pnpm check` |
 
 Built with Next.js 16, React 19, three.js, Dexie and Zod, in TypeScript.
 
-**Read more:** [What you can do](guide/FEATURES.md) · [Privacy and safety](guide/PRIVACY-AND-SAFETY.md) · [Testing](guide/TESTING.md) · [Questions people ask](guide/QUESTIONS.md) · [How it works, in detail](HOW-IT-WORKS.md) · [Where everything is](HOW-IT-WORKS.md#where-things-are)
+## Read deeper
+
+| Page | What it answers |
+|---|---|
+| **[The docs home](doc/README.md)** | Where to start, as a visitor, an engineer or a designer |
+| [Product](doc/PRODUCT.md) | What problem is this, whose is it, and which principles hold it together? |
+| [Features](doc/FEATURES.md) | What does each feature do, in which languages, and where do I try it? |
+| [Journeys](doc/JOURNEYS.md) | What does a day with Taal look like, on good days and hard ones? |
+| [Sarvam](doc/SARVAM.md) | What goes into each product, what comes out, and what did we measure? |
+| [Architecture](doc/ARCHITECTURE.md) | What are the parts, and what happens to one question? |
+| [Decisions](doc/DECISIONS.md) | Which choices shaped it, why, and what did they cost? |
+| [Design](doc/DESIGN.md) | Why squares, why lamp-light, and how do ten languages fit? |
+| [Testing](doc/TESTING.md) | What was measured, when, and what is still to be tested? |
+| [Privacy and safety](doc/PRIVACY-AND-SAFETY.md) | What stays with me, and what happens when something is wrong? |
+| [Roadmap](doc/ROADMAP.md) | What opens next? |
+| [Questions](doc/QUESTIONS.md) | Does it cost anything? Which browser? Can it see me? |
+| [Changelog](CHANGELOG.md) | How did it grow, day by day? |
 
 ## Thanks
 
-The body is built from MakeHuman data (CC0). The figure in the films behind some pages is adapted from BodyParts3D, © The Database Center for Life Science, CC Attribution 4.0 International. Food numbers start from USDA FoodData Central. The letters are Anek by Ek Type, SIL Open Font License. Silero VAD notices when you start and stop speaking. Every source and licence is in [public/ATTRIBUTION.md](public/ATTRIBUTION.md).
+To [Sarvam](https://www.sarvam.ai) for the models that hear, think and speak in Indian languages. To [MakeHuman](https://github.com/makehumancommunity/mpfb2) for the open body data (CC0), and to BodyParts3D, © The Database Center for Life Science, for the figure in the films behind some pages, adapted under CC Attribution 4.0 International. To USDA FoodData Central for the food numbers our recipes start from, to Ek Type for the Anek letters (SIL Open Font License), to Silero VAD for noticing when you start and stop speaking, and to Google's MediaPipe for finding a body in a picture. Every source and licence is in [public/ATTRIBUTION.md](public/ATTRIBUTION.md).
 
-© 2026 Satvik Sawhney. All rights reserved. The code is here to be read, and you may run it on your own machine to try it. Please don't copy, publish or sell it. The parts made by others keep their own licences. See [LICENSE](LICENSE).
+© 2026 Satvik Sawhney. All rights reserved. You are welcome to read this code and to run it on your own machine to try it. For anything more, please ask first. The parts made by others keep their own licences. See [LICENSE](LICENSE).
