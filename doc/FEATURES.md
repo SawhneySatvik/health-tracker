@@ -2,7 +2,7 @@
 
 [All docs](README.md) · [README](../README.md)
 
-Every feature has a number, so you can point at it. Fifteen of them with a picture: [taal-health.vercel.app/features](https://taal-health.vercel.app/features).
+Every feature has a number, so you can point at it. A new one gets the next free number, wherever it stands. Sixteen of them with a picture: [taal-health.vercel.app/features](https://taal-health.vercel.app/features).
 
 **Status.** *Live*: anyone can use it on the live site today. *Built and opening next*: the code and its tests are in this repository, and it is switched off on the live site.
 **Languages.** *10*: English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam and Odia. *11*: Punjabi too, which Taal understands but has no screens for yet.
@@ -28,6 +28,7 @@ Every feature has a number, so you can point at it. Fifteen of them with a pictu
 | **10.** **Change anything**<br>[Week](https://taal-health.vercel.app/week) | Swap, fewer sets, another day, take out, add, undo. If something doesn't suit you, it says why | **Live**<br>Opens after setup<br>10 languages<br>No account |
 | **11.** **A plan that follows your day**<br>[Today](https://taal-health.vercel.app/move/now) | Under six hours of sleep takes a set away, under five takes the hard movements away. Two good days of a movement add a little | **Live**<br>Opens after setup<br>10 languages<br>No account |
 | **12.** **Four specialists**<br>[Home](https://taal-health.vercel.app/home) | Move, Food, Health and Mind each look at your day and suggest changes. Rules decide, and you can read what each one said | **Live**<br>Opens after setup<br>They write in English and Hindi. In the other eight you read the rule's own reason<br>No account |
+| **53.** **Places with their own light**<br>[Squat](https://taal-health.vercel.app/try) | Sun through the gym's window and patches of it on the boards, rings and mist on the lake, dust in the beams, and another light at night. A weak device gets a simpler picture | **Live**. New<br>Opens at once<br>No words in it<br>No account |
 
 ![A squat lesson at the second of five squats, with the small camera picture beside the coach](../media/camera.jpg)
 
@@ -37,14 +38,24 @@ Every feature has a number, so you can point at it. Fifteen of them with a pictu
 
 | Feature | What it does | Good to know |
 |---|---|---|
-| **13.** **A week of meals**<br>[Meals](https://taal-health.vercel.app/meals) | From 245 Indian dishes, for the way you eat (vegetarian, eggs, everything, Jain, vegan) and without what you're allergic to. Swap any meal, or tap "I ate this" | **Live**<br>Opens after setup<br>10 languages<br>No account |
+| **13.** **A week of meals**<br>[Meals](https://taal-health.vercel.app/meals) | From 245 Indian dishes, for the way you eat (vegetarian, eggs, everything, Jain, vegan) and without what you're allergic to. Swap a meal, or tap "I ate all of it" | **Live**<br>Opens after setup<br>10 languages<br>No account |
+| **51.** **Your real meal on the plate**<br>[Meals](https://taal-health.vercel.app/meals) | The plate shows the next meal as it is planned. Tap a dish: what is in it, as an estimate, then swap that dish alone or tap "I ate this". Old and new stand side by side, with an undo | **Live**. New<br>Opens after setup<br>10 languages<br>No account |
+| **52.** **A shopping list from your week**<br>[List](https://taal-health.vercel.app/meals/list) | What your meals still need until the end of the week, for one person, by kind of food. Tick what you have, or share the rest | **Live**. New, and [the amounts are our own estimates](TESTING.md#not-tested-yet)<br>Opens with your week of meals<br>10 languages<br>Made on your device. No account |
 | **14.** **A photo of your plate**<br>[Plate](https://taal-health.vercel.app/plate) | Taal names the dishes. You say how much, or take one off | **Live**<br>Opens after setup<br>10 languages<br>No account |
 | **15.** **Say your day**<br>[Home](https://taal-health.vercel.app/home) | *"Do roti, dal, aur raat 6 ghante soya."* Food, sleep, exercise and tablets become lines. What Taal guessed is marked, and a tablet always waits for your yes | **Live**<br>Opens after setup<br>11 languages, mixed too<br>No account |
 
 <p align="center">
-<img src="../media/meals.jpg" width="49%" alt="A week of Indian meals, each with: I ate this, and: Swap">
-<img src="../media/plate.jpg" width="49%" alt="What is on the plate? Take a photo from above.">
+<img src="../media/meals.jpg" width="49%" alt="Wednesday's lunch on a brass plate: palak paneer, roti, bhindi and buttermilk, with the same dishes as a list">
+<img src="../media/shopping-list.jpg" width="49%" alt="The shopping list, by kind of food, with amounts. Three things on it are ticked">
 </p>
+
+*Features 51 and 52, with a made-up person's week.*
+
+**What the plate can show.** We drew 63 pictures of food, each by day and by night. The dishes a week uses most have one of their own, and the others share one with their kind: every dal looks like a dal. The numbers are ranges from our own recipes, and no dietitian has checked them. Once a dish of a meal is written down, that meal can't be swapped any more. The list leaves out salt, turmeric, chilli and fresh coriander, and sugar for somebody with diabetes. **Nobody under 18 gets a week of meals, a number or a list.** Where a doctor should plan with you, Taal says so and plans no meals.
+
+<p align="center"><img src="../media/plate.jpg" width="60%" alt="What is on the plate? Take a photo from above."></p>
+
+*Feature 14.*
 
 ## Sleep
 

@@ -41,6 +41,8 @@ Two lines appear: five hours of sleep, and two parathas. Today's workout loses a
 
 At one he photographs his plate in the canteen. Taal names rice, dal and a sabzi. He says how much, and takes the sabzi off, because it was his friend's.
 
+In the evening he opens **Your meals**. Dinner lies on the plate as it is planned: lobia, rice and tori. He taps the tori, then **Swap**, and karela takes its place. On the way to the market he opens the **Shopping list** and ticks what is at home already.
+
 | Behind it | |
 |---|---|
 | Sarvam 105B | Marks which words are sleep and which are food. Code finds the dish and reads the number |
@@ -49,7 +51,7 @@ At one he photographs his plate in the canteen. Taal names rice, dal and a sabzi
 
 **When something goes wrong.** The canteen is in a basement, and the signal goes. What he types is kept on his phone and read when the signal returns, and his saved workout runs without it. And when Taal reads "do parathe" as one, he takes the line out and says it again. That happens. [How often](TESTING.md#a-day-in-one-sentence).
 
-*Features 11, 14, 15, 39.*
+*Features 11, 14, 15, 39, 51, 52.*
 
 ## 3. Lakshmi's tablets
 

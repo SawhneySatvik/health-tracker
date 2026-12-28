@@ -25,7 +25,7 @@ Taal is one Next.js app and six packages. Each package has one job, and may use 
 | Keeps your record in its own database (Dexie) | Reads your day, the plate and the paper |
 | Runs the same danger words and quick words, with no signal too | Plans for Cowork, and syncs accounts and buddies |
 
-`body`, `cards`, `rules` and `sight` never touch the network. That is why a workout runs with no signal, and why more than 4,100 tests need no key.
+`body`, `cards`, `rules` and `sight` never touch the network. That is why a workout runs with no signal, and why more than 4,200 tests need no key.
 
 ## One question, from start to finish
 
@@ -153,6 +153,7 @@ These aren't good intentions. Each is a test, a type or a rule in the database.
 | A health question left open counts as a yes | [`gate.ts`](../packages/rules/src/gate.ts) |
 | No food target under 1,200 kcal for a woman or 1,500 for a man, and none more than 500 under what the body uses | [`food.ts`](../packages/rules/src/food.ts) |
 | No food numbers at all in pregnancy, with type 1 diabetes, kidney or liver disease, or an eating disorder | [`food.ts`](../packages/rules/src/food.ts) |
+| Nobody under 18 gets a week of meals, food numbers or a shopping list | [`meals.ts`](../src/device/meals.ts) |
 | A dose is never filled in for you | [`medicines.ts`](../src/server/paper/medicines.ts) |
 | Only the router knows a model's name | [`imports.test.ts`](../tests/imports.test.ts) |
 | Only the server uses the router or reads a key | [`imports.test.ts`](../tests/imports.test.ts) |
@@ -169,11 +170,12 @@ These aren't good intentions. Each is a test, a type or a rule in the database.
 content/            What Taal knows: movements, breaths, dishes, medicines, danger words, every word on screen
 packages/           The six packages above
 src/
-  app/              The addresses: 35 pages and 42 server routes
+  app/              The addresses: 36 pages and 42 server routes
   coach/            The lesson: teaching, counting, listening, interrupting
   voice/            Ears and mouth
   sight/            The camera, and the worker it runs in
-  stage/            Draws the body and the place it stands in
+  stage/            Draws the body, the place it stands in, and its light
+  plate/            Lays the real meal on the plate, dish by dish
   field/            The moving squares and the orb
   screens/          One folder for each page
   device/           What is kept on your device, and what works with no signal

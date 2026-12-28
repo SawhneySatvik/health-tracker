@@ -8,15 +8,15 @@ Taal grows in phases. Each part is built behind a switch of its own, gets its wo
 flowchart TB
   subgraph live["LIVE"]
     direction LR
-    p1["<b>1. The coach</b>"] --> p2["<b>2. The company</b>"]
+    p1["<b>1. The coach</b>"] --> p2["<b>2. The company</b>"] --> p3["<b>3. Places and plate</b>"]
   end
   subgraph built["BUILT, OPENS NEXT"]
     direction LR
-    p3["<b>3. The story</b>"] --> p4["<b>4. Closer to home</b>"]
+    p4["<b>4. The story</b>"] --> p5["<b>5. Closer to home</b>"]
   end
   subgraph shop["IN THE WORKSHOP"]
     direction LR
-    p5["<b>5. Places and plate</b><br/>finished"] --> p6["<b>6. More for the camera</b><br/>begun"]
+    p6["<b>6. More for the camera</b><br/>begun"]
   end
   subgraph plan["PLANNED"]
     direction LR
@@ -25,7 +25,7 @@ flowchart TB
   live --> built --> shop --> plan
 ```
 
-*As of 28 December 2026.*
+*As of 29 December 2026.*
 
 ## Live
 
@@ -33,11 +33,13 @@ flowchart TB
 
 **2. The company** *(28 December).* The camera for the squat, the buddy, nudges, moving together, notifications, three easy minutes after days away, the week as a picture, the example with made-up days.
 
+**3. The places and the plate** *(29 December).* Light and air in every place the body stands in. The meal you are about to eat on the plate, where each dish can be opened, swapped or written down. A shopping list from your week that stays on your device.
+
 ## Built, in this repository, opening next
 
-**3. The story.** The first page told in seven scenes with the live body in them. A body you turn, come closer to and take through a movement by hand. The same header everywhere, with help one tap away. What comes next after a workout.
+**4. The story.** The first page told in seven scenes with the live body in them. A body you turn, come closer to and take through a movement by hand. The same header everywhere, with help one tap away. What comes next after a workout.
 
-**4. Closer to home.** Each waits for something outside the code:
+**5. Closer to home.** Each waits for something outside the code:
 
 | | What it waits for |
 |---|---|
@@ -47,8 +49,6 @@ flowchart TB
 | A reminder by phone | A number to call from, and a real test call. Today it only runs as practice, on a page |
 
 ## In the workshop, not in this repository yet
-
-**5. The places and the plate.** Light and air in every place the body stands in: beams and sun patches in the gym, rings on the lake. The plate shows the meal you are about to eat, and each dish on it can be opened, changed or written down. A shopping list from your week that stays on your device. *Finished and checked. It moves here next.*
 
 **6. More for the camera.** Counting five more movements: sit to stand, reverse lunge, biceps curl, shoulder press and jumping jack. This is begun, and paused while we write these pages. So far it counts them right on films of our drawn body. *It opens only after real people have tried the squat in front of it.*
 

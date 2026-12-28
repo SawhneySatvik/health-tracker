@@ -16,8 +16,10 @@ The short versions, in ten languages, are in the app: [privacy](https://taal-hea
 | The camera's picture | Never kept | Never | Never |
 | What you say in Mind | Never kept | Sent | Never |
 | The person you would call | Kept | Never | Never |
+| Your shopping list, and what you ticked on it | Kept | Never | Never |
 
 - **The device.** Your record is in the browser's own database, on your device. A sentence that couldn't be read yet waits there in your own words, and in your account if you have one, until it is read. [`packages/store`](../packages/store/src/device.ts)
+- **The shopping list** is made on your device from your week of meals. It goes only where you share it. [`shop.ts`](../src/device/shop.ts)
 - **Our server** passes on what you say, and writes it to no file and no log. A log line has the job, the model, the time and the cost, and [no field for what was said](../packages/sarvam-router/src/router.ts). To save time a few results stay in its memory without a name: how a sentence was read or checked, for about an hour, and a line put into the doctor's language, for up to 30 days. [`routes.ts`](../packages/sarvam-router/src/routes.ts)
 - **An account** needs an email address and a password. Nothing else goes there until you tick a box. Then your days are in a Supabase database in Mumbai, where [each person can reach only their own rows](../supabase/migrations). Whoever runs Taal runs that database, so they could open it.
 - **Sarvam** decides what happens to what it gets. As we read [its policy](https://www.sarvam.ai/privacy-policy) on 28 December 2026, it keeps such things for 30 days unless set otherwise, and may learn from them unless Taal asks it not to.

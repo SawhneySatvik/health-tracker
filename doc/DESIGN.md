@@ -27,7 +27,7 @@ The body is dark, and warm light lies on it in fine grains, like dust in the lig
 2. **It is nobody in particular.** You choose a woman or a man, height, build, skin, hair and clothes. It is a figure to learn from, not one to compare yourself with.
 3. **The part you asked about glows.** A light falls on the knees, the back, or one of eighteen places, and on muscles by name. [`src/stage`](../src/stage)
 
-It stands in a place we drew ourselves: a lotus lake, an old gym, a temple court, the reeds by the water. Moving has its place, and so does calming down, so you know where you are before you read a word.
+It stands in a place we drew ourselves: a lotus lake, an old gym, a temple court, the reeds by the water. Each has its own light and air: sun through the gym's window and on its boards, rings and mist on the lake, dust that floats in the beams. [`air.ts`](../src/stage/air.ts) Moving has its place, and so does calming down, so you know where you are before you read a word.
 
 ## Day and night
 

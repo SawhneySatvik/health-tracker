@@ -19,7 +19,7 @@ pnpm check
 |---|---|
 | Types | Anything that doesn't fit together |
 | Style | `eslint`, with no warning allowed |
-| Tests | More than 4,100 of them (28 December 2026) |
+| Tests | More than 4,200 of them (29 December 2026) |
 | Keys | A leaked key in any file in git or any earlier commit |
 
 ## What the tests hold
@@ -47,6 +47,7 @@ pnpm dev -p 3310
 | `pnpm run access` | Keyboard, large letters, small windows, less movement |
 | `node tests/states.mjs <address>` | Every page with no signal, no microphone, a failing server and more |
 | `node tests/offline.mjs <address>` | What still works after the signal is gone. It needs a built app: `pnpm build`, then `pnpm start -p 3310` |
+| `node tests/meals.mjs <address>` | Every dish on the plate is tapped, swapped, undone, logged and taken back, on a phone size and a laptop size. Then the shopping list. It needs the switch `MEALS` |
 | `node tests/eyes.mjs <address>` | A film of our own drawn body is given to the browser as its camera. It counts, says one thing, sends no picture, and stops on a danger word. `node tests/sight.mjs` makes the films first. Both need `ffmpeg` and the switch `CAMERA`. With a key, one question to the coach costs a little |
 
 ## With real Sarvam calls
@@ -144,6 +145,7 @@ One Sarvam model writes a line, reads it back into English, and another says whe
 
 | | |
 |---|---|
+| The gym and the lake with their light, on a Mac at phone size and laptop size, day and night *(29 December)* | 60 pictures a second |
 | No graphics chip, phone size | 60 pictures a second |
 | No 3D at all | The whole lesson works, and the body moves at 17 pictures a second |
 | First page usable, on 20 Mbps with a processor four times slower | 1.1 s |
@@ -159,6 +161,8 @@ One Sarvam model writes a line, reads it back into English, and another says whe
 - **A range of real phones, Safari and Firefox, a noisy room, and a real person's voice.** In the recordings the questions are spoken by a computer voice.
 - **A screen reader,** used by somebody who needs one.
 - **Photos of real plates** and of real, handwritten prescriptions.
+- **The shopping list, by somebody who cooks from it.** Its amounts and names come from our own recipes, and nobody else has checked them.
+- **The new light in the places on a real phone:** how warm it gets, and how long the battery lasts.
 - **The words in the Indian languages, read by people who speak them.** In the longest languages a few lines are cut short on a small phone.
 - **The movements and the rules, by a doctor, a dietitian or a trainer.**
 - **Whether people keep moving because of it.**
