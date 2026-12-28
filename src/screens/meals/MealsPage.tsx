@@ -16,11 +16,14 @@ import { Changed, mealsWay, useChange } from "../week/Changed";
 import { mealPairs } from "../week/pairs";
 import { useWords } from "../shell/words";
 import css from "./meals.module.css";
+import { PlatedPage } from "./PlatedPage";
 import { dayMeals, mealLine, noMeals } from "./words";
 import { shortDays } from "../shell/languages";
 
 /** Seven days of meals for someone who asked. One tap swaps a meal, one tap says it was eaten. */
-export function MealsPage() {
+export function MealsPage() { return SWITCHES.meals ? <PlatedPage /> : <ListedPage />; }
+
+function ListedPage() {
   const { say, language } = useWords(), field = useField(), taal = useTaal(), cards = useCards(), food = useFood(), now = useMinute(), { dishes, failed } = usePlates(), column = useRef<HTMLElement>(null);
   const held = useMemo(() => heldBy(taal, cards, now), [taal, cards, now]), begun = Boolean(taal.profile?.ready_at), kept = taal.store?.meals();
   const week = useMemo(() => (held && begun && dishes && kept ? mealsNow(held, kept, dishes) : null), [held, begun, dishes, kept]);

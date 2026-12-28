@@ -3,6 +3,7 @@ import type { DeviceStore, Sender } from "@taal/store";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { stageOf, type Answer, type Stage } from "./accountStage";
 import { keepAmma } from "./amma";
+import { forgetShop } from "./shop";
 import { inExample, leaveExample } from "./example";
 import { SWITCHES } from "@/switches";
 import { noDays } from "./here";
@@ -107,7 +108,7 @@ export async function takeBack() { const done = await look({ do: "no" }); if (do
 /** Everything of the last person leaves this device, and so does who they would ring. */
 async function clear(s: DeviceStore) { await s.leave(true); await forgetPerson(); }
 /** What is kept beside their days: who they would ring, the quiet after a danger sign, and their notifications. */
-async function forgetPerson() { keepAmma(null); await noMorePush(); await import("./buddy").then((b) => b.forgetHold()).catch(() => {}); }
+async function forgetPerson() { keepAmma(null); forgetShop(); await noMorePush(); await import("./buddy").then((b) => b.forgetHold()).catch(() => {}); }
 /** Notifications for this person end on this browser. It never stands in the way of what comes after. */
 const noMorePush = async () => { if (SWITCHES.push) await import("./push").then((p) => p.pushGone()).catch(() => {}); };
 /** After the yes: what is on this device is theirs and goes along, or it isn't, and is cleared before theirs comes down. */

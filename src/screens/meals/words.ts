@@ -15,4 +15,4 @@ export function mealLine(meal: Pick<PlannedMeal, "parts">, o: { counted: boolean
 /** A day in one line: what lunch and dinner are about. */
 export const dayMeals = (meals: readonly PlannedMeal[], names: Readonly<Record<string, string>>): string => upper(meals.filter((m) => m.slot === "lunch" || m.slot === "dinner").map((m) => names[m.parts[0].dish] ?? m.parts[0].dish.replaceAll("_", " ")).join(", "));
 /** Why there is no week, said without naming the illness. */
-export const noMeals = (rule: string): WordKey => (rule === "see_someone:screen_2" ? "meals.no.which" : rule === "allergy_unknown" ? "meals.no.allergy" : rule === "too_few_dishes" ? "meals.no.few" : "meals.no.doctor");
+export const noMeals = (rule: string): WordKey => (rule === "adults" ? "setup.about.adult" : rule === "see_someone:screen_2" ? "meals.no.which" : rule === "allergy_unknown" ? "meals.no.allergy" : rule === "too_few_dishes" ? "meals.no.few" : "meals.no.doctor");

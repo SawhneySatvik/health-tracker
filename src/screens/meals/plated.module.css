@@ -1,0 +1,100 @@
+.page { min-height: 100svh; }
+/* The plate is behind the words. Only what can be read or tapped stops a finger, so the rest of the page reaches it. */
+.column { position: relative; z-index: 1; width: var(--column); margin-left: var(--side); min-height: 100svh; padding: 28px 0 48px; display: flex; flex-direction: column; pointer-events: none; }
+.header, .all { pointer-events: auto; }
+.header { display: flex; align-items: center; gap: 24px; font-size: 1.0625rem; color: var(--soft); }
+.header > :first-child { color: var(--ink); margin-right: 8px; }
+.taps { position: fixed; inset: 0; }
+.taps button { position: absolute; translate: -50% -50%; border-radius: 50%; }
+
+.all { margin: auto 0; padding: 28px 0 0; animation: come .38s var(--settle) both; }
+@keyframes come { from { opacity: 0; translate: 0 8px; } }
+.all h1 { font-size: var(--title); letter-spacing: -.035em; line-height: 1.04; margin-top: 20px; }
+.all h1:first-child { margin-top: 0; }
+.all h1 small { margin-left: 8px; font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; color: var(--soft); }
+:global(:not(:lang(en))) .all h1 { letter-spacing: 0; line-height: calc(1.24 + var(--tall)); }
+.all > p { font-size: 1.0625rem; line-height: 1.45; color: var(--soft); max-width: 30em; margin-top: 8px; text-wrap: pretty; }
+.all > .asks { color: var(--ink); }
+
+/* the seven days, a square under each */
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.days button { min-height: 48px; padding: 8px 0 10px; display: grid; justify-items: center; gap: 7px; font-size: 1.0625rem; line-height: 1.2; color: var(--soft); transition: color .2s; }
+.days span { max-width: 100%; overflow: hidden; text-overflow: clip; white-space: nowrap; }
+.days i { width: 10px; height: 10px; box-shadow: inset 0 0 0 1.5px var(--open); transition: background .2s; }
+.days i[data-done] { background: var(--lit); box-shadow: none; }
+.days [data-today] { color: var(--lit); }
+.days [aria-pressed="true"] { color: var(--ink); font-weight: 500; box-shadow: inset 0 -3px 0 var(--lit); }
+.days [data-today][aria-pressed="true"] { color: var(--lit); }
+.days button:hover, .slots button:hover { color: var(--ink); }
+
+/* the four meals of that day, each with what it is about */
+.all { container-type: inline-size; }
+.slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin-top: 14px; }
+.slots button { min-width: 0; min-height: 76px; padding: 8px 4px 7px; display: grid; justify-items: center; align-content: start; gap: 5px; font-size: var(--small); line-height: 1.2; color: var(--soft); border-radius: var(--corner); transition: color .2s, background .2s; }
+.slots button > span { max-width: 100%; overflow-wrap: anywhere; text-wrap: balance; }
+.slots button > i { opacity: .72; transition: opacity .2s; }
+.slots [aria-pressed="true"] { color: var(--ink); background: var(--lift); }
+.slots [aria-pressed="true"] > i, .slots button:hover > i { opacity: 1; }
+.slots [data-done] > span::before, .dishes [data-logged] > button > b { background: var(--lit); box-shadow: none; }
+.slots [data-done] > span::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 6px; vertical-align: .08em; }
+
+/* a dish as it lies on the plate, cut to the food itself */
+.small { width: 40px; height: 40px; flex: none; border-radius: 50%; background: var(--lift) center no-repeat; }
+
+.dishes { margin-top: 12px; }
+.dishes > li { border-bottom: 1px solid var(--line); }
+.dishes > li > button { width: 100%; min-height: 54px; padding: 6px 2px; display: grid; grid-template-columns: 40px minmax(0, 1fr) 12px; gap: 14px; align-items: center; text-align: left; font-size: 1.1875rem; line-height: 1.3; transition: color .2s; }
+.dishes > li > button > b { width: 12px; height: 12px; box-shadow: inset 0 0 0 1.5px var(--open); transition: background .2s; }
+.dishes > li > button:hover, .dishes [data-open] > button { color: var(--lit); }
+.about { padding: 0 2px 14px 54px; animation: come .26s var(--settle); }
+.about p { font-size: 1.0625rem; line-height: 1.4; color: var(--soft); max-width: 27em; margin-bottom: 8px; text-wrap: pretty; }
+.about div { display: flex; flex-wrap: wrap; gap: 8px; }
+.about [aria-pressed="true"], .do [aria-pressed="true"] { color: var(--lit); }
+
+.do { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+/* "I ate all of it" is long in Tamil, and the narrowest phones aren't. */
+.do > :is(a, button), .about div > button { max-width: 100%; white-space: normal; text-wrap: balance; }
+.all > .sum b { font-weight: 500; color: var(--ink); }
+.all > .sum { margin-top: 16px; }
+.all > .list { margin-top: 14px; }
+
+@media (max-width: 34em), (max-aspect-ratio: 9/10) {
+  .column { width: auto; margin: 0 var(--side); padding: 14px 0 32px; }
+  .header { gap: 18px; font-size: 1rem; margin-bottom: 36svh; }
+  .header > :first-child { margin-right: auto; }
+  .all { margin: 0; padding: 0; }
+  .all h1 { font-size: calc(var(--title) * .86); margin-top: 14px; }
+  .all > p { font-size: 1rem; }
+  .days button { font-size: 1rem; min-height: 46px; padding: 6px 0 9px; }
+  .slots { margin-top: 8px; }
+  .slots button { min-height: 72px; }
+  .dishes { margin-top: 6px; }
+  .dishes > li > button { font-size: 1.125rem; min-height: 52px; }
+}
+/* Where a quarter of the column is too little for the name of a meal: two by two, the picture beside the name. In most languages those names are longer. */
+@container (max-width: 17.2em) { .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } .slots button { min-height: 52px; padding: 6px; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; justify-items: start; align-items: center; align-content: center; text-align: left; } .slots button > i { width: 34px; height: 34px; } }
+@container (max-width: 24em) {
+  :global(:not(:lang(en))) .slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  :global(:not(:lang(en))) .slots button { min-height: 52px; padding: 6px; grid-template-columns: 34px minmax(0, 1fr); gap: 8px; justify-items: start; align-items: center; align-content: center; text-align: left; }
+  :global(:not(:lang(en))) .slots button > i { width: 34px; height: 34px; }
+}
+/* The longest names there are, such as breakfast in Malayalam, whole on a phone. */
+@container (max-width: 22em) { :global(:not(:lang(en))) .slots button { padding: 6px 2px; grid-template-columns: 26px minmax(0, 1fr); gap: 6px; font-size: .9375rem; } :global(:not(:lang(en))) .slots button > i { width: 26px; height: 26px; } }
+@container (max-width: 17em) { :global(:not(:lang(en))) .slots button { padding: 6px; grid-template-columns: minmax(0, 1fr); } :global(:not(:lang(en))) .slots button > i { display: none; } .days button { font-size: .875rem; } :global(:is(:lang(kn), :lang(te))) .days button { font-size: .8125rem; letter-spacing: -.02em; } }
+/* letters twice as large on a phone */
+@media (max-width: 17em) { .days button { font-size: .875rem; } .about { padding-left: 2px; } }
+
+/* the shopping list: a square for each thing, filled when it is in the bag */
+.all > .note:empty { margin: 0; }
+.all > .note { color: var(--lit); }
+.aisle { margin-top: 24px; }
+.aisle h2 { font-size: 1.0625rem; font-weight: 400; color: var(--soft); padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.aisle ul { columns: 2 15em; column-gap: 36px; }
+.aisle li { break-inside: avoid; }
+.aisle label { position: relative; min-height: 44px; padding: 7px 0; display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; gap: 14px; align-items: center; font-size: 1.125rem; line-height: 1.3; cursor: pointer; border-bottom: 1px solid var(--line); }
+.aisle input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.aisle i { width: 14px; height: 14px; box-shadow: inset 0 0 0 1.5px var(--open); transition: background .2s; }
+.aisle b { font-weight: 400; color: var(--soft); font-variant-numeric: tabular-nums; }
+.aisle input:checked + i { background: var(--lit); box-shadow: none; }
+.aisle input:checked ~ span, .aisle input:checked ~ b { color: var(--soft); text-decoration: line-through; text-decoration-color: var(--open); }
+.aisle input:focus-visible + i { outline: 2px solid var(--lit); outline-offset: 4px; }

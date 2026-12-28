@@ -4,7 +4,7 @@ const FILES = "taal-files-1", PAGES = "taal-pages-1", QUIET = "taal-quiet-1", MO
 /** Their names change when they change, so what is kept stays true. The coach's lines are among them: asking our server for one again would tell it what was just said to someone. */
 const FOR_GOOD = /^\/_next\/static\/|^\/lines\/.*\.mp3$/;
 /** Files of ours under a fixed name. The kept one is used, and a fresh one fetched behind it. Films are left out: without them the still picture stands. */
-const OURS = /^\/(body|stage|places|fonts|lines|vad|sight)\/.*(?<!\.mp4)$|^\/(icon|manifest)/;
+const OURS = /^\/(body|stage|places|food|fonts|lines|vad|sight)\/.*(?<!\.mp4)$|^\/(icon|manifest)/;
 /** What the pages read: the movements, the food words, and the coach's own lines. Fresh when there is signal. */
 const READ = /^\/api\/(cards|food|lesson)\//, SPOKEN = /^\/api\/line\//;
 

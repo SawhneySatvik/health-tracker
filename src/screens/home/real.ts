@@ -13,7 +13,7 @@ const SLOTS: readonly Slot[] = ["breakfast", "lunch", "dinner"];
 
 /** 18:05 as 6:05, the way it is said at home. */
 export const homeClock = (hhmm: string) => { const [h, m] = hhmm.split(":").map(Number); return `${h % 12 || 12}:${String(m).padStart(2, "0")}`; };
-const clockIn = (at: string | Date, zone: string) => new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: zone }).format(new Date(at));
+export const clockIn = (at: string | Date, zone: string) => new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: zone }).format(new Date(at));
 export const hours = (h: number, say: Say) => { const all = Math.round(h * 60), m = all % 60; return m ? say("day.hours", { h: Math.floor(all / 60), m: String(m).padStart(2, "0") }) : say("day.hours.whole", { h: all / 60 }); };
 const upper = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
