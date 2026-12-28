@@ -1,0 +1,63 @@
+# Changelog
+
+How Taal grew, day by day, from its own commits. The times are India's. Before a version number means something, dates say more.
+
+What comes next is on the [roadmap](doc/ROADMAP.md).
+
+## 28 December 2026: the company
+
+**Night**
+- A new README, and documentation of its own in [`doc/`](doc/README.md): product, features, journeys, Sarvam, architecture, decisions, design, testing and roadmap. The old pages lead there.
+
+**Evening**
+- The buddy, nudges, notifications and moving together are live ([`6445f3f`](https://github.com/SawhneySatvik/health-tracker/commit/6445f3f))
+- A link to a movement that isn't there says so, and no longer breaks the page ([`722d97c`](https://github.com/SawhneySatvik/health-tracker/commit/722d97c))
+
+**Afternoon**
+- Taal can watch a squat: it counts and gives one tip, on your own device ([`4f5d056`](https://github.com/SawhneySatvik/health-tracker/commit/4f5d056))
+- An example with made-up days that opens with one tap, and pages on what Taal does, keeps and misses ([`4f5d056`](https://github.com/SawhneySatvik/health-tracker/commit/4f5d056))
+- GitHub checks every push to the main branch: types, style, tests and leaked keys ([`04917e0`](https://github.com/SawhneySatvik/health-tracker/commit/04917e0))
+
+## 27 December 2026: the languages
+
+**Night**
+- Taal plans a week for an agent in Sarvam Cowork, and stops on danger words there too ([`812a00c`](https://github.com/SawhneySatvik/health-tracker/commit/812a00c))
+
+**Evening**
+- Ten languages, and signing in with an email address and a password ([`11d252a`](https://github.com/SawhneySatvik/health-tracker/commit/11d252a))
+- The whole app is open: 100 movements, five languages, and a second set of danger questions ([`da41c49`](https://github.com/SawhneySatvik/health-tracker/commit/da41c49))
+
+**Early morning**
+- Marathi, clearer health lines, and a first lesson with no signal in five languages ([`4fa3710`](https://github.com/SawhneySatvik/health-tracker/commit/4fa3710))
+- A photo of a prescription, the doctor's page in eleven languages, missed days by talking, accounts, 42 more movements, Telugu and Bengali ([`3089b51`](https://github.com/SawhneySatvik/health-tracker/commit/3089b51))
+
+## 26 December 2026: the coach
+
+**Night: the whole app**
+- Rules for health answers, medicines, food limits and the week ([`fc420a5`](https://github.com/SawhneySatvik/health-tracker/commit/fc420a5))
+- 245 Indian dishes, and the medicines that change a plan ([`26efe6f`](https://github.com/SawhneySatvik/health-tracker/commit/26efe6f))
+- 58 movements and breaths in English and Hindi ([`80cb90c`](https://github.com/SawhneySatvik/health-tracker/commit/80cb90c))
+- The record on the device, syncing, and rows that only their owner can reach ([`07fd3dd`](https://github.com/SawhneySatvik/health-tracker/commit/07fd3dd))
+- Talk at home, setup by voice, the plate, and four specialists ([`eb9b1e3`](https://github.com/SawhneySatvik/health-tracker/commit/eb9b1e3))
+- Whole workouts by voice, and every page from home to the one for a doctor ([`85b7ab8`](https://github.com/SawhneySatvik/health-tracker/commit/85b7ab8), [`5e2c23b`](https://github.com/SawhneySatvik/health-tracker/commit/5e2c23b))
+- The app opens and teaches with no signal ([`5fd28f6`](https://github.com/SawhneySatvik/health-tracker/commit/5fd28f6))
+
+**Evening: the first lesson opens**
+- The squat is open to everyone, and there is a film ([`6fa50ad`](https://github.com/SawhneySatvik/health-tracker/commit/6fa50ad), [`5089517`](https://github.com/SawhneySatvik/health-tracker/commit/5089517))
+
+**Early morning: a fresh start**
+- The first movement written as a file, and one check for every commit ([`d016305`](https://github.com/SawhneySatvik/health-tracker/commit/d016305))
+- Danger first, then commands, in eleven languages ([`df39c8f`](https://github.com/SawhneySatvik/health-tracker/commit/df39c8f))
+- One turn with the coach: danger, then the body, then the voice ([`dc94cbc`](https://github.com/SawhneySatvik/health-tracker/commit/dc94cbc))
+- A body with 53 bones, posed in degrees ([`344e6cc`](https://github.com/SawhneySatvik/health-tracker/commit/344e6cc)), checked eleven ways ([`d3b0845`](https://github.com/SawhneySatvik/health-tracker/commit/d3b0845))
+- The field of pixels, the coach's orb, and letters for every script ([`4123422`](https://github.com/SawhneySatvik/health-tracker/commit/4123422), [`0bfc441`](https://github.com/SawhneySatvik/health-tracker/commit/0bfc441))
+- The coach measured on real calls, and the danger check on sentences it had not seen ([`4b4ca65`](https://github.com/SawhneySatvik/health-tracker/commit/4b4ca65))
+- One lesson that teaches, counts, listens and goes on ([`97b1eee`](https://github.com/SawhneySatvik/health-tracker/commit/97b1eee))
+
+## 25 December 2026: the first evening
+
+- The one door to Sarvam: routes, limits, a rest for what fails, a budget and a cache ([`c75f029`](https://github.com/SawhneySatvik/health-tracker/commit/c75f029))
+- The safety check goes first, then the reply, then the voice ([`d2d8115`](https://github.com/SawhneySatvik/health-tracker/commit/d2d8115))
+- A search for leaked keys in every file and in the history ([`3c00053`](https://github.com/SawhneySatvik/health-tracker/commit/3c00053))
+- A first body: a cloud of 108,000 points ([`a73c75d`](https://github.com/SawhneySatvik/health-tracker/commit/a73c75d))
+- The app is called Taal from now on ([`3ab5fb8`](https://github.com/SawhneySatvik/health-tracker/commit/3ab5fb8))
