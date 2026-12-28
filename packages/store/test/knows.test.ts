@@ -148,7 +148,10 @@ describe("your rights", () => {
 
   it("download gives every table, Mind too, and nobody else's rows", async () => {
     await fill(MEENA); await fill(ARJUN);
-    const [{ all }] = await run<{ all: Record<string, { person_id: string }[]> }>("select everything() as all");
+    const [{ all: whole }] = await run<{ all: Record<string, { person_id: string }[]> }>("select everything() as all");
+    // What is kept in tables nobody can reach comes along under names of its own. The tests of each part fill it.
+    const apart = Object.keys(whole).filter((k) => /^(buddy|notifications|reminder_calls)/.test(k)), all = Object.fromEntries(Object.entries(whole).filter(([k]) => !apart.includes(k)));
+    expect(apart).toContain("buddy"); expect(apart.flatMap((k) => whole[k])).toEqual([]);
     expect(Object.keys(all).sort()).toEqual(Object.keys(await everywhere(MEENA)));
     expect(Object.values(all).map((rows) => rows.length)).toEqual(Object.keys(all).map(() => 1));
     expect(new Set(Object.values(all).flat().map((r) => r.person_id))).toEqual(new Set([MEENA]));

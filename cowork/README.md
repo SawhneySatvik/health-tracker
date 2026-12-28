@@ -4,7 +4,7 @@
 
 > "I have 20 minutes, three days a week, no equipment, and a sore knee. Plan my week."
 
-The agent talks. Taal's own rules choose the movements, the same rules as in the app. No model can add a movement or change an amount inside Taal. The first time someone opens a lesson, Taal asks ten short questions of its own. Seven movements, such as the squat, open without them.
+The agent talks. Taal's own rules choose the movements, the same rules as in the app. No model can add a movement or change an amount inside Taal. The first time someone opens a lesson, Taal asks a few short questions of its own. Seven movements, such as the squat, open without them.
 
 ## Set it up
 

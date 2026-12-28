@@ -53,3 +53,6 @@ export const FIRST: Record<"woman" | "man", Person> = {
   woman: { shape: "woman", height_cm: 162, build: 0.45, muscle: 0.6, curves: 0.5, skin: "brown", hair: "bun-black", wear: "clay" },
   man: { shape: "man", height_cm: 174, build: 0.45, muscle: 0.65, curves: 0.5, skin: "brown", hair: "short-black", wear: "indigo" },
 };
+
+/** The packed file saves half a megabyte. An older browser that can't unpack it gets the plain one. */
+export const BODY = typeof DecompressionStream === "undefined" ? "/body/person.bin" : "/body/person.bin.gz";

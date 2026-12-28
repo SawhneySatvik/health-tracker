@@ -61,6 +61,16 @@ describe("talk at home", () => {
     const words = fixed("emergency", "te"), own = fixed("emergency", "en"), h = home([{ is: "danger", sign: "emergency", words, call: [{ name: "Emergency", number: "112" }] }, end], { recorded: (w) => (w === own ? "/lines/en/x.mp3" : null) });
     h.t.type("something said in Telugu"); await h.pass(); expect(h.t.shown).toMatchObject({ state: "danger", reply: words }); expect(h.played).toEqual([own]);
   });
+  it("begins with the buddy's nudge, one line after the other, and then listens", async () => {
+    const h = home([], { hello: async () => ["Your buddy says:", "I'm with you."] }); await h.pass(1); expect(h.t.shown).toMatchObject({ state: "speaking", reply: "Your buddy says: I'm with you." }); expect(h.played).toEqual(["Your buddy says:"]);
+    await h.pass(3000); expect(h.played).toEqual(["Your buddy says:", "I'm with you."]); await h.pass(3000); expect(h.t.shown.state).toBe("listening");
+  });
+  it("says no nudge to someone who has already spoken, and none beside a danger sign", async () => {
+    const late = () => new Promise<string[]>((r) => setTimeout(() => r(["Your buddy says:", "I'm with you."]), 500));
+    const talk = home([heard("two rotis"), say("Noted."), end], { hello: late }); talk.t.type("two rotis"); await talk.pass(2000); expect(talk.played).not.toContain("Your buddy says:");
+    const sign = home([], { hello: late }); sign.t.type("I have chest pain"); await sign.pass(2000); expect(sign.t.shown.state).toBe("danger"); expect(sign.played).not.toContain("Your buddy says:");
+    const mid = home([], { hello: async () => ["Your buddy says:", "I'm with you."] }); await mid.pass(1); mid.t.type("I have chest pain"); await mid.pass(3000); expect(mid.t.shown.state).toBe("danger"); expect(mid.played).not.toContain("I'm with you.");
+  });
   it("still finishes the danger check, and the log, on words that were followed by more words", async () => {
     const sign: HomeEvent = { is: "danger", sign: "despair", words: "Please talk to someone now.", call: [{ name: "Tele-MANAS", number: "14416" }] };
     const m = slow({ "I feel like it's all over": [sign, end], "my mother is asleep": [say("Tell me more."), end] }, { realm: "mind" }); m.t.type("I feel like it's all over"); await m.pass(200); m.t.type("my mother is asleep"); await m.pass(2000);

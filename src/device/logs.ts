@@ -3,6 +3,7 @@ import { addDays, DATA, dayOf, KINDS, type DataOf, type Entry, type Kind, type P
 import { readDose, type PlanChange } from "@taal/rules";
 import type { HomeAsk, LogLine, PlanWish } from "@/home-turn";
 import { changePlan, cycleStart, forLesson, swapsFor, type Held } from "./person";
+import { withoutGoogle } from "./sleep";
 
 type Told = Omit<HomeAsk, "words" | "language" | "realm" | "said" | "saying" | "aloud" | "only_log" | "now">;
 const live = (held: Held) => held.entries.filter((e) => !e.gone);
@@ -19,9 +20,9 @@ export function usualOf(entries: readonly Entry[], today: string): HomeAsk["usua
   return out;
 }
 
-/** The person and their day, in as few words as the coach needs. Never why they gave a health answer, and never anything from Mind. */
+/** The person and their day, in as few words as the coach needs. Never why they gave a health answer, never anything from Mind, and never a night that came from Google. */
 export function toldAtHome(held: Held, plan: readonly PlanItem[], line: (e: Entry) => string | null, weekday: (day: string) => string, knows: string[] = []): Told {
-  const today = dayOf(held.now, held.zone), start = cycleStart(held), l = forLesson(held), logs = live(held);
+  const today = dayOf(held.now, held.zone), start = cycleStart(held), l = forLesson(held), logs = live(withoutGoogle(held));
   const facts = (day: string, when: string) => logs.filter((e) => e.day === day && !["mood", "note", "unread", "set", "breath"].includes(e.kind)).map((e) => { const w = line(e); return w && `${when}: ${w}${e.sure === "guess" ? " (not sure)" : ""}`; });
   const sets = new Map<string, number>(); for (const e of logs) if (e.kind === "set" && e.day === today) { const w = line(e); if (w) sets.set(w, (sets.get(w) ?? 0) + 1); }
   return {

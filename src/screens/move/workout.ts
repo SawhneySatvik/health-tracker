@@ -2,8 +2,10 @@
 import { allowed, beforeWorkout, forHold, isGentle, LIBRARY, nextDose, readDose, rowOf, sessionsOf, writeDose, type Before, type Dose } from "@taal/rules";
 import type { Card } from "@taal/cards";
 import type { PlanItem } from "@taal/store";
+import { SWITCHES } from "@/switches";
 import type { Part, TalkLevel } from "@/coach/parts";
-import { personOf, planToday, type Held } from "@/device/person";
+import { personOf, planToday, underAge, type Held } from "@/device/person";
+import { againItems, easyItems } from "./easy";
 
 export interface Workout {
   parts: Part[];
@@ -27,14 +29,22 @@ export function usualDose(card: Card, held: Pick<Held, "entries">, who?: ReturnT
   const row = rowOf(card.id), dose = row && nextDose(row, sessionsOf(held.entries, card.id), row.pattern === "yoga" || row.pattern === "breath" ? 1 : 2).dose;
   return dose && who ? forHold(card, dose, who) : dose;
 }
-/** Today's workout, or the one movement or breath asked for by name. */
-export function workoutOf(held: Held, plan: readonly PlanItem[], only: string | null = null): Workout {
+/** What the address asks for: one movement by name, three easy minutes, or the workout of a day before. With none of them it is today's plan. */
+export type Asked = { move: string } | { easy: true } | { again: string } | null;
+export function askedIn(search: string): Asked {
+  const q = new URLSearchParams(search), move = q.get("do"), day = q.get("again");
+  return move ? { move } : SWITCHES.welcome && q.has("easy") ? { easy: true } : SWITCHES.replan && day && /^\d{4}-\d{2}-\d{2}$/.test(day) ? { again: day } : null;
+}
+/** Today's workout, or what was asked for. */
+export function workoutOf(held: Held, plan: readonly PlanItem[], asked: Asked | string = null): Workout {
+  const only = typeof asked === "string" ? asked : asked && "move" in asked ? asked.move : null, light = asked !== null && typeof asked === "object" && "easy" in asked, day = asked !== null && typeof asked === "object" && "again" in asked ? asked.again : null;
   const who = personOf(held), { cards, entries, profile } = held, find = (id: string) => cards.find((c) => c.id === id);
   const part = (card: Card, d: { sets: number; reps?: number; seconds?: number; kg?: number }): Part => {
     const past = sessionsOf(entries, card.id);
     return { move: card.id, sets: d.sets, ...(d.seconds ? { seconds: d.seconds } : { reps: d.reps ?? 5 }), ...(d.kg && { kg: d.kg }), rest: card.group === "yoga" || card.group === "breath" ? SHORT_REST : REST, talk: talkFor(profile.talk_level, past.length) };
   };
-  const from = (list: { card: Card; item: string | null; part: Part }[], why: string[], bar: string | null): Workout => {
+  const from = (list: { card: Card; item: string | null; part: Part }[], why: string[], stop: string | null): Workout => {
+    const bar = stop === "doctor_first" && underAge(profile, held.now) ? "adults" : stop;
     const works = list.some((x) => x.card.group !== "breath");
     return { parts: list.map((x) => x.part), items: list.map((x) => x.item), why, bar, before: works && !bar ? beforeWorkout(who.medicines, who.facts.last_meal, held.now) : [] };
   };
@@ -44,6 +54,15 @@ export function workoutOf(held: Held, plan: readonly PlanItem[], only: string | 
     const v = allowed(card, who), { items } = planToday(held, plan), mine = items.find((i) => i.state === "to_do" && readDose(i.what)?.id === card.id), d = mine ? readDose(mine.what)! : null;
     const dose = d ?? usualDose(card, held, who)!;
     return from([{ card, item: mine?.id ?? null, part: part(card, dose) }], v.ok ? [] : [v.rule], v.ok ? null : v.rule);
+  }
+  if (light || day) {
+    const { items, why, bar } = light ? { items: easyItems(held), why: [], bar: null } : againItems(held, plan, day!), open = planToday(held, plan).items.filter((i) => i.state === "to_do");
+    const all = items.flatMap((i) => {
+      const d = readDose(i.what), card = d && find(d.id); if (!d || !card || !allowed(card, who).ok) return [];
+      const mine = day ? open.find((o) => readDose(o.what)?.id === card.id)?.id : undefined;
+      return [{ card, item: mine ?? null, part: { ...part(card, d), ...(light && { rest: SHORT_REST }) } }];
+    });
+    return from(all, why, all.length ? null : bar ?? "nothing");
   }
   const { items, why } = planToday(held, plan), list = items.filter((i) => i.kind === "move" && i.state === "to_do").flatMap((i) => { const d = readDose(i.what), card = d && find(d.id); return d && card && allowed(card, who).ok ? [{ card, item: i.id as string | null, part: part(card, d) }] : []; });
   if (!list.length) return from([], why, who.facts.gate === "doctor" ? "doctor_first" : who.facts.marks.includes("today_over") ? "today_over" : "nothing");

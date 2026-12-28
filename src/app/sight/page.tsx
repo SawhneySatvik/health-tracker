@@ -1,0 +1,12 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { SightPage } from "@/screens/sight/SightPage";
+import { SWITCHES } from "@/switches";
+import words from "../../../content/words/new/camera.json";
+
+/** For trying the camera, not yet for everyone. It is linked from nowhere, and search engines are asked to stay away. */
+export const metadata: Metadata = { title: words["camera.start"].en, robots: { index: false, follow: false } };
+export default function Page() {
+  if (!SWITCHES.camera) notFound();
+  return <SightPage />;
+}

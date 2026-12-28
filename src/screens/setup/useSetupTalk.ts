@@ -11,14 +11,14 @@ import { openTaal } from "@/device/taal";
 import type { Asking } from "@/setup-turn";
 import { signTries, type CoachTry } from "../coach";
 import { orEnglish } from "../shell/languages";
-import { useWords, type WordKey } from "../shell/words";
+import { useWords } from "../shell/words";
 import { choices, nextAsk, PAGE, startAt, take, type Asked } from "./answers";
 import { FIRST_LOOK } from "./PersonStep";
-import type { Step } from "./steps";
+import { tooYoung, type Step } from "./steps";
 
 const nothing = () => () => {};
 /** Setup by talking. The coach asks the same questions as the pages, and an answer changes the same things. */
-export function useSetupTalk({ profile, step, onLeave }: { profile: Profile | null; step: Step | null; onLeave: (to: Step) => void }) {
+export function useSetupTalk({ profile, step, onLeave, note }: { profile: Profile | null; step: Step | null; onLeave: (to: Step) => void; /** Where their voice and their answers go. */ note: string }) {
   const { say, language } = useWords(), [talk, setTalk] = useState<HomeTalk | null>(null), [asking, setAsking] = useState<Asking | null>(null), [signs, setSigns] = useState(false), latest = useRef({ say, onLeave });
   useEffect(() => { latest.current = { say, onLeave }; });
   const open = useRef<HomeTalk | null>(null);
@@ -31,7 +31,7 @@ export function useSetupTalk({ profile, step, onLeave }: { profile: Profile | nu
     const [{ HomeTalk, Mouth, Ears, askSetup }, url, store] = await Promise.all([pieces(), sounds(), openTaal()]);
     open.current?.close();
     let asked: Asked = startAt(step && step !== "week" ? step : "goal", store.profile()), now = nextAsk(store.profile(), asked);
-    const move = () => { now = nextAsk(store.profile(), asked); setAsking(now); return setupLine(now ?? "over", l); };
+    const move = () => { now = nextAsk(store.profile(), asked); setAsking(now); return !now && tooYoung(store.profile().birth_year) ? latest.current.say("setup.about.adult") : setupLine(now ?? "over", l); };
     const made: HomeTalk = new HomeTalk({
       language: l, realm: "health", voice: (done) => new Mouth(done), ears: (on) => new Ears(on), online: () => navigator.onLine, alone: (why) => latest.current.say(why === "signal" ? "setup.talk.alone" : "setup.talk.resting"),
       ask: ({ language, now: at, said, saying }, words, signal) => { const p = store.profile(); return askSetup({ language, now: at, said, asking: now ?? "person", lowers_sugar: lowersSugar(p.medicines) || p.concerns.some((c) => /diabetes/.test(c.what) && c.state !== "gone"), ...(saying && { saying }) }, words, signal); },
@@ -68,5 +68,6 @@ export function useSetupTalk({ profile, step, onLeave }: { profile: Profile | nu
   };
   /** Closing it goes on with the page of the question that was open. */
   const leave = () => { setSigns(false); talk?.leave(); if (asking) onLeave(PAGE[asking]); };
-  return { it: talk, shown, tries, signs, tap, begin, leave, note: say("setup.talk.note" as WordKey) };
+  // Whoever tells their year here never sees the page that says who Taal is for.
+  return { it: talk, shown, tries, signs, tap, begin, leave, note: asking === "about" ? `${say("setup.about.adult")} ${note}` : note };
 }

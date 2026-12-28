@@ -29,6 +29,8 @@ void main(){
   vec2 p=vec2(gl_FragCoord.x,S.y*P-gl_FragCoord.y)/P;float g=4.;
   vec2 c=floor(p/g),m=(c+.5)*g,f=abs(fract(p/g)-.5);
   float by=bayer(c),lum=0.;vec3 col=vec3(0.);
+  // most of the screen is far from both the orb and the edge, and needs no work
+  if(box(m)<-110.&&length(p-O)>4.6*max(rad,1.)){o=vec4(0.);return;}
 
   // the sphere, and the rings that move in when it listens and out when it speaks
   vec2 q=(m-O)/max(rad,1.);
@@ -55,17 +57,17 @@ void main(){
   // light round the panel's edge, running out from below the orb and meeting at the top
   float e=box(m),pa=abs(atan(m.x-(R.x+R.z*.5),(m.y-(R.y+R.w*.5))*R.z/R.w))/3.14159;
   float go=smoothstep(.02,.78,here)*1.25,head=exp(-pow((pa-go)*7.,2.))*(1.-smoothstep(.75,1.,here)),lit=smoothstep(go,go-.10,pa);
-  float deep=mix(6.,15.,.35+loud)*mix(1.,.72,full)+22.*head,edge=(e<0.?exp(e/deep):exp(-e/mix(7.,3.,full)))*step(e,34.);
+  float deep=mix(6.,15.,.35+loud)*full+22.*head,edge=(e<0.?exp(e/deep):exp(-e/5.))*step(e,34.);
   float flow=.55+.45*n3(vec3(pa*5.+t*.5,e*.02,t*.35)),el=edge*(lit*(.50+.55*loud)*flow+1.5*head)*glow;
   if(el>lum){lum=el;col=mix(tint(pa*.9-t*.10),c3,clamp(head*.6,0.,.7));}
 
-  float on=step(by,lum)*step(.075,lum)*step(max(f.x,f.y),.42),al=on*clamp(.35+lum*.9,0.,1.);
+  float on=step(by,lum)*step(.075,lum)*step(max(f.x,f.y),mix(.24,.43,smoothstep(.10,.55,lum))),al=on*clamp(.35+lum*.9,0.,1.);
   col=mix(col,col*.92,day);
   o=vec4(col*al,al);
 
   // a soft bloom behind the squares, so it glows and does not only sparkle
   float dd=length(p-O)/max(rad,1.),bl=rad>2.?exp(-dd*1.15)*.34*smoothstep(.4,.95,here)*(1.+loud):0.,be=box(p);
-  bl=max(bl,(be<0.?exp(be/22.):exp(-be/12.))*.20*(lit*(.6+loud)+2.*head)*step(be,60.));
+  bl=max(bl,(be<0.?exp(be/(22.*full)):exp(-be/12.))*.20*(lit*(.6+loud)+2.*head)*step(be,60.));
   bl*=mix(1.,.65,day)*glow;
   o+=vec4(tint(pa*.5+t*.04)*bl,bl)*(1.-o.a);
 }`;
@@ -100,8 +102,8 @@ export interface Spot { x: number; y: number; r: number }
 /** What the orb is doing. Coming and going is separate: see `show`. */
 export type Mood = "still" | "listening" | "thinking" | "speaking" | "showing" | "danger";
 
-/** `whole` lights the edge of the whole screen. */
-interface Places { panel: () => Box & { whole?: boolean }; spot: () => Spot; body?: () => Box | null }
+/** `deep` is how far in the light round the edge reaches: 1 is about a finger's width. */
+interface Places { panel: () => Box & { deep?: number }; spot: () => Spot; body?: () => Box | null }
 
 export interface Orb {
   /** Where to draw. Asked every frame, so the page may move. With null it stays where it last was, to finish leaving. */
@@ -133,7 +135,7 @@ const toward = (from: number, to: number, by: number) => from + (to - from) * Ma
 /** The orb's own state, which outlives a lost drawing context. */
 export function orbState(light: Light) {
   const none = { x: 0, y: 0, w: 0, h: 0 };
-  let places: Places | null = null, last: { box: Box & { whole?: boolean }; at: Spot; to: Box | null } = { box: none, at: { x: 0, y: 0, r: 0 }, to: null };
+  let places: Places | null = null, last: { box: Box & { deep?: number }; at: Spot; to: Box | null } = { box: none, at: { x: 0, y: 0, r: 0 }, to: null };
   let here = 0, goal = 0, mood: Mood = "still", get: (() => number) | null = null, time = 0;
   let ring = 0, think = 0, rate = 0.5, spin = 0, loud = 0, sending = 0, glow = 1;
   let colours = ORB[light].map(rgb), pixels: Pixels | null = null, fresh = false;
@@ -207,7 +209,7 @@ export function orbLayer(g: Gpu, state: OrbState) {
       const values = {
         S: [page.w, page.h], O: [at.x, at.y], R: [box.x, box.y, box.w, box.h], T: body ? [body.x + body.w / 2, body.y + body.h / 2, body.w, body.h] : [at.x, at.y, 0, 0],
         t: s.time, P, here: s.here, rad: s.rad, loud: s.loud, spin: s.spin, ring: s.ring, think: s.think, show: s.sending, glow: s.glow,
-        day: page.light === "day" ? 1 : 0, full: box.whole ? 1 : 0, c0, c1, c2, c3, ink: page.ink,
+        day: page.light === "day" ? 1 : 0, full: box.deep ?? 1, c0, c1, c2, c3, ink: page.ink,
       };
       const reach = 70;
       gl.enable(gl.SCISSOR_TEST);

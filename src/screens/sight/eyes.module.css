@@ -1,0 +1,37 @@
+/* Between the coach and the body. It is read through whatever stands behind it, so it has its own ground. */
+.eyes { --high: min(24svh, 190px); position: fixed; z-index: 2; left: calc(50vw + 8px); bottom: 32px; width: min(17vw, 260px); display: grid; gap: 10px; padding: 12px; background: color-mix(in srgb, var(--page) 88%, transparent); }
+.eyes[hidden], .view[hidden] { display: none; }
+.eyes[data-large] { --high: min(46svh, 400px); width: min(17vw, 300px); }
+.view { position: relative; aspect-ratio: var(--shape); max-height: var(--high); max-width: 100%; justify-self: start; background: var(--lift); overflow: hidden; }
+.view video { width: 100%; height: 100%; display: block; object-fit: cover; scale: -1 1; }
+.stand { position: absolute; left: 50%; bottom: 8%; height: 80%; translate: -50% 0; fill: #fff; filter: drop-shadow(0 0 3px #000); }
+.words { min-width: 0; line-height: 1.3; text-wrap: pretty; }
+:global(:not(:lang(en))) .words { line-height: calc(1.32 + var(--tall)); }
+.words p[role] { font-size: 1.1875rem; min-height: 2.6em; }
+.words [data-cue] { color: var(--lit); }
+.words small { display: block; margin-top: 6px; font-size: var(--small); color: var(--soft); }
+.sign { display: flex; align-items: center; gap: 9px; margin-bottom: 4px; font-size: var(--small); color: var(--lit); }
+.sign i { width: 10px; height: 10px; flex: none; background: var(--lit); animation: live 1.6s steps(1) infinite; }
+@keyframes live { 60% { opacity: .25; } }
+
+/* On a phone the picture has the free corner beside the body, larger until they have found their place in it. The words lie at the upper edge of the coach's panel. So neither covers whoever shows the movement. */
+@media (max-width: 34em), (max-aspect-ratio: 9/10) {
+  .eyes, .eyes[data-large] { position: static; display: contents; }
+  .view { position: fixed; z-index: 1; right: 12px; top: 14px; width: min(23vw, 190px); height: auto; max-height: 20svh; }
+  .eyes[data-large] .view { width: min(34vw, 280px); max-height: 26svh; }
+  .words { position: fixed; z-index: 3; left: 0; right: 0; top: var(--from, 45svh); padding: 8px 28px 6px; background: color-mix(in srgb, var(--page) 88%, transparent); }
+  .words p[role] { font-size: 1.0625rem; min-height: 0; }
+  .words p[role]:empty { display: none; }
+  .words small { margin-top: 2px; }
+}
+@media (max-width: 34em) and (max-height: 43.75em) { .words { padding: 5px 24px 4px; } .words p[role] { font-size: 1rem; } .words small { font-size: .875rem; } .sign { margin-bottom: 0; } }
+/* A phone held sideways: tall letters would make it higher than the screen. What it promises about the picture is said again on /privacy, so on the lowest ones the line gives way. */
+@media (max-height: 30em) and (min-aspect-ratio: 9/10) {
+  .eyes { bottom: 12px; gap: 6px; padding: 8px; max-height: calc(100svh - 24px); overflow: hidden; }
+  .eyes[data-large] { --high: 30svh; width: 23vw; }
+  .words { font-size: .9375rem; }
+  .words p[role] { font-size: 1rem; min-height: 0; }
+  .words small { margin-top: 4px; font-size: .75rem; line-height: 1.3; }
+}
+@media (max-height: 23em) and (min-aspect-ratio: 9/10) { :global(:is(:lang(ta), :lang(ml))) .words small { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sign i { animation: none; } }

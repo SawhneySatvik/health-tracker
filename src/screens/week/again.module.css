@@ -1,0 +1,16 @@
+.again h2 { font-size: 1.0625rem; font-weight: 400; color: var(--soft); margin: 20px 0 9px; }
+.both { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 28px; }
+.both th, .both td { text-align: left; vertical-align: top; padding: 11px 14px 11px 0; font-size: 1.0625rem; line-height: 1.35; border-bottom: 1px solid var(--line); overflow-wrap: break-word; }
+.both thead th { color: var(--soft); font-weight: 400; font-size: var(--small); padding-top: 0; }
+.both thead td, .both tbody th { width: 58px; font-weight: 500; }
+.both small { display: block; font-size: var(--small); color: var(--soft); }
+/* what stays the same is quiet, what is new stands out */
+.both td { color: var(--soft); }
+.both [data-other] td:last-child { color: var(--ink); }
+.both [data-other] th { color: var(--lit); }
+.same { min-height: 1.5em; margin: 12px 0 0; color: var(--soft); font-size: 1.0625rem; }
+.do { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+@media (max-width: 34em) {
+  .both thead td, .both tbody th { width: 46px; }
+  .both th, .both td { font-size: 1rem; padding-right: 10px; }
+}

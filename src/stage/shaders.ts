@@ -1,9 +1,9 @@
 // How the body is drawn: a dark solid shape, and over it a skin of grains, each with its own light.
 
-const HEAD = /* glsl */ `precision highp float; precision highp int; precision highp sampler2D;`;
+export const HEAD = /* glsl */ `precision highp float; precision highp int; precision highp sampler2D;`;
 
 /** Every point follows up to four bones. Five numbers a bone: three rows of its matrix, its glow, and how far it moves with the breath. */
-const SKIN = /* glsl */ `
+export const SKIN = /* glsl */ `
   uniform sampler2D tBones; uniform float uBreath, uScale;
   in vec4 joints, weights;
   void follow(vec3 p, vec3 n, out vec3 P, out vec3 N, out float glow){
@@ -14,7 +14,7 @@ const SKIN = /* glsl */ `
     vec4 q = vec4(p + n * lift * uBreath * smoothstep(-.6, .6, n.z), 1.); P = vec3(dot(r0, q), dot(r1, q), dot(r2, q)); N = normalize(vec3(dot(r0.xyz, n), dot(r1.xyz, n), dot(r2.xyz, n)));
   }`;
 
-const LIGHT = /* glsl */ `
+export const LIGHT = /* glsl */ `
   uniform vec3 uSun, uSunC, uSkyC, uGndC, uKeyC, uHot, uCam, uSkinA, uSkinB, uHair, uTop, uBottom, uTrim; uniform float uSunny, uDay; uniform sampler2D tShade; uniform mat4 uShadeM;
   float h1(float x){ return fract(sin(x * 12.9898) * 43758.5453); }
   vec3 tone(vec3 c){ return 1. - exp(-c * 1.28); }
@@ -35,7 +35,7 @@ const LIGHT = /* glsl */ `
   }`;
 
 /** The parts of a face that have no shape of their own: hairline, brows and lips. `r` is measured from between the eyes. */
-const FACE = /* glsl */ `
+export const FACE = /* glsl */ `
   uniform vec4 uFace; uniform float uNape;
   float faceAt(vec3 p, float kind, float headward, float j){
     if (kind > .5 || headward < .5) return kind;
@@ -45,7 +45,7 @@ const FACE = /* glsl */ `
     if (r.z > -.004 && ax < .0245 && abs(r.y + .0705) < .0098 * (1. - pow(ax / .0245, 2.) * .8)) return 5.;
     return 0.; }`;
 
-const PROJECT = /* glsl */ `uniform mat4 uView;`;
+export const PROJECT = /* glsl */ `uniform mat4 uView;`;
 
 export const SOLID_V = HEAD + PROJECT + SKIN + /* glsl */ `
   in vec4 mark; out vec3 vP, vN, vO; out vec3 vK;

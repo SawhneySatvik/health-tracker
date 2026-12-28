@@ -5,6 +5,8 @@ import { addDays, dayOf, type DeviceStore, type Entry, type PlanItem, type Profi
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { orEnglish, shownNow } from "@/screens/shell/languages";
 import { useWords } from "@/screens/shell/words";
+import { SWITCHES } from "@/switches";
+import { EXAMPLE, inExample } from "./example";
 import { newWeek, onlyHere, remake, weekChanges, weekIsOver, type Held } from "./person";
 
 // One store for the whole app, opened the first time a page needs it. The try page never does, so it saves nothing.
@@ -13,15 +15,24 @@ const tellers = new Set<() => void>(), tell = () => { count++; tellers.forEach((
 export const zoneHere = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 export function openTaal(): Promise<DeviceStore> {
+  if (!opening) asExample = inExample();
   return (opening ??= import("@taal/store").then(async ({ openStore }) => {
-    const s = store = await openStore({ zone: zoneHere, trouble: (e) => void import("./account").then((a) => a.heard(e)) }); s.watch(tell); tell();
+    const example = asExample, s = store = await openStore({ zone: zoneHere, ...(example && { name: EXAMPLE }), trouble: (e) => void import("./account").then((a) => a.heard(e)) }); s.watch(tell); tell();
+    if (SWITCHES.buddy || SWITCHES.push || SWITCHES.ring) void import("./buddy").then((b) => b.keepShown(s)).catch(() => {});
     // Only where someone signed in. Nobody else's app asks our server anything about an account.
-    if (s.account() || !s.person().local) caughtUp = Promise.race([import("./account").then((a) => a.resume(s)).catch(() => {}), new Promise<void>((ok) => setTimeout(ok, 6_000))]);
+    if (s.account() || !s.person().local) { news = import("./account").then((a) => a.resume(s)).catch(() => {}); caughtUp = Promise.race([news, new Promise<void>((ok) => setTimeout(ok, 6_000))]); }
     return s;
   }).catch((e) => { opening = null; failed = "store"; tell(); throw e; }));
 }
+/** Whose days are open on this page: nobody's yet, the made-up person's, or their own. */
+export const openedStore = (): "example" | "own" | null => (!opening ? null : asExample ? "example" : "own");
+let asExample = false;
 /** Over once the news from someone's other device is here, or doesn't come. */
-let caughtUp: Promise<void> = Promise.resolve();
+let caughtUp: Promise<void> = Promise.resolve(), news = caughtUp;
+/** The same, for whoever has to wait for it. Ask once the store is open. */
+export const caught = () => caughtUp;
+/** And this one doesn't give up on a slow signal: for what mustn't be said before their other devices were heard. */
+export const heardAll = () => news;
 const watch = (t: () => void) => { tellers.add(t); return () => void tellers.delete(t); };
 
 /** Names of dishes, and the small food changes a week can offer. */

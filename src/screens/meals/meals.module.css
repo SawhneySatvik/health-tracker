@@ -24,6 +24,9 @@
 .day h3 { flex-basis: 100%; font-size: 1.0625rem; font-weight: 500; }
 .day h3 small { margin-left: 6px; font-size: var(--small); font-weight: 400; color: var(--soft); }
 .day ul li > p { flex-basis: 100%; font-size: 1.0625rem; line-height: 1.4; color: var(--soft); margin: 2px 0 10px; text-wrap: pretty; }
+/* changed just now: the same small square as in the picture of the change */
+.day [data-lit] { position: relative; }
+.day [data-lit]::before { content: ""; position: absolute; left: -18px; top: calc(6px + .5em); width: 8px; height: 8px; background: var(--lit); }
 .day li[data-eaten] h3, .day [aria-pressed="true"] { color: var(--lit); }
 .day ul li > .no { color: var(--lit); margin: 8px 0 0; }
 .sum { font-size: var(--small); color: var(--soft); padding: 2px 0 18px; text-wrap: pretty; }

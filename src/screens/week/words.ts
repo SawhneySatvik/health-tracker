@@ -28,6 +28,8 @@ export function wordsOf(i: Pick<Planned, "kind" | "what">, cards: readonly Card[
   return { name: card ? cardName(card) : plain(d.id), much: d.kg ? `${much}, ${say("plan.kg", { n: d.kg })}` : much };
 }
 
+/** A watch counts minutes: 4 hours 40 are said as 4.7, not as 4.67. */
+const tenth = (hours: string) => String(Math.round(Number(hours) * 10) / 10);
 /** One reason, as a sentence. A code we have no words for says nothing rather than showing the code. */
 export function whyWords(code: string, say: Say): string {
   const [id, value = ""] = code.split(":"), part = [`body.${value}`, `muscle.${value}`].find(there);
@@ -35,7 +37,7 @@ export function whyWords(code: string, say: Say): string {
   if (["caution", "not_today", "rest", "pain", "worked"].includes(id) && !part) return "";
   if (id === "mood" && value !== "low") return "";
   const key = `why.${id}`;
-  return there(key) ? say(key, { n: value, part: part ? say(part) : value }) : "";
+  return there(key) ? say(key, { n: id === "sleep" ? tenth(value) : value, part: part ? say(part) : value }) : "";
 }
 /** The rules know a day is too long, not for whom. */
 export const withMinutes = (rule: string, minutes: number) => (rule === "minutes" ? `minutes:${minutes}` : rule);

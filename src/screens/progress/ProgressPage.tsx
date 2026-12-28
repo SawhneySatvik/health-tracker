@@ -5,7 +5,9 @@ import { dayOf } from "@taal/store";
 import { emptyDays } from "@/device/catchup";
 import { arrived, heldBy, useCards, useMinute, useTaal } from "@/device/taal";
 import { hours } from "../home/real";
-import { ButtonLink, LightSwitch, Mark, Week } from "../parts";
+import { ButtonLink, Header, Week } from "../parts";
+import { CardLink } from "../card/CardLink";
+import { Finished } from "../move/Again";
 import { FIRST_LOOK } from "../setup/PersonStep";
 import { useClear, useStage } from "../shell/useStage";
 import { Unopened } from "../shell/Unopened";
@@ -35,7 +37,7 @@ export function ProgressPage() {
   return (
     <div className={css.page}>
       <main id="words" ref={column} className={css.column}>
-        <header className={css.header}><Mark href="/home" /><LightSwitch /></header>
+        <Header className={css.header} to="/home" back="/home" />
         <section className={css.all}>
           {!past ? (taal.ready && !begun ? <h1>{say("move.setup")}</h1> : <Unopened failed={taal.failed} />) : <h1>{say("progress.title")}</h1>}
           {taal.ready && !begun && <><p>{say("move.setup.text")}</p><div className={css.do}><ButtonLink main href="/setup">{say("home.setup")}</ButtonLink></div></>}
@@ -65,7 +67,8 @@ export function ProgressPage() {
               {past.weight && <p>{say("progress.weight.kept")}</p>}
             </section>}
           </>}
-          {past && <div className={css.do}>{missed.length > 0 && <ButtonLink href="/home?catchup">{say("catch.open")}</ButtonLink>}<ButtonLink href="/doctor">{say("progress.doctor")}</ButtonLink></div>}
+          {past && held && <Finished held={held} plan={taal.plan} />}
+          {past && <div className={css.do}>{missed.length > 0 && <ButtonLink href="/home?catchup">{say("catch.open")}</ButtonLink>}<ButtonLink href="/doctor">{say("progress.doctor")}</ButtonLink><CardLink /></div>}
         </section>
       </main>
     </div>

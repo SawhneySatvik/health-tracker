@@ -1,10 +1,14 @@
 "use client";
+import dynamic from "next/dynamic";
 import { useLayoutEffect, useRef } from "react";
 import { useField } from "@/field";
-import { LightSwitch, Mark } from "../parts";
+import { SWITCHES } from "@/switches";
+import { Header } from "../parts";
 import { useWords, type WordKey } from "../shell/words";
 import soon from "../soon/soon.module.css";
 import css from "./credits.module.css";
+
+const CameraThanks = dynamic(() => import("../sight/Thanks").then((m) => m.Thanks));
 
 /** Names and licences stay as their owners write them, in every language. The whole story is in public/ATTRIBUTION.md. */
 const THANKS: { what: WordKey; who: string; from: string; licence: string; terms: string }[] = [
@@ -25,13 +29,14 @@ export function Credits() {
   }, [field]);
   return (
     <div className={soon.page}>
-      <header><Mark /><LightSwitch /></header>
+      <Header back="/" />
       <main id="words" ref={words}>
         <h1>{say("credits.title")}</h1>
         <dl className={css.list}>
           {THANKS.map(({ what, who, from, licence, terms }) => (
             <div key={what}><dt>{say(what)}</dt><dd><a href={from} rel="noreferrer">{who}</a> <a href={terms} rel="noreferrer">{licence}</a></dd></div>
           ))}
+          {SWITCHES.camera && <CameraThanks />}
         </dl>
       </main>
     </div>

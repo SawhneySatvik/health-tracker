@@ -1,14 +1,21 @@
 "use client";
 import { addDays, dayOf, type Entry } from "@taal/store";
-import { useEffect, useRef, type Ref, type RefObject } from "react";
+import { useEffect, useRef, useState, type Ref, type RefObject } from "react";
 import { BACK, LONGEST_TALK, MOST_WORDS } from "@/catchup-turn";
 import { answers } from "@/device/catchup";
 import type { Held } from "@/device/person";
+import { useTaal } from "@/device/taal";
 import type { LogLine } from "@/home-turn";
+import { SWITCHES } from "@/switches";
+import changes from "../../../content/words/new/changes.json";
+import welcome from "../../../content/words/new/welcome.json";
 import { homeClock, hours, logLine } from "../home/real";
-import { Button, Icon, LightSwitch, Mark } from "../parts";
+import { daysMoved } from "../move/easy";
+import { Button, ButtonLink, Header, Icon } from "../parts";
 import { dayWords } from "../progress/dates";
+import { useMore } from "../shell/more";
 import { useWords } from "../shell/words";
+import { EASY, easyFirst } from "../week/again";
 import css from "./catchup.module.css";
 import { useCatchUp, type Card, type Doubt, type Step } from "./useCatchUp";
 
@@ -27,6 +34,12 @@ function usePlace(at: RefObject<HTMLElement | null>, change: unknown) {
 export function CatchUp({ held, dish, online, canHear, top, foot, onDanger, onClose }: { held: Held; dish: (id: string) => string; online: boolean; canHear: boolean; top: Ref<HTMLElement>; foot: Ref<HTMLElement>; onDanger: (sign: string) => void; onClose: () => void }) {
   const { say, language } = useWords(), title = useRef<HTMLHeadingElement>(null), today = dayOf(held.now, held.zone);
   const what = (l: { kind: string; data: unknown }) => logLine(l as Entry, { held, dish }, say).what, it = useCatchUp({ held, language, online, words: what, onDanger }), { step } = it;
+  const { say: more } = useMore(changes), { say: hello } = useMore(welcome), { plan } = useTaal(), leave = () => { it.close(); onClose(); };
+  // Whether they came back after some days is settled when the page opens: what they write down here would make it look as if they had been there all along.
+  const [cameBack] = useState(() => easyFirst(held, plan)), easy = cameBack && !daysMoved(held.entries).includes(today);
+  /** Every day has had its yes, so one thing is next, and it isn't another gap to fill. */
+  const all = SWITCHES.flows && step === "days" && it.cards.length > 0 && it.cards.every((c) => c.kept) && !it.doubts.length, next = useRef<HTMLDivElement>(null);
+  useEffect(() => { if (all) next.current?.scrollIntoView({ block: "nearest" }); }, [all]);
   useEffect(() => { title.current?.focus({ preventScroll: true }); scrollTo({ top: 0, behavior: "instant" }); }, [step]);
   usePlace(title, it.doubts.length);
 
@@ -36,15 +49,16 @@ export function CatchUp({ held, dish, online, canHear, top, foot, onDanger, onCl
     // A night has two dates, so it says which one it is.
     return l.kind === "sleep" ? say("catch.night", { day: weekday(dayOf(l.happened_at, held.zone)) }) : [slot && say(`day.meal.${slot}`), at].filter(Boolean).join(", ");
   };
-  const head = (words: string, status?: boolean) => <h1 ref={title} tabIndex={-1} role={status ? "status" : undefined}>{words}</h1>;
+  const head = (words: string, status?: boolean) => <h1 ref={title} tabIndex={-1}>{status ? <span role="status">{words}</span> : words}</h1>;
   const talk = (main: boolean, words = say("catch.talk")) => <Button main={main} onClick={() => void it.talk()}>{words}</Button>, type = (main = false) => <Button main={main} onClick={it.type}>{say("catch.type")}</Button>, again = <Button main onClick={it.again}>{say("state.try_again")}</Button>;
   const told = it.text && <div className={css.heard}><p><b>{say("catch.heard")}</b> {it.text}</p>{/* Read again, a day that is written down already would be written twice. */}{!it.cards.some((c) => c.kept) && <Button small onClick={it.type}>{say("catch.change")}</Button>}</div>;
 
   return (
     <div className={css.page} data-step={step}>
-      <header className={css.header}><Mark /><button type="button" onClick={() => { it.close(); onClose(); }}>{say("catch.close")}</button><LightSwitch /></header>
+      <Header className={css.header}><button type="button" onClick={leave}>{say("catch.close")}</button></Header>
       <section ref={top} className={css.all}>
-        {step === "start" ? <>{head(say("catch.title"))}<p>{say("catch.text")}</p><p className={css.like}>{say("catch.like")}</p>{!online && <p role="status">{say("catch.offline")}</p>}<div className={css.do}>{canHear ? <>{talk(true)}{type()}</> : type(true)}</div><p className={css.note}>{say("catch.note")}</p></>
+        {SWITCHES.flows && step === "start" ? <>{head(say("catch.title"))}<p>{more("told.any")}</p>{online ? <><p>{say("catch.text")}</p><p className={css.like}>{say("catch.like")}</p><div className={css.do}>{canHear ? <>{talk(true)}{type()}</> : type(true)}</div><p className={css.note}>{say("catch.note")}</p></> : <><p role="status">{more("told.no_signal")}</p><div className={css.do}><Button main onClick={leave}>{say("catch.close")}</Button></div></>}</>
+          : step === "start" ? <>{head(say("catch.title"))}<p>{say("catch.text")}</p><p className={css.like}>{say("catch.like")}</p>{!online && <p role="status">{say("catch.offline")}</p>}<div className={css.do}>{canHear ? <>{talk(true)}{type()}</> : type(true)}</div><p className={css.note}>{say("catch.note")}</p></>
           : step === "type" ? <form onSubmit={(e) => { e.preventDefault(); it.send(); }}>{head(say("catch.title"))}<p>{say("catch.text")}</p>
               <label className={css.field}><span>{say("catch.field")}</span><textarea rows={5} maxLength={MOST_WORDS} value={it.text} placeholder={say("catch.like").replace(/[“”]/g, "")} onChange={(e) => it.setText(e.target.value)} /></label>
               <div className={css.do}><Button main type="submit" disabled={!it.text.trim()}>{say("catch.read")}</Button>{canHear && talk(false, say("catch.speak"))}</div><p className={css.note}>{say("catch.note")}</p></form>
@@ -62,7 +76,7 @@ export function CatchUp({ held, dish, online, canHear, top, foot, onDanger, onCl
               {it.cards.map((c) => <OneDay key={c.id} card={c} name={named(c.day)} what={what} when={when} onTake={(n) => it.take(c.id, n)} onAnswer={(lines) => it.answer(c.id, lines)} onYes={() => void it.yes(c)} onBack={() => void it.back(c)} />)}
               {it.unread.length > 0 && <p className={css.left}>{say("catch.left", { words: it.unread.join(". ") })}</p>}
               {it.plans.length > 0 && <p className={css.left}>{say("catch.later", { words: it.plans.join(". ") })}</p>}
-              {told}<div className={css.do}><Button onClick={it.restart}>{say("catch.more")}</Button></div>
+              {told}<div ref={next} className={css.do}>{all && (easy ? <ButtonLink main href={EASY}>{hello("back.title")}</ButtonLink> : <Button main onClick={leave}>{say("catch.close")}</Button>)}<Button onClick={it.restart}>{say("catch.more")}</Button></div>
             </>
           : <>{head(say("catch.title"))}<p role="alert">{say(`catch.${step satisfies Exclude<Step, "start" | "type" | "waiting" | "talk" | "reading" | "days">}`)}</p>
               {/* It says the words are still here, so they are shown, and a story too long to check can be made shorter. While sound is still waiting to be sent, that comes first. */}

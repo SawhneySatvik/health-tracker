@@ -15,8 +15,12 @@ dist/
 coverage/
 *.tsbuildinfo
 next-env.d.ts
+# Written by `next dev`
+AGENTS.md
 .vercel
 .DS_Store
 tests/pictures/
-# Copied from their packages by scripts/vad.mjs
+# Copied from their packages by scripts/vad.mjs and scripts/sight.mjs, and the kept copy of the body finder's model
 public/vad/
+public/sight/
+.sight/

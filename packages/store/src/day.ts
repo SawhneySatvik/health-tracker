@@ -1,4 +1,6 @@
 const DAY = 86_400_000;
+/** How many days of logs a device keeps once the record has them. */
+export const DAYS_KEPT = 14;
 
 /** Which day something belongs to, where the person is. The day turns over at 4 am, so a meal at 1 am belongs to the day before. */
 export function dayOf(when: Date | number | string, zone: string): string {
@@ -7,6 +9,17 @@ export function dayOf(when: Date | number | string, zone: string): string {
   return Number(hour) < 4 ? addDays(day, -1) : day;
 }
 export const addDays = (day: string, n: number) => new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10);
+
+const HOUR = 3_600_000;
+/** The moment a day begins there: 4 am, also in the nights when the clocks change. */
+export function dayStarts(day: string, zone: string): number {
+  // No place is further from Greenwich than 14 hours one way and 12 the other.
+  let before = Date.parse(`${day}T04:00:00Z`) - 15 * HOUR, from = before + 28 * HOUR;
+  while (from - before > 1) { const mid = Math.floor((before + from) / 2); if (dayOf(mid, zone) < day) before = mid; else from = mid; }
+  return from;
+}
+/** When the rest after a danger sign ends: as the day turns at 4 am, and never sooner than 8 hours after it. */
+export const overUntil = (now: Date, zone: string): string => new Date(Math.max(dayStarts(addDays(dayOf(now, zone), 1), zone), +now + 8 * HOUR)).toISOString();
 
 /** What the record's clock said when we last heard from it, and how far ahead of it this phone was. Both in milliseconds. */
 export interface Drift { seen: number; ahead: number }

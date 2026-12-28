@@ -33,7 +33,7 @@
 
   /* the words' column, which starts at --side and is --column wide */
   --side: clamp(28px, 5vw, 72px);
-  --column: min(43vw, 620px);
+  --column: min(43vw, 780px);
   --corner: 10px;
   --tap: 52px;
   --settle: cubic-bezier(.22, 1, .36, 1);

@@ -13,4 +13,8 @@ describe("a log", () => {
     expect(Entry.safeParse({ ...base, kind: "water", data: { ml: 250, note: "felt sad" } }).success).toBe(false);
     expect(Entry.safeParse({ ...base, kind: "meal", data: { slot: "lunch", items: [{ dish: "dal", how_much: "1 bowl", kcal: [300, 100] }] } }).success).toBe(false);
   });
+  it("knows a night read from Google Health, and no source it was never told of", () => {
+    const night = { ...base, kind: "sleep", data: { hours: 5.8, from: "23:40", to: "06:10" }, sure: "confirmed" };
+    expect(Entry.safeParse({ ...night, source: "google_health" }).success).toBe(true); expect(Entry.safeParse({ ...night, source: "watch" }).success).toBe(false);
+  });
 });

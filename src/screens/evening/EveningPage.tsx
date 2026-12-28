@@ -7,7 +7,8 @@ import type { LogLine } from "@/home-turn";
 import { Coach } from "../coach";
 import { homeClock } from "../home/real";
 import { useTalk } from "../home/useTalk";
-import { Button, ButtonLink, Icon, LightSwitch, Mark } from "../parts";
+import { CallLinks } from "../amma/Calls";
+import { Button, ButtonLink, Header, Icon } from "../parts";
 import { orEnglish } from "../shell/languages";
 import { useOnline } from "../shell/state";
 import { Unopened } from "../shell/Unopened";
@@ -60,7 +61,7 @@ export function EveningPage() {
   const inside = () => {
     if (taal.failed === "store") return <Unopened failed="store" scene={false} />;
     if (taal.ready && !begun) return <>{head(say("move.setup"))}<p>{say("move.setup.text")}</p><div className={css.do}><ButtonLink whole main href="/setup">{say("home.setup")}</ButtonLink></div></>;
-    if (rest && danger) return <>{head(say("try.rest.title"))}<p>{say("try.rest.text")}</p><div className={css.calls}>{alone!.call.map((c) => <a key={c.number} href={`tel:${c.number}`}><b>{c.number}</b> {c.name}</a>)}</div><div className={css.do}>{home(false, "evening.today")}</div></>;
+    if (rest && danger) return <>{head(say("try.rest.title"))}<p>{say("try.rest.text")}</p><div className={css.calls}><CallLinks calls={alone!.call} /></div><div className={css.do}>{home(false, "evening.today")}</div></>;
     if (day?.is === "reading") return head(say("evening.reading"));
     if (day?.is === "unread") return <>{head(say("evening.unread"))}{why && <p>{why}</p>}<p>{say("evening.unread.text")}</p><div className={css.do}><Button main onClick={it.readAgain}>{say("state.try_again")}</Button>{home()}</div>{heard()}</>;
     if (day?.is === "lines") return <>
@@ -95,7 +96,7 @@ export function EveningPage() {
   return (
     <div ref={page} className={css.page} data-talking={panel || undefined}>
       <main id="words" ref={column} className={css.column} inert={panel}>
-        <header className={css.header}><Mark whole href="/home" /><LightSwitch /></header>
+        <Header className={css.header} to="/home" whole back="/home" />
         <section key={here} className={css.all}>{inside()}</section>
       </main>
       {danger ? (

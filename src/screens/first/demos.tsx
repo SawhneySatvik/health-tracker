@@ -6,10 +6,10 @@ import { Cells, Guess, Week, type Beats, type Cell } from "../parts";
 import { useWords, type WordKey } from "../shell/words";
 import css from "./first.module.css";
 
-const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** Counts from 0 to `length` once `on`, then stays there, even if the line changes to another language. */
-function useTyped(length: number, on: boolean, seconds: number) {
+export function useTyped(length: number, on: boolean, seconds: number) {
   const [n, setN] = useState<number | null>(null);
   useEffect(() => {
     if (!on || calm()) return;
@@ -107,7 +107,7 @@ export function Sleep({ on }: { on: boolean }) {
   );
 }
 
-const WEEK: Beats = ["done", "done", "rest", "open", "done", "done", "open"];
+export const WEEK: Beats = ["done", "done", "rest", "open", "done", "done", "open"];
 export function Rhythm({ on }: { on: boolean }) {
   return <div className={`${css.demo} ${css.rhythm}`} data-on={on || undefined}><Week beats={WEEK} size={30} /></div>;
 }

@@ -1,7 +1,7 @@
 "use client";
 import { useLayoutEffect, useRef } from "react";
 import { useField, type PlaceId } from "@/field";
-import { Button, ButtonLink, Cells, LightSwitch, Mark } from "../parts";
+import { Button, ButtonLink, Cells, Header } from "../parts";
 import { PREVIEW } from "../shell/preview";
 import { useWords, type WordKey } from "../shell/words";
 import { lock, LOCK_SIZE, lost, LOST_SIZE } from "./art";
@@ -22,7 +22,7 @@ export function Soon({ page, again }: { page: Page; again?: () => void }) {
   const title: WordKey = `soon.${page}.title`, text: WordKey = `soon.${page}.text`, open = page === "locked" || (page === "missing" && PREVIEW);
   return (
     <div className={css.page}>
-      <header><Mark /><LightSwitch /></header>
+      <Header back="/" />
       <main id="words" ref={words}>
         {page === "locked" && <div className={css.art}><Cells {...LOCK_SIZE} size={6} gap={2} cell={lock} moving /></div>}
         {page === "missing" && <div className={css.art}><Cells {...LOST_SIZE} size={11} gap={3} cell={lost} moving /></div>}

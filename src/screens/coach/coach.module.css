@@ -1,15 +1,15 @@
-/* On a laptop it takes the page's half, so the person stays in view. The orb and the light round the edge are drawn by the field. */
+/* Half the screen for the coach, half for the body. It has no edge of its own: the orb, and the light round the whole screen, are drawn by the field. */
 .coach {
-  position: fixed; z-index: 3; left: 16px; top: 16px; bottom: 16px; width: min(43vw + 8px, 640px);
-  padding: 0 calc(var(--side) - 16px) 40px; display: flex; flex-direction: column; border-radius: 14px;
-  visibility: hidden; transition: visibility 0s .3s, top .5s var(--settle); outline: none;
+  position: fixed; z-index: 3; left: 0; top: 0; bottom: 0; width: 50vw;
+  padding: 16px clamp(28px, 4vw, 64px) 48px var(--side); display: flex; flex-direction: column;
+  visibility: hidden; transition: visibility 0s .3s; outline: none;
 }
-.coach[data-in] { visibility: visible; transition: top .5s var(--settle); }
+.coach[data-in] { visibility: visible; transition: none; }
 .coach > * { opacity: 0; translate: 0 8px; transition: opacity .3s, translate .4s var(--settle); }
 .coach[data-in] > * { opacity: 1; translate: 0 0; }
 
 /* when the room is short the orb gives way first, then the words scroll */
-.spot { flex: 0 1000 min(46svh, 400px); min-height: 130px; }
+.spot { flex: 0 1000 min(46svh, 420px); min-height: 120px; }
 .words { flex: 0 1 auto; min-height: 0; overflow-y: auto; scrollbar-width: none; }
 .state { flex-wrap: wrap; color: var(--lit); font-size: 1.0625rem; min-height: 26px; display: flex; align-items: center; gap: 10px; }
 .state small { white-space: normal; margin-left: auto; text-align: right; line-height: 1.25; text-wrap: balance; font-size: var(--small); font-weight: 400; color: var(--soft); }
@@ -36,6 +36,50 @@
 .type input:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--lit); }
 .type button { position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; display: grid; place-items: center; color: var(--lit); }
 
+/* While they move: a number to be read from the mat, what the body does now, and one large button. */
+.beat { display: contents; }
+.beat[data-big] { display: flex; align-items: center; gap: 24px; flex: none; margin-top: auto; }
+.beat[data-big] .spot { flex: 1 1 0; align-self: stretch; min-height: 0; min-width: 72px; }
+.big { flex: none; display: grid; grid-auto-flow: column; align-items: last baseline; gap: 18px; }
+.big b { font-size: clamp(9rem, 17vw, 17rem); line-height: .8; font-weight: 500; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.big b > * { --number-flow-mask-height: .04em; }
+.big span { font-size: 1.75rem; line-height: 1.2; color: var(--soft); max-width: 9em; }
+.big em { display: block; font-style: normal; font-size: 1.25rem; color: var(--ink); margin-top: 4px; }
+.big[data-breath] { grid-auto-flow: row; align-items: start; gap: 10px; }
+.big[data-breath] b { font-size: clamp(3rem, 5.6vw, 5.5rem); line-height: 1.05; letter-spacing: -.035em; max-width: 7em; animation: word .5s var(--settle); }
+@keyframes word { from { opacity: 0; translate: 0 8px; } }
+.cue { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; min-height: 3.4rem; margin-top: 10px; font-size: 1.75rem; line-height: 1.2; color: var(--soft); }
+.cue b { font-size: 3rem; line-height: 1.1; font-weight: 500; letter-spacing: -.03em; color: var(--ink); }
+:global(:not(:lang(en))) :is(.big b, .cue b) { letter-spacing: 0; }
+.coach[data-flow] .state { font-size: 1.125rem; }
+.cue b[data-only] { font-size: 2rem; }
+.words[hidden], .reply[hidden] { display: none; }
+.beat[data-gone] .spot { flex: 0 0 24px; min-height: 0; visibility: hidden; }
+.urgent { margin-top: auto; }
+.urgent h2 { font-size: var(--coach); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+.urgent a { display: flex; align-items: center; gap: 14px; min-height: 68px; margin-top: 14px; padding: 6px 20px; border-radius: var(--corner); background: var(--ink); color: var(--page); }
+.urgent b { font-size: 2rem; font-weight: 600; }
+.urgent a span { margin-left: auto; text-align: right; font-size: 1.125rem; line-height: 1.25; }
+.urgent a[data-own] { min-height: 56px; margin-top: 8px; background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--open); }
+.urgent svg { flex: none; }
+.urgent em { font-style: normal; font-size: 1.1875rem; line-height: 1.25; overflow-wrap: anywhere; }
+.urgent p { margin-top: 16px; color: var(--soft); font-size: 1.0625rem; line-height: 1.35; }
+.urgent ~ .tries { margin-top: 0; padding-top: 10px; }
+/* thinking is a thing one can see: three squares, one after another */
+.coach[data-flow][data-state="thinking"] .state::after { content: ""; width: 44px; height: 10px; background: linear-gradient(90deg, var(--lit) 10px, transparent 0) 0 0/17px 10px; clip-path: inset(0 100% 0 0); animation: think 1.2s steps(1) infinite; }
+@keyframes think { 0% { clip-path: inset(0 34px 0 0); } 33% { clip-path: inset(0 17px 0 0); } 66% { clip-path: inset(0); } }
+.main { width: 100%; min-height: 68px; margin-top: 12px; font-size: 1.375rem; }
+/* The large button, and while the lesson waits the way out beside it, as easy to find. */
+.ways { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ways .main { flex: 1 1 7em; width: auto; margin-top: 0; }
+.ways .main:not(:only-child) { padding: 4px 12px 2px; white-space: normal; line-height: 1.2; text-wrap: balance; font-size: 1.1875rem; }
+/* Where they were, while it waits: one line, and the number is still the largest thing in it. */
+.big[data-paused] { display: block; flex: 0 1 auto; font-size: 1.375rem; line-height: 1.2; color: var(--soft); text-wrap: balance; }
+.big[data-paused] b { font-size: 3.25rem; line-height: 1; letter-spacing: -.03em; color: var(--ink); }
+.tries small { align-self: center; padding: 4px 6px 4px 0; font-size: var(--small); line-height: 1.35; color: var(--soft); }
+.tries [data-sign] { display: inline-flex; align-items: center; gap: 9px; }
+.tries [data-sign] svg { color: var(--stop); flex: none; }
+
 /* Danger is still, grey and plain: what to do, and who to call. */
 .coach[data-danger] .spot { flex-basis: min(30svh, 260px); }
 .coach[data-danger] .state { color: var(--stop); font-weight: 500; }
@@ -44,35 +88,90 @@
 .coach[data-danger] .reply { font-size: calc(var(--coach) * 1.12); min-height: 0; }
 .calls { display: grid; gap: 10px; margin-top: 22px; }
 .calls a { min-height: 62px; padding: 6px 20px; border-radius: var(--corner); display: flex; align-items: center; gap: 14px; box-shadow: inset 0 0 0 1px var(--open); }
+.calls svg { flex: none; }
 .calls b { font-size: 1.5rem; font-weight: 600; letter-spacing: -.01em; white-space: nowrap; }
 .calls span { margin-left: auto; text-align: right; font-size: 1.0625rem; line-height: 1.25; }
+/* your own person: a name says more than a number, and it stays quieter than 112 */
+.calls a[data-own] { min-height: 52px; }
+.calls em { font-style: normal; font-size: 1.1875rem; line-height: 1.25; overflow-wrap: anywhere; }
 .calls a[data-main] { background: var(--ink); color: var(--page); box-shadow: none; }
 
 @media (max-width: 34em), (max-aspect-ratio: 9/10) {
-  .coach { left: 0; right: 0; width: auto; top: 36svh; bottom: var(--keyboard, 0px); padding: 0 28px max(26px, env(safe-area-inset-bottom)); border-radius: 0; }
-  .spot { flex-basis: 20svh; min-height: 78px; }
+  /* What the camera says stands at the panel's upper edge, over the room that is left free for it here. So the panel grows, and the body moves up instead of being covered. */
+  /* The body has the upper 45%. Only words that need more room take it, after the orb has given way: tall letters, or every warning sign at once. */
+  .coach { right: 0; width: auto; top: auto; bottom: var(--keyboard, 0px); min-height: 55svh; max-height: 76svh; padding: var(--seen, 0px) 28px max(26px, env(safe-area-inset-bottom)); }
+  .spot { flex: 1 0 48px; min-height: 0; max-height: 16svh; }
   .heard { font-size: 1.0938rem; min-height: 25px; margin-top: 2px; }
-  .reply { min-height: 3.75em; margin-top: 6px; }
+  .heard:empty { min-height: 0; margin-top: 0; }
+  .reply { min-height: 2.5em; margin-top: 6px; }
   .did { margin-top: 8px; font-size: 1rem; }
-  .tries { padding-top: 10px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -28px; padding-right: 28px; }
-  .tries button { flex: none; padding: 2px 13px 0; font-size: 1rem; }
-  /* the warning signs must all be seen at once, so nothing cuts them off; a longer list scrolls */
-  .tries[data-all] { flex: none; flex-wrap: wrap; overflow: visible; margin-right: 0; padding-right: 0; gap: 6px; }
+  .beat[data-big] { margin-top: 0; padding-top: 4px; }
+  .beat[data-big] .spot { max-height: none; }
+  .big { gap: 14px; }
+  .big b { font-size: min(8.5rem, 17svh); }
+  .big span { font-size: 1.375rem; }
+  .big em { font-size: 1.0625rem; }
+  .big[data-breath] b { font-size: 2.75rem; }
+  .cue { font-size: 1.375rem; min-height: 2.6rem; margin-top: 2px; gap: 0 14px; }
+  .cue b { font-size: 2.375rem; }
+  .cue b[data-only] { font-size: 1.625rem; }
+  .urgent a { min-height: 60px; margin-top: 10px; }
+  .urgent p { margin-top: 10px; }
+  .main { min-height: 60px; margin-top: 10px; font-size: 1.25rem; }
+  .ways { margin-top: 10px; }
+  .ways .main:not(:only-child) { font-size: 1.125rem; }
+  .big[data-paused] { font-size: 1.1875rem; }
+  .big[data-paused] b { font-size: 2.75rem; }
+  /* It is there for a few seconds, so it lies on the picture's lower edge and moves nothing. */
+  .did[data-sign] { position: absolute; left: 0; right: 0; bottom: 100%; margin: 0; padding: 8px 28px; line-height: 1.35; color: var(--ink); background: color-mix(in srgb, var(--page) 80%, transparent); }
+  /* While the camera is on, its words need a place of their own. The orb and the line about the microphone give way, and the number is a little smaller. */
+  .coach[data-seen] .state, .coach[data-seen] > .beat:not([data-big]) > .spot { display: none; }
+  .coach[data-seen] .big:not([data-paused]) b { font-size: min(6rem, 12svh); }
+  .coach[data-seen] .reply { min-height: 0; }
+  .coach[data-seen] .cue { min-height: 0; }
+  /* whose count it is comes before what the body does, which can be seen and heard */
+  .coach[data-seen] .words:has(> .did) .cue { display: none; }
+  /* every button can be seen at once, and so can every warning sign. A longer list scrolls */
+  .tries { flex: none; padding-top: 10px; gap: 6px; }
+  .tries button { flex: none; max-width: 100%; padding: 2px 13px 0; font-size: 1rem; }
   .tries[data-all="list"] { flex: 0 40 auto; overflow: hidden auto; }
   .tries[data-all] button { flex: 0 1 auto; max-width: 100%; padding: 6px 13px 4px; }
+  /* While it shows a movement, four small buttons make two rows in every language and never three, or the body loses its legs. Stopping and help come first, as on a phone held sideways. */
+  .coach[data-flow] > .tries:has(> [data-stop]):has(> :nth-child(4)) > [data-stop] { order: -2; }
+  .coach[data-flow] > .tries:has(> [data-stop]):has(> :nth-child(4)) > [data-sign] { order: -1; }
+  .coach[data-flow] > .tries:has(> [data-stop]):has(> :nth-child(4)) > button { padding-inline: 10px; }
   /* While the signs are out, the coach's last line stays whole above them, in the tallest letters too. */
-  .coach:has(> .tries[data-all="signs"]) { top: clamp(60px, 100svh - 580px, 36svh); }
+  .coach:has(> .tries[data-all="signs"]) { max-height: calc(100svh - 24px); }
   .coach:has(> .tries[data-all="signs"]) :is(.heard:empty, .did) { display: none; }
   .coach:has(> .tries[data-all="signs"]) .reply { min-height: 0; }
   .bar { gap: 8px; margin-top: 12px; }
-  .coach[data-danger] { top: 24svh; }
-  .coach[data-danger] .spot { flex-basis: 15svh; }
+  /* In large letters neither the list nor a lesson that waits fits any more. The panel scrolls as one then, and the box to type in and the large buttons stay at hand. */
+  .coach:is(:has(> .tries[data-all="signs"]), :has(.big[data-paused])) { overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; padding-bottom: 0; }
+  .coach:has(.big[data-paused]) { max-height: 82svh; }
+  .coach:has(.big[data-paused]) > :is(.beat, .words) { flex: none; }
+  .coach:is(:has(> .tries[data-all="signs"]), :has(.big[data-paused])) > .bar { position: sticky; bottom: 0; z-index: 1; margin-top: 4px; padding: 8px 0 max(26px, env(safe-area-inset-bottom)); background: var(--page); }
+  .coach:has(.big[data-paused]) > .ways { position: sticky; bottom: calc(var(--tap) + 8px + max(26px, env(safe-area-inset-bottom))); z-index: 1; background: var(--page); }
+  .coach { container: coach / inline-size; }
+  .coach[data-danger] { max-height: calc(100svh - 60px); }
   .calls { margin-top: 14px; }
   .calls a { min-height: 56px; }
+  .calls a[data-own] { min-height: 48px; }
 }
+/* A phone in letters twice as large: what only helps gives way, and nothing is written over anything. A width in rem is the only one that knows about it. */
+@container coach (max-width: 17rem) { .did[data-sign] { display: none; } .beat:has(> [data-paused]) > .spot, .coach[data-flow] .state, .words:has(> .cue) + .did { display: none; } .coach:has(.big[data-paused]) > :not(.beat, .words, .tries, .ways, .bar, :global(.unseen)), .coach:has(.big[data-paused]) .did { display: none; } .tries small { flex-basis: 100%; } .beat[data-big] .spot { min-width: 0; } }
 @media (max-width: 34em) and (max-height: 43.75em) {
-  .coach { top: 27svh; }
-  .coach[data-danger] { top: 18svh; }
+  .coach { padding-inline: 24px; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  .spot { flex-basis: 40px; }
+  .tries button { min-height: 38px; padding-inline: 11px; font-size: .9688rem; }
+  /* every answer in sight, before the question is large */
+  .coach:has(> .tries[data-all="list"]) { max-height: 84svh; }
+  .coach:has(> .tries[data-all="list"]) .reply { font-size: 1.125rem; min-height: 0; }
+  .coach[data-flow] { max-height: 82svh; }
+  .coach[data-seen] .did { margin-top: 4px; font-size: .9375rem; line-height: 1.3; }
+  .coach[data-flow] .tries button { min-height: 44px; }
+  .coach[data-flow][data-state="listening"] .state { display: none; }
+  :global(:not(:lang(en))) .coach:not([data-danger]) .reply { font-size: 1.125rem; line-height: calc(1.32 + var(--tall)); }
+  .bar { margin-top: 8px; }
 }
 /* A short window, or large letters in it: the panel scrolls as one, and the box to type in stays at hand. */
 @media (max-height: 34em) {
@@ -83,9 +182,91 @@
   .reply { min-height: 0; }
   .bar, .coach[data-danger] .bar { position: sticky; bottom: 0; background: var(--page); padding: 8px 0 max(16px, env(safe-area-inset-bottom)); }
   .coach[data-danger] .bar { position: static; }
+  .ways { position: sticky; bottom: calc(var(--tap) + 8px + max(16px, env(safe-area-inset-bottom))); z-index: 1; background: var(--page); }
+  .bar { z-index: 1; }
 }
+/* A phone held sideways has room for one row of buttons above the box to type in. "Stop" comes first, and the others go past under "Something's wrong", which always stands there whole. The orb gives way first, then the words scroll. */
+@media (max-height: 34em) and (min-width: 34.01em) and (min-aspect-ratio: 9/10) {
+  .coach:has(> .tries > [data-sign]) > .beat > .spot { flex: 0 1000 min(18svh, 120px); height: auto; min-height: 44px; }
+  .main { min-height: 48px; font-size: 1.125rem; }
+  .ways { flex: none; margin-top: 8px; }
+  .ways .main:not(:only-child) { font-size: 1.0625rem; }
+  .coach:has(> .tries > [data-sign]) > .words { flex: 0 1 auto; min-height: 4.5rem; overflow-y: auto; }
+  .coach:has(> .tries > [data-sign]) .heard:empty { min-height: 0; margin-top: 0; }
+  .coach:has(> .tries > [data-sign]) .reply { font-size: 1.375rem; margin-top: 6px; }
+  .tries:has(> [data-sign]) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; scroll-padding-right: 60%; padding: 10px 2px 2px; }
+  .tries:has(> [data-sign]) button { flex: none; white-space: nowrap; }
+  .tries:has(> [data-sign]) > [data-stop] { order: -1; }
+  .tries > [data-sign] { position: sticky; right: 0; margin-left: auto; background: var(--page); box-shadow: inset 0 0 0 1px var(--line), 3px 0 0 var(--page); }
+  .tries > [data-sign]:hover { box-shadow: inset 0 0 0 1px var(--lit), 3px 0 0 var(--page); }
+  /* what goes past under it fades away first, and is never cut in the middle of a letter */
+  .tries > [data-sign]::before { content: ""; position: absolute; inset: 0 100% 0 auto; width: 48px; background: linear-gradient(90deg, transparent, var(--page) 80%); pointer-events: none; }
+  /* In the new lesson there are few buttons, so all of them stand there whole. The number and the words are smaller for it, and what the microphone does is left to its own button. */
+  .coach[data-flow] { width: 52vw; padding-top: 8px; padding-right: 12px; }
+  /* the number, and beside it what the body does now. A sentence stands below, where it has the whole width */
+  .coach[data-flow]:has(.cue):not(:has(.words > .did)) { display: grid; grid-template: "beat words" auto "tries tries" 1fr "ways ways" auto "bar bar" auto / auto minmax(0, 1fr); column-gap: 16px; }
+  .coach[data-flow]:has(.cue):not(:has(.words > .did)) > .beat { grid-area: beat; }
+  .coach[data-flow]:has(.cue):not(:has(.words > .did)) > .words { grid-area: words; align-self: center; min-height: 0; }
+  .coach[data-flow]:has(.cue):not(:has(.words > .did)) > .tries { grid-area: tries; align-content: end; margin: 0; }
+  .coach[data-flow]:has(.cue):not(:has(.words > .did)) > .ways { grid-area: ways; }
+  .coach[data-flow]:has(.cue):not(:has(.words > .did)) > .bar { grid-area: bar; }
+  .coach[data-flow] .beat[data-big] { margin: 0; gap: 10px; }
+  .coach[data-flow]:has(.big) > .beat > .spot { flex: 0 0 48px; min-width: 48px; height: 48px; min-height: 0; align-self: center; }
+  .coach[data-flow]:has(.big) > :not(.beat, .words, .tries, .ways, .bar, :global(.unseen)) { display: none; }
+  .coach[data-flow] > .tries { flex-wrap: wrap; overflow: visible; gap: 6px; padding: 8px 0 0; }
+  .coach[data-flow] > .tries button { min-height: 44px; padding: 3px 12px 1px; font-size: 1rem; }
+  /* where the lowest phones have to scroll in Tamil, this one never has to be looked for */
+  .coach[data-flow] > .tries > [data-sign] { order: -1; position: static; margin-left: 0; background: none; box-shadow: inset 0 0 0 1px var(--line); }
+  .coach[data-flow] > .tries > [data-sign]::before { content: none; }
+  .coach[data-flow]:is([data-state="listening"], [data-state="speaking"], [data-state="showing"]) .state { display: none; }
+  .coach[data-flow]:has(> .tries > [data-sign]) > .words { flex: none; min-height: 0; }
+  /* While only words stand there they give way to the buttons, or a long greeting would push "Something's wrong" below the edge. */
+  .coach[data-flow]:has(> .tries > [data-sign]):not(:has(.big)) > .words { flex: 0 1 auto; min-height: 4.5rem; }
+  .coach[data-flow] .big:not([data-paused]) b { font-size: 5.25rem; }
+  .coach[data-flow] .big[data-breath] b { font-size: 2.25rem; }
+  .coach[data-flow] .big span { font-size: 1.25rem; }
+  .coach[data-flow] .big em { font-size: 1rem; }
+  .coach[data-flow] .big[data-paused] b { font-size: 2.25rem; }
+  .coach[data-flow] .cue { display: grid; min-height: 0; margin-top: 0; gap: 0; font-size: 1.0625rem; }
+  .coach[data-flow] .cue b { font-size: 1.625rem; }
+  .coach[data-flow] .words:has(> .did) .cue { display: none; }
+  .coach[data-flow] .words > .did { margin-top: 4px; font-size: .9375rem; line-height: 1.3; }
+  .coach[data-flow]:has(.big) > .did[data-sign] { display: none; }
+  .coach[data-flow] > .bar { margin-top: 0; padding: 8px 0 max(10px, env(safe-area-inset-bottom)); z-index: 1; }
+  .coach[data-flow] > .ways { position: sticky; bottom: calc(var(--tap) + 8px + max(10px, env(safe-area-inset-bottom))); z-index: 1; background: var(--page); }
+  /* What may be wrong has the whole width: who to call on one side, the list on the other. */
+  .coach:has(> .urgent) { right: 0; width: auto; padding: 10px max(28px, env(safe-area-inset-right)) 0 max(28px, env(safe-area-inset-left)); background: var(--page); display: grid; grid-template: "urgent tries" minmax(0, 1fr) "bar bar" auto / minmax(0, 1fr) minmax(0, 1.25fr); column-gap: clamp(20px, 3.4vw, 40px); overflow: hidden; }
+  .coach:has(> .urgent) .spot { position: absolute; left: 0; top: 0; width: 1px; height: 1px; min-height: 0; visibility: hidden; }
+  .urgent { grid-area: urgent; align-self: center; margin: 0; max-height: 100%; overflow-y: auto; scrollbar-width: none; }
+  .urgent h2 { font-size: 1.375rem; }
+  .urgent a, .urgent a[data-own] { min-height: 52px; margin-top: 8px; padding: 4px 16px; }
+  .urgent b { font-size: 1.625rem; }
+  .urgent a span { font-size: 1rem; }
+  .urgent p { margin-top: 8px; font-size: 1rem; }
+  .urgent ~ .tries, .urgent ~ .tries[data-all] { grid-area: tries; align-content: safe center; max-height: 100%; padding: 0 0 4px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .urgent ~ .bar { grid-area: bar; margin: 0; padding: 8px 0 max(10px, env(safe-area-inset-bottom)); }
+}
+/* the lowest phones: Tamil needs five lines otherwise, and the last one would have to be scrolled to */
+@media (max-height: 23em) and (min-width: 34.01em) and (min-aspect-ratio: 9/10) { .coach:not([data-seen]) .did:not([data-sign]) { display: none; } .coach:has(> .tries > [data-sign]) .reply { font-size: 1.1875rem; line-height: calc(1.32 + var(--tall)); } .tries:has(> [data-sign]) button { padding-inline: 11px; } .coach[data-flow] > .did[data-sign] { display: none; } .coach[data-flow]:has(> .tries > [data-sign]) .reply { font-size: 1.0625rem; } .coach[data-flow] .big:not([data-paused]) b { font-size: 4.5rem; } }
+/* A danger sign on a phone held sideways: the whole screen is for what to do and who to call, beside each other, so that no number has to be scrolled to. The orb and the body give way. */
+@media (max-height: 34em) and (min-width: 34.01em) and (min-aspect-ratio: 9/10) {
+  .coach[data-danger] {
+    right: 0; bottom: var(--keyboard, 0px); width: auto; background: var(--page);
+    padding: max(10px, env(safe-area-inset-top)) max(28px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(28px, env(safe-area-inset-left));
+    display: grid; grid-template: "words calls" minmax(0, 1fr) "bar bar" auto / minmax(0, 1.2fr) minmax(0, 1fr); gap: 8px clamp(20px, 3.4vw, 40px); align-items: center;
+  }
+  .coach[data-danger]:not(:has(> .calls)) { grid-template: "words" minmax(0, 1fr) "bar" auto / minmax(0, 1fr); }
+  .coach[data-danger] .spot { position: absolute; left: 0; top: 0; width: 1px; height: 1px; min-height: 0; visibility: hidden; }
+  .coach[data-danger] > .words { grid-area: words; max-height: 100%; overflow-y: auto; }
+  .coach[data-danger] .reply { margin-top: 4px; font-size: clamp(1.0625rem, 5.6svh, 1.4375rem); line-height: calc(1.32 + var(--tall)); }
+  .coach[data-danger] > .calls { grid-area: calls; margin-top: 0; gap: 8px; }
+  .coach[data-danger] .calls a { min-height: 52px; padding: 4px 16px; }
+  .coach[data-danger] .calls span { font-size: 1rem; }
+  .coach[data-danger] > .bar { grid-area: bar; margin-top: 0; padding: 0; }
+}
+@media (max-height: 21em) and (min-width: 34.01em) and (min-aspect-ratio: 9/10) { .coach[data-danger] .reply { font-size: 1rem; } }
 /* too small for both the words and the body: the words */
 @media (max-height: 320px) and (max-width: 34em) {
-  .coach, .coach[data-danger] { top: 0; background: var(--page); }
+  .coach, .coach[data-danger] { top: 0; max-height: none; background: var(--page); }
   .spot { height: 44px; }
 }

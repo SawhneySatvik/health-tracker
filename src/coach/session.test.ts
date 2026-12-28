@@ -38,7 +38,7 @@ function lesson(o: Partial<Needs> & { turn?: (said: Said) => AsyncGenerator<Turn
   const s = new Session(needs, o.parts ?? "squat");
   /** Lets time pass for the body, the voice and the clock together. */
   const pass = async (seconds: number, until: () => boolean = () => false) => { for (let t = 0; t < seconds * 20 && !until(); t++) { player!.step(50); s.look(); await vi.advanceTimersByTimeAsync(50); } };
-  return { s, pass, said, asked, muted, get ears() { return ears; }, get player() { return player!; } };
+  return { s, pass, said, asked, muted, body, get ears() { return ears; }, get player() { return player!; } };
 }
 const end: TurnEvent = { is: "end", ms: { heard: 1, first_sound: 1, all: 1 }, credits: 0 };
 const heard = (words: string, language: "en" | "hi" = "en"): TurnEvent => ({ is: "heard", words, language });
@@ -51,6 +51,19 @@ describe("a lesson", () => {
     expect(at("I'm Taal")).toBe(0); expect(l.said.slice(1, 6)).toEqual(cards.en.squat.moments.map((m) => cards.en.squat.say[m.id].action));
     expect(l.said.slice(6, 14)).toEqual(["Now you. Three, with me. Say stop any time.", "Down", "two", "three", "Hold", "Up", "two", "That's one."]);
     expect(l.said).toContain("One more."); expect(l.said).toContain("And that's the last one."); expect(l.said.at(-1)).toContain("Three done"); expect(l.s.shown.rep).toBe(3);
+  });
+  it("shows it again with its words when nobody can answer \"I don't get it\", and says it can't when they typed it", async () => {
+    const l = lesson({ turn: async function* () { yield { is: "lost", why: "unclear", words: "Say it another way?" }; } }); await inSet(l); l.said.length = 0; l.s.lost("I don't get it"); await l.pass(25);
+    for (const m of cards.en.squat.moments) expect(l.said).toContain(cards.en.squat.say[m.id].action); expect(l.said).not.toContain("Say it another way?"); expect(l.s.shown).toMatchObject({ step: "set", waiting: true, state: "listening" });
+    l.said.length = 0; l.s.type("what is a hinge"); await l.pass(6); expect(l.s.shown.reply).toContain("can't talk freely"); l.s.tap("again"); l.said.length = 0; await l.pass(20); expect(l.said).toEqual([]);
+  });
+  it("says how many it really was when someone ends the set early", async () => {
+    const l = lesson(); await inSet(l); while (l.s.shown.rep < 2) await l.pass(0.1);
+    l.s.type("done"); await l.pass(0.2); expect(l.s.shown.step).toBe("done"); expect(l.said.at(-1)).toContain("One done.");
+  });
+  it("remembers how many it was while the body goes on by itself afterwards", async () => {
+    const l = lesson(); l.s.begin(true); l.s.arrived(); await l.pass(120, () => l.s.shown.step === "done"); l.s.leave(); l.s.left(); expect(l.s.shown).toMatchObject({ state: "away", rep: 3 });
+    l.body.play(cards.en.squat, { reps: 999 }); l.player.start(); await l.pass(12); expect(l.s.shown).toMatchObject({ state: "away", rep: 3, step: "done" });
   });
   it("keeps what they asked for on the screen while the lesson goes on", async () => {
     const l = lesson(); l.s.begin(true); l.s.arrived(); await l.pass(60, () => l.s.shown.step === "demo" && l.s.shown.moment === cards.en.squat.moments[1].id);
@@ -146,6 +159,10 @@ function workout(parts: Part[], o: Parameters<typeof lesson>[0] = {}) {
   return { ...l, get player() { return l.player; }, get ears() { return l.ears; }, sets, felt, swaps };
 }
 describe("a workout", () => {
+  it("writes down the number that was on the screen when they said the set was done", async () => {
+    const l = workout([part("squat", { reps: 8 })]); l.s.begin(true); l.s.arrived();
+    await l.pass(120, () => l.s.shown.step === "set" && l.s.shown.rep === 2 && l.player.frame.clock.moment === cards.en.squat.moments.at(-1)!.id); l.s.tap("done"); await l.pass(0.2); expect(l.sets.at(-1)).toMatchObject({ move: "squat", reps: 2 });
+  });
   it("does every movement in turn, rests between sets, asks how each one felt, and writes it all down", async () => {
     const l = workout([part("sit_to_stand", { warm: true }), part("squat", { sets: 2 }), part("one_arm_row", { kg: 5 })]); l.s.begin(true); l.s.arrived();
     await l.pass(120, () => l.s.shown.step === "felt"); expect(l.s.shown).toMatchObject({ part: 2, parts: 3, set: 2 });
@@ -165,7 +182,7 @@ describe("a workout", () => {
     const l = workout([part("squat", { reps: 8 }), part("sit_to_stand")]); l.s.begin(true); l.s.arrived(); await l.pass(120, () => l.s.shown.step === "set" && l.s.shown.rep === 4);
     l.s.type("done"); await l.pass(0.2); expect(l.sets).toEqual([{ move: "squat", card_version: 1, reps: 3 }]); expect(l.s.shown.step).toBe("felt");
     await l.pass(14); expect(l.s.shown.part).toBe(2); expect(l.felt).toEqual([]);
-    await l.pass(120, () => l.s.shown.step === "set" && l.s.shown.rep === 2); l.s.end(); expect(l.sets.at(-1)).toMatchObject({ move: "sit_to_stand", reps: 1 }); expect(l.s.shown).toMatchObject({ step: "done", state: "leaving" });
+    await l.pass(120, () => l.s.shown.step === "set" && l.s.shown.rep === 2); l.s.end(); expect(l.sets.at(-1)).toMatchObject({ move: "sit_to_stand", reps: 1 }); expect(l.s.shown).toMatchObject({ step: "done", state: "leaving", early: true });
   });
   it("skips a movement without writing down one that was never begun", async () => {
     const l = workout([part("squat", { talk: "full" }), part("sit_to_stand")]); l.s.begin(true); l.s.arrived(); await l.pass(30, () => l.s.shown.step === "demo"); l.s.type("skip"); await l.pass(0.2);
@@ -210,4 +227,92 @@ describe("the lines", () => {
   });
   it("says how close the end is", () => expect([1, 2, 3].map((n) => repLine(n, 3, "en"))).toEqual(["That's one.", "One more.", "And that's the last one."]));
   it("records nothing with a blank still in it", () => { for (const l of ["en", "hi"] as const) { const all = toRecord([cards[l].squat, cards[l].sit_to_stand], l, 5); expect(all.filter((w) => /[{}]/.test(w))).toEqual([]); expect(all.join("").length, l).toBeLessThan(3600); } });
+});
+
+describe("with the camera on", () => {
+  const f = (o: object) => ({ reps: 0, sees: true as const, ready: true, ...o });
+  const CHEST = "Keep your chest up.", LOWER = "Go a little lower.", SIDE = "Turn your side to me.", BLIND = /can't see you/;
+  it("never says it can't see them, whether it goes on before hello, during it, or after", async () => {
+    const a = lesson(); a.s.sees(true); a.s.begin(true); a.s.arrived(); await a.pass(60, () => a.s.shown.step === "set"); expect(a.said.join(" ")).not.toMatch(BLIND); expect(a.said[0]).toBe(cards.en.squat.say[cards.en.squat.moments[0].id].action);
+    const b = lesson(); b.s.begin(true); b.s.arrived(); await b.pass(0.3); expect(b.said[0]).toMatch(BLIND); b.s.sees(true); expect(b.s.shown.step).toBe("demo"); await b.pass(60, () => b.s.shown.step === "set"); expect(b.said.filter((x) => BLIND.test(x))).toHaveLength(1); expect(b.s.shown.step).toBe("set");
+    const c = lesson(); c.s.begin(true); c.s.arrived(); await c.pass(0.3); expect(c.said[0]).toMatch(BLIND); // and without it hello is as it was
+  });
+  it("counts what it saw in this set, and says one thing to change, once", async () => {
+    const l = lesson(); await inSet(l); l.s.sees(true); l.s.saw(f({ reps: 1 })); expect(l.s.shown.eyes).toEqual({ reps: 1, cue: null, blind: null, ready: true }); const { length } = l.said;
+    l.s.saw(f({ reps: 2, cue: "chest" })); await l.pass(3); expect(l.said.slice(length).filter((x) => x === CHEST)).toHaveLength(1); l.s.saw(f({ reps: 2, cue: "chest", ready: true })); await l.pass(3); expect(l.said.filter((x) => x === CHEST)).toHaveLength(1);
+    expect(l.s.shown.step === "set" || l.s.shown.step === "done").toBe(true);
+  });
+  it("when somebody else steps in, shows their own count from the first squat on, also in a later set", async () => {
+    const l = lesson({ parts: [{ move: "squat", reps: 3, sets: 2, rest: 10, talk: "counts" }] }); l.s.begin(true); l.s.arrived(); await l.pass(60, () => l.s.shown.step === "set"); l.s.sees(true); l.s.saw(f({ reps: 3 })); await l.pass(120, () => l.s.shown.step === "set" && l.s.shown.set === 2);
+    l.s.saw(f({ reps: 4 })); expect(l.s.shown.eyes).toMatchObject({ reps: 1 }); l.s.saw(f({ reps: 0, anew: true })); expect(l.s.shown.eyes).toMatchObject({ reps: 0, anew: true }); l.s.saw(f({ reps: 1 })); expect(l.s.shown.eyes).toEqual({ reps: 1, cue: null, blind: null, ready: true });
+  });
+  it("leaves the count that is written down to the lesson", async () => {
+    const onSet = vi.fn(), l = lesson({ onSet, parts: [{ move: "squat", reps: 3, sets: 2, rest: 10, talk: "counts" }] }); l.s.begin(true); l.s.arrived(); await l.pass(60, () => l.s.shown.step === "set"); l.s.sees(true); l.s.saw(f({ reps: 1 }));
+    await l.pass(120, () => l.s.shown.step === "set" && l.s.shown.set === 2); expect(l.s.shown.eyes).toMatchObject({ reps: 0 }); l.s.saw(f({ reps: 3 })); expect(l.s.shown.eyes).toMatchObject({ reps: 2 }); await l.pass(120, () => onSet.mock.calls.length === 2); expect(onSet.mock.calls.map(([d]) => (d as { reps: number }).reps)).toEqual([3, 3]);
+  });
+  it("is silent after stop, while they speak, in a rest, and before the set", async () => {
+    const l = lesson(); l.s.begin(true); l.s.arrived(); await l.pass(1); l.s.sees(true); l.s.saw(f({ cue: "chest" })); await l.pass(2); expect(l.said).not.toContain(CHEST);
+    await l.pass(60, () => l.s.shown.step === "set" && l.s.shown.rep === 1); l.s.tap("stop"); l.s.saw(f({ reps: 1 })); l.s.saw(f({ reps: 2, cue: "lower" })); await l.pass(5); expect(l.said).not.toContain(LOWER);
+    l.s.tap("carry_on"); await l.pass(1); l.ears.sure(); l.s.saw(f({ reps: 2 })); l.s.saw(f({ reps: 3, cue: "chest" })); expect(l.said).not.toContain(CHEST);
+  });
+  it("asks nobody to go lower who asked to stay higher", async () => {
+    const l = lesson({ turn: async function* () { yield { is: "do", order: { do: "nudge", what: "higher" } }; yield end; } }); await inSet(l); l.s.sees(true); l.s.saw(f({ reps: 1 })); l.s.type("this is too deep for my legs"); await l.pass(3);
+    expect(l.player.range.knee_bend).toBeLessThan(0); l.s.tap("carry_on"); await l.pass(1); l.s.saw(f({ reps: 2, cue: "lower" })); await l.pass(3); expect(l.said).not.toContain(LOWER); expect(l.s.shown.eyes).toMatchObject({ reps: 2, cue: null });
+  });
+  it("gives way to a danger sign, and is off from then on", async () => {
+    const l = lesson(); await inSet(l); l.s.sees(true); l.s.saw(f({ reps: 1 })); l.s.type("my chest hurts"); expect(l.s.shown).toMatchObject({ state: "danger", eyes: null }); const { length } = l.said;
+    l.s.saw(f({ reps: 2, cue: "chest" })); l.s.sees(true); l.s.saw(f({ reps: 3, cue: "lower" })); await l.pass(5); expect(l.said.slice(length).filter((x) => x === CHEST || x === LOWER)).toEqual([]); expect(l.s.shown.eyes).toBeNull();
+  });
+  it("says how to stand when it can't tell, not again and again, and corrects nothing then", async () => {
+    const l = lesson(); await inSet(l); l.s.sees(true); l.s.saw(f({ sees: "not_side", ready: false })); await l.pass(3); l.s.saw(f({})); l.s.saw(f({ sees: "not_side" })); await l.pass(3); expect(l.said.filter((x) => x === SIDE)).toHaveLength(1); expect(l.s.shown.eyes).toMatchObject({ blind: "not_side", cue: null });
+  });
+  it("tells our server the count and the one thing, and only while it is on", async () => {
+    const l = lesson({ turn: async function* () { yield end; } }); await inSet(l); l.s.type("why do my heels lift"); await l.pass(1); expect(l.asked[0]).not.toHaveProperty("eyes");
+    l.s.sees(true); l.s.saw(f({ reps: 2, cue: "lower" })); l.s.type("am I low enough"); await l.pass(1); expect(l.asked[1].eyes).toEqual({ reps: 2, cue: "lower", clear: true }); l.s.sees(false); l.s.type("and now"); await l.pass(1); expect(l.asked[2]).not.toHaveProperty("eyes");
+  });
+});
+
+describe("a server that never answers", () => {
+  const never = () => new Promise<never>(() => {});
+  /** Says these events, and then nothing at all any more, not even an end. It doesn't hear that nobody waits for it, like a line that has died. */
+  const dies = (...first: TurnEvent[]) => async function* () { yield* first; await never(); };
+  it("isn't waited for longer than a quarter of a minute: the coach says so, and the number is where it was", async () => {
+    const l = lesson({ turn: dies() }); await inSet(l); l.said.length = 0; l.s.type("which leg should I use"); await l.pass(12);
+    expect(l.s.shown).toMatchObject({ state: "thinking", rep: 2 });
+    await l.pass(8); expect(l.said.join()).toContain("can't talk freely"); expect(l.s.shown).toMatchObject({ step: "set", state: "listening", waiting: true, rep: 2 }); expect(l.s.shown.reply).toContain("can't talk freely");
+    // Nobody has checked what they said, so nobody is counted on without a tap.
+    await l.pass(20); expect(l.s.shown).toMatchObject({ waiting: true, rep: 2 }); expect(l.player.frame.phase).not.toBe("moving");
+    l.s.tap("carry_on"); await l.pass(0.2); expect(l.player.frame.phase).toBe("moving"); await l.pass(60, () => l.s.shown.step === "done"); expect(l.s.shown.rep).toBe(3);
+  });
+  it("still counts a danger sign that comes after that", async () => {
+    let tell = () => {}; const l = lesson({ turn: async function* () { await new Promise<void>((ok) => { tell = ok; }); yield { is: "danger", sign: "emergency", words: "Stop now.", call: [] } as unknown as TurnEvent; } });
+    await inSet(l); l.s.type("my left arm feels odd"); await l.pass(22); expect(l.s.shown.waiting).toBe(true); l.s.tap("carry_on"); await l.pass(1); expect(l.player.frame.phase).toBe("moving");
+    tell(); await l.pass(0.3); expect(l.s.shown).toMatchObject({ state: "danger", danger: "emergency", reply: "Stop now." }); expect(l.player.frame.phase).not.toBe("moving");
+  });
+  it("doesn't cut off an answer that keeps coming, however long it takes", async () => {
+    const l = lesson({ turn: async function* () { yield heard("tell me about the hips"); for (let n = 0; n < 4; n++) { await new Promise((ok) => setTimeout(ok, 9_000)); yield { is: "say", n, words: `Part ${n}.` }; yield { is: "sound", n, mime: "audio/pcm", base64: "AAAA" }; } yield end; } });
+    await inSet(l); l.s.type("tell me about the hips"); await l.pass(37); expect(l.s.shown.reply).toBe("Part 0. Part 1. Part 2. Part 3."); expect(l.said.join()).not.toContain("can't talk freely");
+  });
+  it("goes on after half an answer, without taking back what was said", async () => {
+    const l = lesson({ turn: dies(heard("where do I look"), { is: "say", n: 0, words: "Straight ahead." }, { is: "sound", n: 0, mime: "audio/pcm", base64: "AAAA" }) });
+    await inSet(l); l.s.type("where do I look"); await l.pass(5); expect(l.s.shown.reply).toBe("Straight ahead."); await l.pass(25, () => l.player.frame.phase === "moving"); expect(l.player.frame.phase).toBe("moving"); expect(l.said.join()).not.toContain("can't talk freely");
+  });
+  it("shows the movement again when it was \"I don't get it\"", async () => {
+    const l = lesson({ turn: dies() }); await inSet(l); l.said.length = 0; l.s.lost("I don't get it"); await l.pass(45); expect(l.said).toContain(cards.en.squat.say[cards.en.squat.moments[0].id].action); expect(l.s.shown).toMatchObject({ step: "set", waiting: true });
+  });
+});
+
+describe("a set that is said to be done", () => {
+  const sets = () => { const told: { reps?: number; counted: boolean }[] = []; const l = lesson({ parts: [{ move: "squat", reps: 6, sets: 2, rest: 5, talk: "counts" }], onSet: (d, counted) => told.push({ reps: d.reps, counted }) }); return { l, told }; };
+  it("before one was counted is told as such, and it isn't all that was planned", async () => {
+    const { l, told } = sets(); l.s.begin(false); l.s.arrived(); await l.pass(60, () => l.s.shown.step === "set"); l.s.tap("done"); await l.pass(0.3);
+    expect(told).toEqual([{ reps: 1, counted: false }]); expect(l.s.shown.early).toBe(true);
+  });
+  it("after some were counted keeps their number", async () => {
+    const { l, told } = sets(); l.s.begin(false); l.s.arrived(); await l.pass(90, () => l.s.shown.step === "set" && l.s.shown.rep === 3); await l.pass(0.3); l.s.tap("done"); await l.pass(0.3);
+    expect(told[0]).toMatchObject({ counted: true }); expect(told[0].reps).toBeGreaterThan(1); expect(l.s.shown.early).toBe(true);
+  });
+  it("is all of it when every one was counted to the end", async () => {
+    const { l, told } = sets(); l.s.begin(false); l.s.arrived(); await l.pass(300, () => l.s.shown.step === "felt" || l.s.shown.step === "done"); expect(told).toEqual([{ reps: 6, counted: true }, { reps: 6, counted: true }]); expect(l.s.shown.early).toBe(false);
+  });
 });

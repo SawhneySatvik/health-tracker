@@ -12,6 +12,8 @@ const AGENT = ` wss://*.sarvam.ai${process.env.TAAL_MODE === "sample" && !proces
 const config: NextConfig = {
   transpilePackages: ["@taal/sarvam-router", "@taal/cards", "@taal/body", "@taal/rules", "@taal/store"],
   poweredByHeader: false,
+  // Only a setting with a value lets the builder leave the story out. Without one, a build with the story off would still carry its styles.
+  env: { NEXT_PUBLIC_TAAL_STORY: process.env.NEXT_PUBLIC_TAAL_STORY ?? "off" },
   // Nobody may show Taal inside their own page, and only Taal's own pages may ask for the microphone or the camera.
   headers: async () => [
     { source: "/(.*)", headers: [{ key: "X-Content-Type-Options", value: "nosniff" }, { key: "X-Frame-Options", value: "DENY" }, { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" }, { key: "Permissions-Policy", value: "microphone=(self), camera=(self), geolocation=()" }, ...built()] },
@@ -23,7 +25,7 @@ const config: NextConfig = {
     { source: "/sw.js", headers: [{ key: "Cache-Control", value: "no-cache, no-store, must-revalidate" }, { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self'" }] },
   ],
   // These read the movement cards from disk while they run, so the files go along with them.
-  outputFileTracingIncludes: Object.fromEntries(["/api/turn", "/api/line/*", "/api/home", "/api/mcp"].map((r) => [r, ["./content/moves/*", "./content/breaths/*", "./content/approved.json"]])),
+  outputFileTracingIncludes: Object.fromEntries(["/api/turn", "/api/line/*", "/api/home", "/api/mcp", "/api/buddy", "/api/buddy/with"].map((r) => [r, ["./content/moves/*", "./content/breaths/*", "./content/approved.json"]])),
 };
 
 export default config;

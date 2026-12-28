@@ -50,6 +50,11 @@ describe("shapes of a log in the database", () => {
 });
 
 describe("sending", () => {
+  it("takes a night that came from Google Health, and refuses a source it doesn't know", async () => {
+    const night = line({ kind: "sleep", data: { hours: 5.8 }, source: "google_health", sure: "confirmed" }), odd = line({ kind: "sleep", data: { hours: 5.8 }, source: "watch" as never });
+    expect(await send([night, odd])).toEqual([{ id: night.id, ok: true }, { id: odd.id, ok: false, why: "23514" }]);
+    expect((await since(null)).lines.map((l) => l.source)).toEqual(["google_health"]);
+  });
   it("changes nothing the second time", async () => {
     const a = line();
     expect(await send([a])).toEqual([{ id: a.id, ok: true }]);

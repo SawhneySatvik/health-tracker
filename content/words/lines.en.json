@@ -46,7 +46,19 @@
     "calm_soft": "Soften your jaw. Let your shoulders drop.",
     "calm_slow": "Let each breath out be longer.",
     "calm_alone": "Now go on without me.",
-    "calm_night": "Sleep well."
+    "calm_night": "Sleep well.",
+    "nudge_from": "Your buddy says:",
+    "nudge_go": "Shall we move a little today?",
+    "nudge_proud": "Well done! That made me happy.",
+    "nudge_here": "I'm with you.",
+    "nudge_rest": "Rest well today.",
+    "nudge_kind": "No hurry. Three easy minutes when you feel like it.",
+    "nudge_thanks": "Thank you! That did me good.",
+    "welcome_back": "Good to see you. Three easy minutes?",
+    "see_chest": "Keep your chest up.",
+    "see_lower": "Go a little lower.",
+    "see_cut_off": "Step back, until your head and feet are in the picture.",
+    "see_not_side": "Turn your side to me."
   },
   "setup": {
     "goal": "What would you like more of? Moving most days, getting stronger, losing weight slowly, calm and sleep, or looking after a condition?",
@@ -67,6 +79,42 @@
     "person": "Who will move with you on the screen, a woman or a man?",
     "over": "That's everything. Here is your first week."
   },
-  "numbers": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"],
-  "counts": { "down": "Down", "two": "two", "three": "three", "four": "four", "hold": "Hold", "up": "Up", "lean": "Lean", "stand": "Stand", "in": "In", "out": "Out", "back": "Back", "push": "Push", "five": "five", "six": "six" }
+  "numbers": [
+    "one",
+    "two",
+    "three",
+    "four",
+    "five",
+    "six",
+    "seven",
+    "eight",
+    "nine",
+    "ten",
+    "eleven",
+    "twelve",
+    "thirteen",
+    "fourteen",
+    "fifteen",
+    "sixteen",
+    "seventeen",
+    "eighteen",
+    "nineteen",
+    "twenty"
+  ],
+  "counts": {
+    "down": "Down",
+    "two": "two",
+    "three": "three",
+    "four": "four",
+    "hold": "Hold",
+    "up": "Up",
+    "lean": "Lean",
+    "stand": "Stand",
+    "in": "In",
+    "out": "Out",
+    "back": "Back",
+    "push": "Push",
+    "five": "five",
+    "six": "six"
+  }
 }

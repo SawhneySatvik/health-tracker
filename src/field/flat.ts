@@ -10,8 +10,10 @@ export function flatField(host: HTMLElement, start: { light: Light }): Field {
   img.alt = "";
   img.className = "flat";
   let light = start.light, place: PlaceId | null = null, here = 0, body: Live | null = null;
-  const tall = matchMedia(TALL), missing = new Set<(p: PlaceId) => void>(), moves = new Set<(n: number) => void>(), followers = new Set<(s: number) => void>();
-  img.onerror = () => { const lost = place; img.remove(); if (lost) missing.forEach((tell) => tell(lost)); };
+  const tall = matchMedia(TALL), missing = new Set<(p: PlaceId) => void>(), moves = new Set<(n: number) => void>(), followers = new Set<(s: number) => void>(), losers = new Set<(p: ReadonlySet<PlaceId>) => void>(), gone = new Set<PlaceId>();
+  const tellLost = () => losers.forEach((tell) => tell(new Set(gone)));
+  img.onerror = () => { const lost = place; img.remove(); if (lost) { missing.forEach((tell) => tell(lost)); gone.add(lost); tellLost(); } };
+  img.onload = () => { if (place && gone.delete(place)) tellLost(); };
 
   const show = (to: PlaceId | null) => {
     if (to === place && img.dataset.light === light) return;
@@ -38,10 +40,12 @@ export function flatField(host: HTMLElement, start: { light: Light }): Field {
     go(to, o = {}) { show(to); o.landed?.(); return Promise.resolve(); },
     hold(from, to, k) { show(k < 0.5 ? from : to); },
     light(to) { light = to; show(place); },
-    ready() {}, live(to) { body?.canvas.remove(); body = to; if (to && place === "live") { place = null; show("live"); } }, words() {}, keep() {}, back() {}, over() {}, speed() {}, calm() {},
+    ready() {}, stood() {}, live(to) { body?.canvas.remove(); body = to; if (to && place === "live") { place = null; show("live"); } }, words() {}, keep() {}, back() {}, over() {}, speed() {}, calm() {},
     clear(on) { img.hidden = on; if (body) body.canvas.hidden = on; },
     follow(tell) { followers.add(tell); return () => { followers.delete(tell); }; },
     onMissing(tell) { missing.add(tell); return () => { missing.delete(tell); }; },
+    onLost(tell) { tell(new Set(gone)); losers.add(tell); return () => { losers.delete(tell); }; },
+    again() { const at = place; gone.clear(); tellLost(); place = null; img.removeAttribute("src"); show(at); return Promise.resolve(); },
     pixels: () => new Float32Array(),
     orb, get tall() { return tall.matches; }, kind: "flat", measure: () => 0,
     close() { cancelAnimationFrame(raf); img.remove(); body?.canvas.remove(); followers.clear(); },

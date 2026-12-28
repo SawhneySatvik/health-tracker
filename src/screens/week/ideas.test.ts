@@ -18,5 +18,6 @@ describe("what a specialist said, on the page", () => {
     for (const rule of ["minutes", "against:health", "you_asked", "already_done", "reason:goal:lose", "reason:none", "one_change", "after_food", "sleep:5.5", "too_late", "unknown_day", "unknown_id", "cant_change", "not_in_plan", "already_there", "already_light", "rest:chest", "kit", "food", "gentle_only", "doctor_first", "today_over", "caution:knee", "not_today:pregnant", "ask_doctor:heart"]) for (const [say, w] of [[E, "en"], [H, "hi"]] as const) { const s = of("dropped", rule, say); expect(s.length, `${w} ${rule}`).toBeGreaterThan(12); expect(s, rule).not.toMatch(/[_{}:]\w|\{|undefined/); }
   });
   it("says the minutes when a day is too full", () => expect(noWords(withMinutes("minutes", 20), E)).toBe("It wouldn’t fit in your 20 minutes."));
+  it("says the minutes of a watch as somebody would", () => { expect(reasons(["sleep:4.6667"], E)).toEqual(["You slept 4.7 hours, so today is lighter."]); expect(reasons(["sleep:5"], E)[0]).toContain("5 hours"); });
   it("has words for every reason a specialist may leave in the plan", () => { for (const say of [E, H]) for (const why of ["sleep:5.5", "pain:knee", "worked:chest", "mood:low", "gentle", "goal:manage", "protein_low"]) expect(reasons([why], say), why).toHaveLength(1); expect(reasons(["mood:good", "pain:zebra"], E)).toEqual([]); });
 });

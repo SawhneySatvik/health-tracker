@@ -3,6 +3,7 @@
 import { addDays, dayOf, type DeviceStore } from "@taal/store";
 import { useEffect } from "react";
 import { PlanAnswer, type PlanAsk, type PlanIdea } from "@/plan-turn";
+import { useExample } from "./example";
 import { askOf, due, mark, seenNow, settle } from "./ideas";
 import type { Held } from "./person";
 import { heldBy, openTaal, type Taal } from "./taal";
@@ -33,7 +34,7 @@ export async function meet(store: DeviceStore, look: () => Held | null, language
 let sitting = false;
 /** Lets the specialists look when there is something new and a signal. Belongs on the pages where the plan is shown, never in a workout. */
 export function useCouncil(held: Held | null, taal: Taal, language: string) {
-  const waiting = held && taal.store && !sitting ? due(held, taal.plan, taal.store.council().tried).join() : "";
+  const example = useExample(), waiting = held && taal.store && !example && !sitting ? due(held, taal.plan, taal.store.council().tried).join() : "";
   useEffect(() => {
     if (!waiting || !held) return;
     const go = () => {

@@ -31,7 +31,15 @@ const TABLES: Record<string, { row: Record<string, unknown>; change: string; own
   testers: { row: {}, change: "stopped_at = now()", owner: [] },
 };
 /** Tables with no person in them. Only our server may touch the first; the rest are reached through functions alone. */
-const OURS = { "public.calls": ["read", "add", "change", "remove"], "private.call_counts": [], "private.call_holds": [], "private.call_places": [], "private.evenings": [], "private.used_numbers": [], "private.voices_at_sarvam": [] };
+const OURS = { "public.calls": ["read", "add", "change", "remove"], "private.call_counts": [], "private.call_holds": [], "private.call_places": [], "private.evenings": [], "private.used_numbers": [], "private.voices_at_sarvam": [],
+  "private.link_uses": [], "private.nudges": [], "private.old_links": [], "private.pair_days": [], "private.pair_sides": [], "private.pairs": [],
+  "private.push_addresses": [], "private.push_people": [], "private.push_sent": [], "private.ring_calls": [], "private.ring_people": [], "private.together": [] };
+
+/** For the buddy, notifications and moving together: what a person may ask for themself, and what only our server may, for a link or a notification. */
+const BUDDY = {
+  person: ["change_buddy", "invite_buddy", "move_together", "my_buddy", "new_buddy_link", "nudge_buddy", "push_days", "push_hold", "push_look", "push_off", "push_on", "push_times", "ring_look", "ring_off", "ring_on", "ring_spare", "saw_nudges", "show_buddy", "stop_buddy", "take_invitation"],
+  server: ["link_look", "link_nudge", "link_push", "link_push_on", "link_saw", "link_stop", "link_together", "link_yes", "push_done", "push_due", "push_nudge", "ring_done", "ring_due"],
+};
 
 const insert = (table: string, row: Record<string, unknown>) => ({
   sql: `insert into public.${table} (${Object.keys(row).map((k) => `"${k}"`).join()}) values (${Object.keys(row).map((_, i) => `$${i + 1}`).join()})`,
@@ -89,8 +97,8 @@ describe("who can reach a row", () => {
   it("lets a person use only these functions, and our server only these", async () => {
     const may = async (role: string) => (await db.query<{ name: string }>("select n.nspname || '.' || p.proname as name from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname in ('public', 'private') and has_function_privilege($1, p.oid, 'execute') order by 1", [role])).rows.map((r) => r.name);
     const checks = ["private.are_times", "private.entry_shape", "private.fits", "private.is_guest", "private.is_zone", "private.shared_shape"];
-    expect(await may("authenticated")).toEqual(["private.agreed", ...checks, "private.still_here", "public.add_entries", "public.delete_everything", "public.entries_since", "public.everything", "public.my_account", "public.my_settings", "public.send_entries", "public.share_things"]);
-    expect(await may("service_role")).toEqual([...checks, "public.check_evening", "public.claim_evening", "public.drop_voice", "public.end_evening", "public.evening_done", "public.free_evening", "public.keep_voice", "public.reserve_call", "public.settle_call", "public.spent_on_calls", "public.start_evening", "public.take_place", "public.use_number", "public.voice_deleted", "public.voice_of", "public.voices_to_delete", "public.wipe_old_words"]);
+    expect(await may("authenticated")).toEqual(["private.agreed", ...checks, "private.still_here", ...["add_entries", "delete_everything", "entries_since", "everything", "my_account", "my_settings", "send_entries", "share_things", ...BUDDY.person].sort().map((f) => `public.${f}`)]);
+    expect(await may("service_role")).toEqual([...checks, ...["check_evening", "claim_evening", "drop_voice", "end_evening", "evening_done", "free_evening", "keep_voice", "reserve_call", "settle_call", "spent_on_calls", "start_evening", "take_place", "use_number", "voice_deleted", "voice_of", "voices_to_delete", "wipe_old_words", ...BUDDY.server].sort().map((f) => `public.${f}`)]);
   });
 
   it("never lets a row change hands", async () => {

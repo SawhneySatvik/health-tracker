@@ -2,6 +2,7 @@
 @keyframes come { from { opacity: 0; translate: 0 8px; } }
 .main h1 { outline: none; }
 .main .as { font-size: 1.0625rem; margin: 14px 0 0; overflow-wrap: anywhere; }
+.main .back { margin: 12px 0 0; padding-left: 14px; box-shadow: inset 2px 0 0 var(--lit); font-size: 1.0625rem; line-height: 1.45; color: var(--ink); }
 .main .note { font-size: var(--small); line-height: 1.45; margin: 20px 0 0; }
 .main .stop { color: var(--stop); }
 .main .as + p { margin-top: 14px; }

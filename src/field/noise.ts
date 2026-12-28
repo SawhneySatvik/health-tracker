@@ -19,14 +19,14 @@ vec2 curl(vec2 p){float e=.35;return vec2(n(p+vec2(0,e))-n(p-vec2(0,e)),n(p-vec2
 float raw(vec2 p){
   float a=mix(p.y*.0017,p.x*.0045,tall);
   float w=n(vec2(a*1.9,t*.035))*.58+n(vec2(a*5.3+9.,t*.06))*.28+n(vec2(a*15.,t*.1+4.))*.14-.5;
-  float v=(mix(p.x/S.x-.425-.075*back,.470-.62*back-p.y/S.y,tall)+w*mix(.19,.10,tall))/mix(.19,.13,tall);
+  float v=(mix(p.x/S.x-.475-.075*back,.470-.62*back-p.y/S.y,tall)+w*mix(.19,.10,tall))/mix(.19,.13,tall);
   float room=mix((p.x-keep)/(S.x*.17)+w*.22*smoothstep(keep,keep+S.x*.08,p.x),(keep-p.y)/(S.y*.085)+w*.5*smoothstep(keep,keep-S.y*.04,p.y),tall);
   return min(v,room);
 }
 float solid(vec2 p){return clamp(raw(p),0.,1.);}
-// The picture is a square that covers its half and hangs from the top, so a wide half never cuts off a head.
+// The picture is a square that covers its half of the page and hangs from the top, so a wide half never cuts off a head.
 vec2 uv(vec2 p){
-  vec2 b=mix(vec2(S.x*.60,S.y),vec2(S.x,S.y*.50),tall),o=mix(vec2(S.x*.40,0.),vec2(0.),tall);
+  vec2 b=mix(vec2(S.x*.50,S.y),vec2(S.x,S.y*.50),tall),o=mix(vec2(S.x*.50,0.),vec2(0.),tall);
   float m=max(b.x,b.y);
   return clamp((p-o-vec2(b.x,m)*.5)/m+.5,0.,1.);
 }

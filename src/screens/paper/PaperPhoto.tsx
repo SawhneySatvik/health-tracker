@@ -45,7 +45,7 @@ function Sheet({ profile, save, onClose }: Props & { onClose: () => void }) {
       <input type="file" accept="image/*" {...(camera && { capture: "environment" as const })} onChange={(e) => { void take(e.target.files?.[0]); e.target.value = ""; }} />{say(camera ? "paper.take" : "paper.pick")}
     </label>
   );
-  const close = () => box.current?.close(), head = (text: string, role?: "status") => <h1 ref={title} tabIndex={-1} role={role}>{text}</h1>, write = <Button onClick={close}>{say("paper.type")}</Button>;
+  const close = () => box.current?.close(), head = (text: string, role?: "status") => <h1 ref={title} tabIndex={-1}>{role ? <span role={role}>{text}</span> : text}</h1>, write = <Button onClick={close}>{say("paper.type")}</Button>;
   const note = <p className={css.note}>{say("paper.note")}</p>;
 
   return (

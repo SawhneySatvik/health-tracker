@@ -9,7 +9,7 @@ import { shortDays } from "../shell/languages";
 
 type Shown = Planned & { id?: string; state?: string };
 /** Seven days. One opens at a time, with what is in it and why. */
-export function WeekList({ items, start, today, cards, small, open: first = null, edit, foot, onOpen }: { items: readonly Shown[]; start: string; today?: string; cards: readonly Card[]; small?: SmallWords; open?: string | null; /** What can be done with one line that is still to come. */ edit?: (item: Shown) => ReactNode; foot?: (day: string) => ReactNode; onOpen?: (day: string | null) => void }) {
+export function WeekList({ items, start, today, closed, cards, small, open: first = null, lit, edit, foot, onOpen, onPick }: { items: readonly Shown[]; start: string; today?: string; /** A day whose lines stay as they are, though it isn't past: moving is over for today after a danger sign. */ closed?: string; cards: readonly Card[]; small?: SmallWords; open?: string | null; /** The lines that were changed just now. */ lit?: ReadonlySet<string>; /** What can be done with one line that is still to come. */ edit?: (item: Shown) => ReactNode; foot?: (day: string) => ReactNode; onOpen?: (day: string | null) => void; /** Another line was tapped, or the same one again. */ onPick?: () => void }) {
   const { say, language } = useWords(), [open, setOpen] = useState<string | null>(first), [picked, setPicked] = useState<string | null>(null);
   const flip = (day: string) => { const next = open === day ? null : day; setOpen(next); setPicked(null); onOpen?.(next); };
   const name = shortDays(language);
@@ -24,8 +24,8 @@ export function WeekList({ items, start, today, cards, small, open: first = null
             </button>
             <div className={css.day} inert={open !== day}>
               <div>
-                <ul>{mine.map((i, k) => { const w = wordsOf(i, cards, say, small); const can = edit && i.id && i.state === "to_do" && i.kind !== "rest" && (!today || day >= today), on = can && picked === i.id;
-                  return <li key={i.id ?? k} data-done={i.state === "done" || undefined}>{can ? <button type="button" aria-expanded={Boolean(on)} onClick={() => setPicked(on ? null : i.id!)}>{w.name}</button> : <span>{w.name}</span>}<small>{w.much}</small>{on && <div className={css.edit}>{edit(i)}</div>}</li>; })}</ul>
+                <ul>{mine.map((i, k) => { const w = wordsOf(i, cards, say, small); const can = edit && i.id && i.state === "to_do" && i.kind !== "rest" && (!today || day >= today) && day !== closed, on = can && picked === i.id;
+                  return <li key={i.id ?? k} data-done={i.state === "done" || undefined} data-lit={(i.id && lit?.has(i.id)) || undefined}>{can ? <button type="button" aria-expanded={Boolean(on)} onClick={() => { setPicked(on ? null : i.id!); onPick?.(); }}>{w.name}</button> : <span>{w.name}</span>}<small>{w.much}</small>{on && <div className={css.edit}>{edit(i)}</div>}</li>; })}</ul>
                 <ul className={css.why}>{why.map((w) => <li key={w}>{w}</li>)}</ul>
                 {foot && (!today || day >= today) && foot(day)}
               </div>

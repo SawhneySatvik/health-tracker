@@ -4,7 +4,7 @@
 //   node tests/papers.mjs --again ...     the answers of the last run once more, in four sizes, day and night, English and Hindi. Costs nothing
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { person } from "./days.browser.mjs";
-import { openBrowser, settle, windowFor } from "./pictures.browser.mjs";
+import { answering, openBrowser, settle, windowFor } from "./pictures.browser.mjs";
 
 const PAPERS = {
   typed: { is: "read", offers: ["Telma", "Glycomet GP", "Zentorva"], unknown: ["Zentorva"], unsure: 0, stop: 1 },
@@ -20,7 +20,7 @@ const shown = (page) => page.locator("dialog").getAttribute("data-step"), done =
 
 /** Setup, up to the page about medicines. */
 async function toMedicines(m) {
-  const exact = (label) => m.page.locator("main").getByRole("button", { name: label, exact: true }).first().click();
+  const exact = answering(m.page);
   await m.open("/setup"); for (const label of ["To get stronger", "Next", "4", "20", "Next", "At home", "Next", "Vegetarian", "Next", "None of these", "Yes, mostly", "Next"]) await exact(label);
   await m.page.getByRole("button", { name: "Photo of a prescription or diet chart" }).click();
 }

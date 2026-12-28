@@ -3,6 +3,7 @@ import { useCallback, useSyncExternalStore } from "react";
 import en from "../../../content/words/en.json";
 import { LANGUAGE_KEY as KEY } from "./head";
 import { LANGUAGES, webName, type LanguageId, type Taught } from "./languages";
+import { fill } from "./say";
 
 export type WordKey = keyof typeof en;
 type Words = Record<WordKey, string>;
@@ -54,8 +55,7 @@ function subscribe(tell: () => void) {
   return () => { listeners.delete(tell); };
 }
 
-/** "{done} of 7" with its blanks filled in. */
-export const fill = (text: string, blanks: Record<string, string | number> = {}) => text.replace(/\{(\w+)\}/g, (whole, name: string) => String(blanks[name] ?? whole));
+export { fill };
 
 export function useWords(): { say: Say; language: LanguageId } {
   const { words, language } = useSyncExternalStore(subscribe, () => now, () => first);

@@ -29,7 +29,7 @@ export function checks() {
       if (/auto|scroll|hidden|clip/.test(style.overflowX) && e !== document.body && e !== document.documentElement) scrolls = true;
       if (/auto|scroll|hidden|clip/.test(style.overflowY) && e !== document.body && e !== document.documentElement) {
         const r = e.getBoundingClientRect(), shows = Math.min(box.bottom, r.bottom) - Math.max(box.top, r.top);
-        if (shows <= 1) opacity = 0; else if (shows < box.height - 5) half = true;
+        if (shows <= 1) opacity = 0; else if (shows < box.height - 5 && !(/auto|scroll/.test(style.overflowY) && e.scrollTop > 0)) half = true; // a list that has been scrolled always cuts a row somewhere. One at its start must not
       }
       const back = read(style.backgroundColor);
       if (!under && back[3] > 0) { layers.push(back); if (back[3] > 0.99) under = true; }

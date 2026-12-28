@@ -1,22 +1,29 @@
 // Who the rules are planning for, put together from what this device holds. Nothing here leaves the device.
 import type { Card } from "@taal/cards";
 import { allowed, change, conditionsOf, factsOf, forToday, makeWeek, ON_REQUEST, readDose, rowOf, sessionsOf, type Item, type Person, type PlanChange, type Shelf, type Small, type Verdict } from "@taal/rules";
-import { addDays, dayOf, marksNow, newId, wholeSetup, type Entry, type PlanItem, type Profile } from "@taal/store";
+import { addDays, dayOf, marksNow, newId, overUntil, wholeSetup, type Entry, type PlanItem, type Profile } from "@taal/store";
 
 export interface Held { profile: Profile; entries: Entry[]; now: Date; zone: string; cards: readonly Card[]; small?: Small[] }
 const find = (cards: readonly Card[]) => (id: string) => cards.find((c) => c.id === id) ?? null;
 
+/** By the year alone, the way it was asked. */
+export const underAge = (p: Pick<Profile, "birth_year"> | null | undefined, now: Date): boolean => typeof p?.birth_year === "number" && now.getFullYear() - p.birth_year < 18;
 export function personOf({ profile, entries, now, zone, cards }: Held): Person {
   const who = {
-    setup: wholeSetup(profile.setup, zone), concerns: profile.concerns, medicines: profile.medicines, marks: marksNow(profile.marks, +now),
+    setup: wholeSetup(profile.setup, zone), concerns: profile.concerns, medicines: profile.medicines, marks: marksNow(profile.marks, +now).filter((m) => m !== "quiet" && m !== "still"), // those two are about what rings, and no rule asks for them
     age: profile.birth_year ? now.getFullYear() - profile.birth_year : null,
   };
-  return { ...who, facts: factsOf(who, entries, now, find(cards)) };
+  const facts = factsOf(who, entries, now, find(cards));
+  // Taal is for adults. A plan made before the year was put right offers nothing but breathing, on every page.
+  return { ...who, facts: underAge(profile, now) ? { ...facts, gate: "doctor" } : facts };
 }
 export const shelfOf = ({ entries, cards, small }: Held): Shelf => ({ cards: [...cards], small, past: (move) => sessionsOf(entries, move) });
 
 export const toPlan = (items: Item[]): PlanItem[] => items.map((i) => ({ ...i, id: newId(), state: "to_do", entry_id: null }));
 export const toItem = ({ day, slot, kind, what, why }: PlanItem): Item => ({ day, slot, kind: kind as Item["kind"], what, why });
+
+/** After a danger sign no page offers movement any more that day, and the body on it stands still. */
+export const overToday = (p: Pick<Profile, "marks"> | null | undefined, now: Date): boolean => Boolean(p && marksNow(p.marks, +now).includes("today_over"));
 
 /** Seven days from today, by rules alone. */
 export const newWeek = (held: Held, start = dayOf(held.now, held.zone)): PlanItem[] => toPlan(makeWeek(personOf(held), start, shelfOf(held)));
@@ -88,5 +95,5 @@ export function forLesson(held: Held): { gate: Person["facts"]["gate"]; careful:
   };
 }
 
-/** Ends today's workouts until the day turns over at 4 am. */
-export const overUntil = (now: Date, zone: string): string => { const next = addDays(dayOf(now, zone), 1); for (let h = 0; h < 30; h++) { const t = new Date(+now + h * 3_600_000); if (dayOf(t, zone) === next) return new Date(+t).toISOString(); } return new Date(+now + 86_400_000).toISOString(); };
+/** Ends today's workouts until the day turns over at 4 am, and for 8 hours at least. */
+export { overUntil };

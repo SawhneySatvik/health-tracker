@@ -12,6 +12,8 @@
 .all > .like { color: var(--ink); }
 .all .note { font-size: var(--small); margin-top: 18px; }
 .do { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+/* the next thing isn't under the edge of the screen when it comes */
+.do { scroll-margin-block: 24px; }
 .foot { height: 1px; }
 
 .field { display: block; margin-top: 20px; }

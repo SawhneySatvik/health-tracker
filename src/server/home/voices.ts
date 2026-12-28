@@ -8,9 +8,11 @@ import { readLog, sarvam } from "../log/read.ts";
 import type { Form } from "./brain.ts";
 import type { HomeVoices } from "./turn.ts";
 
+/** Medicines go along as words to listen for, so that they are heard right. Not from Mind: there only the words and the name leave. */
+export const listenFor = (ask: Pick<HomeAsk, "realm" | "medicines">): string[] => (ask.realm === "mind" ? [] : ask.medicines.filter((m) => m.active).map((m) => m.name.split(/\s/)[0]));
 /** The real outside for talk at home: Sarvam, through the one router. */
 export const homeVoices = (caller: Caller, ask: HomeAsk): HomeVoices => ({
-  hear: (sound, language, u) => hear(caller, sound, language, u, ask.medicines.filter((m) => m.active).map((m) => m.name.split(/\s/)[0])),
+  hear: (sound, language, u) => hear(caller, sound, language, u, listenFor(ask)),
   danger: (words, u) => modelCheck(words, caller, { signal: u.signal, deadline: u.deadline }, ask.realm === "mind" ? "mind" : "home"),
   speak: (words, language, u) => speak(caller, words, language, u),
   async answer(t, u) {

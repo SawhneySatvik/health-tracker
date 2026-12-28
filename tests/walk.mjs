@@ -3,7 +3,7 @@
 //   node tests/walk.mjs [http://127.0.0.1:3310] [--no-3d]     with --no-3d, on a device that can't draw 3D
 import { inflateSync } from "node:zlib";
 import { person } from "./days.browser.mjs";
-import { openBrowser } from "./pictures.browser.mjs";
+import { answering, openBrowser } from "./pictures.browser.mjs";
 
 const args = process.argv.slice(2), no3d = args.includes("--no-3d"), url = args.find((a) => a.startsWith("http")) ?? "http://127.0.0.1:3310", browser = await openBrowser(), out = new URL("./pictures/walk", import.meta.url).pathname; let missed = 0;
 
@@ -27,13 +27,13 @@ async function drawn(page, clip) {
 for (const phone of [false, true]) {
   console.log(phone ? "\nphone" : "laptop");
   const m = await person(browser, { url, name: `${no3d ? "no3d-" : ""}${phone ? "phone" : "laptop"}`, phone, no3d, out }), clip = phone ? { x: 20, y: 90, width: 350, height: 170 } : { x: 760, y: 120, width: 440, height: 520 };
-  const main = m.page.locator("main"), exact = (label) => main.getByRole("button", { name: label, exact: true }).first().click();
+  const main = m.page.locator("main"), exact = answering(m.page);
   const here = async (where) => { await m.wait(4500); const share = await drawn(m.page, clip); m.check(`${where}: the body is on the screen (${(share.all * 100).toFixed(0)}% drawn, ${(share.warm * 100).toFixed(1)}% warm)`, share.all > 0.25 && share.warm > 0.008); await m.shot(where.replace(/\W+/g, "-")); };
   try {
     await m.open("/"); await m.wait(2500); await m.tap("Try one minute"); await here("first page to one minute");
     await m.tap("None of these"); await m.until(async () => (await m.panel()).length > 20); await here("the coach comes");
     await m.tap("Done", m.page.locator("[role=dialog]")); await m.wait(1500); await m.tap("Look around"); await here("one minute to home");
-    await m.tap("Make it yours"); await here("home to setup");
+    await m.page.getByRole("link", { name: /^(Make it yours|Plan my own week)$/ }).first().click(); await here("home to setup");
     await exact("To get stronger"); await exact("Next"); await exact("3"); await exact("20"); await exact("Next"); await exact("At home"); await exact("Next"); await exact("Vegetarian"); await exact("Next"); await exact("None of these"); await m.wait(400); await exact("Not really"); await exact("Next"); await exact("No medicines"); await m.wait(300);
     await m.page.getByRole("textbox").nth(0).fill("Asha"); await m.page.getByRole("textbox").nth(1).fill("1994"); await exact("Next"); await m.wait(500); await exact("A woman"); await exact("Next"); await m.page.getByRole("button", { name: "Start with this" }).waitFor(); await here("the first week");
     await m.tap("Start with this"); await m.page.waitForURL("**/home"); await here("setup to home");

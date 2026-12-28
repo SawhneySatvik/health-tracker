@@ -1,13 +1,14 @@
 // The person's own day, put together from what this device holds: logs, plan, medicines and meals. No model has a part in it.
 import { minutesOf, placeMeals, USUAL_MEALS, type Slot } from "@taal/rules";
 import { addDays, dayOf, type Entry as Log, type PlanItem } from "@taal/store";
-import { cycleStart, personOf, planToday, type Held } from "@/device/person";
+import { cycleStart, personOf, planToday, underAge, type Held } from "@/device/person";
+import { SWITCHES } from "@/switches";
 import type { Beat, Beats } from "../parts";
 import type { Say, WordKey } from "../shell/words";
 import { there, cardName, dayMinutes, reasons, wordsOf, type SmallWords } from "../week/words";
 import type { Day, Entry, RealmId, Tab } from "./day";
 
-export interface Own { held: Held; plan: readonly PlanItem[]; waiting?: ReadonlySet<string>; small?: SmallWords; dish?: (id: string) => string; signal?: boolean }
+export interface Own { held: Held; plan: readonly PlanItem[]; waiting?: ReadonlySet<string>; small?: SmallWords; dish?: (id: string) => string; signal?: boolean; /** Said to someone who is back after some days: three easy minutes come first, and the plan is still in the list. */ welcome?: string; /** Said when all is done and tomorrow has no workout. */ rest?: string }
 const SLOTS: readonly Slot[] = ["breakfast", "lunch", "dinner"];
 
 /** 18:05 as 6:05, the way it is said at home. */
@@ -74,9 +75,10 @@ export function realDay(o: Own, say: Say): Day {
   // ---- Move
   const names = (all: readonly PlanItem[]) => { const n = all.slice(0, 3).map((i) => wordsOf(i, cards, say).name); return all.length > 3 ? `${n.join(", ")} ${say("plan.more", { n: all.length - 3 })}` : n.join(", "); };
   const walk = items.find((i) => i.kind === "walk" && i.state === "to_do"), yoga = cards.find((c) => c.id === "surya_namaskar") ?? cards.find((c) => c.group === "yoga"), gym: Tab = gate === "doctor"
-    ? { id: "gym", place: "gym", next: say("day.move.doctor"), why: [], go: "begin", href: "/move/now?do=belly_breath", shows: ["belly_breath", "easy_seat"] }
-    : open.length && !over ? { id: "gym", place: "gym", next: say("day.move", { names: names(open), n: dayMinutes(open, cards) }), why: reasons([...open.flatMap((i) => i.why), ...why], say).slice(0, 4), go: "start", href: "/move/now", shows: [...open.map((i) => i.what.split(" ")[0]), "squat"] }
-    : { id: "gym", place: "gym", next: over ? say("why.today_over") : moves.length ? say("day.move.done") : say("day.move.rest"), why: over ? [] : reasons(moves.length ? why : [...items.filter((i) => i.kind !== "breath").flatMap((i) => i.why), ...why], say), go: "all", href: "/move", shows: ["cat_cow", "easy_seat"] };
+    ? { id: "gym", place: "gym", next: say(underAge(profile, now) ? "setup.about.adult" : "day.move.doctor"), why: [], go: "begin", href: "/move/now?do=belly_breath", shows: ["belly_breath", "easy_seat"] }
+    : open.length && !over ? { id: "gym", place: "gym", next: say("day.move", { names: names(open), n: dayMinutes(open, cards) }), why: reasons([...open.flatMap((i) => i.why), ...why], say).slice(0, 4), go: "start", href: SWITCHES.flows ? "/move/now?begin" : "/move/now", shows: [...open.map((i) => i.what.split(" ")[0]), "squat"] }
+    : { id: "gym", place: "gym", next: over ? say("why.today_over") : moves.length ? (o.rest && !o.plan.some((i) => i.kind === "move" && i.day === addDays(today, 1)) ? o.rest : say("day.move.done")) : say("day.move.rest"), why: over ? [] : reasons(moves.length ? why : [...items.filter((i) => i.kind !== "breath").flatMap((i) => i.why), ...why], say), go: "all", href: "/move", shows: ["cat_cow", "easy_seat"] };
+  const back: Tab | null = o.welcome && gate !== "doctor" && !over ? { id: "gym", place: "gym", next: o.welcome, why: [], go: "start", href: SWITCHES.flows ? "/move/now?easy&begin" : "/move/now?easy", shows: ["sit_to_stand", "cat_cow", "easy_seat"] } : null;
   const yogaTab: Tab[] = yoga && gate === "go" && !over ? [{ id: "yoga", place: "temple", next: say("day.yoga", { name: cardName(yoga) }), why: [], go: "begin", href: `/move/now?do=${yoga.id}`, shows: [yoga.id] }] : [];
 
   // ---- Food
@@ -114,15 +116,15 @@ export function realDay(o: Own, say: Say): Day {
   }
   const later = (id: string, at: string, what: string, realm: RealmId, more: Partial<Entry>) => rows.push({ id, time: homeClock(at), what, realm, done: false, sort: when(at), ...more });
   for (const d of doses) if (!d.done) later(`dose ${d.name} ${d.at}`, d.at, d.name, "health", { go: "take", tick: { dose: d.name } });
-  for (const s of SLOTS) if (!eaten.has(s)) later(`meal ${s}`, placed.meals[s], upper(say(`day.meal.${s}`)), "food", { go: "say" });
-  if (open.length && !over) later("workout", open[0].slot, names(open), "move", { go: "start", href: "/move/now" });
+  for (const s of SLOTS) if (!eaten.has(s)) later(`meal ${s}`, placed.meals[s], upper(say(`day.meal.${s}`)), "food", { go: SWITCHES.flows ? "tell" : "say" });
+  if (open.length && !over) later("workout", open[0].slot, names(open), "move", /* the big button above begins it already, unless that one is the easy minutes */ SWITCHES.flows && !back ? {} : { go: "start", href: "/move/now" });
   if (walk && !over) later(walk.id, walk.slot, wordsOf(walk, cards, say).name, "move", { go: "done", tick: { plan: walk.id } });
   for (const b of items.filter((i) => i.kind === "breath" && i.state === "to_do")) later(b.id, b.slot, wordsOf(b, cards, say).name, "mind", { go: "begin", href: `/move/now?do=${b.what.split(" ")[0]}` });
   rows.sort((a, b) => Number(b.done || b.sort <= minute) - Number(a.done || a.sort <= minute) || a.sort - b.sort);
 
   const because = [...reasons(why, say), ...(placed.why.length ? [say("day.why.meals")] : []), ...(placed.ask.length ? [say("medicine.clash")] : [])];
   return {
-    sample: false, gentle: gate !== "go", beats: beatsOf(o), realms: { move: [gym, ...yogaTab], food, mind, health }, now: homeClock(clock),
+    sample: false, gentle: gate !== "go", beats: beatsOf(o), realms: { move: [back ?? gym, ...yogaTab], food, mind, health }, now: homeClock(clock),
     today: rows.map(({ sort, ...e }) => (!e.done && sort <= minute ? { ...e, past: true } : e)), why: because.join(" ") || null,
   };
 }

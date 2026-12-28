@@ -31,6 +31,8 @@ export interface HomeNeeds {
   alone(why: "signal" | "resting"): string;
   /** Setup by talking: what an answer changed, and what is asked next. With this, nothing is kept for later. `over`: that was the last one. */
   setup?: { /** What is being asked now. */ first(): string; take(f: Fill): Promise<{ did: string; back?: () => Promise<void>; next: string; over: boolean }>; /** Read out with the ears closed: a list of illnesses must not come back as an answer. */ alone(question: string): boolean };
+  /** Said by the coach itself as the talk begins: a nudge from the buddy, or that it is good to see them. Lines it has recordings of, one after the other. */
+  hello?(): Promise<readonly string[]>;
   /** The recording of one of the coach's own lines, if there can be one. */
   recorded(words: string): string | null;
 }
@@ -63,7 +65,19 @@ export class HomeTalk {
 
   /** Must be called from a tap, or phones refuse the sound and the microphone. */
   begin(listen: boolean) { this.voice.open(); this.show({ ...AWAY, state: "arriving", mic: this.now_.mic }); if (listen) void this.ears.open().then((ok) => { if (ok) return this.ears.listen(); }); }
-  arrived() { if (this.now_.state !== "arriving") return; if (this.needs.setup) this.question(this.needs.setup.first()); else this.idle(); }
+  arrived() { if (this.now_.state !== "arriving") return; if (this.needs.setup) this.question(this.needs.setup.first()); else { this.idle(); void this.greet(); } }
+  private next: string[] = [];
+  /** Whatever the person says or does comes first: then nothing is said here. */
+  private async greet() {
+    const mine = this.run, words = (await this.needs.hello?.().catch(() => [])) ?? [];
+    if (!words.length || this.closed || mine !== this.run || this.now_.state !== "listening" || this.now_.heard) return;
+    this.next = [...words]; this.show({ state: "speaking", reply: words.join(" ") }); this.one();
+  }
+  private one() {
+    const words = this.next.shift()!, url = this.needs.recorded(words), mine = this.run;
+    this.voice.saying = words; this.recent = [...this.recent.slice(-4), { words, until: Date.now() + 12_000 }];
+    void (url ? this.voice.line(url, words) : Promise.resolve(false)).then((played) => { if (!played && mine === this.run && !this.closed) this.timer = setTimeout(() => { if (mine === this.run) this.quiet(); }, reading(words)); });
+  }
   toggleMic() { if (this.now_.mic === "on") { this.ears.mute(); this.show({ mic: "off" }); } else void this.ears.open().then(async (ok) => { if (ok) { this.show({ mic: "on" }); this.ears.unmute(); await this.ears.listen(); } }); }
   leave() { if (this.worth?.yes) void this.worth.back(); this.worth = null; this.halt(); this.ears.mute(); this.show({ state: "leaving" }); }
   left() { if (this.now_.state !== "leaving") return; this.show({ state: "away" }); const go = this.leaveFor; this.leaveFor = null; go?.(); }
@@ -125,9 +139,9 @@ export class HomeTalk {
   private hearAgain() { if (!this.deaf) return; this.deaf = false; if (this.now_.mic === "on" && !this.now_.danger) { this.ears.unmute(); void this.ears.listen(); } }
   private interrupted = () => { if (this.now_.danger) return this.voice.duck(false); if (["away", "arriving", "leaving"].includes(this.now_.state)) return; this.halt(); this.show({ state: "listening", heard: "" }); };
   /** An answer nobody waits for any more is dropped, but never before its danger check is over. */
-  private halt() { this.run++; if (this.checked) this.stop?.abort(); this.stop = null; this.voice.stop(); clearTimeout(this.timer); this.leaveFor = null; }
+  private halt() { this.run++; if (this.checked) this.stop?.abort(); this.stop = null; this.voice.stop(); clearTimeout(this.timer); this.leaveFor = null; this.next = []; }
   /** The last sound has ended. */
-  private quiet() { if (this.closed || this.stop || this.now_.state !== "speaking") return; if (this.leaveFor) { const go = this.leaveFor; this.leave(); this.leaveFor = go; } else this.idle(); }
+  private quiet() { if (this.closed || this.stop || this.now_.state !== "speaking") return; if (this.next.length) return this.one(); if (this.leaveFor) { const go = this.leaveFor; this.leave(); this.leaveFor = go; } else this.idle(); }
   private command(c: Command) { if (c === "louder" || c === "quieter") this.voice.louder(c === "louder"); this.idle(); }
   /** Everything done since they last spoke is shown together, and one tap takes all of it back, the last thing first. */
   private done(words: string, back?: () => Promise<void>) {

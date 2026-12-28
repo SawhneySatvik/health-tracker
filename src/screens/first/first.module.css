@@ -1,12 +1,11 @@
-/* Without scripts the six scenes simply follow each other. With them they share one place, and the scroll moves the pixels. */
+/* Without scripts the scenes simply follow each other. With them they share one place, and the scroll moves the pixels. */
 .stop { display: none; }
 .stage { padding: 32px var(--side) 72px; }
 .scene { max-width: var(--column); padding: 12vh 0; }
 .dots { display: none; }
 
-:global(:root[data-js]) .stop { display: block; height: 150vh; scroll-snap-align: start; }
+:global(:root[data-js]) .stop { display: block; height: calc(var(--apart) * 100vh); }
 :global(:root[data-js]) .stop:last-of-type { height: 100vh; }
-:global(:root[data-js]:has([data-first])) { scroll-snap-type: y proximity; }
 :global(:root[data-js]) .stage { position: fixed; inset: 0; padding: 0; pointer-events: none; }
 
 .header { display: flex; align-items: center; gap: 16px; }
@@ -38,6 +37,10 @@ h1.title { --title-size: var(--headline); line-height: .98; max-width: 6.2em; }
 .small { margin-top: 18px; font-size: var(--small); color: var(--soft); }
 .small a { margin-left: 8px; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px; }
 .small a:hover { color: var(--ink); }
+/* The plain pages, at the foot of the last scene. */
+.foot { display: flex; flex-wrap: wrap; gap: 0 20px; margin-top: 6px; font-size: var(--small); color: var(--soft); }
+.foot a { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline 1px var(--open); text-underline-offset: 5px; }
+.foot a:hover { color: var(--ink); }
 
 .note { display: flex; gap: 12px; font-size: 1.0625rem; line-height: 1.4; margin: -10px 0 22px; max-width: 27em; }
 .note i { width: 10px; height: 10px; margin-top: .38em; box-shadow: inset 0 0 0 2px var(--soft); flex: none; }
@@ -83,7 +86,34 @@ h1.title { --title-size: var(--headline); line-height: .98; max-width: 6.2em; }
 .rhythm[data-on] i:nth-child(5) { animation-delay: .28s; } .rhythm[data-on] i:nth-child(6) { animation-delay: .35s; } .rhythm[data-on] i:nth-child(7) { animation-delay: .42s; }
 @keyframes land { from { scale: 0; } }
 
-/* the six scenes, as squares down the right edge, each with a dark or light seat so it reads on any picture */
+/* what the app does today */
+.squat { display: flex; gap: 32px; align-items: center; }
+.squat b { display: block; font-size: 1.875rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.3; font-variant-numeric: tabular-nums; }
+.squat small { display: block; margin-top: 14px; font-size: var(--small); line-height: 1.4; color: var(--soft); max-width: 18em; }
+.cue { display: block; font-size: 1.3125rem; line-height: 1.4; opacity: 0; translate: 0 6px; transition: opacity .3s, translate .5s var(--settle); }
+.cue[data-in] { opacity: 1; translate: none; }
+.lit { color: var(--ink) !important; display: inline-flex; align-items: baseline; gap: 10px; }
+.lit::before { content: ""; width: 9px; height: 9px; background: var(--lit); flex: none; }
+.demo > .day { margin-top: 12px; }
+.day[data-late] li, .safety > [data-late] { opacity: 0; animation: none !important; }
+.day li { transition: opacity .4s; }
+.beside > small { font-size: var(--small); color: var(--soft); }
+.beside dl { display: grid; grid-template-columns: auto 1fr; gap: 10px 24px; align-items: center; margin: 8px 0 10px; }
+.beside dt { color: var(--soft); } .beside dd { margin: 0; }
+.hear { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 1.1875rem; color: var(--ink); }
+.hear i, .tongues i { width: 11px; height: 11px; flex: none; box-shadow: inset 0 0 0 1.5px var(--open); transition: background .24s steps(3); }
+.hear[aria-pressed="true"] i, .tongues [data-playing] i { background: var(--lit); box-shadow: none; animation: blink 1s steps(2) infinite; }
+.safety > div { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 8px 26px; margin-top: 16px; transition: opacity .5s .15s; }
+.safety b { font-size: clamp(3.25rem, 5vw, 4.75rem); font-weight: 600; letter-spacing: -.04em; line-height: .9; }
+.safety div p { font-size: 1.1875rem; line-height: 1.4; text-wrap: pretty; }
+.tongues > div { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0 20px; }
+.tongues button { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font: 400 1.25rem/1.4 var(--names); color: var(--soft); white-space: nowrap; transition: color .2s; }
+.tongues button[aria-pressed="true"] { color: var(--ink); }
+.tongues [aria-pressed="true"] i { background: var(--lit); box-shadow: none; }
+.tongues p { margin: 14px 0 18px; font-size: 1.25rem; line-height: 1.45; min-height: 2.9em; }
+@media (hover: hover) { .tongues button:hover, .hear:hover { color: var(--ink); } .hear:hover i { background: var(--lit); box-shadow: none; } }
+
+/* the scenes, as squares down the right edge, each with a dark or light seat so it reads on any picture */
 :global(:root[data-js]) .dots { position: absolute; right: 20px; top: 50%; translate: 0 -50%; display: grid; }
 .dots button { width: 32px; height: 26px; display: grid; place-items: center; }
 .dots i { width: 8px; height: 8px; background: var(--ink); opacity: .55; box-shadow: 0 0 0 3px color-mix(in srgb, var(--page) 45%, transparent); transition: background .3s, scale .3s, opacity .3s; }
@@ -94,17 +124,17 @@ h1.title { --title-size: var(--headline); line-height: .98; max-width: 6.2em; }
   :global(:root[data-js]) .header { inset: 14px 20px auto 24px; gap: 8px; }
   .top { display: none; }
   .signin { background: color-mix(in srgb, var(--page) 60%, transparent); }
-  :global(:root[data-js]) .scene { right: var(--side); width: auto; top: calc(49% - var(--tall) * 24%); bottom: 14px; justify-content: flex-start; }
+  /* The words begin at `--from`. When there are more of them they reach further up, and the picture makes room, so nothing runs off the bottom. */
+  :global(:root[data-js]) .scene { --from: calc(49% - var(--tall) * 24%); right: var(--side); width: auto; top: auto; bottom: 14px; min-height: calc(100% - var(--from) - 14px); justify-content: flex-start; }
   .text { font-size: 1.0625rem; line-height: 1.42; margin: 12px 0 18px; }
   .title { --title-size: max(1.625rem, min(39px, 4.9svh)); }
   :global(:not(:lang(en))) .title { --title-size: max(1.5rem, min(32px, 4svh)); }
-  .actions { width: 100%; }
-  .actions { gap: 10px; }
-  .actions > * { flex: 1 1 auto; padding-inline: 8px; }
-  :global(:root[data-js]) .scene[data-note] { top: 44%; }
+  .actions { width: 100%; flex-wrap: wrap; gap: 10px; }
+  .actions > * { flex: 1 0 auto; max-width: 100%; padding-inline: 8px; }
+  :global(:root[data-js]) .scene[data-note] { --from: 44%; }
   :global(:root[data-js]) .languages { position: static; margin-top: auto; max-width: none; width: 100%; }
   /* The line that says who checked the words needs room, and must not touch the buttons above it. */
-  :global(:root[data-js]) .scene:has(.languages p:not(:empty)) { top: calc(43% - var(--tall) * 10%); }
+  :global(:root[data-js]) .scene:has(.languages p:not(:empty)) { --from: calc(43% - var(--tall) * 10%); }
   .languages p:not(:empty) { padding-top: 12px; }
   .languages > div { text-wrap: wrap; }
   .languages button { margin-right: 15px; }
@@ -115,22 +145,42 @@ h1.title { --title-size: var(--headline); line-height: .98; max-width: 6.2em; }
   .breathe { gap: 20px; } .breathe b { font-size: 1.375rem; }
   .sleep { gap: 20px; } .sleep dd { font-size: 1.5rem; }
   .rhythm { padding-bottom: 20px; }
+  .squat { gap: 20px; } .squat b { font-size: 1.5rem; } .squat small { margin-top: 8px; font-size: 0.9375rem; } .squat canvas { zoom: .82; } .cue { font-size: 1.125rem; }
+  .demo > .day { margin-top: 6px; }
+  .beside dl { gap: 6px 18px; margin: 4px 0; }
+  .safety > div { gap: 6px 18px; margin-top: 10px; } .safety div p { font-size: 1.0625rem; }
+  .tongues > div { grid-template-columns: repeat(3, auto); gap: 0 14px; } .tongues button { font-size: 1.0625rem; gap: 9px; min-height: 40px; } .tongues p { font-size: 1.0625rem; margin: 6px 0 0; }
   .small { margin-top: 14px; }
   :global(:root[data-js]) .dots { right: 2px; top: 26%; }
+  /* The last scene also has the way in, so its words begin higher. */
+  :global(:root[data-js]) .scene:has(.tongues) { --from: calc(39% - var(--tall) * 10%); }
+  .scene:has(.tongues) .actions { margin-top: 10px; }
+  .tongues p { min-height: 2.8em; }
+}
+/* A short phone: the languages in one line that slides, so the words and both ways in still fit. */
+@media (max-width: 34em) and (max-height: 48em) {
+  .tongues > div { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--side) * -1); padding-right: 24px; }
+  .tongues button { flex: none; min-height: 44px; }
+  .squat canvas { zoom: .66; }
+  .day li { min-height: 30px; }
 }
 @media (max-width: 34em) and (max-height: 52em) {
-  :global(:root[data-js]) .scene:has(.languages p:not(:empty)) { top: calc(40% - var(--tall) * 5%); bottom: 8px; }
+  :global(:root[data-js]) .scene:has(.languages p:not(:empty)) { --from: calc(40% - var(--tall) * 5%); bottom: 8px; }
   .languages > div { display: flex; overflow-x: auto; scrollbar-width: none; margin-right: calc(var(--side) * -1); padding-right: 24px; }
   .languages button { flex: none; }
 }
 @media (max-width: 34em) and (max-height: 43.75em) {
-  :global(:root[data-js]) .scene { top: 47%; bottom: 8px; }
-  :global(:root[data-js]) .scene[data-note] { top: 39%; }
+  :global(:root[data-js]) .scene { --from: 47%; bottom: 8px; }
+  :global(:root[data-js]) .scene[data-note] { --from: 39%; }
   .text { font-size: 1rem; line-height: 1.38; margin: 8px 0 12px; }
   .actions > * { font-size: 1.0625rem; }
   .languages p { display: none; }
   .demo { padding-top: 10px; }
   .plate li { min-height: 32px; }
+}
+/* The smallest phones: the last scene keeps its title, the languages and both ways in. */
+@media (max-width: 34em) and (max-height: 38em) {
+  .scene:has(.tongues) .text, .tongues p { display: none; }
 }
 @media (min-width: 37.5em) and (max-aspect-ratio: 9/10) {
   .title { --title-size: max(1.625rem, min(56px, 5svh)); }
@@ -146,6 +196,15 @@ h1.title { --title-size: var(--headline); line-height: .98; max-width: 6.2em; }
 @media (min-aspect-ratio: 9/10) and (max-height: 52em) {
   :global(:root[data-js]) .scene:has(.languages p:not(:empty)) { padding: 64px 0 140px; }
   :global(:root[data-js]) .languages { bottom: 22px; }
+  /* The last scene has the most in it: the languages, the buttons and the links below them. */
+  :global(:root[data-js]) .scene:has(.tongues) { padding-top: 72px; }
+  .scene:has(.tongues) .title { --title-size: min(clamp(38px, 3.6vw, 56px), 5.6svh); }
+  .scene:has(.tongues) .text { margin: 10px 0 14px; }
+  .tongues { padding-top: 12px; }
+  .tongues button { min-height: 38px; }
+  .tongues p { margin: 6px 0 12px; }
+  .tongues ~ .small { margin-top: 10px; }
+  .foot { margin-top: 0; } .foot a { min-height: 38px; }
 }
 @media (min-aspect-ratio: 9/10) and (max-height: 43em) {
   .languages p { display: none; }
@@ -157,6 +216,8 @@ h1.title { --title-size: var(--headline); line-height: .98; max-width: 6.2em; }
 @media (min-aspect-ratio: 9/10) and (max-height: 35em) {
   :global(:root[data-js]) .header { top: 10px; }
   :global(:root[data-js]) .scene { top: 60px; bottom: 8px; justify-content: flex-start; }
+  :global(:root[data-js]) .scene:has(.tongues) { padding-top: 0; }
+  .tongues > div { grid-template-columns: repeat(3, auto); }
   .title, :global(:not(:lang(en))) .title { --title-size: 2rem; }
   h1.title, :global(:not(:lang(en))) h1.title { --title-size: 2.375rem; }
   .text { font-size: 1rem; line-height: 1.38; margin: 8px 0 12px; }
@@ -173,6 +234,8 @@ h1.title { --title-size: var(--headline); line-height: .98; max-width: 6.2em; }
   .sleep { gap: 20px; } .sleep dd { font-size: 1.3125rem; }
   .rhythm { padding-bottom: 14px; }
   .small { margin-top: 10px; }
+  /* A finger needs its 44 px here too. The scene scrolls. */
+  .foot a, .tongues button { min-height: 44px; }
 }
 /* A short window, or large letters in it: what doesn't fit in a scene can be scrolled to, and then the page goes on. */
 @media (max-height: 34em) {

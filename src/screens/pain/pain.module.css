@@ -54,7 +54,7 @@
   .ask > .what { font-size: 1.25rem; }
   .ask h2 { font-size: 1.125rem; margin-top: 16px; }
   .do { margin-top: 12px; gap: 10px; }
-  .do > * { flex: 1 0 auto; }
+  .do > * { flex: 1 0 auto; max-width: 100%; }
   .group { margin-top: 12px; }
   .group h2 { margin: 0; font-size: 0.9375rem; }
   .group > div { gap: 0 20px; }

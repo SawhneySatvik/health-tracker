@@ -25,6 +25,8 @@ MakeHuman body data from MPFB, given to everyone under CC0 1.0.
 
 What we changed: `tools/body` puts the shapes together, adds clothes and hair, and packs the result small. Only data files are used, none of the project's program code.
 
+The two stills of a lunge on the first page (`public/places/lunge-day.avif` and `lunge-night.avif`) show this body and not the one above.
+
 ## The motion of 42 movements (`content/moves`)
 
 The key poses of the forward lunge and 41 other movements started from the open library talktofit-3d-exercises, read at commit `f28f0b3`. Only the motion was used, turned into our own joint angles, corrected and checked on our own bodies. Its bodies, equipment, pictures and texts are not in Taal.
@@ -62,13 +64,21 @@ Anek, © 2021 The Anek Project Authors, SIL Open Font License 1.1. The licence i
 
 - Source: https://github.com/EkType/Anek
 
-What we changed: one file for each script, with only the weights we use. The files in `public/fonts/names` hold only the letters of each language's own name.
+What we changed: one file for each script, with only the weights we use. The files in `public/fonts/names` hold only the letters of each language's own name, and those in `public/fonts/line` only the letters of the one line that the first page says in every language.
 
 ## Hearing when you start to speak (`public/vad`)
 
 - Silero VAD, MIT: https://github.com/snakers4/silero-vad
 - vad-web, ISC: https://github.com/ricky0123/vad
 - ONNX Runtime Web, MIT: https://github.com/microsoft/onnxruntime
+
+## Finding a body in the picture (`public/sight`)
+
+Only there when the camera part is switched on. Copied unchanged by `scripts/sight.mjs`, with their licence and notice beside them.
+
+- MediaPipe Tasks Vision 1.5.0, © The MediaPipe Authors, Apache 2.0: https://github.com/google-ai-edge/mediapipe
+- Pose Landmarker (lite), the model, by Google, Apache 2.0: https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker
+- Licence: https://www.apache.org/licenses/LICENSE-2.0
 
 ## The numbers that roll
 

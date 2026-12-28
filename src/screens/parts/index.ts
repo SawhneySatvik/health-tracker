@@ -1,5 +1,7 @@
 export { Button, ButtonLink, IconButton } from "./Button";
 export { Cells, type Cell } from "./Cells";
+export { Header } from "./Header";
+export { Help } from "./Help";
 export { Icon, ICON_NAMES, type IconName } from "./Icon";
 export { LightSwitch } from "./LightSwitch";
 export { Mark } from "./Mark";

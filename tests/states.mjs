@@ -1,7 +1,7 @@
 // Every screen in the states a person can really find it in, made with real conditions: nobody set up, answers that never come, no signal,
 // a server that fails, a browser that keeps nothing, no microphone, and someone held to gentle movement until a doctor agrees.
 //
-//   node tests/states.mjs [http://127.0.0.1:3320] [words in a name ...]     four sizes, day and night
+//   node tests/states.mjs [http://127.0.0.1:3320] [words in a name ...]     four sizes, day and night. Several words: a name has to have them all, as in "home night"
 //   node tests/states.mjs --read ...                                        one size, and prints what each screen says
 import { mkdirSync } from "node:fs";
 import { openBrowser, settle, windowFor } from "./pictures.browser.mjs";
@@ -13,7 +13,7 @@ const SIZES = read ? [[1280, 720]] : [[360, 640], [390, 844], [1280, 720], [1440
 const browser = await openBrowser(), well = await settle(browser, url), held = await settle(browser, url, { ticks: [/heart disease, stroke, diabetes/, /chest/i], active: "Not really" }), wrong = [];
 
 const tap = (name) => (p) => p.getByRole("button", { name, exact: true }).filter({ visible: true }).first().click();
-const SCREENS = [["first", "/"], ["try", "/try"], ["setup", "/setup"], ["home", "/home"], ["week", "/week"], ["library", "/move"], ["workout", "/move/now"], ["meals", "/meals"], ["plate", "/plate"], ["progress", "/progress"], ["pain", "/pain"], ["calm", "/calm"], ["catchup", "/home?catchup"], ["account", "/account"], ["voice", "/account/voice"], ["evening", "/evening"], ["you", "/you"], ["doctor", "/doctor"], ["credits", "/credits"]];
+const SCREENS = [["first", "/"], ["try", "/try"], ["setup", "/setup"], ["home", "/home"], ["week", "/week"], ["library", "/move"], ["workout", "/move/now"], ["meals", "/meals"], ["plate", "/plate"], ["progress", "/progress"], ["pain", "/pain"], ["calm", "/calm"], ["catchup", "/home?catchup"], ["account", "/account"], ["voice", "/account/voice"], ["evening", "/evening"], ["you", "/you"], ["doctor", "/doctor"], ["credits", "/credits"], ["features", "/features"], ["safety", "/safety"], ["privacy", "/privacy"], ["about", "/about"]];
 const hang = (c) => c.route(/\/api\//, () => {}), fail = (c) => c.route(/\/api\//, (r) => r.fulfill({ status: 500, body: "" }));
 /** `only`: the state means nothing on the other screens. `on`: what to press before looking. */
 const STATES = {
@@ -48,6 +48,7 @@ async function draw([name, path], [state, s], [width, height], light) {
   await c.close();
 }
 const jobs = SCREENS.flatMap((x) => Object.entries(STATES).filter(([, s]) => !s.only || s.only.includes(x[0])).flatMap((s) => SIZES.flatMap((z) => LIGHTS.map((l) => [x, s, z, l])))).filter(([x, s, z, l]) => words.every((w) => `${x[0]}-${s[0]}-${z.join("x")}-${l}`.includes(w))), all = jobs.length;
+if (!all) { console.error(`No picture has all of these in its name: ${words.join(" ")}`); await browser.close(); process.exit(1); }
 await Promise.all(Array.from({ length: read ? 1 : 5 }, async () => { for (let j; (j = jobs.shift()); ) await draw(...j); }));
 await browser.close();
 console.log(wrong.length ? `\n${wrong.join("\n")}` : "\nNothing wrong."); console.log(`${all} pictures in ${out}`); process.exit(wrong.length ? 1 : 0);

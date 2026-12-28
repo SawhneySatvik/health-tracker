@@ -6,7 +6,7 @@ import { heldBy, openTaal, useCards, useMinute, useTaal, zoneHere } from "@/devi
 import { useField } from "@/field";
 import { still } from "@/stage/looks";
 import type { Mouth } from "@/voice/mouth";
-import { Button, ButtonLink, LightSwitch, Mark } from "../parts";
+import { Button, ButtonLink, Header } from "../parts";
 import { FIRST_LOOK } from "../setup/PersonStep";
 import { borrowNight } from "../shell/light";
 import { useAwake } from "../shell/useAwake";
@@ -100,12 +100,12 @@ export function CalmPage() {
   return (
     <div className={css.page} data-running={run ? "" : undefined}>
       <main id="words" ref={words} className={css.column}>
-        <header className={css.header} inert={run !== null}><Mark href="/home" /><LightSwitch /></header>
+        <Header className={css.header} inert={run !== null} to="/home" back="/home" />
         <section className={css.ask} key={run ? "run" : after ? "after" : "ask"}>
           {run ? <p className={css.line} aria-live={run.voice ? "off" : "polite"}><span key={now.breath ?? now.line ?? ""}>{now.breath ? say(`calm.${now.breath}`) : now.line}</span></p>
             : after ? (
               <>
-                <h1 ref={title} tabIndex={-1} role="status">{say("calm.after")}</h1>
+                <h1 ref={title} tabIndex={-1}><span role="status">{say("calm.after")}</span></h1>
                 <p>{!after.minutes ? say("calm.after.none") : after.minutes === 1 ? say("calm.after.one") : say("calm.after.kept", { n: after.minutes })}</p>
                 <div className={css.do}><ButtonLink href="/home">{say("move.after.home")}</ButtonLink><Button onClick={() => setAfter(null)}>{say("calm.again")}</Button></div>
               </>

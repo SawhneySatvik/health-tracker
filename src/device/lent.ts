@@ -3,6 +3,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import type { Home } from "@/coach/session";
 import { LENT_LINES, lentWords, VOICE_HEADER, type LendAsk, type LendBack, type LendNow, type LendNumber, type LentLine, type LentVoice } from "@/lend-turn";
 import { wav } from "@/voice/wav";
+import { inExample } from "./example";
 import { openTaal } from "./taal";
 
 // A voice from home, as this device sees it. Its few sounds are kept here once they are made, and only as long as our server says that the voice is still lent to this person.
@@ -27,6 +28,7 @@ const json = (body: object): RequestInit => ({ method: "POST", headers: { "conte
 
 /** Asks our server whose voice there is, if any. Where there is no such server, such as the public preview, it isn't open. */
 export async function lookLent(): Promise<Lent> {
+  if (inExample()) return { open: false };
   const r = await fetch("/api/lend", { cache: "no-store" }).catch(() => null), next: Lent = r?.ok ? await (r.json() as Promise<LendNow>).catch(() => ({ away: true as const })) : r?.status === 404 ? { open: false } : { away: true };
   // An answer that didn't come says nothing about what was kept. It is silent, and stays until there is one.
   if (!("away" in next)) await tidy(voiceIn(next)?.id ?? null);
@@ -35,7 +37,7 @@ export async function lookLent(): Promise<Lent> {
 /** Nothing of it is left on this device. For signing out, and for every way an account ends. */
 export async function forgetLent() { set(null); await tidy(null); }
 /** Whether asking is worth it: this device is joined to an account, or a voice was lent or found here, for then its box is there. Everyone else asks our server nothing. */
-export const mayHear = async () => Boolean((await openTaal()).account()) || (typeof caches !== "undefined" && (await caches.has(BOX).catch(() => false)));
+export const mayHear = async () => !inExample() && (Boolean((await openTaal()).account()) || (typeof caches !== "undefined" && (await caches.has(BOX).catch(() => false))));
 /** `ask`: look now, for its own page. "if_any": only where there may be one. */
 export function useLent(ask: boolean | "if_any" = false): Lent | null {
   useEffect(() => { if (ask === true) void lookLent(); else if (ask) void mayHear().then((may) => { if (may) void lookLent(); }); }, [ask]);

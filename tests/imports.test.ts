@@ -11,15 +11,15 @@ const imports = (f: string) => [...text(f).matchAll(/(?:from\s+|import\s*\(?\s*)
 const packages = files("packages"), src = files("src");
 
 /** What each package may use from the others. */
-const MAY: Record<string, string[]> = { "sarvam-router": [], cards: [], body: ["cards"], store: ["cards"], rules: ["cards", "store"] };
+const MAY: Record<string, string[]> = { "sarvam-router": [], cards: [], sight: [], body: ["cards"], store: ["cards"], rules: ["cards", "store"] };
 
 describe("who may use whom", () => {
   it("packages never reach into the app, and only into the packages they may", () => {
     const bad = packages.flatMap((f) => { const own = f.split("/")[1]; return imports(f).filter((i) => i.startsWith("@/") || i.includes("/src/") && !i.startsWith("../src/") || (i.startsWith("@taal/") && ![own, ...(MAY[own] ?? [])].includes(i.slice(6)))).map((i) => `${f} -> ${i}`); });
     expect(bad).toEqual([]);
   });
-  it("body, cards and rules never touch the network", () => {
-    const bad = packages.filter((f) => /packages\/(body|cards|rules)\/src/.test(f) && (/\b(fetch|XMLHttpRequest|WebSocket|EventSource)\b\s*\(/.test(text(f)) || imports(f).some((i) => /^(node:)?(https?|net)$/.test(i))));
+  it("body, cards, rules and sight never touch the network", () => {
+    const bad = packages.filter((f) => /packages\/(body|cards|rules|sight)\/src/.test(f) && (/\b(fetch|XMLHttpRequest|WebSocket|EventSource)\b\s*\(/.test(text(f)) || imports(f).some((i) => /^(node:)?(https?|net)$/.test(i))));
     expect(bad).toEqual([]);
   });
   it("only the router knows a model's name", () => {

@@ -9,7 +9,7 @@ import { useTaal } from "@/device/taal";
 import { useField } from "@/field";
 import { goodName, LENT_LINES, lentWords, type LendNo, type LendNumber } from "@/lend-turn";
 import account from "../account/account.module.css";
-import { Button, ButtonLink, LightSwitch, Mark } from "../parts";
+import { Button, ButtonLink, Header } from "../parts";
 import { dayWords } from "../progress/dates";
 import { useWords, type WordKey } from "../shell/words";
 import soon from "../soon/soon.module.css";
@@ -59,7 +59,7 @@ export function LendPage() {
 
   const page = (h: string, inside: ReactNode, look?: "small" | "stop") => (
     <div className={`${soon.page} ${css.page}`}>
-      <header><Mark href="/home" /><LightSwitch /></header>
+      <Header to="/home" back="/home" />
       <main id="words" ref={words} className={`${account.main} ${css.main}`} key={step?.is ?? (voice ? "ready" : lent ? "none" : "wait")} aria-busy={busy || step?.is === "checking" || !lent}>
         <h1 ref={title} tabIndex={-1} data-look={look}>{h}</h1>
         {inside}
@@ -72,7 +72,7 @@ export function LendPage() {
     const h = help(step.sign, language as Language, false);
     return page(h.words, <div className={css.calls}>{h.call.map((c) => <a key={c.number} href={`tel:${c.number}`}><b>{c.number}</b> {c.name}</a>)}<ButtonLink href="/home">{say("move.after.home")}</ButtonLink></div>, "stop");
   }
-  if (!lent) return page(say("lend.wait"), null);
+  if (!lent) return page(say("lend.title"), <p role="status">{say("lend.wait")}</p>);
   if ("away" in lent) return page(say("lend.title"), <><p role="status">{say("lend.away")}</p><div className={soon.do}><Button main disabled={busy} onClick={() => { setBusy(true); void lookLent().finally(() => setBusy(false)); }}>{say("state.try_again")}</Button>{back}</div></>);
   if (!lent.open) return page(say("lend.title"), <><p>{say("lend.off")}</p><div className={soon.do}><ButtonLink main href="/account">{say("lend.back")}</ButtonLink></div></>);
   if (!lent.in) return page(say("lend.title"), <><p>{say("lend.out")}</p><div className={soon.do}><ButtonLink main href="/account">{say("lend.out.go")}</ButtonLink></div></>);

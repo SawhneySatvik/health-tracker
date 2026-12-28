@@ -1,0 +1,28 @@
+/* It reaches a little past the edge, or a sliver of the page shows under it on some phones. */
+/* It stays in sight at the bottom edge while the page moves behind it, and lies at the end of the column when the page ends. */
+.changed { position: sticky; bottom: -8px; z-index: 2; margin-top: 18px; padding: 12px 0 calc(8px + max(14px, env(safe-area-inset-bottom))); background: var(--page); border-top: 1px solid var(--lit); animation: up .3s var(--settle); }
+/* with nothing to tell it takes no room, but stays there, because a screen reader only hears words that come into a place it knows */
+.changed:not([data-is]) { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
+.changed:focus { outline: none; }
+/* what the keyboard goes to next is never behind it */
+html:has(.changed[data-is]:not([data-here])) { scroll-padding-bottom: 230px; }
+@keyframes up { from { opacity: 0; translate: 0 10px; } }
+/* where the buttons that were tapped are right above it, it stands under them and covers nothing */
+.changed[data-here] { position: static; margin-inline: 0; padding-inline: 0; border-top: 0; scroll-margin-bottom: 20px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 44px; }
+.top p { flex: 0 1 auto; font-size: 1.0625rem; line-height: 1.4; color: var(--ink); min-width: 0; text-wrap: pretty; }
+.top button { flex: none; min-height: 44px; }
+.changed table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.changed th { text-align: left; font-weight: 400; font-size: var(--small); color: var(--soft); padding: 4px 14px 2px 0; }
+.changed td { vertical-align: top; padding: 5px 14px 5px 0; font-size: 1.0625rem; line-height: 1.35; overflow-wrap: break-word; color: var(--soft); }
+.changed td small { display: block; margin: 0; font-size: var(--small); color: var(--soft); }
+/* the new side is lit, with the same small square that marks a day */
+.changed th + th, .changed td + td { padding-left: 18px; padding-right: 0; }
+.changed td + td { color: var(--ink); background: linear-gradient(var(--lit), var(--lit)) 0 calc(5px + .42em) / 8px 8px no-repeat; }
+.rest { min-height: 44px; color: var(--soft); font-size: var(--small); text-decoration: underline 1px var(--line); text-underline-offset: 5px; }
+/* a long list moves inside, so that the page behind it stays in sight */
+.changed:not([data-here]) { max-height: 50svh; overflow-y: auto; }
+.changed[data-whole]:not([data-here]) { max-height: 72svh; }
+@media (max-width: 34em), (max-aspect-ratio: 9/10) {
+  .changed:not([data-here]) { margin-inline: calc(var(--side) * -1); padding-inline: var(--side); }
+}

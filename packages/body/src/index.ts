@@ -10,3 +10,5 @@ export { LIMITS } from "./limits.ts";
 export { degreesOf, type Degrees, type Pose } from "./turns.ts";
 export { GARMENTS, type Garment } from "./cloth.ts";
 export { faults, repStart, bellAt } from "./faults.ts";
+export { type Fit } from "./drape.ts";
+export { turned } from "./math.ts";

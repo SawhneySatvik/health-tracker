@@ -6,7 +6,7 @@ import type { Asking, Fill } from "@/setup-turn";
 import type { Say } from "../shell/words";
 import { choices, FRESH, nextAsk, startAt, take, type Asked } from "./answers";
 import { FIRST_LOOK } from "./PersonStep";
-import { firstOpen, screenOf } from "./steps";
+import { firstOpen, screenOf, tickHealth } from "./steps";
 
 const say: Say = (key, blanks = {}) => (en as Record<string, string>)[key].replace(/\{(\w+)\}/g, (_, k: string) => String(blanks[k]));
 /** Answers whatever is asked, in turn, and tells what was asked. */
@@ -49,5 +49,16 @@ describe("setup by talking", () => {
     // The health questions are never passed over by where someone began.
     expect(nextAsk(NOBODY, startAt("about", NOBODY))).toBe("health");
   });
+  it("never makes a no of what was ticked on the page before the talk began", () => {
+    const p = { ...NOBODY, ...tickHealth(NOBODY, 0) }, a = startAt("health", p); expect(nextAsk(p, a)).toBe("health_more"); expect(choices("health_more", p, say)[0].name).toBe(en["setup.health.some"]);
+    for (const asking of ["health", "health_more"] as const) expect(screenOf({ ...p, ...take(p, a, asking, { health_done: true }, say).change })).toEqual([true, false, false, false, false, false, null, null]);
+    expect(nextAsk(p, take(p, a, "health_more", { skip: true }, say).asked)).not.toMatch(/health/);
+  });
+  it("asks somebody under 18 only for their year, once, and then no more", () => {
+    const kid = { ...NOBODY, name: "Kid", birth_year: new Date().getFullYear() - 12 }, a = startAt("goal", kid); expect(nextAsk(kid, a)).toBe("about"); expect(nextAsk(kid, take(kid, a, "about", { skip: true }, say).asked)).toBeNull();
+    const told = take(NOBODY, FRESH, "goal", { goal: "stronger", birth_year: new Date().getFullYear() - 12 }, say); expect(nextAsk({ ...NOBODY, ...told.change }, told.asked)).toBeNull();
+    const right = take(kid, a, "about", { birth_year: 1990 }, say); expect(nextAsk({ ...kid, ...right.change }, right.asked)).toBe("goal");
+  });
+  it("doesn't keep a year that can't be, and asks again", () => { const t = take({ ...NOBODY, name: "Asha" }, FRESH, "about", { birth_year: 2090 }, say); expect(t.change.birth_year).toBeUndefined(); expect(t.did).toBe(""); });
   it("has a tap for every question", () => { for (const a of ["goal", "time", "place", "food", "allergy", "health", "health_more", "which", "where", "doctor", "active", "medicines", "medicine_time", "medicines_more", "about", "person"] as const) { const all = choices(a, NOBODY, say); expect(all.length).toBeGreaterThan(0); expect(all.every((c) => c.name && !c.name.includes("undefined"))).toBe(true); } });
 });

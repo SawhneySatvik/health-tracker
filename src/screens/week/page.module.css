@@ -11,9 +11,12 @@
 .said { font-size: 1.125rem; line-height: 1.45; color: var(--soft); margin: 10px 0 14px; min-height: 1.45em; }
 .said button { color: var(--ink); min-height: 32px; margin-left: 6px; text-decoration: underline 1px var(--soft); text-underline-offset: 5px; }
 .no { color: var(--lit); }
+.leave { min-height: 44px; padding: 0 6px; font-size: 1rem; color: var(--soft); text-decoration: underline 1px var(--soft); text-underline-offset: 5px; }
+.leave:hover { color: var(--ink); }
 .add { padding: 0 0 16px; }
 .more { margin-top: 20px; }
-.do { display: flex; gap: 12px; margin-top: 22px; }
+.do { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.do:has(+ ol) { margin: 10px 0 20px; }
 @media (max-width: 34em), (max-aspect-ratio: 9/10) {
   .column { width: auto; margin: 0 var(--side); padding: 14px 0 32px; }
   .header { gap: 18px; font-size: 1rem; margin-bottom: 32svh; }

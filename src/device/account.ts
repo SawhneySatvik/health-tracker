@@ -2,6 +2,10 @@
 import type { DeviceStore, Sender } from "@taal/store";
 import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { stageOf, type Answer, type Stage } from "./accountStage";
+import { keepAmma } from "./amma";
+import { inExample, leaveExample } from "./example";
+import { SWITCHES } from "@/switches";
+import { noDays } from "./here";
 import { forgetLent } from "./lent";
 import { openTaal, useTaal } from "./taal";
 
@@ -32,10 +36,12 @@ function senderFor(person: string): Sender {
 const ways = () => ({ google: answer?.google, email: answer?.email });
 let answer: Answer | null = null, away = false, count = 0, ticking = false;
 const tellers = new Set<() => void>(), tell = () => { count++; tellers.forEach((t) => t()); }, watch = (t: () => void) => { tellers.add(t); return () => void tellers.delete(t); };
-const stageIn = (s: DeviceStore, a: Answer): Stage => { const h = s.holds(); return stageOf(a, { ...s.person(), name: s.account()?.name ?? null, gone: s.account()?.gone, empty: h.logs + h.things === 0 }); };
+const stageIn = (s: DeviceStore, a: Answer): Stage => stageOf(a, { ...s.person(), name: s.account()?.name ?? null, gone: s.account()?.gone, empty: noDays(s) });
 
 /** Asks our server how things stand, or tells it something first. True when it answered. */
 async function look(say?: object): Promise<boolean> {
+  // The made-up days of the example never meet an account.
+  if (inExample()) return false;
   const s = await openTaal(), r = await fetch("/api/account", say ? json(say) : undefined).catch(() => null);
   // Where there are no accounts at all, such as the public preview, the address itself is missing.
   const next = !r ? null : r.ok || r.status === 401 || r.status === 410 ? await (r.json() as Promise<Answer & { why?: string }>).catch(() => null) : r.status === 404 || r.status === 501 ? { ready: false, in: false } : null;
@@ -80,7 +86,7 @@ export interface Account {
 /** `ask`: look now, for the account page. Other pages only show what is known. */
 export function useAccount(ask = false): Account & { store: DeviceStore | null } {
   const taal = useTaal(), n = useSyncExternalStore(watch, () => count, () => 0);
-  useEffect(() => { if (ask) void openTaal().then((s) => { store = s; return look(); }).catch(() => {}); }, [ask]);
+  useEffect(() => { if (!ask) return; if (inExample()) return leaveExample("/account"); void openTaal().then((s) => { store = s; return look(); }).catch(() => {}); }, [ask]);
   return useMemo(() => ({ store: taal.store, away: n > 0 && away, answer: n ? answer : null, stage: n && answer && taal.store ? stageIn(taal.store, answer) : null, owner: taal.store?.account()?.name ?? null }), [n, taal]);
 }
 
@@ -97,11 +103,17 @@ export async function signInWith(how: "in" | "new", email: string, password: str
 export const again = () => look();
 export const sayYes = () => look({ do: "yes", words: WORDS });
 /** A voice from home goes with it: the server deletes it, and its sounds leave this device. */
-export async function takeBack() { const done = await look({ do: "no" }); if (done) await forgetLent(); return done; }
+export async function takeBack() { const done = await look({ do: "no" }); if (done) { await forgetLent(); await noMorePush(); } return done; }
+/** Everything of the last person leaves this device, and so does who they would ring. */
+async function clear(s: DeviceStore) { await s.leave(true); await forgetPerson(); }
+/** What is kept beside their days: who they would ring, the quiet after a danger sign, and their notifications. */
+async function forgetPerson() { keepAmma(null); await noMorePush(); await import("./buddy").then((b) => b.forgetHold()).catch(() => {}); }
+/** Notifications for this person end on this browser. It never stands in the way of what comes after. */
+const noMorePush = async () => { if (SWITCHES.push) await import("./push").then((p) => p.pushGone()).catch(() => {}); };
 /** After the yes: what is on this device is theirs and goes along, or it isn't, and is cleared before theirs comes down. */
 export async function join(mine: boolean) {
   const s = await openTaal(); if (!answer?.in || !answer.agreed) return;
-  if (!mine) await s.leave(true);
+  if (!mine) await clear(s);
   await connect(s, answer); tell();
 }
 /** Sends what still waits, and says how many things didn't get through. */
@@ -111,12 +123,13 @@ export async function sendLast(): Promise<number> { const s = await openTaal(); 
  * Only a device that was joined to this very account is cleared. What a guest wrote, or someone else, isn't this account's to take.
  */
 export async function signOut(): Promise<boolean> {
-  const s = await openTaal(), stage = answer && stageIn(s, answer), r = await fetch("/api/account", json({ do: "out" })).catch(() => null); if (!r?.ok) return false;
-  if (s.person().local) await s.saveAccount(null); else if (stage !== "other") await s.leave(true);
+  const s = await openTaal(), stage = answer && stageIn(s, answer); await noMorePush();
+  const r = await fetch("/api/account", json({ do: "out" })).catch(() => null); if (!r?.ok) return false;
+  if (s.person().local) await s.saveAccount(null); else if (stage !== "other") await clear(s);
   await forgetLent(); answer = { ...ways(), ready: answer?.ready ?? true, in: false }; tell(); void look(); return true;
 }
 /** Clears a device that holds someone else's days, or those of an account that is no more. The sign-in stays. */
-export async function clearHere() { const s = await openTaal(); await s.leave(true); await look(); }
+export async function clearHere() { const s = await openTaal(); await clear(s); await look(); }
 /** The account and its record go. What is here stays here. */
 export async function keepHere() {
   const s = await openTaal(), stage = answer && stageIn(s, answer);
@@ -137,6 +150,7 @@ export async function deleteAll() {
   if (s.account() && away) throw new Refused("away");
   const stage = answer && stageIn(s, answer);
   if (stage === "ended" || stage === "other") throw new Refused("out");
+  await noMorePush();
   if (stage === "gone") await s.leave(true); else await s.deleteEverything(answer?.in ? senderFor(answer.id!) : undefined);
-  await forgetLent(); answer = { ...ways(), ready: answer?.ready, in: false }; tell();
+  await forgetPerson(); await forgetLent(); answer = { ...ways(), ready: answer?.ready, in: false }; tell();
 }

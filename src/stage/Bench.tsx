@@ -13,7 +13,7 @@ export function Bench({ cards }: { cards: Card[] }) {
   const card = cards.find((c) => c.id === id)!;
 
   useEffect(() => {
-    const quality: Quality = new URLSearchParams(location.search).get("q") === "light" ? "light" : "full", made = LiveStage.make(quality);
+    const quality: Quality = (["light", "flat"] as const).find((q) => q === new URLSearchParams(location.search).get("q")) ?? "full", made = LiveStage.make(quality);
     stage.current = made; made.canvas.style.cssText = "width:100%;height:100%;display:block"; host.current!.append(made.canvas);
     (window as Window & { bench?: Tool }).bench = { stage: made, cards };
     let raf = 0, on = true, spent = 0, n = 0;

@@ -16,10 +16,13 @@ for (const at of [...files].filter((f) => basename(f) === ".vc-config.json")) {
   for (const f of Object.values(map)) files.add(f);
 }
 // Whoever teaches or plans at run time reads the cards and the approvals from disk.
-for (const r of ["turn", "home", "line/[language]", "mcp"]) {
+for (const r of ["turn", "home", "line/[language]", "mcp", "buddy", "buddy/with"]) {
   const at = `${OUT}/functions/api/${r}.func/.vc-config.json`, has = existsSync(at) ? Object.keys(JSON.parse(readFileSync(at, "utf8")).filePathMap ?? {}) : [];
   if (!has.includes("content/approved.json") || !["moves", "breaths"].every((f) => has.some((k) => k.startsWith(`content/${f}/`)))) stop(`/api/${r} is missing the movement cards or the approvals.`);
 }
+
+// The camera looks for its model at our own address and nowhere else.
+if (process.env.NEXT_PUBLIC_TAAL_CAMERA === "on" && !files.has(`${OUT}/static/sight/pose_landmarker_lite.task`)) stop("the camera is switched on, and its files aren't here. Run `node scripts/sight.mjs`, then build again.");
 
 if ([...files].some(secret)) stop("a .env file is still in it.");
 const values = existsSync(".env") ? readFileSync(".env", "utf8").split("\n").map((l) => /^\s*(?:export\s+)?(\w+)\s*=\s*(.*)$/.exec(l)).filter(Boolean).map((m) => [m[1], m[2].trim().replace(/^(["'])(.*)\1$/, "$2")]).filter(([, v]) => v.length >= 8) : [];

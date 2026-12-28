@@ -4,6 +4,7 @@ import type { Caller, Talk } from "@taal/sarvam-router";
 import { router } from "../router.ts";
 import { modelCheck } from "../safety.ts";
 import { choices, system, type Brief } from "./brief.ts";
+import { notBlind } from "./eyes.ts";
 import { agree, obey, unpad } from "./ladder.ts";
 import type { Until, Voices } from "./turn.ts";
 
@@ -74,7 +75,7 @@ export function voices(caller: Caller, brief: Brief): Voices {
       yield { credits: trace.credits };
       const call = value.calls[0], did = answered(call, value.text, words, brief.card);
       if (did.order) yield { order: did.order };
-      yield { text: did.words };
+      yield { text: brief.eyes ? notBlind(did.words, brief.language) : did.words };
     },
     speak: (words, language, u) => speak(caller, words, language, u),
   };

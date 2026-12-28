@@ -21,6 +21,8 @@ export interface CoachProps {
   reply?: string;
   /** What the coach just changed, in a few words. */
   did?: string;
+  /** What a sign on the body means, the first time it is seen. */
+  sign?: string;
   /** Things to ask with one tap. */
   tries?: readonly CoachTry[];
   /** Shows every button at once: the warning signs. "list" is a long set of answers, which may scroll. */
@@ -30,6 +32,20 @@ export interface CoachProps {
   calls?: readonly CoachCall[];
   /** For a talk of another kind: its own word for what is going on, its own buttons in place of the mic and the box, and what stands between. None of it is there in `danger`. */
   own?: { label: string; bar: ReactNode; more?: ReactNode };
+  /** The one thing most wanted now, as one large button. The way out is then among the small ones. */
+  main?: CoachTry | null;
+  /** The way out, beside the large button and as easy to find. Only while the lesson waits. */
+  side?: CoachTry | null;
+  /** One short line among the small buttons, where one of them might be looked for. */
+  aside?: string;
+  /** Stands in place of the orb and the coach's words, while the warning signs are out. */
+  urgent?: ReactNode;
+  /** One number, large enough to be read from the mat. The orb makes room for it. */
+  big?: ReactNode;
+  /** What the body does now, in a word. It stands where the coach's words are, as long as there are no new ones. */
+  cue?: ReactNode;
+  /** What the person can do with the body while it waits. It stands above the buttons, and not in `danger`. */
+  tools?: ReactNode;
   /** Small type at the top, such as "Sample talk". */
   note?: string;
   /** The words on the page that break up and gather into the orb. Asked when it arrives, while they are still in view. */
@@ -43,6 +59,6 @@ export interface CoachProps {
   onMic?: () => void;
   onSend?: (text: string) => void;
   onTry?: (id: string) => void;
-  /** Done, or the Escape key. Go on to `leaving`. */
-  onClose: () => void;
+  /** Done, or the Escape key. Go on to `leaving`. `key`: it was the key, which first closes whatever is open. */
+  onClose: (by?: "key") => void;
 }

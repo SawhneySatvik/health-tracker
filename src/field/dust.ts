@@ -6,7 +6,7 @@ const VERTEX = `${COMMON}
 uniform float over,few;       // how much may fly over the words, and how many drift at rest
 in vec4 a;out vec4 c;
 void main(){
-  vec2 o=mix(vec2(S.x*.36,0.),vec2(0.),tall),b=mix(vec2(S.x*.64,S.y),vec2(S.x,S.y*.52),tall),p=o+a.xy*b,q=p;
+  vec2 o=mix(vec2(S.x*.45,0.),vec2(0.),tall),b=mix(vec2(S.x*.55,S.y),vec2(S.x,S.y*.52),tall),p=o+a.xy*b,q=p;
   float s=solid(p),al=0.,z=0.,far=mix(1.,.55,tall);
   vec3 col=vec3(0.);
   bool flying=k>0.&&k<1.;

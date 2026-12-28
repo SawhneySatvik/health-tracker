@@ -1,7 +1,7 @@
 "use client";
 import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useField } from "@/field";
-import { ButtonLink, LightSwitch, Mark } from "../parts";
+import { ButtonLink, Header } from "../parts";
 import { useWords } from "../shell/words";
 import soon from "../soon/soon.module.css";
 import css from "./film.module.css";
@@ -16,7 +16,7 @@ export function Film() {
   useLayoutEffect(() => { void field?.go(null); }, [field]);
   return (
     <div className={`${soon.page} ${css.page}`}>
-      <header><Mark /><LightSwitch /></header>
+      <Header back="/" />
       <main id="words">
         <div className={css.frame} data-tall={tall || undefined}>
           <video key={name} ref={film} src={`/film/${name}.mp4`} poster={`/film/${name}.jpg`} preload="metadata" playsInline controls={begun} onPlay={() => setBegun(true)} />

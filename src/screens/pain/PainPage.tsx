@@ -4,18 +4,24 @@ import { fixed, help } from "@taal/rules";
 import type { Profile } from "@taal/store";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { markDanger } from "@/device/danger";
-import { planToday, type Held } from "@/device/person";
+import type { Held } from "@/device/person";
 import { heldBy, openTaal, useCards, useMinute, usePlan, useTaal, type Taal } from "@/device/taal";
 import { onPicture, useField } from "@/field";
-import { Button, ButtonLink, LightSwitch, Mark } from "../parts";
+import { SWITCHES } from "@/switches";
+import flows from "../../../content/words/new/flows.json";
+import { CallLinks } from "../amma/Calls";
+import { Button, ButtonLink, Header } from "../parts";
 import { FIRST_LOOK } from "../setup/PersonStep";
+import { dayWords } from "../progress/dates";
+import { useMore } from "../shell/more";
 import { quiet } from "../shell/quiet";
 import { show, useClear, useStage } from "../shell/useStage";
 import { useWords, type Say } from "../shell/words";
 import { bodyName, reasons, wordsOf } from "../week/words";
+import { changed } from "./changed";
 import { spotName } from "./name";
 import css from "./pain.module.css";
-import { changes, dangerOf, GROUPS, lightOf, PLACES, placeAt, toLog, withoutDanger, type HowBad, type PlaceId, type Side } from "./pain";
+import { dangerOf, GROUPS, lightOf, PLACES, placeAt, toLog, withoutDanger, type HowBad, type PlaceId, type Side } from "./pain";
 
 type Spot = { part: PlaceId; side?: Side };
 /** What was tapped, once it is written down. `before` is the person as they were, for a wrong tap. */
@@ -84,11 +90,11 @@ export function PainPage() {
   return (
     <div className={css.page}>
       <div className={css.body} aria-hidden="true" data-taps={(body === "ready" && !kept) || undefined}
-        onPointerDown={(e) => { down.current = { x: e.clientX, y: e.clientY, far: 0 }; }}
+        onPointerDown={(e) => { down.current = { x: e.clientX, y: e.clientY, far: 0 }; stage.current?.grab(); }} onPointerUp={() => stage.current?.letGo()} onPointerCancel={() => stage.current?.letGo(true)}
         onPointerMove={(e) => { if (!e.buttons && e.pointerType !== "touch") return; down.current.far = Math.max(down.current.far, Math.hypot(e.clientX - down.current.x, e.clientY - down.current.y)); if (down.current.far > STILL) stage.current?.turn(e.movementX * 0.011); }}
         onClick={(e) => { if (down.current.far <= STILL) point(e.clientX, e.clientY); }} />
       <main id="words" ref={words} className={css.column}>
-        <header className={css.header}><Mark href="/home" /><LightSwitch /></header>
+        <Header className={css.header} to="/home" back="/home" />
         <section className={css.ask} key={step}>
           {kept ? <After title={title} kept={kept} danger={danger} held={ready ? held : null} taal={taal} say={say} language={language as Language} onAgain={again} onUndo={() => void undo()} />
             : spot ? (
@@ -122,14 +128,13 @@ export function PainPage() {
 
 /** What was written down, and what it changes. For danger, the fixed words come first and nothing else is asked. */
 function After({ title, kept, danger, held, taal, say, language, onAgain, onUndo }: { title: React.RefObject<HTMLHeadingElement | null>; kept: Kept; danger: ReturnType<typeof dangerOf>; held: Held | null; taal: Taal; say: Say; language: Language; onAgain: () => void; onUndo: () => void }) {
-  const call = (number: string, name: string) => <a key={number} className={css.call} href={`tel:${number}`}><b>{number}</b> {name}</a>;
   if (danger) {
     const h = help(danger, language, false), calls = h.call.length ? h.call : help("emergency", language, false).call;
     return (
       <>
-        <h1 ref={title} tabIndex={-1} role="alert" className={css.fixed}>{h.words}</h1>
+        <h1 ref={title} tabIndex={-1} className={css.fixed}><span role="alert">{h.words}</span></h1>
         {danger === "sharp_pain" && <p>{say("pain.sudden")}</p>}
-        <div className={css.do}>{calls.map((c) => call(c.number, c.name))}</div>
+        <div className={css.do}><CallLinks calls={calls} className={css.call} /></div>
         <p>{say(danger === "emergency" ? "why.doctor_first" : "pain.over")}</p>
         <div className={css.do}><ButtonLink href="/home#today">{say("pain.today")}</ButtonLink><Button onClick={onUndo}>{say("pain.wrong")}</Button></div>
       </>
@@ -148,15 +153,13 @@ function After({ title, kept, danger, held, taal, say, language, onAgain, onUndo
 
 /** Today's plan with this pain and without it, side by side. The rules made the change; this only reads it out. */
 function Changed({ held, taal, kept, say }: { held: Held; taal: Taal; kept: Kept; say: Say }): ReactNode {
-  const { c, why } = useMemo(() => {
-    const without = planToday({ ...held, entries: held.entries.filter((e) => e.id !== kept.id) }, taal.plan), today = planToday(held, taal.plan);
-    return { c: changes(without.items, today.items), why: today.why.filter((w) => !without.why.includes(w)) };
-  }, [held, taal.plan, kept.id]);
+  const { language } = useWords(), { say: more } = useMore(flows);
+  const { c, why, day } = useMemo(() => changed(held, taal.plan, kept.id, SWITCHES.flows), [held, taal.plan, kept.id]);
   const name = (i: Parameters<typeof wordsOf>[0]) => wordsOf(i, held.cards, say).name;
-  if (!c) return <p>{say("pain.same")}</p>;
+  if (!c) return <p>{say("pain.same")}{SWITCHES.flows && ` ${more("flows.pain.again")}`}</p>;
   return (
     <>
-      <p>{say("pain.kept.days")}</p>
+      <p>{day ? `${say("pain.same")} ${more("flows.pain.later", { day: dayWords(day, language, { weekday: "long" }) })}` : say("pain.kept.days")}</p>
       <ul className={css.changes}>
         {c.instead.map(([a, b]) => <li key={a.id}><i aria-hidden="true" />{say("pain.instead", { from: name(a), to: name(b) })}</li>)}
         {c.out.length > 0 && <li><i aria-hidden="true" />{say("pain.out", { what: c.out.map(name).join(", ") })}</li>}

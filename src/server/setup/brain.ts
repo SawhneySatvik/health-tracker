@@ -47,7 +47,7 @@ const FORM = `You fill in a form for Taal, a health diary and coach in India. A 
 - age: how old they are, as a number, or the year they were born
 - body: woman or man, only when they say who should move with them
 
-"say": empty, except when "meant" is question. Then one short, plain sentence that answers it, in their language. We ask about health only to plan what is safe, and all of it stays on their own device. Never a diagnosis, a medicine or a dose.`;
+"say": empty, except when "meant" is question. Then one short, plain sentence that answers it, in their language. We ask about health only to plan what is safe, and their answers are kept on their own device. What they say goes to Sarvam to be understood. Never a diagnosis, a medicine or a dose.`;
 
 export interface Form { meant?: string; facts?: { words?: string; about?: string; value?: string }[]; say?: string }
 const text = { type: "string" };

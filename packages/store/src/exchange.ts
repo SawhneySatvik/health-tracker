@@ -1,4 +1,4 @@
-import { addDays, dayOf } from "./day.ts";
+import { addDays, dayOf, DAYS_KEPT } from "./day.ts";
 import { QUIET } from "./council.ts";
 import { itemsOf, keyOf, namesakes, partsOf, plain, same, shapeOf, twins, withChanges, withDone, type Items, type Known } from "./items.ts";
 import { emptied, versions, type Line } from "./line.ts";
@@ -13,8 +13,6 @@ import type { News, Stamp, Tables } from "./tables.ts";
 /** The part of a sender used here. */
 export type Exchange = Pick<Sender, "send" | "since" | "share" | "settings">;
 const AT_ONCE = 50;
-/** How many days a device keeps once the record has them. */
-export const DAYS_KEPT = 14;
 
 /** Someone signed out, or deleted everything, here or in another tab. What was on its way is no longer ours to send or save. */
 export class Stopped extends Error {}

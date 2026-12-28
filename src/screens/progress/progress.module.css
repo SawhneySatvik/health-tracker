@@ -48,7 +48,7 @@
 .under h3 { font-size: 1.1875rem; }
 .under > p, .drawing > .note { font-size: var(--small); color: var(--soft); margin: 2px 0 16px; }
 .under > .note { margin: 12px 0 0; }
-.do { display: flex; gap: 12px; margin-top: 30px; }
+.do { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 @media (max-width: 34em), (max-aspect-ratio: 9/10) {
   .column { width: auto; margin: 0 var(--side); padding: 14px 0 32px; }
   .header { gap: 18px; font-size: 1rem; margin-bottom: 30svh; }

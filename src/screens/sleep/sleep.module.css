@@ -1,0 +1,20 @@
+/* The rest of the page is the account page's: a notice, a list of what is meant, and buttons. */
+.main { padding-top: 16px; }
+/* two lines in one button need room above and below */
+.main :is(form, div) > :is(a, button) { padding-top: 9px; padding-bottom: 7px; }
+.main dl + div, .main dl + p + div { margin-top: 14px; }
+.main p a { color: var(--ink); text-decoration: underline 1px var(--open); text-underline-offset: 4px; }
+.main p a:hover { text-decoration-color: currentColor; }
+.do { margin-top: 26px; }
+.length { display: flex; flex-wrap: wrap; gap: 14px; margin: 24px 0 26px; }
+.length label { display: grid; gap: 6px; }
+.length span { font-size: var(--small); color: var(--soft); }
+.length select { appearance: none; min-height: 52px; width: 132px; padding: 2px 40px 0 16px; font: inherit; font-size: 1.25rem; color: var(--ink); border: 0; border-radius: var(--corner); background: linear-gradient(45deg, transparent 50%, var(--soft) 50%) right 21px center / 6px 6px no-repeat, linear-gradient(-45deg, transparent 50%, var(--soft) 50%) right 15px center / 6px 6px no-repeat, var(--lift); box-shadow: inset 0 0 0 1px var(--line); }
+.length select:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--lit); }
+.length option { color: var(--ink); background: var(--lift); }
+/* the notice is long, and Google's button should be in sight with it */
+@media (min-width: 34em) and (min-aspect-ratio: 9/10) { .main h1 { font-size: clamp(38px, 3.5vw, 54px); } .main p { margin: 16px 0 22px; } }
+/* one Malayalam word is as long as a phone is wide */
+@media (max-width: 34em), (max-aspect-ratio: 9/10) {
+  :global(:lang(ml)) .main h1 { font-size: 1.75rem; }
+}

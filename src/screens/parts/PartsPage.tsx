@@ -71,7 +71,7 @@ export function PartsPage() {
         reply={coach === "danger" ? "Stop now and sit down. Call for help, and tell someone near you." : "Then we go only half way today. Push your hips back first, and let the knee follow your toes."}
         did="Half speed" calls={[{ name: "Emergency", number: "112" }, { name: "Tele-MANAS", number: "14416" }]}
         tries={STATES.map((s) => ({ id: s, name: s }))} from={() => [...words.current.values()]}
-        body={() => ({ x: innerWidth * 0.6, y: innerHeight * 0.2, w: innerWidth * 0.2, h: innerHeight * 0.5 })}
+        body={() => ({ x: innerWidth * 0.7, y: innerHeight * 0.2, w: innerWidth * 0.2, h: innerHeight * 0.5 })}
         onArrived={() => setCoach("listening")} onLeft={() => setCoach("away")} onClose={() => setCoach("leaving")}
         onTry={(id) => setCoach(id as CoachState)} onMic={() => setMic(mic === "on" ? "off" : "on")}
         onSend={(text) => { const n = Number(text); if (n >= 0 && n <= 1) setLoud(n); else setMic(text === "none" ? "none" : "on"); }}

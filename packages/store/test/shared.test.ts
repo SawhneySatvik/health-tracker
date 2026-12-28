@@ -35,6 +35,23 @@ const idea: KeptIdea = { id: newId(), day: "2026-12-27", from: "food", round: 1,
 const meal: PlannedMeal = { day: "2026-12-27", slot: "lunch", parts: [{ dish: "dal", n: 1 }], entry_id: null };
 const all = (s: DeviceStore) => ({ profile: s.profile(), week: s.week(), facts: s.facts(), council: s.council(), meals: s.meals(), asked: s.asked(), logs: s.all() });
 
+describe("the quiet after a danger sign", () => {
+  it("comes along to their other device, and so does the day they moved again, and that they took it back", async () => {
+    const { a, b, meet } = await two(), until = "2026-12-27T22:30:00.000Z", still = { kind: "still" as const, until };
+    await a.saveProfile({ marks: [{ kind: "quiet", until }, still] }); await meet(a, b); expect(b.profile().marks).toEqual(expect.arrayContaining([{ kind: "quiet", until }, still])); expect(await a.notSent()).toBe(0);
+    await b.saveProfile({ marks: b.profile().marks.map((m) => (m.kind === "still" ? { ...m, moved: "2026-12-28" } : m)) }); await meet(b, a); expect(a.profile().marks).toContainEqual({ ...still, moved: "2026-12-28" });
+    await a.saveProfile({ marks: a.profile().marks.map((m) => (m.kind === "still" ? still : m)) }); await meet(a, b); expect(b.profile().marks).toContainEqual(still);
+  });
+});
+
+describe("a sign on a device where nobody had signed in yet", () => {
+  it("isn't forgotten when they do, and their other device hears of it", async () => {
+    const until = "2026-12-28T22:30:00.000Z", marks = [{ kind: "quiet" as const, until }, { kind: "still" as const, until }], a = await start(), b = await start(new Phone(), false);
+    await a.saveProfile({ name: "Meena", marks: [{ kind: "no_weight_goals", until: null }] }); await settled(a); await b.saveProfile({ marks }); await b.connect(MEENA, record(db).sender); await settled(b); await settled(a);
+    for (const s of [a, b]) { expect(s.profile().name).toBe("Meena"); expect(s.profile().marks).toHaveLength(3); expect(s.profile().marks).toEqual(expect.arrayContaining(marks)); }
+  });
+});
+
 describe("the shapes in the database", () => {
   it("are the very ones the device checks. If this fails, items.ts changed: replace private.shared_shape in a new migration", async () => {
     for (const [name, shape] of Object.entries(SHAPES)) {

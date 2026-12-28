@@ -30,8 +30,11 @@ export const Medicine = z.strictObject({
 });
 export type Medicine = z.infer<typeof Medicine>;
 
-/** Says that a rule is on, and never why. `until` is empty for one that a person has to take off. */
-export const Mark = z.strictObject({ kind: z.enum(["today_over", "no_weight_goals"]), until: z.iso.datetime({ offset: true }).nullable() });
+/**
+ * Says that a rule is on, and never why. `until` is empty for one that a person has to take off.
+ * `quiet`: nothing cheerful rings or is shown before `until`. `still`: and no word about moving after that either, until they have moved again. `moved` is the day they did.
+ */
+export const Mark = z.strictObject({ kind: z.enum(["today_over", "no_weight_goals", "quiet", "still"]), until: z.iso.datetime({ offset: true }).nullable(), moved: z.iso.date().optional() });
 export type Mark = z.infer<typeof Mark>;
 
 /** How the body on screen looks. The same shape as `Person` in @taal/body. It is never read as the person's own weight or height. */

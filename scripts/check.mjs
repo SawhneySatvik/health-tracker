@@ -11,4 +11,5 @@ const run = ([name, [cmd, ...args]]) => new Promise((done) => {
   p.on("close", (code) => { console.log(`${code ? "FAIL" : "ok  "} ${name} ${((Date.now() - started) / 1000).toFixed(1)}s`); if (code) console.log(out.trim()); done(code); });
 });
 const codes = await Promise.all(Object.entries(jobs).map(run));
-process.exit(codes.some(Boolean) ? 1 : 0);
+// Not process.exit: into a pipe that would cut off the end, where the name of the failing test stands.
+process.exitCode = codes.some(Boolean) ? 1 : 0;

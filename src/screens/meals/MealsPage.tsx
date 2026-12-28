@@ -7,9 +7,13 @@ import { eatMeal, mealsNow, newMeals, swapPlanned, uneatMeal, usePlates } from "
 import { personOf } from "@/device/person";
 import { heldBy, openTaal, useCards, useFood, useMinute, useTaal } from "@/device/taal";
 import { homeClock } from "../home/real";
-import { Button, ButtonLink, LightSwitch, Mark } from "../parts";
+import { Button, ButtonLink, Header } from "../parts";
 import { useClear } from "../shell/useStage";
 import { Unopened } from "../shell/Unopened";
+import { SWITCHES } from "@/switches";
+import { apart, MEALS, rowsOf } from "../week/changes";
+import { Changed, mealsWay, useChange } from "../week/Changed";
+import { mealPairs } from "../week/pairs";
 import { useWords } from "../shell/words";
 import css from "./meals.module.css";
 import { dayMeals, mealLine, noMeals } from "./words";
@@ -25,22 +29,30 @@ export function MealsPage() {
   useLayoutEffect(() => { if (field) void field.go("thali"); }, [field]);
 
   const save = async (meals: PlannedMeal[]) => (await openTaal()).saveMeals(meals), key = (m: PlannedMeal) => `${m.day} ${m.slot}`;
-  const make = () => { const r = newMeals(held!, dishes!); if (r.ok) { setStuck(null); setPicked(undefined); void save(r.meals); } else setStuck({ key: "", rule: r.rule }); };
-  const swap = (m: PlannedMeal) => { if (week?.is !== "week") return; const next = swapPlanned(held!, week.meals, m, dishes!); setStuck(next ? null : { key: key(m) }); if (next) void save(next); };
+  const make = () => { const r = newMeals(held!, dishes!); if (r.ok) { setStuck(null); setPicked(undefined); void save(r.meals).catch(() => { if (SWITCHES.flows) tell({ is: "failed" }); }); } else setStuck({ key: "", rule: r.rule }); };
+  const { told, tell, run, hush, undo } = useChange(), dayName = shortDays(language), slot = (s: MealSlot) => { const w = say(`day.meal.${s}`); return w.charAt(0).toUpperCase() + w.slice(1); };
+  /** Another dish, with the old one beside it. A swap can also make another meal of that day bigger or smaller, and then that one is shown too. */
+  const other = (m: PlannedMeal, w: Extract<typeof week, { is: "week" }>) => void run(async () => {
+    const s = await openTaal(), was = s.meals(), next = swapPlanned(held!, w.meals, m, dishes!); if (!next) return { is: "no", words: say("week.no_swap") };
+    await s.saveMeals(next); const now = s.meals(), o = { counted: w.counted, names: food.dishes, dishes: dishes! };
+    const rows = rowsOf(MEALS, w.meals, now).map((r) => { if (!r.was || !r.now) return r; const [a, b] = apart(r.was.parts, r.now.parts); return { ...r, was: { ...r.was, parts: a }, now: { ...r.now, parts: b } }; });
+    return { is: "changed", pairs: mealPairs(rows, (parts) => mealLine({ parts }, o, say), (x) => `${dayName.format(new Date(`${x.day}T12:00:00Z`))}, ${say(`day.meal.${x.slot}`)}`), way: mealsWay(s, was, now) };
+  });
+  const swap = (m: PlannedMeal) => { if (week?.is !== "week") return; if (SWITCHES.flows) return other(m, week); const next = swapPlanned(held!, week.meals, m, dishes!); setStuck(next ? null : { key: key(m) }); if (next) void save(next); };
   const eat = async (m: PlannedMeal) => { const s = await openTaal(); if (week?.is === "week" && !s.meals().find((x) => key(x) === key(m))?.entry_id) await s.saveMeals(week.meals); await (m.entry_id ? uneatMeal(s, m) : eatMeal(s, held!, m, dishes!)); };
-  const dayName = shortDays(language), slot = (s: MealSlot) => { const w = say(`day.meal.${s}`); return w.charAt(0).toUpperCase() + w.slice(1); };
+  const lit = new Set(SWITCHES.flows && told?.is === "changed" ? told.pairs.map((p) => p.id) : []);
 
   const list = (meals: PlannedMeal[], w: Extract<typeof week, { is: "week" }>) => Array.from({ length: 7 }, (_, n) => addDays(meals[0].day, n)).map((day) => {
     const mine = meals.filter((m) => m.day === day), sum = mealNumbers(mine, personOf(held!), dishes!), all = mine.every((m) => m.entry_id);
     return (
       <li key={day} data-open={open === day || undefined}>
-        <button type="button" aria-expanded={open === day} onClick={() => { setPicked(open === day ? null : day); setStuck(null); }}><b data-today={day === today || undefined}>{dayName.format(new Date(`${day}T12:00:00Z`))}</b><i data-done={all || undefined} aria-hidden="true" /><span>{dayMeals(mine, food.dishes)}</span></button>
+        <button type="button" aria-expanded={open === day} onClick={() => { setPicked(open === day ? null : day); setStuck(null); hush(); }}><b data-today={day === today || undefined}>{dayName.format(new Date(`${day}T12:00:00Z`))}</b><i data-done={all || undefined} aria-hidden="true" /><span>{dayMeals(mine, food.dishes)}</span></button>
         <div className={css.day} inert={open !== day}><div>
           <ul>{mine.map((m) => (
-            <li key={m.slot} data-eaten={m.entry_id ? "" : undefined}>
+            <li key={m.slot} data-eaten={m.entry_id ? "" : undefined} data-lit={lit.has(key(m)) || undefined}>
               <h3>{slot(m.slot)} <small>{homeClock(w.times[m.slot])}{w.why[m.slot] && `, ${say("meals.medicine")}`}</small></h3>
               <p>{mealLine(m, { counted: w.counted, names: food.dishes, dishes: dishes! }, say)}</p>
-              {day <= today && <Button small aria-pressed={Boolean(m.entry_id)} onClick={() => void eat(m)}>{say(m.entry_id ? "meals.eaten" : "meals.eat")}</Button>}
+              {day <= today && <Button small aria-pressed={Boolean(m.entry_id)} onClick={() => void eat(m).catch(() => { if (SWITCHES.flows) tell({ is: "failed" }); })}>{say(m.entry_id ? "meals.eaten" : "meals.eat")}</Button>}
               {day >= today && !m.entry_id && <Button small onClick={() => swap(m)}>{say("week.swap")}</Button>}
               {stuck?.key === key(m) && <p role="status" className={css.no}>{say("week.no_swap")}</p>}
             </li>))}</ul>
@@ -54,12 +66,13 @@ export function MealsPage() {
   return (
     <div className={css.page}>
       <main id="words" ref={column} className={css.column}>
-        <header className={css.header}><Mark href="/home" /><LightSwitch /></header>
+        <Header className={css.header} to="/home" back="/week" />
         <section className={css.all}>
           {taal.ready && !begun ? <><h1>{say("move.setup")}</h1><p>{say("move.setup.text")}</p><div className={css.do}><ButtonLink main href="/setup">{say("home.setup")}</ButtonLink></div></>
             : !week ? <Unopened failed={taal.failed || (failed && "moves")} scene={false} />
-            : week.is === "none" ? <><h1>{say("meals.title")}</h1><p role="status">{say(rule ? noMeals(rule) : "meals.ask")}</p><div className={css.do}>{rule ? <ButtonLink href={rule === "see_someone:screen_2" ? "/setup" : "/home"}>{say(rule === "see_someone:screen_2" ? "home.setup" : "home.go.say")}</ButtonLink> : <Button main onClick={make}>{say("meals.make")}</Button>}</div></>
+            : week.is === "none" ? <><h1>{say("meals.title")}</h1><p role="status">{say(rule ? noMeals(rule) : "meals.ask")}</p><div className={css.do}>{rule ? <ButtonLink href={rule === "see_someone:screen_2" ? "/you#health" : "/home"}>{say(rule === "see_someone:screen_2" ? "you.health" : "home.go.say")}</ButtonLink> : <Button main onClick={make}>{say("meals.make")}</Button>}</div></>
             : <><h1>{say("meals.title")}</h1><p>{say("meals.text")}</p>{week.ask.map((a) => <p key={a} className={css.asks}>{say(a === "two_meal_times" ? "medicine.clash" : "meals.no_time")}</p>)}<ol className={css.week}>{list(week.meals, week)}</ol></>}
+          {SWITCHES.flows && begun && <Changed told={told} onUndo={undo} />}
         </section>
       </main>
     </div>

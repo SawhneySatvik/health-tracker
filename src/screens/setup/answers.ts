@@ -3,7 +3,7 @@ import { newId, type Medicine, type Profile } from "@taal/store";
 import { WHERE, WHICH, type Asking, type Fill } from "@/setup-turn";
 import type { Say, WordKey } from "../shell/words";
 import { bodyName } from "../week/words";
-import { answerActive, answerHealth, answerMedicines, hasConcern, needsDoctor, screenOf, toggle, type Step } from "./steps";
+import { answerActive, answerHealth, answerMedicines, answerYes, hasConcern, needsDoctor, screenOf, toggle, tooYoung, yearOf, yesOf, type Step } from "./steps";
 
 /** Which page a question belongs to. */
 export const PAGE: Record<Asking, Step> = { goal: "goal", time: "time", place: "place", food: "food", allergy: "food", health: "health", health_more: "health", which: "more", where: "more", doctor: "more", active: "active", medicines: "medicines", medicine_time: "medicines", medicines_more: "medicines", about: "about", person: "person" };
@@ -23,9 +23,13 @@ const open: Record<(typeof ORDER)[number], (p: Profile) => boolean> = {
 };
 /** The next question, or nothing when all of it has been asked. */
 export function nextAsk(p: Profile, a: Asked): Asking | null {
+  // Nothing more is asked of somebody under 18. Their year can be wrong, so it is asked for once.
+  if (tooYoung(p.birth_year)) return a.done.has("about") ? null : "about";
   if (a.more === "health") return "health_more";
   if (a.more === "medicines") return a.hour ? "medicine_time" : "medicines_more";
-  return ORDER.find((x) => !a.done.has(x) && open[x](p)) ?? null;
+  const next = ORDER.find((x) => !a.done.has(x) && open[x](p)) ?? null;
+  // Something was ticked on the page before the talk began: "none of these" would be no answer to that.
+  return next === "health" && yesOf(p).length ? "health_more" : next;
 }
 
 type Change = Partial<Profile>;
@@ -47,8 +51,7 @@ export function take(p: Profile, a: Asked, asking: Asking, f: Fill, say: Say): {
 
   // A yes counts at once. The others stay open until they say that is all: silence is never a no.
   if (f.health?.length) {
-    const yes = [0, 1, 2, 3, 4, 5].filter((n) => screenOf(q)[n] === true || f.health!.includes(n)), before = screenOf(q), all = answerHealth(q, yes);
-    q = join(q, { ...all, setup: { ...all.setup!, screen: screenOf(join(q, all)).map((x, n) => (n < 6 && !yes.includes(n) ? before[n] : x)) as unknown as NonNullable<Profile["setup"]["screen"]> } });
+    q = join(q, answerYes(q, f.health));
     if (screenOf(q).slice(0, 6).some((x) => x === null)) more = "health";
     if (!f.which && !f.where) for (const n of f.health) told(`setup.health.${(n + 1) as 1}`);
   }
@@ -56,7 +59,7 @@ export function take(p: Profile, a: Asked, asking: Asking, f: Fill, say: Say): {
   for (const w of f.where ?? []) if (!hasConcern(q, w)) { q = join(q, toggle(q, "injury", w)); did.push(bodyName(w, say)); }
   for (const w of f.other ?? []) if (!hasConcern(q, w)) { q = join(q, toggle(q, "condition", w)); did.push(w); }
   if (f.operation && !hasConcern(q, "recent_operation")) { q = join(q, toggle(q, "injury", "recent_operation")); told("setup.more.operation"); }
-  if (f.health_done) { q = join(q, answerHealth(q, [0, 1, 2, 3, 4, 5].filter((n) => screenOf(q)[n] === true))); more = null; if (!screenOf(q).slice(0, 6).includes(true)) told("setup.health.none"); }
+  if (f.health_done) { q = join(q, answerHealth(q, yesOf(q))); more = null; if (!screenOf(q).slice(0, 6).includes(true)) told("setup.health.none"); }
   if (f.doctor_agreed !== undefined) { set({ doctor_agreed: f.doctor_agreed }); told(f.doctor_agreed ? "setup.more.agreed" : "setup.did.no_doctor"); }
   if (f.active !== undefined) { q = join(q, answerActive(q, f.active)); told(f.active ? "setup.active.yes" : "setup.active.no"); }
 
@@ -68,7 +71,7 @@ export function take(p: Profile, a: Asked, asking: Asking, f: Fill, say: Say): {
   if (f.medicines_done) { q = join(q, answerMedicines(q, q.medicines)); more = null; hour = null; done.add("medicines"); if (!q.medicines.length) told("setup.medicines.none"); }
 
   if (f.name) { q = join(q, { name: f.name }); did.push(f.name); }
-  if (f.birth_year) { q = join(q, { birth_year: f.birth_year }); did.push(String(f.birth_year)); }
+  if (f.birth_year && yearOf(String(f.birth_year)) !== "no") { q = join(q, { birth_year: f.birth_year }); did.push(String(f.birth_year)); if (tooYoung(f.birth_year)) done.add("about"); }
   if (f.skip) {
     if (asking === "medicine_time") hour = null; else if (asking === "health_more" || asking === "medicines_more") more = null;
     done.add(asking === "health_more" ? "health" : asking === "medicines_more" ? "medicines" : asking);

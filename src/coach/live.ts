@@ -4,6 +4,7 @@ import { isFixed } from "@taal/rules";
 import { taught, linesFor, type Taught } from "./lines.ts";
 import { shownNow } from "../screens/shell/languages.ts";
 import type { Part } from "./parts.ts";
+import { inExample } from "../device/example.ts";
 import { pieces } from "./pieces.ts";
 import type { Home, Needs, Session } from "./session.ts";
 
@@ -27,6 +28,6 @@ export async function live(o: Omit<Needs, "voice" | "ears" | "ask" | "recorded" 
   const next = () => { while (busy < 3 && wanted.length) { const at = url(wanted.shift()!, l); if (!at) continue; busy++; void mouth.ready(at).finally(() => { busy--; next(); }); } };
   const session = new Session({ reps: 5, ...o, ask: askCoach, voice: (done) => (mouth = new Mouth(done)), ears: (on) => new Ears(on), recorded: url, home: () => home }, what);
   // Nobody waits for a voice from home. If its sounds are late, the lesson goes on without them.
-  void import("@/device/lent").then((m) => m.lentHome(l, (name, sound) => mouth.have(name, sound))).then((h) => { home = h; }, () => {});
+  if (!inExample()) void import("@/device/lent").then((m) => m.lentHome(l, (name, sound) => mouth.have(name, sound))).then((h) => { home = h; }, () => {});
   return { session, ahead(part) { const card = o.cards[l]?.[part.move] ?? o.cards.en![part.move]; if (card) { wanted.push(...linesFor(card, part, l)); next(); } } };
 }

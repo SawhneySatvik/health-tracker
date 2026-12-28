@@ -14,14 +14,14 @@ export const finest = (field: Field) => (field.kind === "flat" ? "flat" : field.
 export const putUp = (field: Field, s: LiveStage) => { field.live(s.live); onField = s; };
 /** For a page that is closing. The next page takes the picture over first, then this body goes. */
 export const takeDown = (field: Field, s: LiveStage | null) => setTimeout(() => { if (s && onField === s) { field.live(null); onField = null; } s?.close(); }, 1_600);
-/** Moves by itself, over and over, until something else is asked for. */
-export const show = (s: LiveStage, card: Card) => { s.play(card, { reps: 999 }); s.player!.start(); };
+/** Moves by itself, over and over, until something else is asked for. `still`: it only stands there, as on a day that is over after a danger sign. */
+export const show = (s: LiveStage, card: Card, still = false) => { s.play(card, { reps: 999 }); if (!still) s.player!.start(); };
 
 /**
  * The live body behind a page. It opens with the first movement and closes when the page goes, after the next page has taken the picture over.
  * `person` may change at any time. Nothing is drawn until there is a movement.
  */
-export function useStage(o: { person: Person | null; first: Card | null | undefined; place: PlaceName; /** The page changes movement and place by itself, with `field.go`, and may be showing something else. */ own?: { away: boolean } }): { stage: RefObject<LiveStage | null>; body: StageState } {
+export function useStage(o: { person: Person | null; first: Card | null | undefined; place: PlaceName; /** The page changes movement and place by itself, with `field.go`, and may be showing something else. */ own?: { away: boolean }; /** No more moving today: the body stands. */ still?: boolean }): { stage: RefObject<LiveStage | null>; body: StageState } {
   const field = useField(), light = useLight(), [body, setBody] = useState<StageState>("loading");
   const stage = useRef<LiveStage | null>(null), now = useRef({ ...o, light }), worn = useRef("");
   useEffect(() => { now.current = { ...o, light }; });
@@ -38,11 +38,18 @@ export function useStage(o: { person: Person | null; first: Card | null | undefi
       await made.open({ person: person!, place, light });
       if (!on) return;
       const { first, own, place: here } = now.current;
-      if (own) made.become(first!, here); else show(made, first!);
+      if (own) made.become(first!, here); else show(made, first!, now.current.still);
       made.rise();
       putUp(field, made);
       if (!own?.away) await field.go("live");
-      if (on) setBody("ready");
+      if (!on) return;
+      setBody("ready");
+      // The picture is gone from the graphics card: the place itself stands there, and the page says so. When it comes back, so does the body.
+      made.onLost((lost) => {
+        if (!on) return; const { own, place: at } = now.current;
+        if (lost) { if (!own) void field.go(at, { at_once: true }); field.live(null); setBody("missing"); return; }
+        putUp(field, made); if (!own) void field.go("live"); setBody("ready");
+      });
     })().catch(() => { if (on) setBody("missing"); });
     return () => {
       on = false;
@@ -52,6 +59,8 @@ export function useStage(o: { person: Person | null; first: Card | null | undefi
   }, [field, can]);
   const place = o.own ? null : o.place;
   useEffect(() => { if (body === "ready") stage.current?.lighting(place ?? stage.current.where, light); }, [body, light, place]);
+  const { still = false } = o, stood = useRef(still);
+  useEffect(() => { const s = stage.current; if (body !== "ready" || stood.current === still || !s || !now.current.first) return; stood.current = still; show(s, now.current.first, still); }, [body, still]);
   const wanted = JSON.stringify(o.person);
   useEffect(() => { if (body !== "ready" || worn.current === wanted || wanted === "null") return; worn.current = wanted; void stage.current?.wear(JSON.parse(wanted) as Person); }, [body, wanted]);
   return { stage, body };
@@ -69,7 +78,7 @@ export function useClear(stage: RefObject<LiveStage | null>, column: RefObject<H
       if (field.tall) {
         const top = column.current!.lastElementChild!.getBoundingClientRect().top - 6, edge = top + ((coach?.top ?? top) + 16 - top) * here;
         // the picture is as wide as the page, or half as high, and is whole for about this much of it
-        stage.current?.room(Math.min(edge - innerHeight * 0.075, innerHeight * 0.36) / Math.max(innerWidth, innerHeight / 2));
+        stage.current?.room(Math.min(edge - innerHeight * 0.06, innerHeight * 0.4) / Math.max(innerWidth, innerHeight / 2));
         return edge;
       }
       stage.current?.room(1);

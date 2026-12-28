@@ -3,9 +3,9 @@
 .home[data-talking] .column { opacity: 0; }
 
 .one { min-height: max(100svh, 640px); padding: 28px 0 32px; display: flex; flex-direction: column; scroll-snap-align: start; }
-.header { display: flex; align-items: center; gap: 24px; font-size: 1.0625rem; color: var(--soft); }
+.header { display: flex; align-items: center; column-gap: 24px; font-size: 1.0625rem; color: var(--soft); }
 .header > :first-child { color: var(--ink); margin-right: 8px; }
-.header > a { min-height: 44px; display: inline-flex; align-items: center; transition: color .2s; }
+.header > a { flex: none; min-height: 44px; display: inline-flex; align-items: center; transition: color .2s; }
 .header > a:hover { color: var(--ink); }
 
 /* The four words keep their place, whatever stands under them. */
@@ -25,17 +25,21 @@
 .waiting i:nth-child(3), .waiting i:nth-child(5) { margin-right: 7px; }
 @keyframes fill { 0%, 100% { opacity: .15; } 40% { opacity: 1; } }
 
+/* What there is to do stands out beside the four large words. */
+.home[data-flow] .do > [class*="main"] { min-height: 62px; padding-inline: 34px; font-size: 1.3125rem; }
+
 .foot { margin-top: auto; padding-top: 18px; display: flex; align-items: center; gap: 18px; color: var(--soft); font-size: 1.0625rem; white-space: nowrap; max-width: 470px; }
 .foot > a { margin-left: auto; color: var(--ink); min-height: 44px; display: flex; gap: 9px; align-items: center; }
 .foot svg { transition: translate .3s var(--settle); }
 .foot > a:hover svg { translate: 0 3px; }
+.foot > .week { margin-left: 0; min-width: 0; white-space: normal; line-height: 1.2; gap: 16px; }
 .sample { font-size: var(--small); }
 .sample::before { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 14px 4px -4px; background: var(--open); }
 
 .today { min-height: 100svh; padding: 60px 0 72px; scroll-snap-align: start; }
 .today h2 { font-size: var(--title); letter-spacing: -.035em; line-height: 1.05; margin-bottom: 26px; }
 :global(:not(:lang(en))) .today h2 { letter-spacing: 0; line-height: calc(1.25 + var(--tall)); }
-.today li { display: grid; grid-template-columns: 56px 12px minmax(0, 1fr) auto; gap: 16px; align-items: center; min-height: 58px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 1.1875rem; line-height: 1.3; }
+.today li { display: grid; grid-template-columns: 3.5rem 12px minmax(0, 1fr) auto; gap: 16px; align-items: center; min-height: 58px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 1.1875rem; line-height: 1.3; }
 .today li:last-child { border-bottom: 0; }
 .today time, .today small { color: var(--soft); font-size: 1.0625rem; }
 .today small { font-size: var(--small); }
@@ -70,7 +74,7 @@
 }
 @media (max-width: 34em), (max-aspect-ratio: 9/10) {
   .one { padding: 14px 0 14px; min-height: 100svh; }
-  .header { gap: 16px; color: var(--ink); }
+  .header { column-gap: 16px; color: var(--ink); }
   .header > :first-child { margin-right: auto; }
   .now { margin-top: auto; }
   /* as tall as with "Why this?", so the words stay where they are */
@@ -80,14 +84,17 @@
   .do { width: 100%; margin-top: 12px; }
   .do { flex-wrap: wrap; }
   .do > :first-child { flex: 1; }
+  .home[data-flow] .do > [class*="main"] { min-height: 56px; min-width: 0; padding: 6px 14px 4px; font-size: 1.1875rem; line-height: 1.25; white-space: normal; text-wrap: balance; }
   .note { margin: 2px 0 0; flex-basis: 100%; max-width: none; }
-  .foot { max-width: none; margin-top: 0; padding-top: 10px; font-size: 1rem; gap: 14px; }
+  .foot { max-width: none; margin-top: 0; padding-top: 10px; font-size: 1rem; gap: 0 14px; flex-wrap: wrap; }
+  .foot > .week { flex: 1 1 0; min-width: min-content; }
   .foot[data-sample] .count { display: none; }
   .sample::before { display: none; }
   .today { padding: 44px 0 56px; min-height: 0; }
-  .today li { grid-template-columns: 42px 12px minmax(0, 1fr) auto; gap: 12px; font-size: 1.0938rem; }
+  .today li { grid-template-columns: 2.625rem 12px minmax(0, 1fr) auto; gap: 12px; font-size: 1.0938rem; }
 }
 @media (max-width: 23.75em) {
+  .header { column-gap: 8px; font-size: 1rem; }
   .foot { gap: 10px; }
   .foot > :first-child { --beat: 12px !important; }
 }
@@ -95,4 +102,10 @@
   .home { --realm: min(76px, 6.6svh); }
   .next { font-size: 1.3125rem; }
   .do { width: min(100%, 470px); }
+}
+@media (max-height: 30em) and (min-aspect-ratio: 11/10) { .header { column-gap: 12px; } }
+/* Letters twice as large: what can be done with a line stands under it. */
+@media (max-width: 18em) {
+  .today li { grid-template-columns: 2.625rem 12px minmax(0, 1fr); padding: 10px 0; }
+  .today li > .end { grid-column: 3; text-align: left; }
 }

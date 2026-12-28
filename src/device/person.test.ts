@@ -9,6 +9,12 @@ const held = (profile: Partial<Profile> = {}, entries: Entry[] = []): Held => ({
 const entry = (kind: string, data: object) => ({ id: "e", person_id: "p", kind, data, happened_at: "2026-12-26T02:00:00Z", day: "2026-12-26", source: "voice", sure: "said", replaces: null, gone: false }) as unknown as Entry;
 
 describe("the plan on this device", () => {
+  it("offers nothing but breathing to somebody under 18, also from a plan made before the year was put right", () => {
+    const old = newWeek(held()), young = held({ birth_year: 2010 }); expect(old.some((i) => i.kind === "move")).toBe(true);
+    expect(planToday(young, old).items.filter((i) => i.kind === "move")).toEqual([]); expect(newWeek(young).filter((i) => i.kind === "move")).toEqual([]); expect(personOf(young).facts.gate).toBe("doctor");
+    for (const h of [held(), young]) expect(changePlan(h, old.filter((i) => !i.what.startsWith("squat ")), { on: "move", do: "add", what: "squat" }, "2026-12-27").verdict).toMatchObject(h === young ? { ok: false, rule: "doctor_first" } : { ok: true });
+    expect(personOf(held({ birth_year: 2008 })).facts.gate).toBe("go"); expect(personOf(held({ birth_year: null })).facts.gate).toBe("go");
+  });
   it("starts today, lasts seven days and then is over", () => {
     const week = newWeek(held()); expect(week[0].day).toBe("2026-12-26"); expect(week.some((i) => i.what.startsWith("squat "))).toBe(true);
     expect(weekIsOver(week, "2026-12-26")).toBe(false); expect(weekIsOver(week, "2027-01-02")).toBe(true); expect(weekIsOver([], "2026-12-26")).toBe(true);

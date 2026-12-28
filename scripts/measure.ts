@@ -21,6 +21,7 @@ import type { Language } from "../packages/cards/src/index.ts";
 import { wav } from "../src/voice/wav.ts";
 
 const [what, arg = ""] = process.argv.slice(2);
+if (what && (!process.env.SARVAM_API_KEY || process.env.TAAL_MODE === "sample")) { console.error("This needs a key and TAAL_MODE=live. Without them the answers are made up, and a score of those says nothing."); process.exit(1); }
 const most = Number(process.env.TAAL_SPEND ?? 10), me = { visitor: "owner", purse: "building" as const };
 const set = JSON.parse(readFileSync("content/questions/squat.json", "utf8")).questions as Asked[];
 const LANGS: Language[] = ["en", "hi", "ta", "te"];

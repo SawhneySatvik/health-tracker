@@ -1,0 +1,190 @@
+/* What the seven scenes add to the first page's own sheet. Every rule begins with the page's own class, because the two sheets come in either order, and these have to win in both. */
+/* One line in every script at once. These hold only the letters of that line, a few KB each. When the words of `nudge.here` change they have to be made again: a test says so. */
+@font-face { font-family: "Taal line"; src: url("../../../../public/fonts/line/devanagari.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0900-097F; }
+@font-face { font-family: "Taal line"; src: url("../../../../public/fonts/line/bangla.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0980-09FE; }
+@font-face { font-family: "Taal line"; src: url("../../../../public/fonts/line/tamil.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0B82-0BFA; }
+@font-face { font-family: "Taal line"; src: url("../../../../public/fonts/line/telugu.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0C00-0C7F; }
+@font-face { font-family: "Taal line"; src: url("../../../../public/fonts/line/gujarati.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0A80-0AFF; }
+@font-face { font-family: "Taal line"; src: url("../../../../public/fonts/line/kannada.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0C80-0CF3; }
+@font-face { font-family: "Taal line"; src: url("../../../../public/fonts/line/malayalam.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0D00-0D7F; }
+@font-face { font-family: "Taal line"; src: url("../../../../public/fonts/line/odia.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0B01-0B77; }
+/* The words lie on the dots of the field here, and by day a dot right behind a letter took the grey below 4.5 to 1. */
+:global(:root[data-light="day"] [data-story]) { --soft: #4a545c; }
+.story .ways > a:not(:first-child) { align-self: center; padding: 12px 6px; min-height: 44px; font-size: 1.125rem; color: var(--soft); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; transition: color .2s; }
+.story .ways > a:first-child + a { margin-left: 14px; }
+@media (hover: hover) { .story .ways > a:not(:first-child):hover { color: var(--ink); } }
+
+/* The languages stand in rows here. A row that slides hides half of them and shows nothing of it. */
+.story .languages > div { display: flex; flex-wrap: wrap; align-items: baseline; overflow: visible; margin: 0 -8px; padding: 0; }
+
+/* a hand on the body */
+.story .touch { display: none; }
+:global(:root[data-js]) .story .touch { display: block; position: absolute; left: 50%; right: 56px; top: 80px; bottom: 0; touch-action: pan-y; cursor: grab; border-radius: 0; -webkit-tap-highlight-color: transparent; }
+:global(:root[data-js]) .story .touch[data-on] { pointer-events: auto; }
+.story .touch:active { cursor: grabbing; }
+.story .touch:focus-visible { outline-offset: -8px; }
+.story .hint { margin: 0; pointer-events: none; }
+/* beside the body, whose middle is at 74% of a wide window, so that it never lies on what can be tapped */
+:global(:root[data-js]) .story .hint { position: absolute; z-index: 1; left: calc(74% + 17svh); right: 64px; bottom: 30%; }
+.story .hint, .story .more { display: none; } :global(:root[data-js]) .story :is(.hint, .more) { display: block; }
+
+/* the example and the film, beside the name on a wide page and at the foot of a tall one */
+:global([data-story]) .head > :nth-child(2) { margin-right: 4px; }
+.story .quiet { display: flex; gap: 6px; margin-right: auto; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+.story .quiet[data-in] { opacity: 1; visibility: visible; }
+.story .quiet a { display: inline-flex; align-items: center; min-height: 44px; padding: 2px 8px 0; font-size: 1.0625rem; line-height: 1.2; white-space: nowrap; color: var(--soft); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; transition: color .2s; }
+@media (hover: hover) { .story .quiet a:hover { color: var(--ink); } }
+
+/*
+ * A scene that is longer than its room scrolls inside, between the header and the foot, and says so: the words fade at the edge and a square arrow stands there. Then the page goes on.
+ * The page measures the header and the foot, because large letters make both taller, and writes `--least`, where words may begin at the highest, and `--foot`.
+ */
+.story { --least: 64px; --foot: 20px; }
+:global(:root[data-js]) .story .scene { overflow: visible; pointer-events: none; }
+:global(:root[data-js]) .story .scene > * { flex-shrink: 0; max-width: 100%; }
+:global(:root[data-js]) .story .scene[data-over] { top: var(--least); bottom: var(--foot); min-height: 0; padding: 0; justify-content: flex-start; overflow: hidden auto; scrollbar-width: none; overflow-wrap: anywhere; }
+:global(:root[data-js]) .story .scene[data-over]::after { content: ""; flex: none; height: 36px; }
+:global(:root[data-js]) .story .scene[data-over][data-here="true"] { pointer-events: auto; }
+:global(:root[data-js]) .story .scene[data-over="more"] { mask-image: linear-gradient(#000 calc(100% - 62px), transparent calc(100% - 46px)); }
+:global(:root[data-js]) .story .more { position: absolute; z-index: 2; left: var(--side); bottom: var(--foot); display: inline-flex; align-items: center; gap: 12px; min-height: 44px; min-width: 44px; font-weight: 500; opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+:global(:root[data-js]) .story .more[data-in] { opacity: 1; visibility: visible; pointer-events: auto; }
+.story .more i { width: 5px; height: 5px; margin: 12px 12px 0 10px; background: var(--lit); box-shadow: -10px -10px var(--lit), 10px -10px var(--lit), -5px -5px var(--lit), 5px -5px var(--lit); animation: down 1.6s steps(3) infinite; }
+@keyframes down { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 0 6px; } }
+
+/* Whatever can be tapped is 44 px to a finger, and looks as it did. */
+.story .head a, .story .head button { min-height: 44px; min-width: 44px; }
+@media (max-width: 24em) { :global(:root[data-js]) .story .head { column-gap: 0; } .story .head > a:last-child { padding-inline: 10px; } }
+.story .languages button { min-width: 44px; min-height: 44px; margin: 0; padding: 0 8px; }
+.story .languages button[aria-pressed="true"] { box-shadow: none; background: linear-gradient(var(--lit) 0 0) 0 calc(50% + 1em) / 100% 2px no-repeat content-box; }
+.story .languages span { padding: 0 8px; font-size: var(--small); line-height: 1.5; color: var(--soft); }
+.story .small { padding-bottom: 12px; } .story .small a { display: inline-block; min-width: 44px; padding: 12px 0; margin-block: -12px; }
+@media (pointer: coarse), (max-width: 34em), (max-aspect-ratio: 9/10) { .story .dots button { width: 44px; height: min(44px, calc((100svh - 70px) / 7)); } }
+/* A wide window: the words stand in its middle as long as they are clear of the header. The languages are in the same column, so nothing can come to lie on them, and the old page's room for them isn't needed. */
+@media (min-width: 34.01em) and (min-aspect-ratio: 9/10) {
+  :global(:root[data-js]) .story .scene { top: var(--least); bottom: var(--foot); padding: 0 !important; }
+  :global(:root[data-js]) .story .scene:not(:first-of-type, [data-over])::after { content: ""; flex: 0 1 calc(var(--least) - var(--foot)); }
+  :global(:root[data-js]) .story .scene:first-of-type::before { content: ""; margin-bottom: auto; }
+  :global(:root[data-js]) .story .languages { position: static; margin-top: auto; padding-top: 14px; }
+}
+.story .made { display: inline-block; margin-top: 0; font-size: var(--small); font-weight: 400; letter-spacing: 0; line-height: 1.2; color: var(--soft); margin-left: 14px; padding-left: 12px; border-left: 1px solid var(--line); vertical-align: .28em; }
+.story .hint span { display: block; width: fit-content; max-width: 11em; text-wrap: balance; padding: 6px 12px; font-size: var(--small); line-height: 1.4; color: var(--ink); background: color-mix(in srgb, var(--page) 74%, transparent); opacity: 0; }
+.story .hint span[data-in] { animation: hint 9s 2s both; }
+@keyframes hint { 0%, 100% { opacity: 0; } 6%, 92% { opacity: 1; } }
+.story .name { position: absolute; margin: 0; display: flex; align-items: center; gap: 10px; height: 0; pointer-events: none; }
+.story .name[data-left] { flex-direction: row-reverse; translate: -100% 0; }
+.story .name i { position: relative; height: 4px; flex: none; background: repeating-linear-gradient(90deg, var(--ink) 0 4px, transparent 4px 8px); animation: draw .32s steps(9) both; }
+.story .name i::before { content: ""; position: absolute; left: -5px; top: -3px; width: 10px; height: 10px; background: var(--lit); box-shadow: 0 0 0 3px var(--page); }
+.story .name b::first-letter { text-transform: uppercase; }
+.story .name[data-left] i { transform: scaleX(-1); }
+.story .name b { display: block; font-size: 1.25rem; font-weight: 500; line-height: 1; padding: 8px 12px; white-space: nowrap; color: var(--ink); background: color-mix(in srgb, var(--page) 78%, transparent); animation: come .3s .22s both; }
+@keyframes draw { from { clip-path: inset(-9px 100% -9px -9px); } to { clip-path: inset(-9px); } }
+@keyframes come { from { opacity: 0; } }
+
+/* a notice about a missing picture, below what the scene shows */
+.story .scene:not(:first-of-type) .trouble { margin: 16px 0 12px; }
+
+/* it sees you. A narrower title leaves the picture room for two. */
+:global(html:lang(en) [data-story] #sees) > h2 { max-width: 7em; }
+:global([data-story] #sees) > p { max-width: 23em; }
+.story .sees { min-height: 0; max-width: 460px; display: grid; justify-items: start; gap: 6px; }
+.story .sees b { font-size: 2.5rem; font-weight: 500; letter-spacing: -.03em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.story .sees > span { font-size: 1.5rem; }
+.story .sees > small { margin-top: 10px; font-size: var(--small); color: var(--soft); }
+
+/* your day */
+.story .day { display: grid; gap: 26px; }
+.story .day li { display: grid; grid-template-columns: 128px 1fr; gap: 28px; align-items: center; }
+.story .day b { display: block; font-size: 1.625rem; font-weight: 500; letter-spacing: -.02em; line-height: 1.25; }
+.story .day li div > span { color: var(--soft); }
+
+/* your mind */
+.story .breathe { flex-wrap: wrap; }
+.story .breathe b { font-size: 2rem; }
+
+/* your people */
+.story .from .made { margin-left: 0; vertical-align: 0; }
+.story .stops { margin-top: 16px; font-size: var(--small); line-height: 1.4; color: var(--soft); text-wrap: pretty; }
+.story [data-on] > .nudge { animation: arrive .6s .5s var(--settle) both; }
+@keyframes arrive { from { opacity: 0; translate: 0 14px; } }
+.story .from { display: inline-flex; align-items: center; gap: 12px; color: var(--soft); }
+.story .from::before { content: ""; width: 11px; height: 11px; background: var(--lit); }
+.story .nudge p { font-size: clamp(1.5rem, 2.1vw, 2rem); font-weight: 500; letter-spacing: -.015em; line-height: 1.3; text-wrap: balance; margin: 4px 0 4px; }
+.story .people dl > div { display: contents; }
+.story .people dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 22px; align-items: baseline; margin: 18px 0 0; padding-top: 18px; border-top: 1px solid var(--line); }
+.story .people dt { font-size: 1.375rem; font-weight: 500; /* a number to call never breaks */ white-space: nowrap; } .story .people dd { margin: 0; color: var(--soft); }
+
+/* your language */
+.story .tongues { display: flex; flex-wrap: wrap; gap: 2px 26px; margin: 0 0 28px; }
+.story .tongues button { min-height: 44px; padding: 4px 0; font: 500 clamp(1.375rem, 1.95vw, 1.875rem)/1.4 var(--latin), "Taal line", var(--names); color: var(--ink); text-align: left; transition: color .25s; }
+.story .tongues [data-playing] { color: var(--lit); }
+@media (hover: hover) { .story .tongues button:hover { color: var(--lit); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .story .circle { opacity: .3; transition: opacity 5s ease-in-out !important; }
+  .story .circle[data-part="0"], .story .circle[data-part="1"] { opacity: 1; transition-duration: 4s !important; }
+  .story .name i, .story .name b, .story .more i { animation: none; }
+}
+
+@media (max-width: 34em), (max-aspect-ratio: 9/10) {
+  .story { --foot: 52px; }
+  /* The words never begin above `--least`, so the picture keeps a head and a chest. The foot belongs to the quiet links, in every scene but the first. */
+  :global(:root[data-js]) .story .scene { max-height: calc(100% - var(--least) - var(--foot)); }
+  :global(:root[data-js]) .story .scene:not(:first-of-type) { bottom: var(--foot); min-height: calc(100% - var(--from) - var(--foot)); }
+  :global(:root[data-js]) .story .scene:first-of-type { max-height: calc(100% - var(--least) - 8px); }
+  :global(:root[data-js]) .story .scene:first-of-type[data-over], :global(:root[data-js]) .story .more[data-first-one] { bottom: 8px; }
+  .story .head { flex-wrap: wrap; row-gap: 0; }
+  .story .head > :last-child { margin-left: auto; }
+  .story .quiet { position: fixed; left: var(--side); right: var(--side); bottom: 4px; margin: 0; flex-wrap: wrap; gap: 0 22px; } .story .quiet a { padding-inline: 0; font-size: 1rem; }
+  :global(:root[data-js]) .story .dots { right: 0; top: 60px; translate: none; } .story .dots button { padding-left: 8px; }
+  :global(:root[data-js]) .story .touch { left: 0; right: 44px; top: 66px; bottom: 52%; }
+  :global(:root[data-js]) .story .hint { left: 61%; right: 44px; bottom: auto; top: 64px; } .story .hint span { padding: 4px 8px; font-size: .875rem; line-height: 1.3; }
+  .story .ways > a:not(:first-child) { flex: 0 0 auto; padding: 10px 4px; font-size: 1.0625rem; }
+  .story .ways > a:first-child + a { margin-left: 0; }
+  .story .sees b { font-size: 2rem; } .story .sees > span { font-size: 1.25rem; }
+  .story .day { gap: 16px; } .story .day li { grid-template-columns: 124px 1fr; gap: 18px; } .story .day b { font-size: 1.3125rem; }
+  .story .circle { zoom: .72; } .story .breathe b { font-size: 1.625rem; }
+  .story .people dl { margin-top: 10px; padding-top: 10px; }
+  .story .tongues { gap: 0 16px; margin-bottom: 12px; } .story .tongues button { font-size: 1rem; }
+}
+/* A phone: the way in has a line to itself, and the quiet links stand below it. */
+@media (max-width: 34em) {
+  .story .wide > :first-child { flex: 1 0 100%; } .story .wide > a:not(:first-child) { padding-inline: 0; margin-right: 18px; }
+}
+/* These letters are tall, and their last title takes three lines. */
+@media (max-width: 34em) { :global(html:lang(ml) [data-story] #language) > h2 { --title-size: 1.625rem; } }
+@media (max-width: 34em) and (max-height: 48em) {
+  .story .tongues { gap: 0 14px; margin: 0 0 6px; } .story .tongues button { font-size: .9375rem; }
+  :global(html [data-story] #language) > h2 { --title-size: 1.5rem; } :global(html:not(:lang(en)) [data-story] #language) > h2 { --title-size: 1.3125rem; }
+  :global([data-story] #language) > p { font-size: .9375rem; margin: 4px 0 0; } .story .small { font-size: .9375rem; line-height: 1.35; margin-top: 8px; }
+  .story .nudge p { font-size: 1.25rem; } .story .people dl { margin-top: 6px; padding-top: 6px; }
+  .story .sees b { font-size: 1.75rem; } .story .sees > small { margin-top: 2px; }
+  .story .circle { zoom: .6; }
+}
+/* a short laptop window: the ten lines in four rows, clear of the header */
+@media (min-aspect-ratio: 9/10) and (max-height: 52em) {
+  .story .tongues { gap: 0 24px; margin-bottom: 20px; } .story .tongues button { font-size: 1.375rem; }
+  :global([data-story] #sees) > p { margin: 14px 0 20px; }
+  :global(html:lang(ml) [data-story] #sees) > h2 { --title-size: 2.125rem; }
+  :global([data-story] #language) > p { margin: 14px 0 16px; }
+}
+/* Odia and Telugu hang letters under the line, and short windows leave the least room there. */
+@media (min-aspect-ratio: 9/10) and (max-height: 52em) { :global(html:is(:lang(or), :lang(te)) [data-story] :is(#ask, #sees)) > p { margin-top: 24px; } }
+/* a phone on its side */
+@media (min-aspect-ratio: 9/10) and (max-height: 35em) {
+  .story { --foot: 4px; } .story .head { flex-wrap: wrap; row-gap: 0; }
+  :global(html:not(:lang(en)) [data-story] #hello) > h1 { --title-size: 1.875rem; }
+  /* these two have the most to say, so their column is a little wider */
+  :global(:root[data-js] [data-story] :is(#people, #language)) { --column: min(50vw, 420px); }
+  :global([data-story] #language) > h2, :global(html:not(:lang(en)) [data-story] #language) > h2 { --title-size: 1.625rem; max-width: none; } :global([data-story] #language) > p { margin: 4px 0 2px; }
+  /* the header has the way in, and the ten lines need the room of a second one */
+  .story .top[data-last] { opacity: 1; visibility: visible; } .story .end { display: none; } .story .small { margin-top: 4px; font-size: .9375rem; line-height: 1.35; }
+  .story .ways { flex-wrap: nowrap; gap: 8px; } .story .ways > a:first-child { padding-inline: 16px; } .story .ways > a:not(:first-child) { font-size: 1rem; padding-inline: 4px; white-space: nowrap; } .story .ways > a:first-child + a { margin-left: 6px; }
+  :global(:root[data-js]) .story .dots { right: 6px; top: 64px; translate: none; } :global(:root[data-js]) .story .hint { right: 52px; }
+  .story .circle { zoom: .74; } .story .breathe b { font-size: 1.5rem; }
+  .story .sees b { font-size: 1.75rem; } .story .sees > span { font-size: 1.1875rem; } .story .sees > small { margin-top: 2px; }
+  .story .day { gap: 14px; } .story .day b { font-size: 1.25rem; }
+  .story .nudge p { font-size: 1.25rem; margin: 0; } .story .people dl { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-top: 4px; padding-top: 8px; } .story .people dl > div { display: flex; gap: 10px; align-items: baseline; } .story .people dt { font-size: 1.125rem; }
+  .story .tongues { gap: 0 18px; margin: 0 0 8px; } .story .tongues button { font-size: 1.0625rem; }
+}
+/* A phone on its side with letters twice as large counts as narrow, and there each way in has a line of its own again. */
+@media (max-width: 34em) { .story .ways { flex-wrap: wrap; } }

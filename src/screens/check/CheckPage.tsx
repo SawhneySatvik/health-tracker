@@ -3,7 +3,8 @@ import type { Card, View } from "@taal/cards";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FIRST_LOOK } from "../setup/PersonStep";
 import { placeFor } from "../move/workout";
-import { Button, LightSwitch, Mark } from "../parts";
+import { Hands } from "../body";
+import { Button, Header } from "../parts";
 import { show, useClear, useStage } from "../shell/useStage";
 import css from "./check.module.css";
 
@@ -37,9 +38,9 @@ export function CheckPage({ cards, said }: { cards: Card[]; said: Record<string,
 
   return (
     <div className={css.page}>
-      <div className={css.turn} onPointerMove={(e) => { if (e.buttons || e.pointerType === "touch") stage.current?.turn(e.movementX * 0.011); }} aria-hidden="true" />
+      <Hands stage={stage} className={css.turn} />
       <main id="words" ref={column} className={css.column}>
-        <header className={css.header}><Mark href="/home" /><LightSwitch /></header>
+        <Header className={css.header} to="/home" back="/progress" />
         <section className={css.all}>
           <div className={css.row} role="group" aria-label="Which movements">{BATCHES.map((b) => { const all = cards.filter((c) => batchOf(c) === b.id); return <button key={b.id} type="button" aria-pressed={batch === b.id} onClick={() => other(b.id)}>{b.name} <small>{all.filter((c) => settled(c.id)).length}/{all.length}</small></button>; })}</div>
           <h1>{card.names.en}</h1>

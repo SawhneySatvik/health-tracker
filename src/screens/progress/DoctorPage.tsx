@@ -3,7 +3,7 @@ import type { Language } from "@taal/cards";
 import { dayOf } from "@taal/store";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { heldBy, useCards, useMinute, useTaal } from "@/device/taal";
-import { Button, LightSwitch, Mark } from "../parts";
+import { Button, Header } from "../parts";
 import { LANGUAGES, webName } from "../shell/languages";
 import { Unopened } from "../shell/Unopened";
 import { useWords, type WordKey } from "../shell/words";
@@ -39,7 +39,7 @@ export function DoctorPage() {
       slept: slept.length ? { nights: slept.length, hours: slept.reduce((a, b) => a + b, 0) / slept.length } : null, pain: pains(held),
     };
   }, [held, p, taal.plan]);
-  if (!p || !paper) return <div className={css.page}><header className={css.header}><Mark href="/home" /><LightSwitch /></header><main id="words"><Unopened failed={taal.failed} /></main></div>;
+  if (!p || !paper) return <div className={css.page}><Header className={css.header} to="/home" back="/progress" /><main id="words"><Unopened failed={taal.failed} /></main></div>;
 
   const own = ownLines(paper), names = [...(p.name ? [p.name, ...p.name.split(/\s+/)] : []), ...p.medicines.flatMap((m) => [m.name, m.name.split(/\s+/)[0], m.ingredient])].filter((n): n is string => Boolean(n) && n!.length > 2);
   const ask = async (l: Language) => {
@@ -53,7 +53,7 @@ export function DoctorPage() {
   const date = (d: string, long?: boolean) => dayWords(d, shown ? "en" : language, long ? { day: "numeric", month: "long", year: "numeric" } : undefined);
   return (
     <div className={css.page}>
-      <header className={css.header}><Mark href="/home" /><LightSwitch /><Button small main disabled={mine === "busy" && Boolean(shown)} onClick={() => void document.fonts.ready.then(() => print())}>{say("doctor.print")}</Button></header>
+      <Header className={css.header} to="/home" back="/progress"><Button small main disabled={mine === "busy" && Boolean(shown)} onClick={() => void document.fonts.ready.then(() => print())}>{say("doctor.print")}</Button></Header>
       <main id="words">
         <section className={css.reads}>
           <h2 id="reads">{say("doctor.reads")}</h2>

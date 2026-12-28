@@ -6,6 +6,7 @@ import { turn } from "@/server/coach/turn.ts";
 import { voices } from "@/server/coach/voices.ts";
 import { failed, ours, readTurn, refuse, streamed } from "@/server/http.ts";
 import { callerOf } from "@/server/router.ts";
+import { SWITCHES } from "@/switches.ts";
 
 export const maxDuration = 30;
 /** Said to the model when the health question got a yes. */
@@ -22,7 +23,7 @@ export async function POST(req: Request) {
     if (!move) return refuse("Nobody has written that movement yet.", 404);
 
     const { who } = ask, facts = { ...noFacts(new Date().toISOString().slice(0, 10), who.gate), pain: who.conditions.map((part) => ({ part })) };
-    const brief: Brief = { card: move, now: ask.now, reps: ask.reps, tried: ask.tried, language: ask.language, name: who.name, goal: who.goal, careful: who.gate === "go" ? who.careful : [WATCH_ONLY, ...who.careful], facts: [], today: [], said: ask.said };
+    const brief: Brief = { card: move, now: ask.now, reps: ask.reps, tried: ask.tried, language: ask.language, name: who.name, goal: who.goal, careful: who.gate === "go" ? who.careful : [WATCH_ONLY, ...who.careful], facts: [], today: [], said: ask.said, ...(SWITCHES.camera && ask.eyes && { eyes: ask.eyes }) };
     const events = turn({
       said,
       language: ask.language, card: move, now: ask.now, tried: ask.tried, lowersSugar: who.lowersSugar, saying: ask.saying, aloud: ask.aloud, gone: req.signal,

@@ -30,7 +30,8 @@ export type DataOf = { [K in Kind]: z.infer<(typeof DATA)[K]> };
 
 const shared = {
   id: z.uuid(), person_id: z.uuid(), happened_at: z.iso.datetime({ offset: true }), day: z.iso.date(),
-  source: z.enum(["voice", "photo", "tap", "usual", "coach"]), sure: z.enum(["said", "confirmed", "guess"]),
+  /** `google_health`: a night read from Google Health. The database has the same list, last changed in 20261228900000_sleep_source.sql. */
+  source: z.enum(["voice", "photo", "tap", "usual", "coach", "google_health"]), sure: z.enum(["said", "confirmed", "guess"]),
   replaces: z.uuid().nullable(), gone: z.boolean(),
 };
 export type Entry<K extends Kind = Kind> = { [P in K]: { kind: P; data: DataOf[P] } & { [F in keyof typeof shared]: z.infer<(typeof shared)[F]> } }[K];

@@ -4,7 +4,7 @@ import { keepPlate, look, portion, STEPS, type Item, type Seen, type Slot } from
 import { openTaal, useFood, useTaal } from "@/device/taal";
 import { useField } from "@/field";
 import { amount } from "../home/real";
-import { Button, ButtonLink, LightSwitch, Mark } from "../parts";
+import { Button, ButtonLink, Header } from "../parts";
 import { useClear } from "../shell/useStage";
 import { useOnline } from "../shell/state";
 import { Unopened } from "../shell/Unopened";
@@ -53,13 +53,13 @@ export function PlatePage() {
   return (
     <div className={css.page}>
       <main id="words" ref={column} className={css.column}>
-        <header className={css.header}><Mark href="/home" /><LightSwitch /></header>
+        <Header className={css.header} to="/home" back="/home" />
         <section key={step.is} className={css.all}>
           {taal.ready && !begun ? <><h1>{say("move.setup")}</h1><p>{say("move.setup.text")}</p><div className={css.do}><ButtonLink main href="/setup">{say("home.setup")}</ButtonLink></div></>
             : taal.failed === "store" ? <Unopened failed="store" scene={false} />
             : step.is === "ask" && !online ? <><h1 ref={title} tabIndex={-1}>{say("plate.title")}</h1><p role="status">{say("plate.offline")}</p><div className={css.do}><ButtonLink main href="/home">{say("plate.tell")}</ButtonLink></div></>
             : step.is === "ask" ? <><h1 ref={title} tabIndex={-1}>{say("plate.title")}</h1><p>{say("plate.text")}</p>{both}<p className={css.note}>{say("plate.note")}</p></>
-            : step.is === "looking" ? <><h1 ref={title} tabIndex={-1} role="status">{say("plate.looking")}</h1>{picture && <Shot src={picture} busy />}</>
+            : step.is === "looking" ? <><h1 ref={title} tabIndex={-1}><span role="status">{say("plate.looking")}</span></h1>{picture && <Shot src={picture} busy />}</>
             : step.is === "guess" ? <>
                 <h1 ref={title} tabIndex={-1}>{say("plate.guess")}</h1><p>{say("plate.guess.text")}</p>{picture && <Shot src={picture} />}
                 <ul className={css.guess}>{step.items.map((i, n) => (
@@ -71,7 +71,7 @@ export function PlatePage() {
                 {step.others > 0 && <p>{say("plate.others")}</p>}
                 <div className={css.do}><Button main disabled={saving || !many.some(Boolean)} onClick={() => void keep()}>{say("plate.yes")}</Button><Button onClick={() => { setPicture(null); setStep({ is: "ask" }); }}>{say("plate.again")}</Button></div>
               </>
-            : step.is === "kept" ? <><h1 ref={title} tabIndex={-1} role="status">{say("plate.kept")}</h1><p className={css.what}>{upper(step.items.map((i) => `${amount(i.how_much, say)} ${dish(i)}`).join(", "))}</p><div className={css.do}><ButtonLink main href="/home">{say("plate.home")}</ButtonLink><Button onClick={() => void undo(step.id)}>{say("plate.undo")}</Button></div></>
+            : step.is === "kept" ? <><h1 ref={title} tabIndex={-1}><span role="status">{say("plate.kept")}</span></h1><p className={css.what}>{upper(step.items.map((i) => `${amount(i.how_much, say)} ${dish(i)}`).join(", "))}</p><div className={css.do}><ButtonLink main href="/home">{say("plate.home")}</ButtonLink><Button onClick={() => void undo(step.id)}>{say("plate.undo")}</Button></div></>
             : <><h1 ref={title} tabIndex={-1}>{say("plate.title")}</h1><p role="alert">{say(`plate.${step.is}`)}</p>{step.is === "unread" || step.is === "lost" ? both : null}<div className={css.do}><ButtonLink href="/home">{say("plate.tell")}</ButtonLink></div></>}
         </section>
       </main>

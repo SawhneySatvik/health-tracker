@@ -9,7 +9,7 @@
 .button:disabled, .icon:disabled { color: var(--soft); cursor: default; }
 .main { background: var(--ink); color: var(--page); box-shadow: none; }
 .main:disabled { background: var(--lift); box-shadow: inset 0 0 0 1px var(--line); }
-.small { min-height: 42px; font-size: 1.0312rem; padding: 2px 18px 0; }
+.small { min-height: 44px; font-size: 1.0312rem; padding: 2px 18px 0; }
 .button::before, .icon::before {
   content: ""; position: absolute; inset: 0; z-index: -1; background: var(--line);
   --fill: 0%; transition: --fill .32s steps(8);
@@ -29,6 +29,8 @@
 
 .mark { display: inline-flex; align-items: center; gap: 12px; height: 44px; font-size: 1.3125rem; font-weight: 600; letter-spacing: -.01em; }
 .mark span { padding-top: 2px; }
+/* The example says that it is one, in every header. */
+.example { gap: 10px; padding: 0 12px; margin-left: -12px; border-radius: var(--corner); font-size: 1.125rem; box-shadow: inset 0 0 0 1.5px var(--lit); background: color-mix(in srgb, var(--page) 60%, transparent); white-space: nowrap; }
 
 /* The week: seven squares, felt as 3, 2, 2. */
 .week { display: inline-flex; align-items: center; gap: calc(var(--beat) * .34 + 1px); }
@@ -42,8 +44,11 @@
 .unsent { color: var(--soft); font-size: var(--small); display: inline-flex; gap: 10px; align-items: center; }
 .unsent i { width: 10px; height: 10px; box-shadow: inset 0 0 0 2px var(--soft); }
 
-.why > button { color: var(--soft); font-size: 1.0625rem; display: inline-flex; gap: 8px; align-items: center; min-height: 32px; vertical-align: top; transition: color .2s; }
+.why > button { position: relative; color: var(--soft); font-size: 1.0625rem; display: inline-flex; gap: 8px; align-items: center; min-height: 32px; vertical-align: top; transition: color .2s; }
 .why > button:hover { color: var(--ink); }
+/* these two look lower than a finger needs, so what can be touched is larger than what is seen */
+.why > button::after { content: ""; position: absolute; inset: -6px 0; }
+.tabs button::after { content: ""; position: absolute; inset: -4px 0; }
 .why > button svg { transition: rotate .3s steps(3); }
 .why > button[aria-expanded="true"] svg { rotate: 180deg; }
 .reasons { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .32s var(--settle), opacity .2s; }
@@ -81,3 +86,16 @@
   .realms button[aria-pressed="true"]:not([data-forming]), .realms button:focus-visible { --fill: 100%; }
   .tabs button { font-size: 1rem; padding: 2px 13px 0; }
 }
+/* The narrowest phones: the longest names of buttons, in Tamil and Malayalam, need the room. */
+@media (max-width: 23.5em) { .button { padding: 2px 11px 0; max-width: 100%; font-size: 1.0625rem; } }
+
+/* The two ends of every header: the way back and the name, then help and the light. */
+.way { display: inline-flex; align-items: center; gap: 2px; }
+.back { width: 44px; height: 44px; margin-left: -13px; flex: none; display: grid; place-items: center; color: var(--ink); transition: color .2s, translate .2s steps(3); }
+@media (hover: hover) { .back:hover { color: var(--lit); translate: -3px 0; } }
+.tools { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+/* With large letters what has no room stands in a second line, and nothing leaves the screen. */
+.top { flex-wrap: wrap; row-gap: 0; }
+@media (max-width: 34em), (max-aspect-ratio: 9/10) { .top > .tools { margin-left: auto; } }
+/* On a phone the page's own links need the room. The squares lead home all the same, and keep their name. */
+@media (max-width: 24em) { .way[data-tight] .mark > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .tools { gap: 0; } }

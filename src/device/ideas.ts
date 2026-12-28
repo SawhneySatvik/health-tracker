@@ -3,6 +3,7 @@ import { allowed, canDo, decide, isTrue, mealStop, minutesFor, ON_REQUEST, readD
 import { addDays, newId, type Council, type KeptIdea, type PlanItem } from "@taal/store";
 import { MUSCLES, PARTS, PlanAsk, WHO, type PlanIdea, type Reason } from "@/plan-turn.ts";
 import { cycleStart, personOf, planToday, shelfOf, toItem, toPlan, type Held } from "./person.ts";
+import { withoutGoogle } from "./sleep.ts";
 
 const within = <T extends string>(all: readonly T[], x: string): x is T => (all as readonly string[]).includes(x);
 /** A reason on the wire is one word. Here it gets back what it is about, so that the rules can check it. */
@@ -29,9 +30,9 @@ const goneOn = (seen: readonly string[], plan: readonly PlanItem[], from: string
 /** What has been in this week's plan, with what the person took out. Kept until the week is over, however often they meet. */
 export const seenNow = (held: Held, seen: readonly string[], plan: readonly PlanItem[]) => [...new Set([...seen, ...plan.map(mark)])].filter((s) => s.slice(0, 10) >= cycleStart(held));
 
-/** Everything the specialists are told, made of what code worked out. No name, no words, no medicine, no illness. */
-export function askOf(held: Held, plan: readonly PlanItem[], kept: Pick<Council, "seen">, about: "day" | "week", language: "en" | "hi"): PlanAsk {
-  const who = personOf(held), { setup, facts: f } = who, start = cycleStart(held), last = addDays(start, 6), today = planToday(held, plan).items, saved = new Set(plan.map((i) => `${i.id} ${i.what}`));
+/** Everything the specialists are told, made of what code worked out. No name, no words, no medicine, no illness, and nothing made of a night that came from Google: the rules on this device know of it, and look at every idea with it. */
+export function askOf(whole: Held, plan: readonly PlanItem[], kept: Pick<Council, "seen">, about: "day" | "week", language: "en" | "hi"): PlanAsk {
+  const held = withoutGoogle(whole), who = personOf(held), { setup, facts: f } = who, start = cycleStart(held), last = addDays(start, 6), today = planToday(held, plan).items, saved = new Set(plan.map((i) => `${i.id} ${i.what}`));
   const can = held.cards.filter((c) => rowOf(c.id) && !within(ON_REQUEST, c.id) && allowed(c, who).ok && canDo(c, setup.place, setup.kit) && !tooSoon(c.id, who)), meal = plan.find((i) => i.kind === "meal" && i.day >= start);
   // One a week. Whoever has done it, chosen it or taken it out isn't given another. Where food is for a doctor to plan, Food says nothing.
   const small = (held.small ?? []).filter((s) => smallFits(s, who)).map((s) => s.id), enough = mealStop(who) || meal?.why.includes("you_asked") || meal?.state === "done" || goneOn(kept.seen, plan, start, last).some((g) => held.small?.some((s) => s.id === g));
@@ -70,7 +71,7 @@ export function settle(held: Held, plan: readonly PlanItem[], said: readonly Pla
 
 /** What they haven't been asked about yet: this day, this week, a very short night, a pain. Nothing when there is no plan to look at, or when a workout ended in danger today. */
 export function due(held: Held, plan: readonly PlanItem[], tried: readonly string[]): string[] {
-  const { facts: f } = personOf(held);
+  const { facts: f } = personOf(held), slept = personOf(withoutGoogle(held)).facts.sleep_hours;
   if (!held.profile.ready_at || !held.cards.length || f.marks.includes("today_over") || !plan.some((i) => i.day >= f.day)) return [];
-  return [`week:${cycleStart(held)}`, `day:${f.day}`, ...(f.sleep_hours !== null && f.sleep_hours < VERY_SHORT_SLEEP ? [`sleep:${f.day}`] : []), ...(f.pain.length ? [`pain:${f.day}`] : [])].filter((m) => !tried.includes(m));
+  return [`week:${cycleStart(held)}`, `day:${f.day}`, ...(slept !== null && slept < VERY_SHORT_SLEEP ? [`sleep:${f.day}`] : []), ...(f.pain.length ? [`pain:${f.day}`] : [])].filter((m) => !tried.includes(m));
 }

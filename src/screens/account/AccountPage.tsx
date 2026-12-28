@@ -5,8 +5,11 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { again, clearHere, deleteAll, downloadAll, join, keepHere, sayYes, sendLast, signIn, signInWith, signOut, takeBack, useAccount } from "@/device/account";
 import { giveFile } from "@/device/calendar";
 import { useField } from "@/field";
+import { SWITCHES } from "@/switches";
+import changes from "../../../content/words/new/changes.json";
 import { GoesToo } from "../lend/GoesToo";
-import { Button, ButtonLink, LightSwitch, Mark } from "../parts";
+import { Button, ButtonLink, Header } from "../parts";
+import { useMore } from "../shell/more";
 import { useWords, type WordKey } from "../shell/words";
 import soon from "../soon/soon.module.css";
 import { EmailForm, type How } from "./EmailForm";
@@ -15,6 +18,9 @@ import css from "./account.module.css";
 /** What someone is asked to say yes to a second time, because it can't be undone or takes something away. */
 type Sure = "not_mine" | "out" | "stop" | "drop" | "clear" | "delete";
 const ASKED = [["account.ask.what", "account.ask.what.text"], ["account.ask.where", "account.ask.where.text"], ["account.ask.who", "account.ask.who.text"], ["account.ask.back", "account.ask.back.text"]] as const satisfies readonly (readonly [WordKey, WordKey])[];
+
+/** Somebody came here on the way to their buddy, and goes back there when the account is ready. Kept for this tab only, because signing in with Google leaves the page. Nothing but this one word is taken from the address. */
+const WAY = "taal.account.for", onWay = () => { try { return sessionStorage.getItem(WAY) === "buddy"; } catch { return false; } }, setWay = (on: boolean) => { try { if (on) sessionStorage.setItem(WAY, "buddy"); else sessionStorage.removeItem(WAY); } catch { /* then they end on this page, as before */ } };
 
 /** What is said when an email address and a password didn't work. */
 const NO: Record<string, WordKey> = { wrong: "account.wrong", taken: "account.taken", check: "account.check", often: "account.often" };
@@ -25,12 +31,23 @@ export function AccountPage() {
   const [sure, setSure] = useState<Sure | null>(null), [busy, setBusy] = useState(false), [note, setNote] = useState<WordKey | null>(null), [ticked, setTicked] = useState(false), [asking, setAsking] = useState(false), [left, setLeft] = useState(0), [how, setHow] = useState<How | null>(null);
   useLayoutEffect(() => {
     if (!field) return;
-    void field.go("lake");
+    // no stranger stands behind the words about somebody's health data
+    void field.go(SWITCHES.flows ? "shore" : "lake");
     field.keep(() => { const box = words.current!.getBoundingClientRect(); return field.tall ? box.top - 6 : box.right + 12; });
     return () => field.keep(null);
   }, [field]);
   // Google sends people back here, and `?again` says that it didn't work out. It is said once, and not again when the page is loaded once more.
   useEffect(() => { if (new URLSearchParams(location.search).has("again")) { setNote("account.again"); history.replaceState(null, "", "/account"); } }, []); // eslint-disable-line react-hooks/set-state-in-effect
+
+  const [way, setOnWay] = useState(false), { say: also } = useMore(changes);
+  useEffect(() => {
+    if (!SWITCHES.flows) return;
+    if (new URLSearchParams(location.search).get("for") === "buddy") { setWay(true); history.replaceState(null, "", "/account"); }
+    setOnWay(onWay()); // eslint-disable-line react-hooks/set-state-in-effect
+    // whoever goes somewhere else instead isn't sent there another time
+    return () => { setTimeout(() => { if (location.pathname !== "/account") setWay(false); }, 1_000); };
+  }, []);
+  useEffect(() => { if (way && stage === "on") { setWay(false); router.replace("/buddy"); } }, [way, stage, router]);
 
   const shown = stage === "paused" && asking ? "ask" : stage, name = answer?.name ?? "", logs = answer?.logs ?? 0, { logs: ours = 0, medicines = 0 } = store?.holds() ?? {}, holds = { logs: ours, medicines }, few = !ours && !medicines, waiting = store?.notSent() ?? 0, who = store?.profile().name;
   const act = async (what: () => Promise<unknown>) => {
@@ -52,7 +69,7 @@ export function AccountPage() {
   const formed = Boolean(answer?.email) && !sure && (shown === "out" || shown === "ended");
   const page = (h: string, inside: ReactNode) => (
     <div className={soon.page}>
-      <header><Mark href="/home" /><LightSwitch /></header>
+      <Header to="/home" back="/you" />
       <main id="words" ref={words} className={css.main} key={`${shown} ${sure}`} aria-busy={busy}>
         <h1 ref={title} tabIndex={-1}>{h}</h1>
         {inside}
@@ -63,7 +80,7 @@ export function AccountPage() {
   /** The question before a big step. The safe answer is the big one, and the red is only for what can't be taken back. */
   const twice = (text: string, no: WordKey, yes: WordKey, go: () => Promise<unknown>, lost = true) => <div role="alert"><p className={lost ? css.stop : undefined}>{text}</p><div className={soon.do}><Button main disabled={busy} onClick={() => setSure(null)}>{say(no)}</Button><Button disabled={busy} onClick={() => void act(go)}>{say(yes)}</Button></div></div>;
   const more = (...all: ReactNode[]) => <div className={css.more}>{all}</div>, link = (key: WordKey, go: () => void) => <button key={key} type="button" disabled={busy} onClick={go}>{say(key)}</button>;
-  const as = <p className={css.as}>{say("account.as", { name })}</p>, home = <ButtonLink href="/home">{say("account.not_now")}</ButtonLink>, lent = <Link key="lent" href="/account/voice" prefetch={false}>{say("lend.title")}</Link>;
+  const back = way && <p className={css.back}>{also("will.then")}</p>, as = <p className={css.as}>{say("account.as", { name })}</p>, home = <ButtonLink href="/home">{say("account.not_now")}</ButtonLink>, lent = <Link key="lent" href="/account/voice" prefetch={false}>{say("lend.title")}</Link>;
 
   /** Google's button, the form, or both, whichever are on. `usual`: what someone here most likely has. */
   const ways = (usual: How, beside: ReactNode) => { const as = how ?? usual, google = Boolean(answer?.google); return <>
@@ -83,11 +100,11 @@ export function AccountPage() {
   switch (shown) {
     case "off": return page(say("account.off"), <><p>{say("account.off.text")}</p><div className={soon.do}><ButtonLink main href="/home">{say("account.without")}</ButtonLink></div></>);
     case "out": return page(say("account.out"), <>
-      <p>{say("account.out.text")}</p>
+      <p>{say("account.out.text")}</p>{back}
       {ways("new", <ButtonLink href="/home">{say("account.without")}</ButtonLink>)}
     </>);
     case "ask": return page(say("account.ask"), <>
-      {as}
+      {as}{back}
       <dl className={css.what}>{ASKED.map(([what, text]) => <div key={what}><dt>{say(what)}</dt><dd>{say(text)}</dd></div>)}</dl>
       <label className={css.yes}><input type="checkbox" checked={ticked} onChange={(e) => setTicked(e.target.checked)} /><i aria-hidden="true" />{say("account.ask.yes")}</label>
       <div className={soon.do}><Button main disabled={!ticked || busy} onClick={() => void act(sayYes)}>{say("account.go")}</Button>{home}</div>
@@ -95,7 +112,7 @@ export function AccountPage() {
       {stage === "ask" && <>{logs > 0 && <p className={css.note}>{say("account.held")}</p>}{more(lent, link("account.out.do", () => void act(signOut)), link("account.drop", () => ask("drop")))}</>}
     </>);
     case "join": return page(say("account.join"), <>
-      {as}
+      {as}{back}
       <p>{few ? say("account.join.only") : say("account.join.here", holds)} {who && say("account.join.named", { name: who })} {logs > 0 && say("account.join.there", { logs })}</p>
       <div className={soon.do}><Button main disabled={busy} onClick={() => void act(() => join(true))}>{say("account.join.yes")}</Button><Button disabled={busy} onClick={() => ask("not_mine")}>{say("account.join.no")}</Button></div>
       {more(<Link key="home" href="/home" prefetch={false}>{say("account.not_now")}</Link>, lent, link("account.out.do", () => void act(signOut)))}

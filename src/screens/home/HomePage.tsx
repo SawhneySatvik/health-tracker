@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { emptyDays } from "@/device/catchup";
 import { useCouncil } from "@/device/council";
@@ -8,21 +9,31 @@ import { useField, type PlaceId } from "@/field";
 import type { Sign } from "@taal/rules";
 import { dayOf } from "@taal/store";
 import { CatchUp } from "../catchup/CatchUp";
-import { Coach } from "../coach";
+import { Coach, signTries, Urgent } from "../coach";
+import { useExample } from "@/device/example";
+import { BuddyLine } from "../buddy/BuddyLine";
 import { EveningLine } from "../evening/EveningLine";
+import { SleepAsk } from "../sleep/SleepAsk";
 import { FromHome } from "../lend/FromHome";
+import { comingBack } from "../move/easy";
 import { placeFor } from "../move/workout";
 import { dayWords } from "../progress/dates";
-import { beaten, Button, ButtonLink, Icon, IconButton, LightSwitch, Mark, Realms, Tabs, Week, WhyThis } from "../parts";
+import { beaten, Button, ButtonLink, Header, Icon, IconButton, Realms, Tabs, Week, WhyThis } from "../parts";
 import { FIRST_LOOK } from "../setup/PersonStep";
 import { Ideas } from "../week/Ideas";
 import { useAskedState, useMicrophone, useOnline, type ScreenState } from "../shell/state";
 import { usePieces } from "../shell/usePieces";
 import { useStage } from "../shell/useStage";
+import { useMore } from "../shell/more";
 import { useWords, type WordKey } from "../shell/words";
 import type { Entry, RealmId, Tab, TabId } from "./day";
 import { OneQuestion } from "./OneQuestion";
+import { setHere } from "./here";
 import { laterAsk } from "./later";
+import { SWITCHES } from "@/switches";
+import flows from "../../../content/words/new/flows.json";
+import home from "../../../content/words/new/home.json";
+import welcome from "../../../content/words/new/welcome.json";
 import css from "./home.module.css";
 import { realDay } from "./real";
 import { sampleDay } from "./sample";
@@ -42,8 +53,10 @@ function useOwnDay() {
   usePlan(own ? held : null, taal); useCouncil(own ? held : null, taal, language);
   // Until the device has answered we don't know whose day it is.
   const state: ScreenState = asked ?? (taal.failed && own && !held ? "error" : (!taal.ready && !taal.failed) || (own && !held) ? "loading" : !online ? "offline" : mic !== "ready" ? "no_microphone" : "normal");
-  const day = useMemo(() => (own && held ? realDay({ held, plan: taal.plan, signal: online, small: food.words, dish: (id) => food.dishes[id] ?? id.replaceAll("_", " ") }, say) : sampleDay(say, state)), [own, held, taal.plan, online, food, say, state]);
-  return { asked, state, day, own: own && Boolean(held), later: own && held ? laterAsk(held, taal.store?.asked() ?? {}) : null, held, plan: taal.plan, food, online, cards, look: taal.profile?.look ?? FIRST_LOOK.woman };
+  // Nothing is said about the days in between, and nobody is asked about them.
+  const back = SWITCHES.welcome && own && held !== null && comingBack(held, taal.plan), { say: hello } = useMore(welcome), { say: done } = useMore(home), greeting = back ? hello("back.next") : undefined;
+  const day = useMemo(() => (own && held ? realDay({ held, plan: taal.plan, welcome: greeting, rest: SWITCHES.flows ? done("home.done.rest") : undefined, signal: online, small: food.words, dish: (id) => food.dishes[id] ?? id.replaceAll("_", " ") }, say) : sampleDay(say, state)), [own, held, taal.plan, greeting, online, food, say, state, done]);
+  return { asked, state, day, back, own: own && Boolean(held), later: own && held ? laterAsk(held, taal.store?.asked() ?? {}) : null, held, plan: taal.plan, food, online, cards, look: taal.profile?.look ?? FIRST_LOOK.woman };
 }
 /** One tap in Today: a medicine taken, a walk done, a guess confirmed, a log taken back. */
 async function tick(e: Entry, what: "tick" | "sure" | "remove") {
@@ -59,8 +72,8 @@ async function tick(e: Entry, what: "tick" | "sure" | "remove") {
 }
 
 export function HomePage() {
-  const field = useField(), { say, language } = useWords();
-  const { asked, state, day, own, later, held, plan, food, online, cards, look } = useOwnDay();
+  const field = useField(), { say, language } = useWords(), example = useExample();
+  const { asked, state, day, back, own, later, held, plan, food, online, cards, look } = useOwnDay();
   const [realm, setRealm] = useState<RealmId>("move"), [tabs, setTabs] = useState<Partial<Record<RealmId, TabId>>>({}), [forming, setForming] = useState<RealmId | null>(null);
   const tab = day.realms[realm].find((t) => t.id === tabs[realm]) ?? day.realms[realm][0];
 
@@ -80,20 +93,23 @@ export function HomePage() {
 
   const page = useRef<HTMLDivElement>(null), column = useRef<HTMLElement>(null), top = useRef<HTMLElement>(null), foot = useRef<HTMLElement>(null), next = useRef<HTMLParagraphElement>(null);
   const words = useRef(new Map<RealmId, HTMLElement>()), realmNames = useMemo(() => REALMS.map((id) => ({ id, name: say(`home.${id}`) })), [say]);
-  const tabNames = useMemo(() => day.realms[realm].map((t) => ({ id: t.id, name: say(`home.${realm}.${t.id}` as WordKey) })), [day, realm, say]);
+  // With the flows on: somebody who trains at home isn't told "Gym", a visitor is led to their own plan, and a first day asks nothing about the days before it.
+  const { say: more } = useMore(flows), place = SWITCHES.flows && own ? held?.profile.setup.place : undefined, visitor = SWITCHES.flows && !own && state !== "loading" && !asked, newcomer = SWITCHES.flows && own && held !== null && dayOf(held.profile.ready_at!, held.zone) === dayOf(held.now, held.zone);
+  const tabNames = useMemo(() => day.realms[realm].map((t) => ({ id: t.id, name: say(t.id === "gym" && (place === "home" || place === "outside") ? `setup.place.${place}` : (`home.${realm}.${t.id}` as WordKey)) })), [day, realm, say, place]);
   const wordRef = useCallback((id: RealmId, el: HTMLElement | null) => { if (el) words.current.set(id, el); else words.current.delete(id); }, []);
 
-  const canHear = state !== "no_microphone" && state !== "offline", { talk, actions } = useSampleTalk(canHear);
-  const dish = useCallback((id: string) => food.dishes[id] ?? id.replaceAll("_", " "), [food]), real = useTalk({ held, plan, dish, online }), { shown, it } = real;
+  const canHear = state !== "no_microphone" && state !== "offline", { talk, actions } = useSampleTalk(), router = useRouter(), [signs, setSigns] = useState(false);
+  const dish = useCallback((id: string) => food.dishes[id] ?? id.replaceAll("_", " "), [food]), real = useTalk({ held, plan, dish, online, back }), { shown, it } = real;
   const { stuck, begin: run } = usePieces();
   useUnread(own ? held : null, dish, online, (sign) => void real.begin("health", false, { sign }));
   // the days somebody missed, told in one go. It takes the place of the first page until it is closed
   const sent = useSyncExternalStore(nothing, sentToCatchUp, () => false), [catching, setCatching] = useState<boolean | null>(null), catchUp = own && held !== null && (catching ?? sent);
   const endCatchUp = () => { setCatching(false); if (sentToCatchUp()) history.replaceState(history.state, "", location.pathname); };
-  const missed = own && held ? emptyDays(held.entries, dayOf(held.profile.ready_at!, held.zone), dayOf(held.now, held.zone)) : [];
+  const missed = own && held && !back ? emptyDays(held.entries, dayOf(held.profile.ready_at!, held.zone), dayOf(held.now, held.zone)) : [];
   const talking = (own ? shown?.state ?? "away" : talk.state) !== "away";
 
   // the place behind: the one you came from breaks up into this one
+  useEffect(() => { if (SWITCHES.flows && state !== "loading" && !asked) setHere(own); }, [state, asked, own]);
   const arrive = useRef<PlaceId>(tab.place), filmed = !live || !here, known = Boolean(asked) || state !== "loading";
   useEffect(() => { arrive.current = tab.place; });
   useLayoutEffect(() => {
@@ -109,7 +125,7 @@ export function HomePage() {
       const panel = page.current!.querySelector("[role=dialog]")!.getBoundingClientRect(), { here } = field.orb;
       if (field.tall) {
         const words = top.current!.getBoundingClientRect().top - 6, edge = words + (panel.top + 16 - words) * here;
-        stage.current?.room(Math.min(edge - innerHeight * 0.075, innerHeight * 0.36) / Math.max(innerWidth, innerHeight / 2));
+        stage.current?.room(Math.min(edge - innerHeight * 0.06, innerHeight * 0.4) / Math.max(innerWidth, innerHeight / 2));
         return edge;
       }
       stage.current?.room(1);
@@ -130,24 +146,22 @@ export function HomePage() {
   const chooseRealm = (id: RealmId) => { if (id === realm) return; go(id, day.realms[id].find((t) => t.id === tabs[id]) ?? day.realms[id][0]); setRealm(id); };
   const chooseTab = (id: TabId) => { go(realm, day.realms[realm].find((t) => t.id === id)!); setTabs({ ...tabs, [realm]: id }); };
 
-  const talkNow = () => { scrollTo({ top: 0, behavior: "instant" }); if (own) run(real.begin(realm, canHear)); else actions.open(); };
+  const talkNow = () => { scrollTo({ top: 0, behavior: "instant" }); if (own) run(() => real.begin(realm, canHear)); else actions.open(); };
   const from = () => [...words.current.values(), ...(next.current ? [next.current] : [])];
-  const body = () => (field?.tall ? { x: innerWidth * 0.36, y: innerHeight * 0.1, w: innerWidth * 0.32, h: innerHeight * 0.24 } : { x: innerWidth * 0.6, y: innerHeight * 0.22, w: innerWidth * 0.18, h: innerHeight * 0.5 });
-  const note = stuck ? "state.stuck" as const : NOTES[state], loading = state === "loading", failed = state === "error", types = state === "no_microphone" || state === "offline";
+  const body = () => (field?.tall ? { x: innerWidth * 0.36, y: innerHeight * 0.1, w: innerWidth * 0.32, h: innerHeight * 0.24 } : { x: innerWidth * 0.7, y: innerHeight * 0.22, w: innerWidth * 0.18, h: innerHeight * 0.5 });
+  const note = stuck ? "state.stuck" as const : NOTES[state], loading = state === "loading", failed = state === "error", types = (!own && !loading) || state === "no_microphone" || state === "offline";
   const reasons = !loading && !failed && tab.why.length > 0;
   const goLabel = say(`home.go.${tab.go}`);
 
   return (
-    <div ref={page} className={css.home} data-home="" data-talking={talking || undefined}>
+    <div ref={page} className={css.home} data-home="" data-flow={SWITCHES.flows || undefined} data-talking={talking || undefined}>
       <main id="words" ref={column} className={css.column} inert={talking}>
         {catchUp ? <CatchUp held={held} dish={dish} online={online} canHear={state !== "no_microphone"} top={top} foot={foot} onClose={endCatchUp} onDanger={(sign) => { endCatchUp(); void real.begin("health", false, { sign: sign as Sign }); }} /> : <>
         <div className={css.one}>
-          <header className={css.header}>
-            <Mark />
-            {own || asked ? <Link href="/progress" prefetch={false}>{say("home.progress")}</Link> : <Link href="/setup" prefetch={false} className={css.setup}>{say("home.setup")}</Link>}
+          <Header className={css.header} to={own && SWITCHES.flows ? "/home" : "/"}>
+            {visitor || (SWITCHES.flows && loading) ? null : own || asked ? <Link href="/progress" prefetch={false}>{say("home.progress")}</Link> : <Link href="/setup" prefetch={false} className={css.setup}>{say("home.setup")}</Link>}
             <Link href="/you" prefetch={false}>{say("home.you")}</Link>
-            <LightSwitch />
-          </header>
+          </Header>
           <section ref={top} className={css.now} aria-busy={loading || undefined} data-bare={!reasons || undefined}>
             <h1 className="unseen">{say("app.name")}</h1>
             <Realms label={say("home.realms")} realms={realmNames} chosen={realm} forming={forming} onChoose={chooseRealm} wordRef={wordRef} />
@@ -158,34 +172,36 @@ export function HomePage() {
             {reasons && <WhyThis key={`${realm}${tab.id}`} reasons={tab.why} />}
             <div className={css.do}>
               {failed ? <Button main onClick={() => location.assign(location.pathname)}>{say("state.try_again")}</Button>
+                : visitor ? <ButtonLink main href="/setup">{more("flows.home.own")}</ButtonLink>
                 : tab.href && !loading ? <ButtonLink main href={tab.href}>{goLabel}</ButtonLink>
                 : <Button main disabled={loading} onClick={talkNow}>{goLabel}</Button>}
               <IconButton icon={types ? "type" : "mic"} name={say(types ? "home.type" : "home.mic")} disabled={loading} onClick={talkNow} />
               {own && realm === "food" && tab.id === "today" && !loading && <Link className={css.photo} href="/plate" prefetch={false} aria-label={say("plate.open")} title={say("plate.open")}><Icon name="camera" size={24} /></Link>}
+              {visitor && !note && <p className={css.note}><i aria-hidden="true" />{more("flows.home.sample")}</p>}
               {note && !failed && <p className={css.note} role="status"><i aria-hidden="true" />{say(note)}</p>}
             </div>
           </section>
           <footer ref={foot} className={css.foot} data-sample={day.sample || undefined}>
-            {!loading && !failed && <><Week beats={day.beats} /><span className={css.count}>{say("home.count", { done: beaten(day.beats) })}</span></>}
+            {!loading && !failed && SWITCHES.flows && own ? <Link className={css.week} href="/week" prefetch={false}><Week beats={day.beats} />{more("flows.week")}</Link> : !loading && !failed && <><Week beats={day.beats} /><span className={css.count}>{say("home.count", { done: beaten(day.beats) })}</span></>}
             {day.sample && !failed && !loading && <span className={css.sample}>{say("home.sample")}</span>}
             <a href="#today">{say("home.today.go")}<Icon name="down" size={12} /></a>
           </footer>
         </div>
-        <Today day={day} state={own && !day.today.length ? "empty" : state} onTalk={talkNow} onTick={(e, what) => void tick(e, what)}>{own && held && <FromHome held={held} plan={plan} />}{own && held && <Ideas day={dayOf(held.now, held.zone)} />}{own && held && <EveningLine now={held.now} className={css.missed} />}{own && held && <section className={css.missed}><p>{missed.length ? say("catch.open.text", { days: new Intl.ListFormat(language === "od" ? "or" : language, { type: "conjunction" }).format(missed.map((d) => dayWords(d, language, { weekday: "long" }))) }) : say("catch.open.any")}</p><Button small onClick={() => setCatching(true)}>{say("catch.open")}</Button></section>}{own && held && later && <OneQuestion key={later} id={later} held={held} />}</Today>
+        <Today day={day} state={own && !day.today.length ? "empty" : state} onTalk={talkNow} onTick={(e, what) => void tick(e, what)}>{own && held && <BuddyLine now={held.now} className={css.missed} />}{own && held && !newcomer && <SleepAsk held={held} className={css.missed} />}{own && held && <FromHome held={held} plan={plan} />}{own && held && <Ideas day={dayOf(held.now, held.zone)} />}{own && held && <EveningLine now={held.now} className={css.missed} />}{own && held && !back && !newcomer && !example && <section className={css.missed}><p>{missed.length ? say("catch.open.text", { days: new Intl.ListFormat(language === "od" ? "or" : language, { type: "conjunction" }).format(missed.map((d) => dayWords(d, language, { weekday: "long" }))) }) : say("catch.open.any")}</p><Button small onClick={() => setCatching(true)}>{say("catch.open")}</Button></section>}{own && held && later && !example && <OneQuestion key={later} id={later} held={held} />}</Today>
         </>}
       </main>
       {own ? (
         <Coach
-          state={shown?.state ?? "away"} level={it?.level} heard={shown?.heard} reply={shown?.reply} did={shown?.did} calls={shown?.calls} note={real.note} allTries={real.signs || Boolean(shown?.choices.length)}
+          state={shown?.state ?? "away"} level={it?.level} heard={shown?.heard} reply={shown?.reply} did={shown?.did} calls={shown?.calls} note={real.note} allTries={real.signs || Boolean(shown?.choices.length)} urgent={SWITCHES.flows && real.signs ? <Urgent /> : undefined}
           mic={!online ? "offline" : state === "no_microphone" ? "none" : shown?.mic ?? "off"} tries={real.tries} from={from} body={body}
           onArrived={() => it?.arrived()} onLeft={() => it?.left()} onClose={() => it?.leave()} onMic={() => it?.toggleMic()} onSend={(t) => it?.type(t)} onTry={real.tap}
         />
       ) : (
         <Coach
-          state={talk.state} heard={talk.heard} reply={talk.reply} did={talk.did} calls={talk.calls} note={say("sample.talk")}
-          mic={types ? "none" : "on"} tries={[{ id: "slower", name: say("sample.talk.slower") }, { id: "side", name: say("sample.talk.side") }, { id: "other", name: say("sample.talk.other") }]} from={from} body={body}
-          onArrived={actions.arrived} onLeft={actions.left} onClose={actions.close} onSend={actions.send}
-          onTry={(id) => (id === "slower" ? actions.slower() : actions.send(say(id === "side" ? "sample.talk.side" : "sample.talk.other")))}
+          state={talk.state} heard={talk.heard} reply={talk.reply} calls={talk.calls} note={say("sample.talk")} allTries={signs} urgent={SWITCHES.flows && signs ? <Urgent /> : undefined} mic="none" from={from} body={body}
+          tries={talk.state === "danger" ? [] : signs ? signTries(language, say("try.go.back")) : [{ id: "one", name: say("first.try") }, { id: "sign", name: say("try.go.sign") }]}
+          onArrived={actions.arrived} onLeft={actions.left} onClose={() => { setSigns(false); actions.close(); }} onSend={(t) => { setSigns(false); actions.send(t); }}
+          onTry={(id) => { if (id === "one") return router.push("/try"); setSigns(id === "sign"); if (id.startsWith("sign:")) actions.danger(id.slice(5) as Sign); }}
         />
       )}
     </div>

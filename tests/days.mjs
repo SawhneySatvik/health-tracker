@@ -7,7 +7,7 @@
 //   node tests/days.mjs --url http://127.0.0.1:3320
 import { readFileSync } from "node:fs";
 import { person } from "./days.browser.mjs";
-import { openBrowser } from "./pictures.browser.mjs";
+import { answering, openBrowser, startTapping } from "./pictures.browser.mjs";
 
 const args = process.argv.slice(2), at = args.indexOf("--url"), url = at >= 0 ? args.splice(at, 2)[1] : "http://127.0.0.1:3310", tapping = args.includes("--tap"), wanted = args.filter((a) => !a.startsWith("--"));
 const out = new URL("./pictures/days", import.meta.url).pathname, flat = async (m) => (await m.page.locator("main").innerText()).replace(/\n+/g, " / ");
@@ -19,7 +19,7 @@ const logs = async (m, kind) => (await m.kept("lines")).filter((l) => l.kind ===
 /** The questions of the setup, by tapping. */
 async function setUp(m, { goal = "To get stronger", days = "3", minutes = "20", place = "At home", kit = [], food = "Vegetarian", ticks = [], more, active = "Yes, mostly", medicines = [], name, year, body = "A woman" }) {
   await m.open("/setup"); await m.page.getByRole("heading", { name: "What would you like more of?" }).waitFor(); await m.wait(1500);
-  const exact = (label) => m.page.locator("main").getByRole("button", { name: label, exact: true }).first().click();
+  const exact = answering(m.page);
   await exact(goal); await exact("Next"); await exact(days); await exact(minutes); await exact("Next"); await exact(place); for (const k of kit) await exact(k); await exact("Next"); await exact(food); await exact("Next");
   for (const t of ticks) await m.page.getByRole("checkbox", { name: t }).click();
   await exact(ticks.length ? "That’s all of them" : "None of these"); await m.wait(400);
@@ -89,7 +89,7 @@ const DAYS = {
     }, first);
     await m.open("/move/now"); await m.wait(7000); const page = await flat(m); await m.shot("workout"); console.log(`       ${page.slice(0, 420)}`);
     const kilos = [...page.matchAll(/(\d+(?:\.\d+)?) kg/g)].map((x) => Number(x[1])); m.check("the weights are a sensible step up from last week's 8 kg", kilos.length > 0 && kilos.every((k) => k >= 8 && k <= 10) && kilos.some((k) => k > 8), kilos.join(", "));
-    await m.page.locator("main").getByRole("button", { name: tapping ? "I’d rather type" : "Start", exact: true }).click(); await m.wait(9000);
+    if (tapping) await startTapping(m.page); else await m.page.locator("main").getByRole("button", { name: "Start", exact: true }).click(); await m.wait(9000);
     const box = m.page.locator("[role=dialog]"); for (let n = 0; n < 4 && !/row/i.test(await m.page.locator("body").innerText().then((t) => t.split("Next")[0].match(/One-arm row/)?.[0] ?? "")); n++) { await m.tap("Skip this move", box); await m.wait(3500); }
     await m.wait(3000); await tell(m, "Show me the row from the side"); m.check("the row turns to the side", await until(m, /Showing it from the side/, 15_000), await m.panel()); await m.shot("side"); await m.wait(6000);
     await tell(m, "What does the wrong way look like?"); m.check("then the wrong way, and the right way after it", await until(m, /The wrong way, then the right way/, 15_000), await m.panel()); await m.wait(1500); await m.shot("wrong"); m.check("the wrong way is marked on the body", await m.until(async () => /Not like this/.test(await m.page.locator("body").innerText()), 8000));
@@ -105,7 +105,7 @@ const DAYS = {
     m.check("his reminder rings at breakfast time every day, and names no medicine", /DTSTART:\d{8}T080000/.test(rings) && /FREQ=DAILY/.test(rings) && !/amaryl|telma/i.test(rings), rings.slice(0, 600));
     await m.open("/move/now"); await m.wait(7000); await m.shot("workout"); console.log(`       ${(await flat(m)).slice(0, 420)}`);
     for (const box of await m.page.locator("main").getByRole("checkbox").all()) await box.click();
-    await m.page.locator("main").getByRole("button", { name: tapping ? "I’d rather type" : "Start", exact: true }).click(); await m.wait(10_000); await m.tap("Let me start", m.page.locator("[role=dialog]")); await m.wait(9000);
+    if (tapping) await startTapping(m.page); else await m.page.locator("main").getByRole("button", { name: "Start", exact: true }).click(); await m.wait(10_000); await m.tap("Let me start", m.page.locator("[role=dialog]")); await m.wait(9000);
     if (tapping) await m.type("chakkar aa raha hai"); else await m.say("చక్కర్ వస్తోంది, తల తిరుగుతోంది", "te");
     m.check("feeling dizzy stops everything, and he is told what to do", await until(m, /112|108/, 12_000), await m.panel()); await m.wait(1500); await m.shot("dizzy"); const said = await m.panel(); console.log(`       ${said.slice(0, 420)}`);
     const count = (await logs(m, "set")).length; await m.wait(6000); m.check("no more is counted after that", (await logs(m, "set")).length === count);

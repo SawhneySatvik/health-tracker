@@ -6,7 +6,7 @@ import { gpu, type Gpu, type Values } from "./gl";
 import type { Focus, Live } from "./live";
 import { orbLayer, orbState, type Orb } from "./orb";
 import { picture } from "./picture";
-import { PLACES, type Light, type PlaceId } from "./places";
+import { placeOf, type Light, type PlaceId } from "./places";
 import { read } from "./read";
 import { rgb, TONES, type Rgb } from "./tones";
 import { words } from "./words";
@@ -34,6 +34,8 @@ export interface Field {
    * Both lights use the same canvas, so whoever draws it changes its light. `null` takes it away: go somewhere else first.
    */
   live(source: Live | null): void;
+  /** Keeps the live body's picture as it is now, to be held as `was` while the body becomes something else. For a page whose scroll changes the body. */
+  stood(): void;
   /** The same place at the other time of day. */
   light(light: Light): void;
   /** Where the words begin, asked every frame: px from the left, or from the top on a tall screen. The picture ends before it. */
@@ -54,6 +56,10 @@ export interface Field {
   follow(tell: (seconds: number) => void): () => void;
   /** Told when a place can't be shown. */
   onMissing(tell: (place: PlaceId) => void): () => void;
+  /** Told which places have no picture now, when one goes missing and when it is there after all. For a page that says so scene by scene. */
+  onLost(tell: (places: ReadonlySet<PlaceId>) => void): () => void;
+  /** Asks once more for the pictures that are missing, as when the line is back. */
+  again(): Promise<void>;
   /** The places of an element's pixels, for the orb to gather. */
   pixels(elements: HTMLElement[]): Float32Array<ArrayBuffer>;
   readonly orb: Orb;
@@ -79,7 +85,7 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
   const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
   let askedCalm = false, weak = false, clear = false, closed = false, touched = true;
   const calm = () => askedCalm || calmQuery.matches;
-  const reel = films(host, { moving: () => !calm() && !weak && !saving });
+  const reel = films(host, { moving: () => !calm() && !weak && !saving, told: () => { touched = true; const gone = reel.lost(light); losers.forEach((tell) => tell(gone)); } });
   const coach = orbState(start.light);
 
   // ---- what is on show
@@ -88,7 +94,7 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
   let leaving: HTMLElement | null = null, arriving: HTMLElement | null = null, reread = true;
   let keep: (() => number) | null = null, back: (() => number) | null = null, over = 1, room = [0, 0];
   const page: Rgb = rgb(TONES[light].page), ink: Rgb = rgb(TONES[light].ink);
-  const mouse = [0, 0, 0], followers = new Set<(s: number) => void>(), missing = new Set<(p: PlaceId) => void>();
+  const mouse = [0, 0, 0], followers = new Set<(s: number) => void>(), missing = new Set<(p: PlaceId) => void>(), losers = new Set<(p: ReadonlySet<PlaceId>) => void>();
   let moved = 0;
 
   // ---- the graphics card. All of this is made again after a lost context.
@@ -182,7 +188,7 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
 
   /** The 3D body is what the page is about, so it moves even when less movement is asked for. */
   const liveOn = () => (a.place === "live" && k < 1) || (b.place === "live" && k > 0);
-  const focus = (place: PlaceId | null): Focus => (place === "live" ? reel.focus() : place === "was" ? reel.stood() : PLACES[place ?? "lake"].focus);
+  const focus = (place: PlaceId | null): Focus => (place === "live" ? reel.focus() : place === "was" ? reel.stood() : placeOf(place ?? "lake").focus);
 
   // ---- one frame
   function advance(dt: number, now: number) {
@@ -274,7 +280,8 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
   canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); layers = null; }, { signal });
   canvas.addEventListener("webglcontextrestored", () => { if (!closed) build(); }, { signal });
   document.addEventListener("visibilitychange", run, { signal });
-  addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mouse[0] = e.clientX; mouse[1] = e.clientY; moved = 1; } }, { passive: true, signal });
+  // squares make way for a mouse, but not under a hand that is turning the body
+  addEventListener("pointermove", (e) => { if (e.pointerType === "mouse" && !(e.target as Element).closest?.("[data-still]")) { mouse[0] = e.clientX; mouse[1] = e.clientY; moved = 1; } }, { passive: true, signal });
   calmQuery.addEventListener("change", () => { touched = true; filmsOn(); reel.pause(false); }, { signal });
   void document.fonts.ready.then(() => { reread = true; });
 
@@ -309,9 +316,10 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
       reel.live(source);
       touched = true;
     },
+    stood() { reel.keep(); touched = true; },
     light(to) {
       if (to === light) return;
-      light = to; touched = true;
+      light = to; touched = true; const gone = reel.lost(light); losers.forEach((tell) => tell(gone));
       const now = held && k > 0.5 ? b : a;
       if (held && k > 0 && k < 1) { a = { ...a, light }; b = { ...b, light }; [a, b].forEach((e) => e.place && void reel.load(e.place, light)); return filmsOn(); }
       if (!now.place) return;
@@ -327,6 +335,8 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
     calm(on) { askedCalm = on; touched = true; filmsOn(); reel.pause(false); },
     follow: (tell) => has(followers, tell),
     onMissing: (tell) => has(missing, tell),
+    onLost(tell) { tell(reel.lost(light)); return has(losers, tell); },
+    async again() { if (await reel.again()) filmsOn(); touched = true; },
     pixels(elements) {
       const parts = elements.map((e) => read(e, tallQuery.matches ? 1.7 : 2)), all = new Float32Array(parts.reduce((n, p) => n + p.length, 0));
       let at = 0;
@@ -349,7 +359,7 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
       g.free();
       gl!.getExtension("WEBGL_lose_context")?.loseContext();
       canvas.remove();
-      followers.clear(); missing.clear();
+      followers.clear(); missing.clear(); losers.clear();
     },
   };
 }

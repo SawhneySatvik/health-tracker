@@ -7,9 +7,9 @@
     "node": "22.x"
   },
   "scripts": {
-    "predev": "node scripts/vad.mjs",
+    "predev": "node scripts/vad.mjs && node --env-file-if-exists=.env scripts/sight.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/vad.mjs",
+    "prebuild": "node scripts/vad.mjs && node --env-file-if-exists=.env scripts/sight.mjs",
     "build": "next build",
     "start": "next start",
     "test": "vitest run",
@@ -17,6 +17,8 @@
     "smoke": "node --experimental-transform-types --disable-warning=ExperimentalWarning --env-file-if-exists=.env scripts/smoke.ts",
     "measure": "node --experimental-transform-types --disable-warning=ExperimentalWarning --conditions react-server --import ./scripts/at.mjs --env-file-if-exists=.env scripts/measure.ts",
     "lines": "node --experimental-transform-types --disable-warning=ExperimentalWarning --conditions react-server --import ./scripts/at.mjs --env-file-if-exists=.env scripts/lines.ts",
+    "eyes:ask": "node --experimental-transform-types --disable-warning=ExperimentalWarning --conditions react-server --import ./scripts/at.mjs --env-file-if-exists=.env scripts/eyes-ask.ts",
+    "lines:more": "node --experimental-transform-types --disable-warning=ExperimentalWarning --conditions react-server --import ./scripts/at.mjs --env-file-if-exists=.env scripts/lines-more.ts",
     "languages": "node --experimental-transform-types --disable-warning=ExperimentalWarning --conditions react-server --import ./scripts/at.mjs --env-file-if-exists=.env scripts/languages.ts",
     "preview": "node --experimental-transform-types --disable-warning=ExperimentalWarning --conditions react-server --import ./scripts/at.mjs scripts/preview.ts",
     "scan": "node scripts/scan-keys.mjs",
@@ -26,6 +28,7 @@
     "lint": "eslint . --max-warnings 0"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "1.5.0",
     "@number-flow/react": "^0.6.2",
     "@ricky0123/vad-web": "0.0.31",
     "@sarvam/voice-agents-sdk": "^0.0.42",
@@ -35,6 +38,7 @@
     "@taal/cards": "workspace:*",
     "@taal/rules": "workspace:*",
     "@taal/sarvam-router": "workspace:*",
+    "@taal/sight": "workspace:*",
     "@taal/store": "workspace:*",
     "dexie": "4.4.7",
     "next": "16.5.3",
@@ -43,6 +47,7 @@
     "react-dom": "19.3.1",
     "server-only": "^0.0.1",
     "three": "^0.188.0",
+    "web-push": "^4.0.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -51,6 +56,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/three": "^0.188.0",
+    "@types/web-push": "^3.6.4",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
     "fake-indexeddb": "^6.2.9",

@@ -26,6 +26,10 @@ export const GARMENTS = {
   long_top: { name: "top", shell: "tights", push: 0.012, edges: (at) => [neck(at, 0.005), thigh(at, 0.35), sleeve(1.15)] },
   shorts: { name: "bottom", shell: "tights", push: 0.005, edges: (at) => [offArms, below(at("spine_01")[1] - 0.005), thigh(at, 0.6)] },
   leggings: { name: "bottom", shell: "tights", push: 0.0015, edges: (at) => [offArms, below(at("spine_01")[1]), above(at("foot_l")[1] + 0.05)] },
+  /** The same clothes with room in them. Their drape is in `drape.ts`. */
+  tee: { name: "top", shell: "tights", push: 0, edges: (at) => [neck(at, -0.014), above(at("thigh_l")[1] + 0.004), sleeve(0.7)] },
+  loose_shorts: { name: "bottom", shell: "tights", push: 0, edges: (at) => [offArms, below(at("spine_01")[1] - 0.005), thigh(at, 0.74)] },
+  tights: { name: "bottom", shell: "tights", push: 0, edges: (at) => [offArms, below(at("spine_01")[1]), above(at("foot_l")[1] + 0.05)] },
 } satisfies Record<string, Garment>;
 
 /** How far along an arm a point is, from its bones: 0 at the shoulder, 1 at the elbow, 2 at the wrist, and -1 off the arm. */

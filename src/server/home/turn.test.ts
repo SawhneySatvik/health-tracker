@@ -4,6 +4,7 @@ import type { HomeAsk, HomeEvent } from "@/home-turn.ts";
 import { cards } from "../cards.ts";
 import { keepOf, safeWords, talk, wishOf, type Form } from "./brain.ts";
 import { homeTurn, type HomeTurn, type HomeVoices } from "./turn.ts";
+import { listenFor } from "./voices.ts";
 
 const all = cards();
 const ask = (o: Partial<HomeAsk> = {}): HomeAsk => ({
@@ -51,6 +52,10 @@ describe("a turn at home", () => {
     expect(kinds(await run("I hate burpees", voices({ read: async () => ({ lines: [] }), answer: async () => ({ form, credits: 0 }) })))).toEqual(["heard", "say", "sound", "remember", "end"]);
     expect(kinds(await run("two rotis. I hate burpees", voices({ answer: async () => ({ form: { ...form, want: "log" }, credits: 0 }) })))).toEqual(["heard", "remember", "lines", "say", "sound", "end"]);
     expect(kinds(await run("I hate burpees", voices({ danger: async () => ({ sign: "despair", credits: 0 }), answer: async () => ({ form, credits: 0 }) })))).toEqual(["heard", "danger", "end"]);
+  });
+  it("sends the names of medicines along to be heard right, and none from Mind", () => {
+    const pill = (name: string, active = true) => ({ name, active }) as HomeAsk["medicines"][number], medicines = [pill("Metformin 500"), pill("Aspirin", false)];
+    expect(listenFor({ realm: "food", medicines })).toEqual(["Metformin"]); expect(listenFor({ realm: "mind", medicines })).toEqual([]);
   });
   it("in Mind, reads nothing for the log and tells the model nothing about the day", async () => {
     const read = vi.fn(voices().read), answer = vi.fn(async (_t: ReturnType<typeof talk>) => ({ form: { want: "answer", say: "That sounds heavy." }, credits: 0 })), out = await run("work was too much today", voices({ read, answer }), { realm: "mind" });

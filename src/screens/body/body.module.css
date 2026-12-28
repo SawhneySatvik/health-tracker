@@ -1,0 +1,42 @@
+/* The layer over the body has nothing to see on it. With the keyboard, a thin line shows that it is the one being moved. */
+.hands { outline: none; user-select: none; -webkit-user-select: none; }
+/* On a phone the words' own box lies over the body. Its empty parts let the finger through, and everything in it still answers. */
+.hands ~ main, .hands ~ main > header { pointer-events: none; }
+.hands ~ main > :not(header), .hands ~ main > header > * { pointer-events: auto; }
+.hands:focus-visible { outline: 2px dashed var(--lit); outline-offset: -8px; border-radius: 0; }
+
+/* Words on the page, with a square for the chosen one. No box, no panel. */
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; font-size: 1.0625rem; line-height: 1.25; }
+.from, .through { display: flex; align-items: center; }
+.from { gap: 0 20px; }
+.bar button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; gap: 10px; text-align: left; color: var(--rest); transition: color .2s; white-space: nowrap; }
+.bar button:hover:not(:disabled), .from [aria-pressed="true"] { color: var(--ink); }
+.from i { width: 10px; height: 10px; flex: none; box-shadow: inset 0 0 0 1.5px var(--open); transition: background .24s steps(3); }
+.from [aria-pressed="true"] i { background: var(--lit); box-shadow: none; }
+.through { flex: 1 1 240px; gap: 16px; }
+.through button { min-width: 3.4em; color: var(--ink); }
+.through :disabled { opacity: .4; cursor: default; }
+
+/* The way through one repetition is a line of small squares, and the hand is a larger one. */
+.slide { flex: 1; min-width: 0; height: 44px; display: flex; cursor: grab; touch-action: pan-y; }
+.slide:active { cursor: grabbing; }
+.slide[data-off] { cursor: default; }
+.through input { --at: 0%; flex: 1; min-width: 0; width: 100%; height: 44px; appearance: none; -webkit-appearance: none; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0 4px, var(--page) 4px 8px) center / 100% 4px no-repeat, linear-gradient(90deg, var(--ink) var(--at), var(--open) var(--at)) center / 100% 4px no-repeat; }
+.through input::-webkit-slider-runnable-track { height: 18px; background: none; }
+.through input::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border: 0; border-radius: 0; background: var(--lit); box-shadow: 0 0 0 4px var(--page); }
+.through input::-moz-range-track { height: 18px; background: none; }
+.through input::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 0; background: var(--lit); box-shadow: 0 0 0 4px var(--page); }
+.through input:focus-visible { outline-offset: 0; border-radius: 0; }
+.line { flex: 1 0 100%; min-height: 1.4em; font-size: var(--small); line-height: 1.4; color: var(--soft); text-wrap: pretty; }
+
+@media (max-width: 34em) {
+  .bar { font-size: 1rem; }
+  .from { flex: 1 0 100%; gap: 0 18px; }
+  .line { font-size: .9375rem; }
+}
+/* In a lesson on a phone the words of the moment go, so that the feet stay in the picture. A screen reader still hears them from the slider. */
+@media (max-width: 34em) { .panel .line { display: none; } }
+/* In a lesson a short phone has no room for it: the coach's words and the whole body come first. There the body still turns and comes closer. */
+@media (max-width: 34em) and (max-height: 46em) { .panel { display: none; } }
+/* On a phone held sideways the coach's words and the row with "Something's wrong" come first, so only the slider stays. A finger still turns the body. */
+@media (max-height: 30em) { .panel .line, .panel .from { display: none; } }

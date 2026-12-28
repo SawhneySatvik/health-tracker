@@ -21,6 +21,9 @@ describe("a real day", () => {
   it("sends someone with chest pain to a doctor, with breathing still open", () => {
     const d = day(held("09:00", { setup: { screen: [true, false, false, false, false, false, false, true] } })); expect(d.realms.move[0].next).toMatch(/doctor/); expect(d.realms.move[0].href).toMatch(/breath/); expect(d.gentle).toBe(true); expect(d.today.some((e) => e.href === "/move/now")).toBe(false);
   });
+  it("tells somebody under 18 that Taal is for adults, with a plan or without", () => {
+    const young = held("09:00", { birth_year: 2010 }); for (const plan of [newWeek(held("09:00")), []]) { const { realms } = day(young, plan); expect(realms.move).toHaveLength(1); expect(realms.move[0]).toMatchObject({ next: say("setup.about.adult"), href: "/move/now?do=belly_breath" }); }
+  });
   it("puts what happened first and what is to come after it, in order", () => {
     const d = day(held("14:00", {}, [log("sleep", { hours: 6.83 }, "06:10"), log("meal", { slot: "breakfast", items: [{ dish: "poha", how_much: "1 plate" }] }, "07:30", { sure: "guess" })]));
     expect(d.today.filter((e) => e.done).map((e) => [e.time, e.what, e.guess ?? false])).toEqual([["6:10", "Slept 6 h 50", false], ["7:30", "1 plate poha", true]]);
@@ -33,6 +36,11 @@ describe("a real day", () => {
     expect(day(held("21:00", p, [log("dose", { medicine: "Glycomet 500", taken: true }), log("dose", { medicine: "Glycomet 500", taken: true }, "20:05")])).realms.health[1].next).toMatch(/Every medicine/);
   });
   it("counts sets of one movement on one line", () => { const s = () => log("set", { move: "squat", card_version: 1, reps: 8 }); const d = day(held("19:00", {}, [s(), s(), s()])); expect(d.today.find((e) => e.realm === "move" && e.done)).toMatchObject({ what: "Squat, 3 sets", logs: [expect.any(String), expect.any(String), expect.any(String)] }); });
+  it("promises a lighter tomorrow only where tomorrow has a workout", () => {
+    const h = held("19:00"), plan = newWeek(h).map((i) => (i.day === "2026-12-26" ? { ...i, state: "done" as const } : i)), next = (p: PlanItem[]) => realDay({ held: h, plan: p, rest: "Tomorrow you rest." }, say).realms.move[0].next;
+    const other = plan.filter((i) => i.day !== "2026-12-27"), move = { ...plan.find((i) => i.kind === "move")!, id: newId(), day: "2026-12-27", state: "to_do" as const };
+    expect(next([...other, move])).toBe(en["day.move.done"]); expect(next(other)).toBe("Tomorrow you rest.");
+  });
   it("says why today is lighter", () => expect(day(held("09:00", {}, [log("sleep", { hours: 5 })])).why).toMatch(/You slept 5 hours/));
   it("says how much of a dish without saying its name twice", () => {
     const eaten = (dish: string, how_much: string) => day(held("14:00", {}, [log("meal", { slot: "lunch", items: [{ dish, how_much }] })])).today.find((e) => e.done && e.realm === "food")?.what;
