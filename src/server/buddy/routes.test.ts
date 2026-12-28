@@ -25,8 +25,9 @@ function cookie(sub: string) {
   const text = `${b64({ alg: "ES256", kid: "one", typ: "JWT" })}.${b64({ sub, role: "authenticated", email: "m@example.com", is_anonymous: false, exp: inAnHour(), aud: "authenticated" })}`;
   return `${COOKIE}=base64-${b64({ access_token: `${text}.${sign("sha256", Buffer.from(text), { key: pair.privateKey, dsaEncoding: "ieee-p1363" }).toString("base64url")}`, refresh_token: "r1", expires_at: inAnHour(), expires_in: 3600, token_type: "bearer" })}`;
 }
-/** Our own pair, made for this run. */
+/** Our own pair, made for this run. One key in 256 begins with a zero, which Node leaves out, and a key that is too short is refused: so it is put back. */
 const ours = createECDH("prime256v1"); ours.generateKeys();
+const ourSecret = Buffer.concat([Buffer.alloc(32), ours.getPrivateKey()]).subarray(-32).toString("base64url");
 /** A pretend phone: its address, and the two keys it opens a notification with. */
 function phone(name: string) {
   const e = createECDH("prime256v1"); e.generateKeys(); const auth = randomBytes(16), endpoint = `https://fcm.googleapis.com/fcm/send/${name}`;
@@ -45,7 +46,7 @@ beforeAll(async () => { db = await database(); });
 beforeEach(async () => {
   noon(); await db.exec("delete from auth.users"); await db.query("insert into auth.users (id) values ($1), ($2)", [MEENA, ARJUN]); for (const p of [MEENA, ARJUN]) await db.query("insert into public.consents (person_id, what, words_version) values ($1, 'health', '1')", [p]);
   sent = []; says = {}; broken = new Set(); logged = []; calls = [];
-  for (const [k, v] of Object.entries({ SUPABASE_URL: DB, SUPABASE_PUBLISHABLE_KEY: "pub", SUPABASE_SECRET_KEY: "secret", VERCEL: "", TAAL_PUSH_PUBLIC_KEY: ours.getPublicKey().toString("base64url"), TAAL_PUSH_PRIVATE_KEY: ours.getPrivateKey().toString("base64url"), TAAL_PUSH_CONTACT: "", CRON_SECRET: CRON, TAAL_ON_TIME: "", TAAL_TEST_PUSH_AT: "" })) vi.stubEnv(k, v);
+  for (const [k, v] of Object.entries({ SUPABASE_URL: DB, SUPABASE_PUBLISHABLE_KEY: "pub", SUPABASE_SECRET_KEY: "secret", VERCEL: "", TAAL_PUSH_PUBLIC_KEY: ours.getPublicKey().toString("base64url"), TAAL_PUSH_PRIVATE_KEY: ourSecret, TAAL_PUSH_CONTACT: "", CRON_SECRET: CRON, TAAL_ON_TIME: "", TAAL_TEST_PUSH_AT: "" })) vi.stubEnv(k, v);
   for (const k of ["log", "error", "warn"] as const) vi.spyOn(console, k).mockImplementation((...s: unknown[]) => { logged.push(s.map(String).join(" ")); });
   vi.stubGlobal("fetch", async (to: string | URL, o: RequestInit = {}) => {
     const url = String(to);
