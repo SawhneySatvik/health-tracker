@@ -9,7 +9,7 @@ import safety from "../../../content/words/new/safety.json";
 export type Switches = Record<Switch, boolean>;
 export const CODE = "https://github.com/SawhneySatvik/health-tracker", ISSUES = `${CODE}/issues`, SARVAM_POLICY = "https://www.sarvam.ai/privacy-policy";
 
-/** Counted on 26 and 27 December 2026, over live calls: HOW-IT-WORKS.md, "How well it works". */
+/** Counted on 26 and 27 December 2026, over live calls: doc/TESTING.md, "Danger". */
 export const MEASURED = { languages: 11, despair: { found: 95, all: 100, offline: 70 }, wrong: { stopped: 15, all: 314 } };
 /** What the pages count, from the files themselves (`src/server/plain.ts`). */
 export interface Counts { moves: number; dishes: number; languages: number; doctor: number }

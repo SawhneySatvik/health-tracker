@@ -34,7 +34,7 @@ describe("the four plain pages", () => {
     const left = [about, features, privacy, safety].flatMap((t) => Object.keys(t)).filter((k) => !used.has(k) && !code.includes(`"${k}"`) && !/^privacy\.(is|way)\./.test(k)); expect(left).toEqual([]);
   });
   it("count what they count, and say what was measured as it was written down", () => {
-    const n = counts(), how = readFileSync("HOW-IT-WORKS.md", "utf8"), { despair, wrong } = MEASURED;
+    const n = counts(), how = readFileSync("doc/TESTING.md", "utf8"), { despair, wrong } = MEASURED;
     expect(n.moves).toBe(Object.keys(JSON.parse(readFileSync("content/approved.json", "utf8")) as object).length); expect(n.languages).toBe(TAUGHT.length); expect(n.dishes).toBeGreaterThan(200); expect(n.doctor).toBeGreaterThanOrEqual(TAUGHT.length);
     expect(how).toContain(`${despair.found} of ${despair.all}`); expect(how).toContain(`With no signal, ${despair.offline}`); expect(how).toContain(`${wrong.stopped} of ${wrong.all}`);
   });
