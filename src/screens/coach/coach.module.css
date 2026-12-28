@@ -159,6 +159,8 @@
 }
 /* A phone in letters twice as large: what only helps gives way, and nothing is written over anything. A width in rem is the only one that knows about it. */
 @container coach (max-width: 17rem) { .did[data-sign] { display: none; } .beat:has(> [data-paused]) > .spot, .coach[data-flow] .state, .words:has(> .cue) + .did { display: none; } .coach:has(.big[data-paused]) > :not(.beat, .words, .tries, .ways, .bar, :global(.unseen)), .coach:has(.big[data-paused]) .did { display: none; } .tries small { flex-basis: 100%; } .beat[data-big] .spot { min-width: 0; } }
+/* In such letters the lesson may have nearly the whole screen, so that every button stands there whole. */
+@media (max-width: 17em) and (min-height: 20em) { .coach[data-flow]:has(> .tries > [data-sign]) { max-height: calc(100svh - 24px); } .coach[data-flow] .ways .main { font-size: 1.125rem; line-height: 1.2; white-space: normal; text-wrap: balance; } :global(:not(:lang(en))) .coach[data-flow]:not([data-danger]) .reply { font-size: 1rem; line-height: calc(1.3 + var(--tall)); } }
 @media (max-width: 34em) and (max-height: 43.75em) {
   .coach { padding-inline: 24px; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
   .spot { flex-basis: 40px; }
@@ -246,6 +248,8 @@
   .urgent ~ .tries, .urgent ~ .tries[data-all] { grid-area: tries; align-content: safe center; max-height: 100%; padding: 0 0 4px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
   .urgent ~ .bar { grid-area: bar; margin: 0; padding: 8px 0 max(10px, env(safe-area-inset-bottom)); }
 }
+/* a low window: what the coach says comes before what a colour means */
+@media (max-height: 26em) and (min-width: 34.01em) and (min-aspect-ratio: 9/10) { .coach[data-flow]:has(> .tries > [data-sign]) > .did[data-sign] { display: none; } }
 /* the lowest phones: Tamil needs five lines otherwise, and the last one would have to be scrolled to */
 @media (max-height: 23em) and (min-width: 34.01em) and (min-aspect-ratio: 9/10) { .coach:not([data-seen]) .did:not([data-sign]) { display: none; } .coach:has(> .tries > [data-sign]) .reply { font-size: 1.1875rem; line-height: calc(1.32 + var(--tall)); } .tries:has(> [data-sign]) button { padding-inline: 11px; } .coach[data-flow] > .did[data-sign] { display: none; } .coach[data-flow]:has(> .tries > [data-sign]) .reply { font-size: 1.0625rem; } .coach[data-flow] .big:not([data-paused]) b { font-size: 4.5rem; } }
 /* A danger sign on a phone held sideways: the whole screen is for what to do and who to call, beside each other, so that no number has to be scrolled to. The orb and the body give way. */

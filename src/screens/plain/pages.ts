@@ -30,12 +30,12 @@ export const ways = (on: Switches): { row: PrivacyKey; device: Is; sarvam: Is; a
   ...(on.amma ? [{ row: "privacy.row.amma", device: "kept", sarvam: "never", account: "never" } as const] : []),
 ];
 /** The switches whose part this page speaks of. A new one has to be thought about here, or the test stops the build. */
-export const PRIVACY_KNOWS: Switch[] = ["camera", "amma", "buddy", "push", "together", "card", "welcome", "replan", "front", "body", "story", "flows"];
+export const PRIVACY_KNOWS: Switch[] = ["camera", "amma", "buddy", "push", "together", "card", "welcome", "replan", "front", "body", "story", "flows", "places", "meals"];
 /** Not spoken of yet, so they can't go live before they are. */
 export const PRIVACY_OWES: Switch[] = ["sleep", "ring"];
 
 export const privacyParts = (on: Switches): Section<PrivacyKey>[] => [
-  { title: "privacy.device", lines: ["privacy.device.1", "privacy.device.wait", ...(on.amma ? ["privacy.device.2" as const] : []), "privacy.device.3"] },
+  { title: "privacy.device", lines: ["privacy.device.1", "privacy.device.wait", ...(on.amma ? ["privacy.device.2" as const] : []), "privacy.device.3", ...(on.meals ? ["privacy.device.4" as const] : [])] },
   { title: "privacy.sarvam", lines: ["privacy.sarvam.1", "privacy.sarvam.2", "privacy.sarvam.3", "privacy.sarvam.4", "privacy.sarvam.5", "privacy.sarvam.6", "privacy.sarvam.policy"] },
   { title: "privacy.server", lines: ["privacy.server.1", "privacy.server.2", "privacy.server.3", "privacy.server.4", "privacy.server.5"] },
   { title: "privacy.account", lines: ["privacy.account.1", "privacy.account.2", "privacy.account.3", "privacy.account.4", "privacy.account.5"] },
@@ -64,6 +64,6 @@ export const featuresOf = (on: Switches): Feature[] => [
   { id: "week", href: "/setup" }, { id: "home", href: "/home", after: true }, { id: "meals", href: "/meals", after: true, count: "dishes" },
   { id: "plate", href: "/plate", after: true }, { id: "pain", href: "/pain" }, { id: "calm", href: "/calm" },
   { id: "mind", href: "/home", after: true }, { id: "paper", href: "/setup" }, { id: "doctor", href: "/doctor", count: "doctor" },
-  { id: "catchup", href: "/home?catchup", after: true }, ...(on.card ? [{ id: "card", href: "/card", after: true }] : []), ...(on.front ? [{ id: "example", href: "/example" }] : []),
+  { id: "catchup", href: "/home?catchup", after: true }, ...(on.buddy ? [{ id: "buddy", href: "/buddy" }] : []), ...(on.card ? [{ id: "card", href: "/card", after: true }] : []), ...(on.front ? [{ id: "example", href: "/example" }] : []),
 ];
 export const nameOf = (f: Feature) => `features.${f.id}` as FeatureKey, textOf = (f: Feature) => `features.${f.id}.text` as FeatureKey;

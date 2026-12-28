@@ -46,7 +46,7 @@ await part("after", async (size, w, h) => {
 });
 await part("pages", async (size, w, h) => {
   const { c, p } = await open(w, h, "/home"), out = [];
-  for (const at of ["/home", "/week", "/meals", "/move", "/move/now", "/you", "/progress", "/doctor", "/plate", "/calm", "/check", "/evening", "/sight", "/setup", "/account", "/example", "/film", "/try", "/"]) {
+  for (const at of ["/home", "/week", "/meals", ...((await fetch(`${url}/meals/list`)).ok ? ["/meals/list"] : []), "/move", "/move/now", "/you", "/progress", "/doctor", "/plate", "/calm", "/check", "/evening", "/sight", "/setup", "/account", "/example", "/film", "/try", "/"]) {
     await p.goto(url + at); const help = p.locator(`header button[aria-haspopup="dialog"]`).first(); try { await help.waitFor({ timeout: 20_000 }); } catch { out.push(`${at}: no help`); continue; } await p.waitForTimeout(500);
     const r = await help.boundingBox(); if (r.width < 44 || r.height < 44) out.push(`${at}: help is ${Math.round(r.width)}x${Math.round(r.height)}`); if (r.x + r.width > w) out.push(`${at}: help is off the page`);
     if (!["/home", "/", "/setup"].includes(at) && !(await p.locator(`header a[aria-label="${W["setup.back"]}"]`).count())) out.push(`${at}: no way back`);
