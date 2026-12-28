@@ -132,17 +132,18 @@ The danger check and the coach think side by side, but no answer reaches you unt
 - **Danger comes first.** If your words sound like it, coaching stops and **112** comes up, or **Tele-MANAS (14416)** for someone in despair. After setup you can add one person of your own below it. Typed danger words work with no signal. [What it does and misses →](https://taal-health.vercel.app/safety)
 - **The camera is closed until you tap**, and it only knows the squat. Each picture is looked at on your device and thrown away. [How that works →](guide/PRIVACY-AND-SAFETY.md#the-camera)
 - **Your record stays on your device**, unless you sign in and say yes to keeping it in your account. You can take a copy or delete it all.
+- **Someone beside you, if you want.** One person you choose sees that you moved today, and can send you one of six kind sentences. They never see your weight, food, sleep, mood, pain or medicines. You need an account for it, they don't. [See it with made-up people →](https://taal-health.vercel.app/example)
 - **What you say goes to Sarvam** to be understood and answered. Our server writes none of it to a file or a log. [What stays and what goes, thing by thing →](https://taal-health.vercel.app/privacy)
 
 ## What it can't do yet
 
 - **It isn't a doctor.** No doctor, dietitian or trainer has checked it, and no native speaker has read its words in the Indian languages.
-- **It hasn't been tried** by a real person in front of the camera, on a range of real phones, in noisy rooms, or with a screen reader.
+- **It hasn't been tried** by a real person in front of the camera, by two real people as buddies, on a range of real phones, in noisy rooms, or with a screen reader.
 - **The danger check misses some sentences.** If you feel unwell, don't wait for Taal.
 - **Talking is limited,** because every answer costs money: 10 minutes a day, 25 with an account, and less on a day when many people talk. Tapping and typed danger words go on after that.
 - **English and Hindi have all 100 movements**, the other eight languages 58 each. Punjabi is understood, but has no screens.
-- **No reminders from Taal itself.** It makes a file for your phone's calendar.
-- **Built, but switched off:** a workout buddy, notifications, moving together, sleep from a watch, a voice lent by someone at home, an evening check-in, and a reminder by telephone.
+- **No reminders at a set time.** A notification can tell you that your buddy nudged you. For workouts and medicines Taal makes a file for your phone's calendar.
+- **Built, but switched off:** sleep from a watch, a voice lent by someone at home, an evening check-in, and a reminder by telephone.
 
 ## Run it yourself
 
@@ -156,7 +157,7 @@ cp .env.example .env
 pnpm dev
 ```
 
-Put your key in `.env`, and open http://localhost:3000/try. Without a key the pages, the body and the recorded lines work, and the coach says it can't talk freely. To see all that the live site shows, take the `#` away in front of six switches in the same file, `CAMERA`, `WELCOME`, `REPLAN`, `AMMA`, `FRONT` and `CARD`, and start it again. `pnpm check` runs the types, the style, the tests and a search for leaked keys. It costs no credits, and [GitHub runs it too](.github/workflows/check.yml).
+Put your key in `.env`, and open http://localhost:3000/try. Without a key the pages, the body and the recorded lines work, and the coach says it can't talk freely. To see all that the live site shows, take the `#` away in front of six switches in the same file, `CAMERA`, `WELCOME`, `REPLAN`, `AMMA`, `FRONT` and `CARD`, and start it again. Three more, `BUDDY`, `PUSH` and `TOGETHER`, need a database and keys of your own. The file says which. `pnpm check` runs the types, the style, the tests and a search for leaked keys. It costs no credits, and [GitHub runs it too](.github/workflows/check.yml).
 
 Built with Next.js 16, React 19, three.js, Dexie and Zod, in TypeScript.
 

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { SIGNS } from "@taal/rules";
 import type { Entry, PlanItem, Profile } from "@taal/store";
+import { overUntil } from "@taal/store/day";
 import { BuddyAsk } from "@/buddy/shapes";
 
 const kept = new Map<string, string>(), storage = { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v), removeItem: (k: string) => void kept.delete(k) };
@@ -167,7 +168,9 @@ describe("the quiet, on all their devices", () => {
   });
   it("a friend with only a link is quiet until it is over, and what their own Taal knew before stays", async () => {
     vi.useFakeTimers({ now, toFake: ["Date"] }); const { holdNow, keepHold, quietHere, quietNow } = await import("./hold");
-    quietHere(); expect(quietNow()).toBe(true); expect(Object.keys(holdNow()!).sort()).toEqual(["tell", "until"]); expect(quietNow(new Date("2026-12-26T22:31:00Z"))).toBe(false);
+    // four in the morning, wherever the computer that runs this stands
+    const until = overUntil(now, Intl.DateTimeFormat().resolvedOptions().timeZone);
+    quietHere(); expect(quietNow()).toBe(true); expect(Object.keys(holdNow()!).sort()).toEqual(["tell", "until"]); expect(quietNow(Date.parse(until) - 60_000)).toBe(true); expect(quietNow(Date.parse(until) + 60_000)).toBe(false);
     keepHold({ until: "2026-12-20T22:30:00.000Z", still: { until: "2026-12-20T22:30:00.000Z" } }); quietHere(); expect(holdNow()).toMatchObject({ until, still: { until: "2026-12-20T22:30:00.000Z" } });
     keepHold(null); example = true; quietHere(); example = false; expect(kept.size).toBe(0);
   });

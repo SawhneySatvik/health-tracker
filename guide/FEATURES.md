@@ -1,6 +1,6 @@
 # What you can do with Taal
 
-Each of these opens in a browser, on a phone or a laptop. None of them needs an account with Taal. Most of them with a picture: [taal-health.vercel.app/features](https://taal-health.vercel.app/features).
+Each of these opens in a browser, on a phone or a laptop. Only the buddy needs an account with Taal. Most of them with a picture: [taal-health.vercel.app/features](https://taal-health.vercel.app/features).
 
 [Back to the README](../README.md)
 
@@ -37,6 +37,19 @@ Nine short pages of questions, by tapping or talking. The tenth shows your week.
 
 ![A week of Indian meals, each with "I ate this" and "Swap"](../media/meals.jpg)
 
+## With someone you trust
+
+You need an account for this. The other person needs neither an account nor an app: they get a link.
+
+| | What happens | Try it |
+|---|---|---|
+| **Have someone beside you** | One person sees that you moved today, and what else you tick. They never see your weight, food, sleep, mood, pain or medicines. Either of you can stop at any time, and what was shown is wiped | [Buddy](https://taal-health.vercel.app/buddy), or with made-up people from [the example](https://taal-health.vercel.app/example) |
+| **Nudge each other** | Six kind sentences to choose from, three a day. No free text, and none after a danger sign | On the same page |
+| **Move together** | The same three gentle minutes at the same time. No picture, sound or count goes between you | On the same page |
+| **Get a notification** | For a nudge, or after three quiet days, if you allow it. Nothing about your health is in it, and nights stay quiet | [You](https://taal-health.vercel.app/you), or your friend's link |
+
+It hasn't been used by two real people yet.
+
 ## In another app
 
 **Plan your week from Sarvam Cowork.** An agent asks your health questions and brings back Taal's own plan, with a 3D lesson for every movement. It needs an account with Sarvam. [Connect it in five steps](../cowork/README.md).
@@ -47,4 +60,4 @@ English, Hindi, Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam an
 
 ## Built, but switched off
 
-They are in the code with their tests, and nobody can open them on the live site: a workout buddy who sees that you moved, notifications, moving together, sleep from a watch, a voice lent by someone at home, an evening check-in, and a reminder by telephone. Each has a switch in [`src/switches.ts`](../src/switches.ts) or [`.env.example`](../.env.example).
+They are in the code with their tests, and nobody can open them on the live site: sleep from a watch, a voice lent by someone at home, an evening check-in, and a reminder by telephone. Each has a switch in [`src/switches.ts`](../src/switches.ts) or [`.env.example`](../.env.example).

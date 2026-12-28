@@ -57,6 +57,7 @@ The results are in [How well it works](../HOW-IT-WORKS.md#how-well-it-works), wi
 ## Never tested yet
 
 - A real person in front of the camera. It has only seen drawn bodies.
+- Two real people as buddies. Two made-up ones have done all of it, on a database like the real one. One real notification reached Chrome on a laptop with Taal closed. None has been tried on a phone.
 - A range of real phones, Safari and Firefox, a noisy room, and a real person's voice. In the recordings the questions are spoken by a computer voice.
 - A screen reader, used by somebody who needs one.
 - Photos of real plates and of real, handwritten prescriptions.

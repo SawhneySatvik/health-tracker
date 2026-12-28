@@ -22,6 +22,8 @@ The short versions, in ten languages, are in the app: [privacy](https://taal-hea
 - **An account** needs an email address and a password. Nothing else goes there until you tick a box. Then your days are in a Supabase database in Mumbai, where [each person can reach only their own rows](../supabase/migrations). Whoever runs Taal runs that database, so they could open it.
 - **Sarvam** decides what happens to what it gets. As we read [its policy](https://www.sarvam.ai/privacy-policy) on 28 December 2026, it keeps such things for 30 days unless set otherwise, and may learn from them unless Taal asks it not to.
 - **No ads, no tracking, and no cookie** unless you sign in. In a built app a page may [talk only to Taal itself](../next.config.ts).
+- **Your buddy,** if you choose one, sees your first name, whether you moved today, and what you tick. [The database checks it as well](../supabase/migrations/20261228100000_buddy.sql). When you move together, only "here", "ready" and "gone" are sent. The link holds a secret that our server keeps only as a fingerprint.
+- **Notifications,** if you allow them: your account keeps the address your browser gives for them. The company that makes your browser delivers the message, sealed so that it can't read it.
 - **A copy, or all of it gone:** [You, then Your data](https://taal-health.vercel.app/you#data).
 
 ## The camera

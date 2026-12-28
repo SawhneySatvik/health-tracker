@@ -191,7 +191,7 @@ We wrote the sentences with a machine's help, and marked the answers ourselves. 
 - **Signing in** is with an email address and a password, for our first testers. A way to replace a lost password, and Google, come next.
 - **The lent voice and the evening check-in** are built, and open next.
 - **Before setup, the home page shows a sample day** and says so. After setup it listens to you.
-- **No reminders from Taal itself.** It makes a file for your phone's calendar instead.
+- **No reminders at a set time.** A notification comes when your buddy nudges you, or after three quiet days. For workouts and medicines Taal makes a file for your phone's calendar instead.
 - **The specialists look when you open the app,** not at night.
 - **The five newest languages are young.** Tamil, Gujarati, Kannada, Odia and Malayalam opened on 27 December. In their last rounds of new danger sentences, the check caught 13 to 15 of 15. On a small phone some lines are cut short. Punjabi has no screens yet, but Taal knows danger words and quick commands in it.
 - **The camera** learns more movements, after a real person has tried the squat in front of it.
