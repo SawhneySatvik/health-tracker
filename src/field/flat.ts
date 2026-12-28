@@ -37,7 +37,7 @@ export function flatField(host: HTMLElement, start: { light: Light }): Field {
     onMove(tell) { moves.add(tell); return () => { moves.delete(tell); }; },
   };
   return {
-    go(to, o = {}) { show(to); o.landed?.(); return Promise.resolve(); },
+    go(to, o = {}) { o.turn?.(); show(to); o.landed?.(); return Promise.resolve(); },
     hold(from, to, k) { show(k < 0.5 ? from : to); },
     light(to) { light = to; show(place); },
     ready() {}, stood() {}, live(to) { body?.canvas.remove(); body = to; if (to && place === "live") { place = null; show("live"); } }, words() {}, keep() {}, back() {}, over() {}, speed() {}, calm() {},

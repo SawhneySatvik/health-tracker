@@ -32,7 +32,11 @@ export const SWITCHES = {
   body: on(process.env.NEXT_PUBLIC_TAAL_BODY),
   /** The first page as one story in seven scenes, with the live body in it. Needs "front". */
   story: on(process.env.NEXT_PUBLIC_TAAL_STORY),
+  /** Light and air in the places the body stands in: sun through the window, polished boards, rings on the water, mist and dust. */
+  places: on(process.env.NEXT_PUBLIC_TAAL_PLACES),
   /** The same header on every page with a way back and help in one tap, old and new side by side, and what comes next after a workout. */
   flows: on(process.env.NEXT_PUBLIC_TAAL_FLOWS),
+  /** The plate shows the real meal, dish by dish, and the week's meals make a shopping list. */
+  meals: on(process.env.NEXT_PUBLIC_TAAL_MEALS),
 };
 export type Switch = keyof typeof SWITCHES;

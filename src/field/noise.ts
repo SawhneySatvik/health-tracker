@@ -1,4 +1,5 @@
 // What the picture, the dust and the words all need to agree on: noise, where the picture ends, and its colours.
+import { AIR } from "./air";
 
 export const COMMON = `#version 300 es
 precision highp float;
@@ -38,8 +39,7 @@ vec3 grade(vec3 c,vec2 u,vec4 f,float d){
   c=mix(vec3(l)*vec3(.93,.99,1.05),c,mix(f.w,.88,m));
   return c*mix(mix(.34,.74,f.w),1.08,m);
 }
-vec3 fromA(vec2 p){vec2 u=uv(p);return grade(texture(A,u).rgb,u,FA,dA);}
-vec3 fromB(vec2 p){vec2 u=uv(p);return grade(texture(B,u).rgb,u,FB,dB);}
+${AIR}
 
 // When each spot lets go of the old picture and takes on the new one.
 float leave(vec2 p){return clamp((.76*n(p*.0050+3.1)+.24*h(floor(p/4.))-.14)/.72,.002,1.);}

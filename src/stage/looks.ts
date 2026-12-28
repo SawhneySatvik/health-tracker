@@ -22,10 +22,22 @@ export const PLACES = {
   },
 } as const satisfies Record<string, Place>;
 export type PlaceName = keyof typeof PLACES;
+/** Where the films were taken from, and where the stage's camera stands. */
+export const EYE = { yaw: 0.98, pitch: 0.05, far: 5.3, mid: 0.95, wide: 30 } as const;
 
 export const still = (place: PlaceName, light: Light) => `/stage/${place}-${light}.avif`;
 export const film = (place: PlaceName, light: Light) => `/stage/${place}-${light}.mp4`;
 
+/**
+ * The old gym, measured in its own picture, in metres. `along` runs along the back wall, `out` from the wall towards us, and `far` is where the wall stands.
+ * The windows: where one begins along the wall, how wide it is, how far to the next, from which height, and how high they go on above the picture. Then the posts and bars between the panes: the first one, and how far to the next.
+ */
+export const GYM = {
+  along: [0.681, 0, -0.732], out: [0.732, 0, 0.681], far: -4.906,
+  window: { from: -2.555, wide: 1.78, next: 3.2, low: 1.32, high: 4.75, posts: { first: 0.415, next: 0.46 }, bars: { first: 0.43, next: 0.467 } },
+  boards: { side: [-0.92, 0.9], from: -1.26, to: 1.45 },
+  lamp: [-1.75, 3.9, -1.9],
+} as const;
 /** Skin is never one colour: these are its darker and lighter patches. */
 export const SKINS: Record<string, readonly [V3, V3]> = {
   light: [[0.62, 0.38, 0.27], [0.92, 0.65, 0.49]],

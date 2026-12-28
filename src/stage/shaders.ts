@@ -1,4 +1,5 @@
 // How the body is drawn: a dark solid shape, and over it a skin of grains, each with its own light.
+import { GYM } from "./looks";
 
 export const HEAD = /* glsl */ `precision highp float; precision highp int; precision highp sampler2D;`;
 
@@ -45,6 +46,16 @@ export const FACE = /* glsl */ `
     if (r.z > -.004 && ax < .0245 && abs(r.y + .0705) < .0098 * (1. - pow(ax / .0245, 2.) * .8)) return 5.;
     return 0.; }`;
 
+/** The polished boards of the gym, from 0 to 1. What stands on them is seen in them. */
+export const BOARDS = /* glsl */ `
+  float boards(vec2 p){ float a = dot(p, vec2(${GYM.along[0]}, ${GYM.along[2]})), b = dot(p, vec2(${GYM.out[0]}, ${GYM.out[2]})); return smoothstep(${GYM.boards.side[0] + 0.04}, ${GYM.boards.side[0] + 0.07}, a) * smoothstep(${GYM.boards.side[1] - 0.04}, ${GYM.boards.side[1] - 0.07}, a) * smoothstep(${GYM.boards.from + 0.01}, ${GYM.boards.from + 0.05}, b); }`;
+/** A grain of the body as the water or the boards show it. `wet` is how much of it. */
+export const AGAIN = BOARDS + /* glsl */ `
+  uniform float uFloor, uGloss;
+  float again(inout vec3 p, float s, float s2, float s3, float most){ float y = p.y;
+    if (uFloor > .5) { p.y = -y; p += (vec3(s2, s3, s) - .5) * vec3(.07, .10, .07) * min(y, 1.); vec2 f = mix(uCam, p, uCam.y / max(uCam.y - p.y, 1e-3)).xz; return uGloss * boards(f) * .50 * exp(-y * 1.7); }
+    p.y = -y - .05; p.x += sin(p.y * 46. + uTime * 1.7) * .012 * min(1., -p.y); return most * exp(p.y * .75) * (.6 + .4 * sin(p.y * 90. + uTime * 2.1 + s * 2.)); }`;
+
 export const PROJECT = /* glsl */ `uniform mat4 uView;`;
 
 export const SOLID_V = HEAD + PROJECT + SKIN + /* glsl */ `
@@ -63,7 +74,7 @@ export const SHADE_F = HEAD + /* glsl */ `layout(location = 0) out vec4 o; void 
 
 /** mark: chance, hollow or proud, kind, size. */
 export const GRAIN_V = HEAD + PROJECT + SKIN + LIGHT + /* glsl */ `
-  in vec4 mark; uniform float uPx, uMin, uGrain, uTime, uMirror, uGhost, uRise, uFlow; uniform vec3 uGhostC; out vec4 vC; out float vSoft;
+  in vec4 mark; uniform float uPx, uMin, uGrain, uTime, uMirror, uGhost, uRise, uFlow; uniform vec3 uGhostC; out vec4 vC; out float vSoft;` + AGAIN + /* glsl */ `
   vec3 flow(vec3 p){ return vec3(sin(p.z) + .7 * cos(p.y * 1.3), sin(p.x * 1.1) + .7 * cos(p.z * .9), sin(p.y) + .7 * cos(p.x * 1.2)); }
   void hide(){ gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 1.; vC = vec4(0.); vSoft = .5; }
   void main(){
@@ -74,7 +85,7 @@ export const GRAIN_V = HEAD + PROJECT + SKIN + LIGHT + /* glsl */ `
     float loose = pow(s2, 22.) * (uGhost > .5 ? 0. : 1.); vec3 fl = flow(p * 5. + vec3(0., uTime * .5, s * 6.)); p += loose * (n * (.006 + .020 * s) + fl * .006);
     // when the body comes, it gathers from the ground up
     float up = smoothstep(0., .22, uRise - (p.y * .34 + s3 * .22)); p += (1. - up) * (fl * .16 + vec3(p.x, .1, p.z) * .5); p += fl * uFlow * (.02 + .10 * s3 * s3);
-    float wet = 1.; if (uMirror > .5) { float y = p.y; p.y = -p.y - .05; p.x += sin(p.y * 46. + uTime * 1.7) * .012 * min(1., -p.y); wet = .72 * exp(p.y * .75) * (.6 + .4 * sin(p.y * 90. + uTime * 2.1 + s * 2.)); }
+    float wet = 1.; if (uMirror > .5) wet = again(p, s, s2, s3, .72);
     vec3 to = uCam - p; float z = length(to); vec3 v = to / z; if (uMirror > .5) v.y = -v.y;
     float nv = dot(n, v), front = mix(smoothstep(-.04, .10, nv), 1., loose); if (front * up * wet < .01) { hide(); return; }
     float mott = clamp(.5 + .32 * sin(position.x * 31. + 2. * sin(position.y * 17.)) * sin(position.y * 23. + position.z * 19.) + (s2 - .5) * .42, 0., 1.), sh = uMirror > .5 ? 1. : shadow_(p + n * .012, s * 91., .0045);

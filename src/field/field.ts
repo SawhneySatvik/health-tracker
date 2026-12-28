@@ -1,5 +1,6 @@
 // One field of square pixels: the place, the page's grid, the headlines and the coach are all drawn here,
 // on one canvas, in one loop. This file decides what is on show and when; the layers do the drawing.
+import { NO_AIR } from "./air";
 import { dust } from "./dust";
 import { films, type Shot } from "./films";
 import { gpu, type Gpu, type Values } from "./gl";
@@ -190,6 +191,9 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
   const liveOn = () => (a.place === "live" && k < 1) || (b.place === "live" && k > 0);
   const focus = (place: PlaceId | null): Focus => (place === "live" ? reel.focus() : place === "was" ? reel.stood() : placeOf(place ?? "lake").focus);
 
+  /** The live body's place has its own air, drawn with it. */
+  const air = (place: PlaceId | null) => (place && place !== "live" && place !== "was" ? placeOf(place).air : NO_AIR);
+
   // ---- one frame
   function advance(dt: number, now: number) {
     if (change) {
@@ -233,7 +237,7 @@ export function createField(host: HTMLElement, start: { light: Light }): Field |
       const tall = tallQuery.matches, flying = k > 0 && k < 1;
       const values: Values = {
         S: [W, H], t: calm() ? 3 : (now - began) / 1000, tall: tall ? 1 : 0, k, P, keep: room[0], back: room[1], M: calm() ? [0, 0, 0] : mouse, page, ink,
-        FA: focus(a.place), FB: focus(b.place), dA: a.light === "day" ? 1 : 0, dB: b.light === "day" ? 1 : 0,
+        FA: focus(a.place), FB: focus(b.place), AA: air(a.place), AB: air(b.place), dA: a.light === "day" ? 1 : 0, dB: b.light === "day" ? 1 : 0,
         A: 0, B: 1, hasA: bind(0, a, k < 1) ? 1 : 0, hasB: bind(1, b, k > 0) ? 1 : 0,
       };
       gl!.disable(gl!.BLEND);

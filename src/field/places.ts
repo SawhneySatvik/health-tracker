@@ -1,28 +1,30 @@
 // The places the calm pages show. Each is a still first, then a film of a few seconds that loops.
 
+import { HALL, NO_AIR, TABLE, TEMPLE, WATER, type AirOf } from "./air";
+
 export type Light = "night" | "day";
 
 /**
  * `focus` is where the person is in the picture: across, down, how far they reach, and how much
  * colour the place around them keeps. The person always keeps theirs.
  */
-interface Place { focus: readonly [number, number, number, number]; film: boolean }
+interface Place { focus: readonly [number, number, number, number]; film: boolean; /** Its mist, sun or flame: see `air.ts`. */ air: AirOf }
 
 export const PLACES = {
   /** A squat at the edge of a lotus lake. */
-  lake: { focus: [0.38, 0.46, 0.36, 0.85], film: true },
+  lake: { focus: [0.38, 0.46, 0.36, 0.85], film: true, air: [WATER, 0.45, 0.67, 0.13] },
   /** A squat on the boards of an old gym. */
-  gym: { focus: [0.5, 0.52, 0.27, 0.2], film: true },
+  gym: { focus: [0.5, 0.52, 0.27, 0.2], film: true, air: [HALL, 0.62, 0.3, -0.15] },
   /** A squat in the same gym, stopped halfway by a question: the body turns to the front and shows the knee. Filmed from the app's own body. */
-  turn: { focus: [0.57, 0.55, 0.42, 0.5], film: true },
+  turn: { focus: [0.57, 0.55, 0.42, 0.5], film: true, air: [HALL, 0.52, 0.3, -0.15] },
   /** A thali from above. */
-  thali: { focus: [0.55, 0.52, 0.34, 0.42], film: false },
+  thali: { focus: [0.55, 0.52, 0.34, 0.42], film: false, air: [TABLE, 0, 0.22, 0.12] },
   /** Kneeling by the water, breathing. */
-  bank: { focus: [0.5, 0.5, 0.4, 0.8], film: true },
+  bank: { focus: [0.5, 0.5, 0.4, 0.8], film: true, air: [WATER, 0.46, 0.5, -0.1] },
   /** Standing among the reeds, close. */
-  reeds: { focus: [0.5, 0.5, 0.46, 0.7], film: true },
+  reeds: { focus: [0.5, 0.5, 0.46, 0.7], film: true, air: [WATER, 0.47, 0.5, 0.3] },
   /** Kneeling in a temple court. */
-  temple: { focus: [0.45, 0.56, 0.34, 0.35], film: true },
+  temple: { focus: [0.45, 0.56, 0.34, 0.35], film: true, air: [TEMPLE, 0.6, 0.18, -0.12] },
 } as const satisfies Record<string, Place>;
 
 /** The places that come from files. */
@@ -41,6 +43,6 @@ export type Drawn = Filmed | keyof typeof STILLS;
 export type PlaceId = Drawn | "live" | "was";
 
 const only = (place: Drawn): place is keyof typeof STILLS => place in STILLS;
-export const placeOf = (place: Drawn): Place => (only(place) ? { focus: STILLS[place].focus, film: false } : PLACES[place]);
+export const placeOf = (place: Drawn): Place => (only(place) ? { focus: STILLS[place].focus, film: false, air: NO_AIR } : PLACES[place]);
 export const still = (place: Drawn, light: Light) => (only(place) ? `${STILLS[place].at}-${light}.avif` : `/places/${place}-${light}.avif`);
 export const film = (place: Drawn, light: Light) => (placeOf(place).film ? `/places/${place}-${light}.mp4` : null);

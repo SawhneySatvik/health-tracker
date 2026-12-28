@@ -5,10 +5,11 @@ import type { Card, Order, Side, View } from "@taal/cards";
 import type { Focus, Light, Live } from "@/field";
 import { SWITCHES } from "@/switches";
 import { Player, type Frame, type Tick } from "@/voice/player";
+import { AIR_BACK_F, Air, type Lit } from "./air";
 import { OVER, bodies, makeFigure, shader, type Figure, type Uniforms } from "./figure";
 import { ByHand, Closer, NEAREST, Spin, mayScrub, placeOn } from "./hand";
 import { Kit } from "./kit";
-import { PLACES, film, still, type PlaceName, type V3 } from "./looks";
+import { EYE, PLACES, film, still, type PlaceName, type V3 } from "./looks";
 import { bonesOf, known } from "./parts";
 import { Pixels } from "./pixels";
 import { touched, type Skin, type Touched } from "./pick";
@@ -22,8 +23,6 @@ import { mistaken, partsOf } from "./wrong";
 /** `flat` is for a device with no 3D: the same person and the same movement, in small pixels on a plain canvas. */
 export type Quality = "full" | "light" | "flat";
 const SIZE = { full: { side: 1200, grains: 270000, smooth: 1, shade: 1280 }, light: { side: 860, grains: 95000, smooth: 0, shade: 768 }, flat: { side: 360, grains: 26000, smooth: 0, shade: 1 } } as const;
-/** Where the films were taken from. */
-const EYE = { yaw: 0.98, pitch: 0.05, far: 5.3, mid: 0.95, wide: 30 };
 const TOWARDS = Math.PI / 2 - EYE.yaw;
 /** How far the body is turned from facing us. It faces right, towards the moon, unless its left side is the one that works. */
 const ROUND: Record<View, number> = { front: 0, three_quarter: 0.72, side: Math.PI / 2, back: Math.PI, above: 0.35 };
@@ -53,6 +52,7 @@ function between(a: Skeleton, b: Skeleton, t: number): Skeleton {
   return out;
 }
 
+const DARK: Lit = { floor: false, day: false, sunny: 1, sun: [0, 1, 0] };
 export class LiveStage implements Stage {
   canvas: HTMLCanvasElement;
   player: Player | null = null;
@@ -68,14 +68,14 @@ export class LiveStage implements Stage {
   private shown: Skeleton | null = null; private readonly steady = new Steady(); private from: Skeleton | null = null; private glide = 1; private last = ""; private lastThrough = 0; private breath = 0; private glow: Record<string, number> = {}; private echo = 0;
   private listeners: Record<"moment" | "rep" | "set_done", Set<(m: BodyMoment) => void>> = { moment: new Set(), rep: new Set(), set_done: new Set() }; private ticks = new Set<(t: Tick) => void>();
   private pictures = new Map<string, Picture>(); private raf = 0; private was = 0; private stale = true; private closed = false; private spot: [number, number, number, number] = [0.5, 0.5, 0.4, 0.8];
-  private readonly spin = new Spin(); private readonly closer = new Closer(); private hand: ByHand | null = null; private asked: View | null = null; private explains = false; private hushed: boolean | null = null; private spotNear: Focus | null = null; private readonly signs: Signs | null;
-  private touches: THREE.Vector4[] = Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 0.1, 0)); private lamps: Record<string, THREE.Vector3>; private lampsTo: Record<string, V3> = {}; private slow = { ms: 0, frames: 0 }; private cut = 0; private leaving = false;
+  private readonly spin = new Spin(); private readonly closer = new Closer(); private hand: ByHand | null = null; private asked: View | null = null; private explains = false; private hushed: boolean | null = null; private spotNear: Focus | null = null; private readonly signs: Signs | null; private readonly air: Air | null = null;
+  private touches: THREE.Vector4[] = Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 0.1, 0)); private lamps: Record<string, THREE.Vector3>; private lampsTo: Record<string, V3> = {}; private slow = { ms: 0, frames: 0 }; private cut = 0; private leaving = false; private readonly water = f(0); private readonly lit: { before: Lit; now: Lit } = { before: DARK, now: DARK };
 
   constructor(quality: Quality = "full") {
     this.quality = quality; this.closer.most = NEAREST[quality]; this.signs = SWITCHES.body ? new Signs() : null;
     const size = SIZE[quality];
     this.canvas = document.createElement("canvas");
-    if (quality === "flat") this.pixels = new Pixels(this.canvas, size.side);
+    if (quality === "flat") this.pixels = new Pixels(this.canvas, size.side, SWITCHES.places);
     else {
       this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: SWITCHES.body && quality === "full", alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: true });
       const { signal } = this.gone, { canvas } = this;
@@ -91,11 +91,12 @@ export class LiveStage implements Stage {
     this.U = {
       uView: f(new THREE.Matrix4()), uCam: f(this.camera.position), uSun: f(this.lamps.sun), uSunC: f(this.lamps.sunC), uSkyC: f(this.lamps.skyC), uGndC: f(this.lamps.gndC), uKeyC: f(this.lamps.keyC), uSunny: f(1), uDay: f(0),
       uHot: f(new THREE.Vector3(1, 0.62, 0.34)), tShade: f(this.shadeMap.depthTexture), uShadeM: f(new THREE.Matrix4()), uTime: f(0), uBreath: f(0), uScale: f(1), uPx: f(1), uMin: f(1), uGrain: f(quality === "full" ? 1.06 : 1.4), uRise: f(9), uFlow: f(0),
-      uEcho: f(0), uGhostC: f(new THREE.Vector3(0.95, 0.76, 0.58)), uTouch: f(this.touches), uFloor: f(0),
+      uEcho: f(0), uGhostC: f(new THREE.Vector3(0.95, 0.76, 0.58)), uTouch: f(this.touches), uFloor: f(0), uGloss: f(0),
     };
     this.B = { tA: f(null), tB: f(null), uMix: f(0), uAbove: f(0), uFar: f(this.lamps.fog), uCrop: f(new THREE.Vector3(0, 0, 1)) };
     const quad = new THREE.BufferGeometry().setAttribute("position", new THREE.BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
-    const behind = new THREE.Mesh(quad, shader(BACK_V, BACK_F, this.B, { depthTest: false, depthWrite: false })); behind.frustumCulled = false; this.back.add(behind);
+    if (SWITCHES.places && quality !== "flat") { this.air = new Air(this.U, quality === "full" ? 150 : 70); this.U.uGloss.value = 1; this.world.add(this.air.motes); }
+    const behind = new THREE.Mesh(quad, shader(BACK_V, this.air ? AIR_BACK_F(quality === "full") : BACK_F, { ...this.B, ...this.air?.uniforms }, { depthTest: false, depthWrite: false })); behind.frustumCulled = false; this.back.add(behind);
     const disc = new THREE.Mesh(new THREE.CircleGeometry(2.5, 48).rotateX(-Math.PI / 2), shader(FLOOR_V, FLOOR_F, this.U, { ...OVER, depthTest: false })); disc.frustumCulled = false; disc.name = "plain"; this.floor.add(disc);
     this.kit = new Kit(this.U); this.world.add(this.kit.solid); this.casts.add(this.kit.shade);
     this.raf = requestAnimationFrame(this.tick);
@@ -118,6 +119,7 @@ export class LiveStage implements Stage {
   private dress(next: Figure) {
     if (this.figure) { this.world.remove(this.figure.solid, this.figure.grains, this.figure.mirror, this.figure.echo); this.casts.remove(this.figure.shade); if (this.figure.ground) this.floor.remove(this.figure.ground.disc); this.figure.close(); }
     this.figure = next; this.person = next.person; this.shown = this.from = null; this.glide = 1; this.steady.forget();
+    if (this.air) { const m = next.mirror.material as THREE.ShaderMaterial; m.depthTest = true; m.uniforms.uTime = this.water; } // a mat hides what lies below it, and for someone who asked for less movement the water is still
     this.world.add(next.solid, next.grains, next.mirror, next.echo); this.casts.add(next.shade); if (next.ground) this.floor.add(next.ground.disc); this.floor.getObjectByName("plain")!.visible = !next.ground; this.stale = true;
   }
   /** Moves to another place or another time of day. */
@@ -126,6 +128,8 @@ export class LiveStage implements Stage {
     this.place = place; this.lightNow = light;
     const l = PLACES[place][light], p = this.picture(place, light);
     this.lampsTo = { sun: l.sun, sunC: l.sunC, skyC: l.skyC, gndC: l.gndC, keyC: l.keyC, fog: l.fog };
+    // a change that is hardly under way keeps what it came from
+    if (this.B.uMix.value > 0.5 || !this.B.tA.value) this.lit.before = this.lit.now; this.lit.now = { floor: PLACES[place].ground === "floor", day: light === "day", sunny: l.sunny, sun: l.sun }; if (atOnce) this.lit.before = this.lit.now; this.air?.light(this.lit.before, this.lit.now);
     this.B.tA.value = this.B.uMix.value > 0.5 || !this.B.tA.value ? (this.B.tB.value ?? p.map) : this.B.tA.value;
     this.B.tB.value = p.map; this.B.uMix.value = atOnce ? 1 : 0;
     if (atOnce) for (const k in this.lamps) this.lamps[k].set(...this.lampsTo[k]);
@@ -283,7 +287,7 @@ export class LiveStage implements Stage {
     const place = new Picture(still(this.place, this.lightNow), null, () => {}); await place.ready;
     if (this.closed || !this.renderer) return place.close();
     const old = this.renderer; pixelsOnly = true; this.renderer = null; this.quality = "flat"; this.closer.most = NEAREST.flat; this.cut = 0;
-    this.canvas = document.createElement("canvas"); this.pixels = new Pixels(this.canvas, SIZE.flat.side); this.live.canvas = this.canvas;
+    this.canvas = document.createElement("canvas"); this.pixels = new Pixels(this.canvas, SIZE.flat.side, SWITCHES.places); this.live.canvas = this.canvas;
     for (const p of this.pictures.values()) p.close();
     this.pictures.clear(); this.pictures.set(`${this.place}-${this.lightNow}`, place); this.B.tA.value = null; this.lighting(this.place, this.lightNow, true);
     old.dispose(); old.forceContextLoss(); this.leaving = false;
@@ -363,14 +367,14 @@ export class LiveStage implements Stage {
   private draw(dt: number): boolean {
     const { figure, card, player, U, B } = this;
     if (!figure || !card || !player || this.closed) return false;
-    const own = player.frame, frame: Frame = this.hand && !this.hand.over ? { ...own, phase: "held", clock: { ...own.clock, ...this.hand.clock }, mistake: null, hold: null } : own, moment = card.moments.find((m) => m.id === frame.clock.moment)!, kt = this.stale ? 1 : ease(3.2, dt);
+    const own = player.frame, frame: Frame = this.hand && !this.hand.over ? { ...own, phase: "held", clock: { ...own.clock, ...this.hand.clock }, mistake: null, hold: null } : own, moment = card.moments.find((m) => m.id === frame.clock.moment)!, kt = this.stale ? 1 : ease(3.2, dt), /* the light on the body goes with the picture behind it */ turning = SWITCHES.places && B.uMix.value < 1, kl = turning ? ease(3.2, dt) : kt;
     // the light, and the place
-    for (const k in this.lamps) { const to = this.lampsTo[k]; this.lamps[k].lerp(new THREE.Vector3(...to), this.stale ? 1 : ease(2.6, dt)); }
+    for (const k in this.lamps) { const to = this.lampsTo[k]; this.lamps[k].lerp(new THREE.Vector3(...to), this.stale && !turning ? 1 : ease(2.6, dt)); }
     this.lamps.sun.normalize();
-    U.uSunny.value += (PLACES[this.place][this.lightNow].sunny - U.uSunny.value) * kt; U.uDay.value += ((this.lightNow === "day" ? 1 : 0) - U.uDay.value) * kt; U.uFloor.value += ((PLACES[this.place].ground === "floor" ? 1 : 0) - U.uFloor.value) * kt;
+    U.uSunny.value += (PLACES[this.place][this.lightNow].sunny - U.uSunny.value) * kl; U.uDay.value += ((this.lightNow === "day" ? 1 : 0) - U.uDay.value) * kl; U.uFloor.value += ((PLACES[this.place].ground === "floor" ? 1 : 0) - U.uFloor.value) * kl;
     B.uMix.value = Math.min(1, B.uMix.value + dt / 1.1);
     for (const p of this.pictures.values()) p.refresh();
-    U.uTime.value += dt; U.uRise.value = Math.min(9, U.uRise.value + dt * 0.62);
+    U.uTime.value += dt; if (!this.air?.still?.matches) this.water.value = U.uTime.value; U.uRise.value = Math.min(9, U.uRise.value + dt * 0.62);
     // the side we see
     const want = turnTo(this.yaw, TOWARDS + ROUND[frame.view] * (frame.clock.side === "left" ? -1 : 1) + this.drag); this.yaw += (want - this.yaw) * kt;
     this.above += ((frame.view === "above" ? 1 : 0) - this.above) * kt; B.uAbove.value = soft(Math.min(1, this.above * 1.4));
@@ -394,14 +398,15 @@ export class LiveStage implements Stage {
     // where it touches the ground
     const low = ["foot_l", "foot_r", "hand_l", "hand_r", "pelvis", "spine_03"], c = Math.cos(this.yaw), s = Math.sin(this.yaw);
     low.forEach((name, i) => { const at = now[name].at, toe = i < 2 ? now[i ? "ball_r" : "ball_l"].at : at, x = (at[0] + toe[0]) / 2, z = (at[2] + toe[2]) / 2, near = Math.max(0, 1 - at[1] / (i > 3 ? 0.42 : 0.22)); this.touches[i].set(c * x + s * z, c * z - s * x, i > 3 ? 0.26 : 0.13, near); });
+    this.air?.step(dt, this.touches, U.uFloor.value < 0.5, cam);
     // the shadow, then the picture from back to front
     const r = this.renderer, side = this.canvas.width, { x, y, size } = this.nearer(dt, now);
     this.sunCam.position.copy(this.lamps.sun).multiplyScalar(4.5).add(new THREE.Vector3(0, 0.8, 0)); this.sunCam.lookAt(0, 0.8, 0); this.sunCam.updateMatrixWorld(); (U.uShadeM.value as THREE.Matrix4).multiplyMatrices(this.sunCam.projectionMatrix, this.sunCam.matrixWorldInverse);
     cam.setViewOffset(1, 1, x, y, size, size); cam.updateProjectionMatrix(); (U.uView.value as THREE.Matrix4).multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); (B.uCrop.value as THREE.Vector3).set(x, y, size);
     U.uPx.value = side / (2 * Math.tan((EYE.wide * Math.PI) / 360)) / size; U.uMin.value = 1;
-    figure.mirror.visible = U.uFloor.value < 0.5 && this.above < 0.3; this.kit.solid.visible = this.kit.shade.visible = U.uRise.value > 0.95; figure.solid.visible = figure.ground !== null || U.uRise.value > 0.95;
+    figure.mirror.visible = (U.uFloor.value < 0.5 || this.air !== null) && this.above < 0.3; this.kit.solid.visible = this.kit.shade.visible = U.uRise.value > 0.95; figure.solid.visible = figure.ground !== null || U.uRise.value > 0.95;
     this.signs?.set({ figure, card, person: figure.person, frame, now, right: Boolean(right), yaw: this.yaw, U, dt, side, small: this.seen < 1, explained: Boolean(this.hand) || (own.showing && this.explains), slow: own.showing || (own.phase === "moving" && own.speed < 0.8), glows: Object.values(this.glow).some((v) => v > 0.3), quiet: this.hushed !== false });
-    if (!r) { this.pixels!.draw({ figure, kit: this.kit.solid, U, B, crop: { x, y, size } }); this.plain_?.flat(this.canvas.getContext("2d")!, U.uView.value as THREE.Matrix4, U.uDay.value > 0.5 && U.uFloor.value < 0.5); this.signs?.flat(this.canvas.getContext("2d")!); this.stale = false; return true; }
+    if (!r) { this.pixels!.draw({ figure, kit: this.kit.solid, U, B, crop: { x, y, size }, lit: this.lit }); this.plain_?.flat(this.canvas.getContext("2d")!, U.uView.value as THREE.Matrix4, U.uDay.value > 0.5 && U.uFloor.value < 0.5); this.signs?.flat(this.canvas.getContext("2d")!); this.stale = false; return true; }
     r.setRenderTarget(this.shadeMap); r.clear(); r.render(this.casts, this.plain); r.setRenderTarget(null);
     r.clear(); r.render(this.back, this.plain); r.render(this.floor, this.plain); r.render(this.world, this.plain); this.signs?.draw(r);
     this.stale = false;
@@ -432,7 +437,7 @@ export class LiveStage implements Stage {
   close() {
     this.gone.abort(); this.losers.clear();
     this.closed = true; cancelAnimationFrame(this.raf);
-    this.figure?.close(); this.kit.close(); this.signs?.close(); this.plain_?.close(); for (const p of this.pictures.values()) p.close();
+    this.figure?.close(); this.kit.close(); this.signs?.close(); this.air?.close(); this.plain_?.close(); for (const p of this.pictures.values()) p.close();
     this.shadeMap.dispose(); this.renderer?.dispose(); this.renderer?.forceContextLoss();
     for (const s of Object.values(this.listeners)) s.clear();
     this.ticks.clear();

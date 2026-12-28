@@ -1,6 +1,6 @@
 // The finer way to draw the body: smooth skin under a thin dust of pixels, cloth with folds and hems, eyes with lids, and hair in strands.
 // Used when the switch `body` is on. The lamps, the places and the glow are the same as in `shaders.ts`.
-import { FACE, HEAD, LIGHT, PROJECT } from "./shaders";
+import { AGAIN, FACE, HEAD, LIGHT, PROJECT } from "./shaders";
 
 /**
  * Follows up to four bones, like `SKIN` does. But the blend of several turns is first made a clean turn again, about the middle of the limb:
@@ -126,7 +126,7 @@ export const WISP_F = HEAD + /* glsl */ `in vec4 vC; layout(location = 0) out ve
 
 /** The dust of pixels over the smooth shape. Seen from far it is most of the picture's grain; from close it thins out and the skin shows. mark: chance, hollow or proud, kind, size. */
 export const FINE_GRAIN_V = HEAD + PROJECT + FOLLOW + LIGHT + NOISE + LOOK + /* glsl */ `
-  in vec4 mark; uniform float uPx, uMin, uGrain, uTime, uMirror, uGhost, uRise, uFlow; uniform vec3 uGhostC; out vec4 vC;
+  in vec4 mark; uniform float uPx, uMin, uGrain, uTime, uMirror, uGhost, uRise, uFlow; uniform vec3 uGhostC; out vec4 vC;` + AGAIN + /* glsl */ `
   vec3 flow(vec3 p){ return vec3(sin(p.z) + .7 * cos(p.y * 1.3), sin(p.x * 1.1) + .7 * cos(p.z * .9), sin(p.y) + .7 * cos(p.x * 1.2)); }
   void hide(){ gl_Position = vec4(2., 2., 2., 1.); gl_PointSize = 1.; vC = vec4(0.); }
   void main(){
@@ -134,7 +134,7 @@ export const FINE_GRAIN_V = HEAD + PROJECT + FOLLOW + LIGHT + NOISE + LOOK + /* 
     bool still = uGhost < .5 && uMirror < .5, eye = kind > 2.5 && kind < 4.5, hair = kind > .5 && kind < 1.5; if (uGhost > .5 && s3 > .5 || still && (eye || hair && s3 > .25)) { hide(); return; }
     vec3 p, n; float glow, bend; mat3 T; follow(position, normal, p, n, glow, T, bend); float loose = uGhost > .5 ? 0. : pow(s2, 90.); vec3 fl = flow(p * 5. + vec3(0., uTime * .5, s * 6.)); p += loose * (n * (.004 + .014 * s) + fl * .005); p += n * .0006;
     float up = smoothstep(0., .22, uRise - (p.y * .34 + s3 * .22)); p += (1. - up) * (fl * .16 + vec3(p.x, .1, p.z) * .5); p += fl * uFlow * (.02 + .10 * s3 * s3);
-    float wet = 1.; if (uMirror > .5) { float y = p.y; p.y = -p.y - .05; p.x += sin(p.y * 46. + uTime * 1.7) * .012 * min(1., -p.y); wet = .80 * exp(p.y * .75) * (.6 + .4 * sin(p.y * 90. + uTime * 2.1 + s * 2.)); }
+    float wet = 1.; if (uMirror > .5) wet = again(p, s, s2, s3, .80);
     vec3 to = uCam - p; float z = length(to); vec3 v = to / z; if (uMirror > .5) v.y = -v.y;
     float nv = dot(n, v), front = mix(smoothstep(-.02, .22, nv), 1., loose); if (front * up * wet < .01) { hide(); return; }
     float mott = clamp(.5 + .32 * sin(position.x * 31. + 2. * sin(position.y * 17.)) * sin(position.y * 23. + position.z * 19.) + (s2 - .5) * .42, 0., 1.), sh = uMirror > .5 ? 1. : shadow_(p + n * .012, s * 91., .0045);
@@ -149,11 +149,11 @@ export const FINE_GRAIN_F = HEAD + /* glsl */ `in vec4 vC; layout(location = 0) 
 /** The ground under this person. Weight shows: darkest right under a heel, a sole or a palm, softer around it. On water it makes rings instead. */
 export const GROUND_V = HEAD + PROJECT + /* glsl */ `out vec3 vP; void main(){ vP = position; gl_Position = uView * vec4(position, 1.); }`;
 export const GROUND_F = HEAD + LIGHT + NOISE + /* glsl */ `
-  in vec3 vP; uniform vec4 uTouch[6], uPress[8], uWay[8]; uniform float uFloor, uTime; layout(location = 0) out vec4 o;
+  in vec3 vP; uniform vec4 uTouch[6], uPress[8], uWay[8]; uniform float uFloor, uTime, uGloss; layout(location = 0) out vec4 o;
   /** How near a spot is to a foot or a hand that lies between two points. x, z of one end, then of the other. */
   float from(vec2 p, vec4 s){ vec2 a = p - s.xy, b = s.zw - s.xy; return length(a - b * clamp(dot(a, b) / max(dot(b, b), 1e-6), 0., 1.)); }
   void main(){ float j = h1(dot(floor(gl_FragCoord.xy), vec2(1., 57.31)) * .017), dark = .60 * (1. - softly(vP + vec3(0., .004, 0.), j)), near = 0., wide = 0., ring = 0.;
     for (int i = 0; i < 6; i++) { vec2 d = vP.xz - uTouch[i].xy; wide = max(wide, uTouch[i].w * exp(-dot(d, d) / (uTouch[i].z * uTouch[i].z * 1.7))); }
     for (int i = 0; i < 8; i++) { float w = uPress[i].x; if (w < .01) continue; float d = from(vP.xz, uWay[i]), r = uPress[i].y; near = max(near, w * (1. - smoothstep(r * .55, r * 1.75, d))); ring += w * sin(d * 105. - uTime * 2.6) * exp(-d * 7.) * smoothstep(r * .6, r * 1.6, d); }
     float a = clamp(1. - (1. - dark * uFloor) * (1. - wide * mix(.22, .34, uFloor)) * (1. - near * mix(.42, .72, uFloor)), 0., .88) * smoothstep(2.4, 1.4, length(vP.xz)); vec3 c = vec3(.012, .012, .016) * a;
-    float light = (1. - uFloor) * ring * .13; o = vec4(c + (uSkyC + uSunC * .35) * max(light, 0.), a + max(-light, 0.) * 1.4); }`;
+    float light = (1. - uFloor) * ring * .13 * (1. - .7 * uGloss); o = vec4(c + (uSkyC + uSunC * .35) * max(light, 0.), a + max(-light, 0.) * 1.4); }`;

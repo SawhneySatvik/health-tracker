@@ -1,5 +1,6 @@
 // The place itself, which breaks into 2, 4, 8 and 16 pixel squares towards the page, and the page's own grid of dots.
 import { COVER, type Gpu, type Values } from "./gl";
+import { FLOATING } from "./air";
 import { COMMON } from "./noise";
 
 const VERTEX = `#version 300 es
@@ -28,6 +29,7 @@ void main(){
   vec3 col=page;
   if(m>0.){
     col=there?fromB(at):fromA(at);
+    ${FLOATING}
     col=mix(page,col,mix(mix(.55,1.,sc),1.,step(g,1.)));
     // on a tall screen the header sits on the picture, so the top gives way to the page
     col=mix(page,col,mix(1.,mix(.22,1.,smoothstep(0.,130.,p.y)),tall));

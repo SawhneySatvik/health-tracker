@@ -1,5 +1,6 @@
 // The live body for a device that has no 3D. The same grains on the same bones under the same lamps, worked out here one by one and put on a plain canvas as small pixels.
 import type * as THREE from "three";
+import { flatAir, type Lit } from "./air";
 import type { Figure, Uniforms } from "./figure";
 
 /** What there is to draw this time. */
@@ -7,6 +8,8 @@ export interface Sight {
   figure: Figure; kit: THREE.Group; U: Uniforms; B: Uniforms;
   /** The part of the place that is seen: from the left, from the top, and how much of it. */
   crop: { x: number; y: number; size: number };
+  /** The light of the picture that is there, and of the one it turns into. */
+  lit?: { before: Lit; now: Lit };
 }
 const ROW = 20, HAIR = 1, WHITE = 3, IRIS = 4;
 /** The seen side of a colour: bright light bends towards white and never runs over. */
@@ -40,7 +43,8 @@ class Grains {
 export class Pixels {
   private side = 0; private frame!: ImageData; private near!: Float32Array; private plate!: Uint8ClampedArray; private plateKey = ""; private grains: Grains | null = null;
   private readonly to: CanvasRenderingContext2D;
-  constructor(private readonly canvas: HTMLCanvasElement, side: number) {
+  /** `air`: with the light and the mist of the place. */
+  constructor(private readonly canvas: HTMLCanvasElement, side: number, private readonly air = false) {
     const to = canvas.getContext("2d", { alpha: false, willReadFrequently: true });
     if (!to) throw new Error("This device can't draw at all");
     this.to = to; this.size(side);
@@ -62,22 +66,32 @@ export class Pixels {
   }
 
   /** The place itself. It is worked out again only when the camera has moved. */
-  private behind({ B, crop }: Sight) {
-    const { to, side } = this, a = (B.tA.value as THREE.Texture | null)?.image as HTMLImageElement | undefined, b = (B.tB.value as THREE.Texture | null)?.image as HTMLImageElement | undefined, mix = B.uMix.value as number, above = B.uAbove.value as number, fog = numbers(B.uFar);
+  private behind({ B, crop, lit }: Sight) {
+    const { to, side } = this, [a, b] = [B.tA, B.tB].map((t) => (t.value as THREE.Texture | null)?.image as HTMLImageElement | undefined), mix = B.uMix.value as number, above = B.uAbove.value as number, fog = numbers(B.uFar);
     const key = [a?.src, b?.src, mix.toFixed(2), above.toFixed(2), crop.x.toFixed(4), crop.y.toFixed(4), crop.size.toFixed(4), above > 0 ? fog.map((v) => v.toFixed(2)) : ""].join();
     if (key === this.plateKey) return;
     this.plateKey = key;
     const colour = `rgb(${fog.map((v) => Math.round(v * 200)).join(" ")})`, k = side / crop.size;
     to.globalAlpha = 1; to.fillStyle = colour; to.fillRect(0, 0, side, side);
     // past its edge the place goes on, mirrored
-    for (const [img, share] of [[a, mix < 1 ? 1 : 0], [b, mix]] as const) if (img?.naturalWidth && share) for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) {
+    const lay = (on: CanvasRenderingContext2D, img: HTMLImageElement, share: number) => { for (const i of [-1, 0, 1]) for (const j of [-1, 0, 1]) {
       const x = (i - crop.x) * k, y = (j - crop.y) * k;
       if (x > side || y > side || x + k < 0 || y + k < 0) continue;
-      to.globalAlpha = share; to.setTransform(i ? -k : k, 0, 0, j ? -k : k, i ? x + k : x, j ? y + k : y); to.drawImage(img, 0, 0, 1, 1); to.setTransform(1, 0, 0, 1, 0, 0);
+      on.globalAlpha = share; on.setTransform(i ? -k : k, 0, 0, j ? -k : k, i ? x + k : x, j ? y + k : y); on.drawImage(img, 0, 0, 1, 1); on.setTransform(1, 0, 0, 1, 0, 0);
+    } };
+    for (const [img, share, l] of [[a, mix < 1 ? 1 : 0, lit?.before], [b, mix, lit?.now]] as const) {
+      if (!img?.naturalWidth || !share) continue;
+      if (!this.air || !l) { lay(to, img, share); continue; }
+      // each picture with its own light, before the two are laid over one another
+      const own = share < 1 ? this.second() : to; lay(own, img, 1); flatAir(own, side, (u, v) => [(u - crop.x) * k, (v - crop.y) * k], l);
+      if (own !== to) { to.globalAlpha = share; to.drawImage(own.canvas, 0, 0); }
     }
     if (above > 0) { to.globalAlpha = above; to.fillStyle = colour; to.fillRect(0, 0, side, side); }
     to.globalAlpha = 1; this.plate = to.getImageData(0, 0, side, side).data;
   }
+  private other: CanvasRenderingContext2D | null = null;
+  /** Another sheet as large as this one, for the picture that is on its way. */
+  private second() { this.other ??= document.createElement("canvas").getContext("2d")!; const { canvas } = this.other; if (canvas.width !== this.side) canvas.width = canvas.height = this.side; return this.other; }
 
   /** Dark where the body touches the ground, and on a floor also where it stands in its own light. */
   private ground({ U, figure }: Sight, V: ArrayLike<number>, floor: boolean) {

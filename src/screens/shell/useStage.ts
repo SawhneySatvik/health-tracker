@@ -7,13 +7,16 @@ import type { LiveStage, PlaceName } from "@/stage";
 import { useLight } from "./light";
 
 export type StageState = "loading" | "ready" | "missing";
-/** The body the field shows now. Only its own page may take it away. */
-let onField: LiveStage | null = null;
+/** What the field shows now, a body or a plate. Only its own page may take it away. */
+type Shown = Pick<LiveStage, "live" | "close">;
+let onField: Shown | null = null;
 /** How finely this device can draw the body. */
 export const finest = (field: Field) => (field.kind === "flat" ? "flat" : field.tall || field.kind !== "full" ? "light" : "full");
-export const putUp = (field: Field, s: LiveStage) => { field.live(s.live); onField = s; };
+export const putUp = (field: Field, s: Shown) => { field.live(s.live); onField = s; };
+/** The same for a page that comes while another one's picture is still there: that one breaks up into this one, and isn't cut off. */
+export const changeTo = (field: Field, s: Shown) => { if (onField && onField !== s) return field.go("live", { turn: () => putUp(field, s) }); putUp(field, s); return field.go("live"); };
 /** For a page that is closing. The next page takes the picture over first, then this body goes. */
-export const takeDown = (field: Field, s: LiveStage | null) => setTimeout(() => { if (s && onField === s) { field.live(null); onField = null; } s?.close(); }, 1_600);
+export const takeDown = (field: Field, s: Shown | null) => setTimeout(() => { if (s && onField === s) { field.live(null); onField = null; } s?.close(); }, 1_600);
 /** Moves by itself, over and over, until something else is asked for. `still`: it only stands there, as on a day that is over after a danger sign. */
 export const show = (s: LiveStage, card: Card, still = false) => { s.play(card, { reps: 999 }); if (!still) s.player!.start(); };
 
