@@ -158,7 +158,7 @@ export function WorkoutPage() {
   const soon = !ended && !asking && !stuck && body !== "missing" && !taal.failed && (going || (sent && (loading || Boolean(w0))));
   const counting = talking && shown.step === "set" && !shown.waiting, looking = talking && mayLook(shown) && !danger && !signs, /* while the camera watches, its own words stand where this note would be */ named = useSignName(stage, talking && !shown.eyes);
   const after = shown && begun?.parts[shown.part] ? find(begun.parts[shown.part].move) : undefined;
-  const what = (p: Part) => writeDose(p.move, p), alone = Boolean(only && first);
+  const what = (p: Part) => writeDose(p.move, p), alone = Boolean(only && first && w?.parts.length);
   const minutes = !w ? 0 : alone ? Math.max(1, Math.round(timeOf(first!, w.parts[0]) / 60)) : dayMinutes(w.parts.filter((p) => !p.warm).map((p) => ({ day: "", slot: "", kind: "move", what: what(p), why: [] })), cards);
   return (
     <div className={css.page} data-talking={talking || undefined} data-signs={(talking && signs) || undefined}>

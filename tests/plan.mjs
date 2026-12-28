@@ -49,6 +49,7 @@ async function back(size) {
   is(`${at}: someone who comes back is greeted, and nothing is said about the days between`, !/missed|written down|days ago|away|since/i.test(words), words.slice(0, 300)); await w.shot("back");
   await page.getByRole("link", { name: "Start", exact: true }).first().click(); await page.getByRole("heading", { name: "Three easy minutes" }).waitFor();
   is(`${at}: three easy minutes hold two light movements and a breath`, (await page.locator("ol li").count()) === 3, await page.locator("ol").innerText()); await w.shot("easy");
+  await page.goto(`${url}/move/now?do=no_such_move`); const no = page.getByRole("heading", { name: /^(Not this one, today|Something slipped)\.$/ }); await no.waitFor(); is(`${at}: a link to a movement we don't have says so, and doesn't break`, /^Not/.test(await no.innerText()), await no.innerText());
   await page.goto(`${url}/progress`); await page.getByRole("heading", { name: "Workouts you finished" }).waitFor(); await page.getByRole("link", { name: "Do this again" }).first().scrollIntoViewIfNeeded(); await w.shot("finished");
   await page.getByRole("link", { name: "Do this again" }).first().click(); await page.waitForURL("**/move/now?again=*"); const start = page.getByRole("button", { name: "Start", exact: true });
   await start.waitFor(); is(`${at}: the same workout is there again`, /squat/i.test(await page.locator("ol").innerText()) && /push/i.test(await page.locator("ol").innerText()), await page.locator("ol").innerText()); await w.close();
