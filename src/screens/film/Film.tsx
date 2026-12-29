@@ -1,25 +1,25 @@
 "use client";
-import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useField } from "@/field";
 import { ButtonLink, Header } from "../parts";
+import { useMore } from "../shell/more";
 import { useWords } from "../shell/words";
 import soon from "../soon/soon.module.css";
+import words from "../../../content/words/new/film.json";
 import css from "./film.module.css";
 
-const TALL = "(max-width: 34em), (max-aspect-ratio: 9/10)";
-const listen = (tell: () => void) => { const m = matchMedia(TALL); m.addEventListener("change", tell); return () => m.removeEventListener("change", tell); };
-
-/** The film of one question, on a page of its own so that it can be sent as a link. Wide on a laptop, tall on a phone. */
+/** Three stories and one beat, on a page of its own so that it can be sent as a link. The English words are in the picture, and in a track for whoever needs them read out. */
 export function Film() {
-  const field = useField(), { say } = useWords(), film = useRef<HTMLVideoElement>(null), [begun, setBegun] = useState(false);
-  const tall = useSyncExternalStore(listen, () => matchMedia(TALL).matches, () => false), name = tall ? "clock-tall" : "clock";
+  const field = useField(), { say } = useWords(), { say: more } = useMore(words), film = useRef<HTMLVideoElement>(null), [begun, setBegun] = useState(false);
   useLayoutEffect(() => { void field?.go(null); }, [field]);
   return (
     <div className={`${soon.page} ${css.page}`}>
       <Header back="/" />
       <main id="words">
-        <div className={css.frame} data-tall={tall || undefined}>
-          <video key={name} ref={film} src={`/film/${name}.mp4`} poster={`/film/${name}.jpg`} preload="metadata" playsInline controls={begun} onPlay={() => setBegun(true)} />
+        <div className={css.frame}>
+          <video ref={film} src="/film/same-beat.mp4" poster="/film/same-beat.jpg" preload="metadata" playsInline controls={begun} onPlay={() => setBegun(true)}>
+            <track default kind="captions" srcLang="en" label="English" src="/film/same-beat.vtt" />
+          </video>
           {!begun && (
             <button type="button" aria-label={say("preview.film.play")} onClick={() => void film.current?.play()}>
               {/* A play mark made of squares */}
@@ -28,9 +28,10 @@ export function Film() {
           )}
         </div>
         <div className={css.about}>
-          <h1>{say("preview.film.name")}</h1>
-          <p>{say("preview.film.text")}</p>
-          <div className={soon.do}><ButtonLink main href="/try">{say("first.try")}</ButtonLink><ButtonLink href="/move">{say("preview.moves")}</ButtonLink></div>
+          <h1>{more("film.name")}</h1>
+          <p>{more("film.text")}</p>
+          <small>{more("film.true")}</small>
+          <div className={soon.do}><ButtonLink main href="/try">{say("first.try")}</ButtonLink><ButtonLink href="/">{say("app.back_home")}</ButtonLink></div>
         </div>
       </main>
     </div>

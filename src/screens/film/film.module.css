@@ -7,12 +7,13 @@
 .frame button:hover svg { fill: #fff3de; transform: translateX(6px); }
 .frame button:focus-visible { outline: 3px solid var(--lit); outline-offset: 3px; }
 .page .about h1 { font-size: clamp(1.9rem, 2.9vw, 3rem); }
-.page .about p { margin: 16px 0 26px; font-size: 1.125rem; }
+.page .about p { margin: 16px 0; font-size: 1.125rem; }
+.page .about small { display: block; margin-bottom: 26px; }
 @media (max-width: 34em), (max-aspect-ratio: 9/10) {
   .page main { display: block; margin: 14px 0 0; }
   .frame { width: 100%; margin-bottom: 22px; }
-  .frame[data-tall] { aspect-ratio: 4 / 5; }
   .frame svg { width: 44px; }
   .page .about h1 { font-size: var(--title); }
-  .page .about p { margin: 12px 0 20px; }
+  .page .about p { margin: 12px 0; }
+  .page .about small { margin-bottom: 20px; }
 }

@@ -8,6 +8,7 @@ What comes next is on the [roadmap](doc/ROADMAP.md).
 
 **Evening**
 - A new main line in ten languages, "Be in sync with your body.", and a new picture for shared links
+- A new film, ["Same beat"](https://taal-health.vercel.app/film): three stories in under three minutes, and near the end the eleven Sarvam products it is built on. The people were made with AI video (Google Veo), the voices with Sarvam's Bulbul. App screens marked "Real recording" come from the real app.
 - "Try the demo" on the first page: seven stops through made-up days, in ten languages, with no sign-in, microphone or camera
 - Share a little more with your buddy: today's workout, meals, hours of sleep, or how many medicines are taken. Each has its own tick, all empty at first, and can be taken back
 - Looking around in the example no longer makes the first page think that you have a day of your own

@@ -13,9 +13,11 @@ Ask a question in the middle of a squat. The coach pauses, and a 3D body turns a
 <p align="center">
 <b><a href="https://taal-health.vercel.app/demo">▶ Try the demo, 2 minutes</a></b> &nbsp;·&nbsp;
 <b><a href="https://taal-health.vercel.app/try">Try a squat</a></b> &nbsp;·&nbsp;
-<b><a href="https://taal-health.vercel.app/film">Watch the film, 43 seconds</a></b> &nbsp;·&nbsp;
+<b><a href="https://taal-health.vercel.app/film">Watch the film, under 3 minutes</a></b> &nbsp;·&nbsp;
 <b><a href="https://taal-health.vercel.app/example">Look around with made-up days</a></b>
 </p>
+
+<p align="center"><sub>The people in the film were made with AI video (Google Veo), the voices with Sarvam's Bulbul. App screens marked "Real recording" come from the real app.</sub></p>
 
 <p align="center">
 <a href="https://github.com/SawhneySatvik/health-tracker/actions/workflows/check.yml"><img src="https://github.com/SawhneySatvik/health-tracker/actions/workflows/check.yml/badge.svg?branch=main" alt="GitHub's check of the main branch"></a>
