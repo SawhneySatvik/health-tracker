@@ -2,9 +2,9 @@
 // Needs a built app (while building, nothing is kept on the device on purpose). Costs nothing.
 //
 //   node tests/offline.mjs [http://127.0.0.1:3320]
-import { openBrowser, settle } from "./pictures.browser.mjs";
+import { openBrowser, settle, windowFor } from "./pictures.browser.mjs";
 
-const url = process.argv[2] ?? "http://127.0.0.1:3320", browser = await openBrowser(), c = await browser.newContext({ storageState: await settle(browser, url) }); let missed = 0;
+const url = process.argv[2] ?? "http://127.0.0.1:3320", browser = await openBrowser(), c = await windowFor(browser, url, { storageState: await settle(browser, url) }); let missed = 0;
 const check = (what, held, seen = "") => { if (!held) missed++; console.log(`  ${held ? "yes" : "NO "}  ${what}${held ? "" : `\n         saw: ${seen.replace(/\n+/g, " / ").slice(0, 300)}`}`); };
 /** Words that only that page has, so that another page shown in its place is noticed. */
 const PAGES = { "/": /Try one minute/, "/account": /can’t be reached|Signing in isn’t ready|same days on every device/, "/home": /Move[\s\S]*Food[\s\S]*Mind[\s\S]*Health/, "/move": /Legs[\s\S]*Yoga/, "/move/now": /Floor press/, "/week": /Mon|Tue|Wed|Thu|Fri|Sat|Sun/, "/meals": /meal|week/i, "/plate": /What’s on the plate\?/, "/progress": /Your rhythm/, "/pain": /Where does it hurt\?/, "/calm": /Wind down/, "/you": /All of this is on this device/, "/privacy": /What stays with you/, "/safety": /When something is wrong/, "/features": /What you can do/, "/about": /The problem[\s\S]*GitHub/, "/doctor": /Print/i, "/setup": /You already have a week/, "/credits": /MakeHuman/, ...((await fetch(`${url}/meals/list`)).ok ? { "/meals/list": /Shopping list/ } : {}) };

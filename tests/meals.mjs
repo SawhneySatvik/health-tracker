@@ -1,6 +1,6 @@
 // The plate with the real meal on it: every dish can be tapped, swapped, undone, logged and taken back, and the week makes a shopping list.
 // node tests/meals.mjs [url]     The page has to be built with "meals" on. Nothing is spent.
-import { openBrowser, settle } from "./pictures.browser.mjs";
+import { openBrowser, settle, windowFor } from "./pictures.browser.mjs";
 
 const url = process.argv[2] ?? "http://127.0.0.1:3310", browser = await openBrowser(), settled = await settle(browser, url);
 let bad = 0; const is = (what, ok, more = "") => { if (!ok) bad++; console.log(`${ok ? "ok  " : "NOT "} ${what}${ok || !more ? "" : `: ${more}`}`); };
@@ -8,7 +8,7 @@ let bad = 0; const is = (what, ok, more = "") => { if (!ok) bad++; console.log(`
 for (const o of settled.origins) for (const db of o.indexedDB ?? []) for (const s of db.stores) for (const r of s.records) { const v = r.value?.value; if (v?.setup && "birth_year" in v) Object.assign(v.setup, { height_cm: 168, weight_kg: 64, sex: "woman" }); }
 const plain = () => { const old = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...more) { return kind.startsWith("webgl") ? null : old.call(this, kind, ...more); }; };
 const open = async (o = {}) => {
-  const { width = 1280, height = 720, before, ...more } = o, phone = width < 760, c = await browser.newContext({ storageState: settled, viewport: { width, height }, isMobile: phone, hasTouch: phone, colorScheme: "dark", permissions: ["clipboard-read", "clipboard-write"], serviceWorkers: "block", ...more }), p = await c.newPage(), wrong = [], sent = [];
+  const { width = 1280, height = 720, before, ...more } = o, phone = width < 760, c = await windowFor(browser, url, { storageState: settled, viewport: { width, height }, isMobile: phone, hasTouch: phone, colorScheme: "dark", permissions: ["clipboard-read", "clipboard-write"], serviceWorkers: "block", ...more }), p = await c.newPage(), wrong = [], sent = [];
   await c.addInitScript(() => localStorage.setItem("taal.language", "en")); await before?.(c); p.on("pageerror", (e) => wrong.push(String(e))); p.on("request", (r) => { if (r.method() !== "GET") sent.push(`${r.method()} ${r.url()}`); });
   await p.goto(`${url}/meals`); await p.getByRole("button", { name: "Make my week" }).click({ timeout: 30_000 }); await p.getByRole("button", { name: "Dinner" }).click();
   const rows = p.locator("main ul li > button"), names = () => rows.allInnerTexts(), button = (name) => p.getByRole("button", { name, exact: true });
