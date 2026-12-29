@@ -60,6 +60,7 @@ These need a key and spend credits, a little each time.
 |---|---|
 | `pnpm measure choose` | Asks the coach [questions about the squat](../content/questions) and marks what it chose. `pnpm measure` lists the others |
 | `node tests/days.mjs --url <address>` | Four made-up people live a whole day |
+| `node tests/person.mjs <address>` | Papa, who is made up, goes through the whole app in Hindi: an account, the setup, a spoken day, a movement with a question, meals, a reading, the page for his doctor, a buddy who only has his link, 112, a second browser, and deleting it all. It needs the stand-in of `tests/base.mjs` behind the app, and only runs on this computer |
 | `pnpm smoke` | Lists one live test for each Sarvam job. Naming one runs it |
 
 ---
@@ -158,7 +159,7 @@ One Sarvam model writes a line, reads it back into English, and another says whe
 
 ## Not tested yet
 
-- **A real person in front of the camera,** in any of its 20 movements. It has only seen drawn bodies.
+- **More than one real person in front of the camera.** One person tried four of its 20 movements on one Mac, on 29 December: the squat looked good, and it counted 10 of 10 biceps curls, 9 of 10 jumping jacks and 10 of 10 lunges. The other 16 have only seen drawn bodies. Nobody has tried it on a phone.
 - **Two real people as buddies.** Two made-up ones have done all of it, on a database like the real one. One real notification reached Chrome on a laptop with Taal closed. None has been tried on a phone.
 - **A range of real phones, Safari and Firefox, a noisy room, and a real person's voice.** In the recordings the questions are spoken by a computer voice.
 - **A screen reader,** used by somebody who needs one.

@@ -24,7 +24,7 @@ The short versions, in ten languages, are in the app: [privacy](https://taal-hea
 - **An account** needs an email address and a password. Nothing else goes there until you tick a box. Then your days are in a Supabase database in Mumbai, where [each person can reach only their own rows](../supabase/migrations). Whoever runs Taal runs that database, so they could open it.
 - **Sarvam** decides what happens to what it gets. As we read [its policy](https://www.sarvam.ai/privacy-policy) on 28 December 2026, it keeps such things for 30 days unless set otherwise, and may learn from them unless Taal asks it not to.
 - **No ads, no tracking, and no cookie** unless you sign in. In a built app a page may [talk only to Taal itself](../next.config.ts), except the evening check-in, which opens next and may also reach Sarvam. Vercel, where Taal runs, sees the address your visit comes from, as every host does.
-- **Your buddy,** if you choose one, sees your first name, whether you moved today, and what you tick. [The database checks it as well](../supabase/migrations/20261228100000_buddy.sql). When you move together, only "here", "ready" and "gone" are sent. The link holds a secret that our server keeps only as a fingerprint.
+- **Your buddy,** if you choose one, sees your first name, whether you moved today, and what you tick. That can include today's workout, meals, hours of sleep, and how many of your medicines are taken, never their names. Of those four the server never holds more than one day for your buddy, and a tick taken back wipes it at once. Our server drops what isn't ticked, and [the database checks it as well](../supabase/migrations/20261229100000_closer.sql). When you move together, only "here", "ready" and "gone" are sent. The link holds a secret that our server keeps only as a fingerprint.
 - **Notifications,** if you allow them: your account keeps the address your browser gives for them. The company that makes your browser delivers the message, sealed so that it can't read it.
 - **A copy, or all of it gone:** [You, then Your data](https://taal-health.vercel.app/you#data).
 
@@ -34,7 +34,7 @@ It opens only when you tap, and closes when you leave.
 
 ![A squat lesson with the small camera picture beside the coach, and under it "Keep your chest up."](../media/camera.jpg)
 
-*Tried here with a film of our own drawn body, not with a real person.*
+*Shown here with a film of our own drawn body.*
 
 1. Google's MediaPipe finds a body in the picture, inside a worker on your device. The file comes from Taal's own address, not from Google. [`finder.worker.ts`](../src/sight/finder.worker.ts)
 2. Before it is loaded, the ways out of that worker that we know of are shut: it may fetch files from Taal, and send nothing to anyone else. [`home.ts`](../src/sight/home.ts), and [the test that tries them](../src/sight/home.test.ts)

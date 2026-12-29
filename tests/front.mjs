@@ -35,7 +35,8 @@ async function example(size) {
   // Who they would really ring, to see that it isn't offered for somebody made up. The number belongs to nobody.
   await page.evaluate(() => localStorage.setItem("taal.amma", JSON.stringify({ name: "Test Contact", number: "+919000000000" })));
   await page.goto(url); await page.waitForTimeout(1200); asked.length = 0;
-  await page.locator("article").first().getByRole("link", { name: "See an example" }).click(); await page.waitForURL("**/example");
+  // with the walk switched on, its button stands there, and the example opens from its end
+  const walk = page.locator("article").first().getByRole("link", { name: "Try the demo" }); if (await walk.count()) { await walk.click(); await page.waitForURL("**/demo"); await page.goto(`${url}/demo#8`); await page.getByRole("link", { name: "Look around on your own" }).click(); } else await page.locator("article").first().getByRole("link", { name: "See an example" }).click(); await page.waitForURL("**/example");
   await page.locator("ul a:not([aria-disabled])").first().waitFor(); is(`${at}: one tap opens it, with no question`, (await page.getByRole("heading", { level: 1 }).innerText()) === "Look around as Asha."); await shot("example");
   const marked = async (where) => is(`${at}: ${where} says that it is an example`, (await page.locator("header").first().innerText()).includes("Example"));
   const to = async (name) => { await page.goto(`${url}/example`); await page.locator("ul a:not([aria-disabled])").first().waitFor(); await page.locator("ul a").filter({ hasText: name }).first().click(); };

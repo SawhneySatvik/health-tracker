@@ -22,7 +22,7 @@ Every feature has a number, so you can point at it. A new one gets the next free
 | **4.** **296 mistakes, drawn**<br>In any lesson | Ask for the wrong way. The body does it wrong, lit up, then right | **Live**<br>Opens at once: 24 in the seven open lessons. The rest after setup<br>Languages: as feature 3<br>No account |
 | **5.** **Five ways to explain**<br>Say *"I don't get it"* | What to do, what to aim for around you, what happens inside, what to feel, or a picture to hold in your head | **Live**<br>Opens at once<br>10 languages<br>No account |
 | **6.** **Fifteen quick words**<br>In any lesson | Stop, wait, carry on, again, slower, faster, other side, from the side, from the front, next, skip, how many left, done, louder, quieter. No language model is asked, so they work at once | **Live**<br>Opens at once<br>11 languages<br>No account |
-| **7.** **Taal watches you move**<br>[The camera](https://taal-health.vercel.app/sight), or "Let Taal watch" in a lesson | Tells you how to stand and counts [20 movements](#what-the-camera-counts). In 15 of them it gives one tip at a time. The picture stays on your device | **Live**. New, and [not tried on real people yet](TESTING.md#not-tested-yet)<br>Opens at once<br>10 languages<br>No account |
+| **7.** **Taal watches you move**<br>[The camera](https://taal-health.vercel.app/sight), or "Let Taal watch" in a lesson | Tells you how to stand and counts [20 movements](#what-the-camera-counts). In 15 of them it gives one tip at a time. The picture stays on your device | **Live**. New, and [tried by one real person so far](TESTING.md#not-tested-yet)<br>Opens at once<br>10 languages<br>No account |
 | **8.** **A coach that gets quieter**<br>[You](https://taal-health.vercel.app/you) | Says less once you know a movement. Or choose: every step, only what matters, only the count | **Live**<br>Opens after setup<br>10 languages<br>No account |
 | **9.** **A week that fits**<br>[Setup](https://taal-health.vercel.app/setup) | Your goal, days, minutes, room, food, health and medicines become a week. Every part says why it is there | **Live**<br>Opens after setup<br>10 languages<br>No account |
 | **10.** **Change anything**<br>[Week](https://taal-health.vercel.app/week) | Swap, fewer sets, another day, take out, add, undo. If something doesn't suit you, it says why | **Live**<br>Opens after setup<br>10 languages<br>No account |
@@ -105,7 +105,7 @@ It counts the movement you opened. Some look the same to it, such as a biceps cu
 | Feature | What it does | Good to know |
 |---|---|---|
 | **29.** **A buddy**<br>[Buddy](https://taal-health.vercel.app/buddy), or [the example](https://taal-health.vercel.app/example) | One person you choose sees that you moved today, and what else you tick | **Live**. [Not used by two real people yet](TESTING.md#not-tested-yet)<br>Opens after setup<br>10 languages<br>An account for you, none for your friend |
-| **30.** **Nudges**<br>On the buddy page | Six kind sentences, three a day, each shown in your friend's own language | **Live**<br>Opens with a buddy<br>10 languages<br>An account for you, none for your friend |
+| **30.** **Nudges**<br>On the buddy page | Eight kind sentences, three a day, each shown in your friend's own language | **Live**<br>Opens with a buddy<br>10 languages<br>An account for you, none for your friend |
 | **31.** **Moving together**<br>On the buddy page | The same three gentle minutes at the same moment | **Live**<br>Opens with a buddy<br>10 languages<br>An account for you, none for your friend |
 | **32.** **Notifications**<br>[You](https://taal-health.vercel.app/you) | For a nudge, or after three quiet days. Nothing about your health is in one, and nights stay quiet. On an iPhone they only come to Taal on the home screen, and not through a friend's link | **Live**<br>Opens when you allow them<br>10 languages<br>With an account, or your friend's link |
 | **33.** **Your rhythm**<br>[Progress](https://taal-health.vercel.app/progress) | Five beats complete a week. Rest counts as one, and a missed day takes nothing away | **Live**<br>Opens after setup<br>10 languages<br>No account |
@@ -115,13 +115,15 @@ It counts the movement you opened. Some look the same to it, such as a biceps cu
 
 **How a buddy works, step by step**
 
-1. You write your first name and tick what they may see: your week, your days ahead, the name of your last movement, how many nudges you had, and whether they may be told after three quiet days.
+1. You write your first name and tick what they may see: your week, your days ahead, the name of your last movement, how many nudges you had, and whether they may be told after three quiet days. Once they have said yes, "Share a little more" has four more ticks, for someone you really trust: today's workout, your meals, your hours of sleep, and how many of your medicines are taken. All are empty at first, and before each one is saved you read what the other will see. For a new link they start empty again.
 2. Before you make the link, you read what they always see, what you may add, and what they never see.
 3. You send the link yourself, by WhatsApp or by copying it. It waits for seven days, for one person.
 4. They open it, choose whether to say yes, and pick their language. They need no account and no app.
-5. Either of you can stop at any time. What was shown, and every nudge, is wiped.
+5. Either of you can stop at any time. What was shown, and every nudge, is wiped. One tick taken back wipes that one thing at once.
 
-**The six nudges:** *Shall we move a little today? · Well done! That made me happy. · I'm with you. · Rest well today. · No hurry. Three easy minutes when you feel like it. · Thank you! That did me good.* There is no free text, so every nudge is a kind one. After a danger sign none is delivered.
+**Never offered, to anyone:** a medicine's name, your weight and readings, mood, pain and danger signs. What isn't there says "not written down yet", never "missed".
+
+**The eight nudges:** *Shall we move a little today? · Well done! That made me happy. · I'm with you. · Rest well today. · No hurry. Three easy minutes when you feel like it. · Thank you! That did me good. · Have you eaten? I'm thinking of you. · Shall we move together tonight?* There is no free text, so every nudge is a kind one. After a danger sign none is delivered.
 
 **Moving together:** both of you open the page and tap ready. Only "here", "ready" and "gone" travel between you, never a picture, a sound or a count. If one of you drops out, the other carries on.
 
@@ -140,7 +142,7 @@ It counts the movement you opened. Some look the same to it, such as a biceps cu
 | **38.** **No account needed**<br>[Account](https://taal-health.vercel.app/account) | Your record is on your device. With an account the same days are on your phone and your laptop | **Live**<br>An account is your choice |
 | **39.** **It goes on with no signal**<br>Switch your signal off | Once it has been open for a minute, a saved workout runs, typed danger words still bring up help, and what you type about your day is kept and read later | **Live**<br>No account |
 | **40.** **Plan from Sarvam Cowork**<br>[Five steps](../cowork/README.md) | An agent asks your health questions and brings back Taal's own plan, with a 3D lesson for each movement | **Live**<br>An account at Sarvam |
-| **41.** **Made-up days to look around in**<br>[Example](https://taal-health.vercel.app/example) | The second week of Asha, who doesn't exist. Lessons there only show and talk | **Live**<br>No account |
+| **41.** **Made-up days to look around in**<br>[Example](https://taal-health.vercel.app/example) | The second week of Asha, who doesn't exist. [A walk in seven stops](https://taal-health.vercel.app/demo) shows the heart of it in about two minutes, with recorded answers. Lessons there only show and talk | **Live**<br>No account |
 | **42.** **Keyboard, large letters, less movement**<br>Any page | Every page works with the Tab key, with letters at double size, and with animation off | **Live**. [Not tried with a real screen reader user](TESTING.md#not-tested-yet)<br>No account |
 | **43.** **A copy of everything, or all of it gone**<br>[Your data](https://taal-health.vercel.app/you#data) | One tap for a copy, two to delete | **Live**<br>No account |
 | **48.** **A body to handle**<br>[Squat](https://taal-health.vercel.app/try) | Turn it, come closer, and go through a movement by hand | **Live**. New, and [not tried on a real phone yet](TESTING.md#not-tested-yet)<br>10 languages<br>No account |

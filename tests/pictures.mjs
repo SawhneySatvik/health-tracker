@@ -23,6 +23,8 @@ const STATES = ["empty", "loading", "offline", "error", "no_microphone", "gentle
 const scene = (n) => `(() => { const t = document.querySelector("[data-first]"); scrollTo({ top: ${n} * (t.offsetHeight - innerHeight) / 5, behavior: "instant" }); })()`;
 /** Waits up to 6 s for the button: an answer is saved before the next question comes. */
 const press = (label) => `for (let n = 0; n < 60; n++) { const b = [...document.querySelectorAll("button")].find((b) => (b.ariaLabel ?? b.textContent).trim().toLowerCase() === ${JSON.stringify(label.toLowerCase())} && !b.disabled); if (b) { b.click(); break; } if (n === 59) throw new Error("no button called " + ${JSON.stringify(label)}); await new Promise((r) => setTimeout(r, 100)); }`;
+/** On a small screen "None of these" only stands there once the last health question has been seen, so this reads on as a person does. */
+const rest = `for (let n = 0; n < 8; n++) { const b = [...document.querySelectorAll("main button")].find((b) => b.textContent.trim() === "Read the rest"); if (!b) break; b.click(); await new Promise((r) => setTimeout(r, 700)); }`;
 const follow = (label) => `[...document.querySelectorAll("a")].find((a) => (a.ariaLabel ?? a.textContent).trim() === ${JSON.stringify(label)}).click()`;
 const today = `document.querySelector("#today").scrollIntoView({ behavior: "instant" })`;
 const typed = (text) => `(() => { const i = document.querySelector("[role=dialog] input"); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(i, ${JSON.stringify(text)}); i.dispatchEvent(new Event("input", { bubbles: true })); setTimeout(() => i.form.requestSubmit(), 50); })()`;
@@ -32,7 +34,7 @@ const fill = (n, text) => `(() => { const i = document.querySelectorAll("#words 
 const inTurn = (...all) => all.join("; await new Promise((r) => setTimeout(r, 160)); ");
 const SETUP = [
   ["goal", ""], ["time", inTurn(tick("To get stronger"), press("Next")), 900], ["place", inTurn(tick("4"), tick("20"), press("Next")), 1100], ["food", inTurn(tick("At home"), tick("Dumbbells"), press("Next")), 1100],
-  ["health", inTurn(tick("Vegetarian"), press("Next")), 900], ["active", press("None of these"), 900], ["medicines", inTurn(tick("Yes, mostly"), press("Next")), 900], ["name", press("No medicines"), 900],
+  ["health", inTurn(tick("Vegetarian"), press("Next")), 900], ["active", inTurn(rest, press("None of these")), 900], ["medicines", inTurn(tick("Yes, mostly"), press("Next")), 900], ["name", press("No medicines"), 900],
   ["body", inTurn(fill(0, "Asha"), fill(1, "1994"), press("Next")), 1200], ["week", press("Next"), 1600],
 ];
 const row = (n) => `for (let t = 0; t < 60; t++) { const b = document.querySelectorAll("#words li button")[${n}]; if (b) { b.click(); break; } if (t === 59) throw new Error("no row ${n}"); await new Promise((ok) => setTimeout(ok, 250)); }`;

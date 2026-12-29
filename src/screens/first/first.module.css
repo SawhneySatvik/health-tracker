@@ -31,6 +31,8 @@
 h1.title { --title-size: var(--headline); line-height: .98; max-width: 6.2em; }
 :global(:not(:lang(en))) .title { letter-spacing: 0; line-height: calc(1.2 + var(--tall)); --title-size: clamp(38px, 3.6vw, 56px); }
 :global(:not(:lang(en))) h1.title { line-height: calc(1.16 + var(--tall)); padding-bottom: calc(var(--tall) * .8em); max-width: 7em; --title-size: calc(var(--headline) * (.84 - .5 * var(--tall))); }
+/* Tamil's first line is the longest of all. Smaller, it takes three rows and not four. */
+:global(:root:lang(ta)) h1.title { --title-size: calc(var(--headline) * .7); max-width: 7.6em; }
 .text { font-size: 1.25rem; line-height: 1.5; color: var(--soft); max-width: 27em; margin: 24px 0 32px; text-wrap: pretty; }
 .soft { color: var(--soft); }
 .actions { display: flex; gap: 12px; }

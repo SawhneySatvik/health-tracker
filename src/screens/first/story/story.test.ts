@@ -48,12 +48,16 @@ describe("the page's own sheet", () => {
 });
 
 describe("a part that is switched off", () => {
-  const CAMERA = "NEXT_PUBLIC_TAAL_CAMERA", BUDDY = "NEXT_PUBLIC_TAAL_BUDDY";
-  const told = async (on: Record<string, string>) => { vi.resetModules(); for (const k of [CAMERA, BUDDY]) vi.stubEnv(k, on[k] ?? ""); return import("./scenes"); };
+  const CAMERA = "NEXT_PUBLIC_TAAL_CAMERA", BUDDY = "NEXT_PUBLIC_TAAL_BUDDY", WATCH = "NEXT_PUBLIC_TAAL_WATCH";
+  const told = async (on: Record<string, string>) => { vi.resetModules(); for (const k of [CAMERA, BUDDY, WATCH]) vi.stubEnv(k, on[k] ?? ""); return import("./scenes"); };
   afterEach(() => { vi.unstubAllEnvs(); vi.resetModules(); });
   it("is not spoken of, and the breath keeps its long scene", async () => {
     const all = await told({ [CAMERA]: "on", [BUDDY]: "on" }); expect(all.STORY.map((s) => s.id)).toEqual(["hello", "ask", "sees", "day", "mind", "people", "language"]); expect(all.MIND).toBe(4);
     const blind = await told({ [BUDDY]: "on" }); expect(blind.STORY.map((s) => s.id)).toEqual(["hello", "ask", "day", "mind", "people", "language"]); expect(blind.STORY[blind.MIND].id).toBe("mind");
+  });
+  it("says that it sees somebody move only where the camera counts", async () => {
+    const hello = async (on: Record<string, string>) => (await told(on)).STORY[0]; expect(await hello({ [CAMERA]: "on", [WATCH]: "on" })).toMatchObject({ title: "first.squat.title", text: "first.squat.sees" });
+    for (const on of [{}, { [CAMERA]: "on" }, { [WATCH]: "on" }] as Record<string, string>[]) expect(await hello(on)).toMatchObject({ title: "first.squat.title", text: "first.squat.text" });
   });
   it("leaves the help number standing when there is no buddy", async () => {
     const withBuddy = (await told({ [BUDDY]: "on" })).STORY.find((s) => s.id === "people")!, alone = (await told({})).STORY.find((s) => s.id === "people")!, title = (s: typeof alone) => (s.title as (l: string) => string)("en");

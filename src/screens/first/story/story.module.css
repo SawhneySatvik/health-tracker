@@ -13,6 +13,8 @@
 .story .ways > a:not(:first-child) { align-self: center; padding: 12px 6px; min-height: 44px; font-size: 1.125rem; color: var(--soft); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; transition: color .2s; }
 .story .ways > a:first-child + a { margin-left: 14px; }
 @media (hover: hover) { .story .ways > a:not(:first-child):hover { color: var(--ink); } }
+/* "Try the demo" is a button beside the first one, and not one of the quiet links */
+.story .ways > .demo { display: grid; padding: 0; } .story .demo + a { margin-left: 8px; }
 
 /* The languages stand in rows here. A row that slides hides half of them and shows nothing of it. */
 .story .languages > div { display: flex; flex-wrap: wrap; align-items: baseline; overflow: visible; margin: 0 -8px; padding: 0; }
@@ -149,6 +151,8 @@
 /* A phone: the way in has a line to itself, and the quiet links stand below it. */
 @media (max-width: 34em) {
   .story .wide > :first-child { flex: 1 0 100%; } .story .wide > a:not(:first-child) { padding-inline: 0; margin-right: 18px; }
+  /* the two buttons share a line where their words let them, and the film has what is left */
+  .story .wide:has(> .demo) > :first-child, .story .wide > .demo { flex: 1 1 auto; } .story .wide > .demo + a { margin: 0; }
 }
 /* These letters are tall, and their last title takes three lines. */
 @media (max-width: 34em) { :global(html:lang(ml) [data-story] #language) > h2 { --title-size: 1.625rem; } }
@@ -179,6 +183,7 @@
   /* the header has the way in, and the ten lines need the room of a second one */
   .story .top[data-last] { opacity: 1; visibility: visible; } .story .end { display: none; } .story .small { margin-top: 4px; font-size: .9375rem; line-height: 1.35; }
   .story .ways { flex-wrap: nowrap; gap: 8px; } .story .ways > a:first-child { padding-inline: 16px; } .story .ways > a:not(:first-child) { font-size: 1rem; padding-inline: 4px; white-space: nowrap; } .story .ways > a:first-child + a { margin-left: 6px; }
+  .story .ways:has(> .demo) { flex-wrap: wrap; gap: 2px 8px; } .story .ways:has(> .demo) > a:first-child, .story .demo > a { padding-inline: 12px; font-size: 1rem; } .story .ways > .demo { flex: none; } .story .ways > .demo + a { margin-left: 0; }
   :global(:root[data-js]) .story .dots { right: 6px; top: 64px; translate: none; } :global(:root[data-js]) .story .hint { right: 52px; }
   .story .circle { zoom: .74; } .story .breathe b { font-size: 1.5rem; }
   .story .sees b { font-size: 1.75rem; } .story .sees > span { font-size: 1.1875rem; } .story .sees > small { margin-top: 2px; }

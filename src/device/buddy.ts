@@ -3,7 +3,9 @@ import type { Sign } from "@taal/rules";
 import { addDays, dayOf, DAYS_KEPT, marksNow, overUntil, type DeviceStore, type Entry, type PlanItem, type Profile } from "@taal/store";
 import { useEffect, useSyncExternalStore } from "react";
 import type { z } from "zod";
-import type { BuddyAsk, Came, Invited, Nudge, Pair, Standing, Why } from "@/buddy/shapes";
+import { closerOf } from "@/buddy/closer";
+import { ABOUT_MOVING, isClose, isSpoken, type Nudge, type Show, type Spoken } from "@/buddy/lists";
+import type { BuddyAsk, Came, Closer, Invited, Pair, Standing, Why } from "@/buddy/shapes";
 import { askServer } from "@/screens/buddy/ask";
 import { shownNow } from "@/screens/shell/languages";
 import { SWITCHES } from "@/switches";
@@ -22,8 +24,9 @@ const didMove = (e: Entry) => real(e) && (e.kind === "workout" || (e.kind === "s
 const isMove = (i: PlanItem) => i.kind === "move" && i.state !== "let_go" && i.state !== "moved";
 
 /**
- * All that ever leaves for a buddy: on which days there was movement or planned rest, which days ahead hold a workout, and the name of the last movement.
+ * What leaves for every buddy: on which days there was movement or planned rest, which days ahead hold a workout, and the name of the last movement.
  * It looks at nothing else, so nothing else can be in it. A meal, a breath or a mood is not a day moved, as it is for the seven beats.
+ * The only other thing that ever leaves is `closerOf` in src/buddy/closer.ts, for what was ticked, and it is asked in one place: `closerNow`.
  */
 export function shownOf(entries: readonly Entry[], plan: readonly PlanItem[], now: Date, zone: string): Told {
   const today = dayOf(now, zone), from = addDays(today, -6), moved = new Set(entries.filter(didMove).map((e) => e.day));
@@ -49,7 +52,7 @@ let fresh = new Set<string>(), raw: Standing | null = null, news = false, opened
  */
 function calm(): Standing | null {
   if (!raw?.in || !raw.pair) return raw;
-  const nudges = !news || isStill(opened) ? raw.pair.nudges.filter((n) => n.what !== "go" && n.what !== "kind") : raw.pair.nudges;
+  const nudges = !news || isStill(opened) ? raw.pair.nudges.filter((n) => !ABOUT_MOVING.includes(n.what)) : raw.pair.nudges;
   for (const n of nudges) if (!n.seen) fresh.add(n.id);
   return nudges.length === raw.pair.nudges.length ? raw : { ...raw, pair: { ...raw.pair, nudges } };
 }
@@ -117,10 +120,35 @@ async function invited(ask: Ask<"invite"> | Ask<"again">): Promise<Why | null> {
 export const invite = (o: { me: string; other: string; shows: Ask<"invite">["shows"]; quiet_ok: boolean }) => invited({ do: "invite", me: o.me, ...(o.other.trim() && { other: o.other }), shows: o.shows, quiet_ok: o.quiet_ok, language: shownNow(), zone: zoneHere() });
 export const newLink = () => invited({ do: "again" });
 /** Something newly switched on is empty on the server until this device has sent it, so it goes at once. */
-export async function changeBuddy(o: Omit<Ask<"change">, "do">): Promise<Why | null> { const why = await talk({ do: "change", ...o }); if (!why && (o.shows || o.shares)) { sent = ""; await sendShown(); } return why; }
+export async function changeBuddy(o: Omit<Ask<"change">, "do">): Promise<Why | null> {
+  const why = await talk({ do: "change", ...o }); if (!why && (o.shows || o.tick || o.shares)) { sent = ""; await sendShown(); } return why;
+}
 export const nudgeBuddy = (what: Nudge) => talk({ do: "nudge", what });
 export const stopBuddy = () => talk({ do: "stop" });
 export const takeWith = (token: string, me: string) => talk({ do: "take", token, me, shares: true, shows: [], quiet_ok: false, zone: zoneHere() });
+
+let going = false, tellGoing = () => {}, table: Promise<ReadonlySet<string>> | null = null;
+/** For the page with the workout: it has begun, or it is over, in whatever way. That it is over is all that is ever said. */
+export function moving(on: boolean) { if (going === on) return; going = on; tellGoing(); }
+/** The ids of our own table of dishes. The browser keeps it. */
+const dishes = () => (table ??= fetch("/api/food/en").then(async (r) => { const all = r.ok && Object.keys(((await r.json()) as { dishes: object }).dishes); if (!all || !all.length) throw new Error("No dishes."); return new Set(all); }).catch((e) => { table = null; throw e; }));
+/** How often "going on now" is said again. Our database forgets it after ten minutes, so a page that was simply closed is soon not going on either. */
+const STILL_ON = 4 * 60_000;
+/**
+ * The four of today, for whoever was let a little closer. Undefined, and nothing of it is even looked at, unless the switch is on, the buddy has said yes, and one of the four is ticked.
+ * After a danger sign, or while it is quiet, a workout isn't "going on": it has ended like any other, and nothing says why.
+ */
+async function closerNow(s: DeviceStore, pair: Pair): Promise<Closer | undefined> {
+  const ticked = pair.mine.shows.filter(isClose); if (!SWITCHES.close || pair.state !== "on" || !pair.mine.shares || !ticked.length) return undefined;
+  const known = ticked.includes("meals") ? await dishes().catch(() => undefined) : null;
+  // Without the table a dish can't be told from somebody's own words, so all of it waits for the next time.
+  if (known === undefined) return undefined;
+  return closerHere(ticked, s.profile(), s.all(), (id) => known?.has(id) ?? false);
+}
+/** The same for the picture before a tick: what would leave this device right now. */
+export function closerHere(ticked: readonly Show[], profile: Profile, entries: readonly Entry[], dish: (id: string) => boolean): Closer {
+  const at = new Date(); return closerOf(ticked, { entries, medicines: profile.medicines, dish, now: at, zone: zoneHere(), on: going && !hushed(profile, at) });
+}
 
 let sent = "", sending: Promise<unknown> = Promise.resolve();
 /**
@@ -132,10 +160,17 @@ export function sendShown(): Promise<boolean> {
     if (!SWITCHES.buddy) return false;
     const s = await openTaal(); if (!signed(s)) return false;
     if (!now.standing || whose !== s.person().id) await talk();
-    const pair = pairOf(now.standing); if (!pair?.mine.shares) return false;
-    const { days, plan, last } = shownOf(s.all(), s.week(), new Date(), zoneHere()), { shows } = pair.mine;
-    const body: Ask<"show"> = { do: "show", days, ...(shows.includes("plan") && { plan }), ...(shows.includes("last") && { last }), zone: zoneHere() }, text = pair.until + JSON.stringify(body);
-    if (text === sent) return false;
+    const build = async () => {
+      const pair = pairOf(now.standing); if (!pair?.mine.shares) return null;
+      const { days, plan, last } = shownOf(s.all(), s.week(), new Date(), zoneHere()), { shows } = pair.mine;
+      const closer = await closerNow(s, pair), body: Ask<"show"> = { do: "show", days, ...(shows.includes("plan") && { plan }), ...(shows.includes("last") && { last }), ...(closer && { closer }), zone: zoneHere() };
+      // "Going on now" has to be said again, so for as long as it is, the same words count as new every few minutes.
+      const text = pair.until + JSON.stringify(body) + (closer?.workout?.on ? Math.floor(Date.now() / STILL_ON) : ""); return text === sent ? null : { body, text };
+    };
+    let next = await build();
+    // One of the four may have been taken back in another tab, or on another device, or there is somebody new. So before anything of them leaves, this looks once more, and puts it together anew.
+    if (next?.body.closer) next = (await talk()) ? null : await build();
+    if (!next) return false; const { body, text } = next;
     const a = await askServer<{ kept: boolean }>(route(), body); if ("why" in a) return false;
     sent = text; if (a.ok.kept && pages) await talk(); return a.ok.kept;
   }).catch(() => false);
@@ -153,8 +188,11 @@ export function keepShown(s: DeviceStore): () => void {
     void sendShown(); void sendHold(); void spareRing(s); if (SWITCHES.push) void import("./push").then((p) => p.keepPush(s, daysFor(s), stillOf(s) !== null)).catch(() => {});
   };
   const soon = () => { clearTimeout(timer); timer = setTimeout(() => void go(), SOON); }, off = s.watch(() => { calmAgain(); soon(); }); opened = s;
+  // While a workout is going on, and as the day turns, nothing may be logged for a while. So it looks once a minute, only where something of the day is shown, and sends only what is new.
+  const again = SWITCHES.close ? setInterval(() => { if (pairOf(now.standing)?.mine.shows.some(isClose)) void sendShown(); }, 60_000) : undefined;
+  tellGoing = () => { if (pairOf(now.standing)?.mine.shows.includes("workout")) soon(); };
   soon(); addEventListener("online", soon);
-  return () => { clearTimeout(timer); off(); removeEventListener("online", soon); };
+  return () => { clearTimeout(timer); clearInterval(again); tellGoing = () => {}; off(); removeEventListener("online", soon); };
 }
 
 // ---- nudges that came in, and the days when none is shown
@@ -229,11 +267,11 @@ export const hushed = (p: Pick<Profile, "marks"> | null, at = new Date()) => qui
 
 const said = new Set<string>();
 /** The newest nudge this device hadn't seen when it came, for the coach to say. Null when there is none, no buddy, no signal, or a danger sign came today. After saying it: `saidNudge(id)`. */
-export async function latestNudge(): Promise<{ id: string; what: Nudge; name: string | null } | null> {
+export async function latestNudge(): Promise<{ id: string; what: Spoken; name: string | null } | null> {
   if (!SWITCHES.buddy) return null;
   const s = await openTaal().catch(() => null); if (!s || !signed(s) || hushed(s.profile())) return null;
   if (!now.standing || whose !== s.person().id) await talk();
-  const pair = pairOf(now.standing), n = pair?.nudges.find((x) => fresh.has(x.id) && !said.has(x.id));
+  const pair = pairOf(now.standing), n = pair?.nudges.find((x): x is Came & { what: Spoken } => fresh.has(x.id) && !said.has(x.id) && isSpoken(x.what));
   return n && pair ? { id: n.id, what: n.what, name: pair.other } : null;
 }
 export function saidNudge(id: string) { said.add(id); void sawNudges([id]); }

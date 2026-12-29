@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import type { Live } from "@/coach/live";
 import type { Felt, Part } from "@/coach/parts";
 import type { Shown } from "@/coach/session";
+import { moving } from "@/device/buddy";
 import { markDanger } from "@/device/danger";
 import { useExample } from "@/device/example";
 import { forLesson, overToday, personOf } from "@/device/person";
@@ -108,6 +109,9 @@ export function WorkoutPage() {
   const [elsewhere, setElsewhere] = useState(false), wasOver = useRef(dayDone);
   useEffect(() => { const turned = dayDone && !wasOver.current; wasOver.current = dayDone; if (turned && talking && !danger) { setSigns(false); setElsewhere(true); session?.leave(); } }, [dayDone, talking, danger, session]);
   const finished = shown?.step === "done" && shown.state === "listening" && !danger && !signs;
+  // A buddy who was let that close sees that it is going on. When it isn't any more, nothing says why.
+  const onNow = SWITCHES.close && talking && !danger && shown?.step !== "done";
+  useEffect(() => { moving(onNow); return () => moving(false); }, [onNow]);
   useEffect(() => { if (!finished) return; const t = setTimeout(() => session?.leave(), 2_500); return () => clearTimeout(t); }, [finished, session]);
   useEffect(() => { const s = stage.current, card = (SWITCHES.flows && find(done.at(-1)?.move)) || first; if (ended && s && card && !danger) show(s, card); }, [ended, stage, first, danger, done, find]);
 

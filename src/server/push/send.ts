@@ -1,5 +1,6 @@
 import "server-only";
 import { generateRequestDetails, getVapidHeaders } from "web-push";
+import { ABOUT_MOVING } from "@/buddy/lists.ts";
 import { server } from "@/server/buddy/door.ts";
 import { SWITCHES } from "@/switches.ts";
 import type { Ask } from "@taal/store/limits";
@@ -25,7 +26,7 @@ export function keys(): { subject: string; publicKey: string; privateKey: string
 
 type How = "sent" | "gone" | "no" | "later" | "lost";
 /** What the worker gets. One about moving says so in its tag, and the worker takes that off again: it shows no such one to somebody who was told to be still in the meantime. */
-const packed = (m: Message) => { const n = notice(m), moves = m.kind === "workout" || m.kind === "back" || (m.kind === "nudge" && (m.what === "go" || m.what === "kind")); return JSON.stringify(moves ? { ...n, tag: `${n.tag}.moves` } : n); };
+const packed = (m: Message) => { const n = notice(m), moves = m.kind === "workout" || m.kind === "back" || (m.kind === "nudge" && ABOUT_MOVING.some((w) => w === m.what)); return JSON.stringify(moves ? { ...n, tag: `${n.tag}.moves` } : n); };
 /** One notification. The words are locked for that one device before they leave. No redirect is followed: it could lead anywhere. */
 async function send(m: Message, vapidDetails: NonNullable<ReturnType<typeof keys>>): Promise<How> {
   if (!isPlace(m.endpoint)) return "gone";

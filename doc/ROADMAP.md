@@ -31,7 +31,7 @@ flowchart TB
 
 **3. The places and the plate** *(29 December).* Light and air in every place the body stands in. The meal you are about to eat on the plate, where each dish can be opened, swapped or written down. A shopping list from your week that stays on your device.
 
-**4. More for the camera** *(29 December).* It counts [20 movements](FEATURES.md#what-the-camera-counts), and in 15 of them says one thing to change, on its own page and in a workout. The counter was tried on films of our drawn body. Real people come next.
+**4. More for the camera** *(29 December).* It counts [20 movements](FEATURES.md#what-the-camera-counts), and in 15 of them says one thing to change, on its own page and in a workout. The counter was tried on films of our drawn body, and by one person with four movements. More people come next.
 
 **5. The story** *(29 December).* The first page told in seven scenes with the live body in them. A body you turn, come closer to and take through a movement by hand. The same header everywhere, with help one tap away. What comes next after a workout.
 

@@ -5,10 +5,10 @@ import { TAUGHT } from "../shell/languages";
 import { sayIn } from "../shell/more";
 import { Ask, Lunch, Mind, Rhythm, Sleep } from "./demos";
 import { Beside, Day, Safety, Squat, Tongues } from "./demos.new";
-import type { Scene } from "./scene";
+import { HELLO, type Scene } from "./scene";
 
 const BEFORE: readonly Scene[] = [
-  { id: "squat", place: "lake", title: "first.squat.title", text: "first.squat.text" },
+  { id: "squat", place: "lake", ...HELLO },
   { id: "ask", place: "gym", title: "first.ask.title", text: "first.ask.text", Demo: Ask },
   { id: "lunch", place: "thali", title: "first.lunch.title", text: "first.lunch.text", Demo: Lunch },
   { id: "mind", place: "bank", title: "first.mind.title", text: "first.mind.text", Demo: Mind },
@@ -19,7 +19,7 @@ const BEFORE: readonly Scene[] = [
 const line = (key: keyof typeof front, blanks?: Record<string, number>) => (language: string) => sayIn(front, language)(key, blanks);
 /** What the app does today. A part that is switched off isn't spoken of. */
 const NOW: readonly Scene[] = [
-  { id: "squat", place: "lake", title: "first.squat.title", text: "first.squat.text" },
+  { id: "squat", place: "lake", ...HELLO },
   { id: "ask", place: "turn", title: "first.ask.title", text: "first.ask.text", Demo: Ask },
   ...(SWITCHES.camera ? [{ id: "camera", place: "gym", title: line("front.camera.title"), text: line("front.camera.text"), Demo: Squat } as const] : []),
   { id: "day", place: "thali", title: line("front.day.title"), text: line("front.day.text"), Demo: Day },

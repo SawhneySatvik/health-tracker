@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useField } from "@/field";
 import { SWITCHES } from "@/switches";
 import front from "../../../content/words/new/front.json";
+import tour from "../../../content/words/new/tour.json";
 import { Button, ButtonLink, LightSwitch, Mark } from "../parts";
 import { useAskedState, useMicrophone, useOnline, type ScreenState } from "../shell/state";
 import { sayIn } from "../shell/more";
@@ -111,7 +112,7 @@ export function FirstPage() {
   const note = NOTES[state], tryLabel = say(state === "no_microphone" ? "first.try.typing" : "first.try");
   const tryIt = state === "offline" ? <Button main disabled>{tryLabel}</Button> : <ButtonLink main href="/try">{tryLabel}</ButtonLink>;
 
-  const example = SWITCHES.front && !PREVIEW ? <ButtonLink href="/example">{sayIn(front, language)("front.example")}</ButtonLink> : null;
+  const example = SWITCHES.front && !PREVIEW ? (SWITCHES.tour ? <ButtonLink href="/demo">{sayIn(tour, language)("tour.try")}</ButtonLink> : <ButtonLink href="/example">{sayIn(front, language)("front.example")}</ButtonLink>) : null;
 
   return (
     <div ref={track} data-first="" style={{ "--apart": APART } as CSSProperties}>

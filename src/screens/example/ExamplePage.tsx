@@ -6,6 +6,7 @@ import { heldBy, openedStore, openTaal, useCards, useFood, useMinute, useTaal, z
 import { useField } from "@/field";
 import { SWITCHES } from "@/switches";
 import front from "../../../content/words/new/front.json";
+import tourWords from "../../../content/words/new/tour.json";
 import { beatsOf } from "../home/real";
 import { Button, Header, Week } from "../parts";
 import { orEnglish } from "../shell/languages";
@@ -27,7 +28,7 @@ const fill = (make: () => ReturnType<typeof exampleDays>) => (filling ??= (async
 
 /** One tap from the first page: a made-up person's days, with no sign-in and no questions. Everything that is linked here is the app itself. */
 export function ExamplePage() {
-  const { say, language } = useWords(), { say: more } = useMore(front), taal = useTaal(), cards = useCards(), food = useFood(), now = useMinute(), mine = useExample(), [no, setNo] = useState(false);
+  const { say, language } = useWords(), { say: more } = useMore(front), { say: tour } = useMore(tourWords), taal = useTaal(), cards = useCards(), food = useFood(), now = useMinute(), mine = useExample(), [no, setNo] = useState(false);
   const field = useField(), words = useRef<HTMLElement>(null), squat = cards.find((c) => c.id === "goblet_squat") ?? cards.find((c) => c.id === "squat");
   const { stage } = useStage({ person: FIRST_LOOK.woman, first: squat, place: "gym" }); useClear(stage, words);
   useEffect(() => {
@@ -53,7 +54,7 @@ export function ExamplePage() {
               {rows.map((r, i) => (
                 <li key={r.id} style={{ animationDelay: `${i * 0.07}s` }}>
                   <Link href={r.href} prefetch={false} aria-disabled={!held || undefined} tabIndex={held ? undefined : -1} onClick={(e) => { if (!held) e.preventDefault(); }}>
-                    <b>{more(`example.${r.id}`)}</b><span>{more(`example.${r.id}.text`)}</span>
+                    <b>{more(`example.${r.id}`)}</b><span>{r.id === "buddy" && SWITCHES.close ? tour("tour.example.buddy") : more(`example.${r.id}.text`)}</span>
                     {r.id === "week" && held && <Week beats={beatsOf({ held, plan: taal.plan })} size={12} />}
                   </Link>
                 </li>

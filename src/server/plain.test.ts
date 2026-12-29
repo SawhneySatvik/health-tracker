@@ -29,7 +29,7 @@ describe("the four plain pages", () => {
   });
   it("use every line that was written for them", () => {
     // one part changes the words of another, so both ways are read
-    const used = new Set<string>([every, { ...every, watch: false }].flatMap((on) => [...ways(on).map((w) => w.row), ...privacyParts(on).flatMap((p) => [p.title, ...p.lines]), ...safetyParts(on).flatMap((p) => [p.title, ...p.lines]), ...ABOUT_PARTS.flatMap((p) => [p.title, ...p.lines]), ...featuresOf(on).flatMap((f) => [nameOf(f), textOf(f)])]));
+    const used = new Set<string>([every, { ...every, watch: false }, { ...every, close: false }].flatMap((on) => [...ways(on).map((w) => w.row), ...privacyParts(on).flatMap((p) => [p.title, ...p.lines]), ...safetyParts(on).flatMap((p) => [p.title, ...p.lines]), ...ABOUT_PARTS.flatMap((p) => [p.title, ...p.lines]), ...featuresOf(on).flatMap((f) => [nameOf(f), textOf(f)])]));
     // what is left are the titles, the names of the columns and the words on links, which the pages name themselves
     const code = readdirSync("src/screens/plain").filter((f) => f.endsWith(".tsx")).map((f) => readFileSync(`src/screens/plain/${f}`, "utf8")).join("\n");
     const left = [about, features, privacy, safety].flatMap((t) => Object.keys(t)).filter((k) => !used.has(k) && !code.includes(`"${k}"`) && !/^privacy\.(is|way)\./.test(k)); expect(left).toEqual([]);

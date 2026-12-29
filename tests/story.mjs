@@ -176,8 +176,8 @@ await part("fingers", async () => {
 await part("ways", async () => {
   for (const [name, width, height] of [...PHONES, ["laptop", 1440, 900]]) {
     const { context, page } = await open({ viewport: { width, height }, hasTouch: width < 900, isMobile: width < 900 }); await lives(page);
-    const out = await scenesOf(page, async () => { const miss = []; for (const href of ["/example", "/film"]) { const n = await page.evaluate((href) => [...document.querySelectorAll(`[data-first] a[href='${href}']`)].filter((e) => { const r = e.getBoundingClientRect(), top = r.width && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return top && (e === top || e.contains(top)); }).length, href); if (n !== 1) miss.push(`${n} ways to ${href}`); } return miss; }, 700);
-    is(`${name}: the example and the film are one tap away in every scene`, !out.length, out.slice(0, 5).join("; ")); await context.close();
+    const out = await scenesOf(page, async () => { const miss = [], walk = await page.locator("[data-first] a[href='/demo']").count(); for (const href of [walk ? "/demo" : "/example", "/film"]) { const n = await page.evaluate((href) => [...document.querySelectorAll(`[data-first] a[href='${href}']`)].filter((e) => { const r = e.getBoundingClientRect(), top = r.width && document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return top && (e === top || e.contains(top)); }).length, href); if (n !== 1) miss.push(`${n} ways to ${href}`); } return miss; }, 700);
+    is(`${name}: the example, or the walk through it, and the film are one tap away in every scene`, !out.length, out.slice(0, 5).join("; ")); await context.close();
   }
 });
 await part("words", async () => {

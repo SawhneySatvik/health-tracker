@@ -1,0 +1,137 @@
+/* The words' column stands where every page has it. The picture is behind, and only what can be tapped stops a finger. */
+.page { min-height: 100svh; }
+.column { position: relative; z-index: 1; width: var(--column); margin-left: var(--side); min-height: 100svh; padding: 28px 0 24px; display: flex; flex-direction: column; pointer-events: none; }
+.header, .words { pointer-events: auto; }
+.header { display: flex; align-items: center; gap: 24px; font-size: 1.0625rem; color: var(--soft); }
+.header > :first-child { color: var(--ink); }
+.leave { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; margin-left: auto; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 6px; transition: color .2s; }
+.words { flex: 1; display: flex; flex-direction: column; padding-top: 20px; }
+.stop { margin: auto 0; padding: 8px 0 24px; animation: here .38s var(--settle) backwards; }
+/* It only fades in: something that moves would carry along what stands still on the screen, like the recording. */
+@keyframes here { from { opacity: 0; } }
+@keyframes come { from { opacity: 0; translate: 0 8px; } }
+.stop h1 { font-size: var(--title); letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
+.stop h1:focus { outline: none; }
+:global(:not(:lang(en))) .stop h1 { letter-spacing: 0; line-height: calc(1.24 + var(--tall)); }
+/* their words are long */
+.page:lang(ta) .stop h1, .page:lang(ml) .stop h1 { font-size: calc(var(--title) * .74); }
+.text { font-size: 1.1875rem; line-height: 1.45; color: var(--soft); max-width: 28em; margin-top: 12px; text-wrap: pretty; }
+
+/* What each stop shows. The one part to look at has the square that marks a day, and a line of the same colour. */
+.demo { margin-top: 26px; width: min(100%, 560px); font-size: 1.1562rem; line-height: 1.4; }
+.demo [data-lit] { box-shadow: inset 0 0 0 1px var(--lit); }
+.do { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
+.small { display: block; margin-top: 12px; font-size: var(--small); color: var(--soft); }
+.wait { color: var(--soft); }
+.answer { margin-top: 18px; font-size: 1.3125rem; line-height: 1.4; max-width: 24em; text-wrap: pretty; animation: come .4s var(--settle) both; }
+
+.ask { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: 16px; align-items: center; width: 100%; min-height: 68px; padding: 14px 20px; border-radius: var(--corner); background: var(--lift); text-align: left; font-size: 1.3125rem; line-height: 1.35; box-shadow: inset 0 0 0 1px var(--line); transition: color .2s, box-shadow .2s; }
+.ask i { width: 12px; height: 12px; background: var(--lit); }
+.ask[data-lit] i { animation: beat 1.8s steps(4) infinite; }
+.ask i[data-playing] { animation: beat 1s steps(2) infinite; }
+@keyframes beat { 50% { opacity: .25; } }
+
+/* The body stands behind the page, so its marks lie on the page. The same light by day and by night: what it lies on is a dark cloth. */
+.marks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; animation: here .5s .5s steps(4) backwards; }
+.marks rect { fill: #ffc48a; stroke: #1c1512; stroke-width: .07; }
+
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.two button { min-height: 56px; padding: 8px 14px 6px; border-radius: var(--corner); background: var(--lift); box-shadow: inset 0 0 0 1px var(--line); line-height: 1.25; color: var(--soft); transition: color .2s, box-shadow .2s; }
+.two [aria-pressed="true"] { color: var(--ink); }
+
+/* The recording stands where the body stands on the other stops. */
+.film { position: fixed; z-index: 1; right: 5vw; top: 50%; translate: 0 -50%; width: min(42vw, 78svh, 720px); aspect-ratio: 1; background: var(--lift); overflow: hidden; }
+.film video, .film svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film rect { fill: var(--lit); }
+.sign { position: absolute; left: 12px; top: 12px; display: flex; align-items: center; gap: 9px; padding: 6px 12px 4px; background: color-mix(in srgb, var(--page) 88%, transparent); font-size: var(--small); color: var(--lit); }
+.sign i { width: 10px; height: 10px; background: var(--lit); }
+.demo .count { display: inline-block; padding: 12px 20px 10px; border-radius: var(--corner); font-size: 1.75rem; font-weight: 500; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.cue { min-height: 1.9em; margin-top: 12px; font-size: 1.3125rem; line-height: 1.4; color: var(--lit); }
+.quiet { min-height: 44px; min-width: 5.5em; padding: 0 4px; text-align: left; color: var(--soft); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 6px; transition: color .2s; }
+
+.you { padding: 14px 20px 12px; border-radius: var(--corner); font-size: 1.3125rem; line-height: 1.4; }
+.yet { opacity: 0; }
+.day { margin-top: 14px; }
+/* the app's own list, without the room it has as half a page */
+.day > section { min-height: 0; padding: 0; scroll-snap-align: none; }
+.day > section > h2 { font-size: 1.0625rem; font-weight: 400; letter-spacing: 0; line-height: 1.4; color: var(--soft); margin: 0; }
+.day li { transition: opacity .4s, translate .5s var(--settle); }
+.day li:nth-child(2) { transition-delay: .18s; } .day li:nth-child(3) { transition-delay: .36s; } .day li:nth-child(4) { transition-delay: .54s; }
+.day[data-late] li { opacity: 0; translate: 0 6px; transition: none; }
+
+.lighter { padding: 8px 20px 12px; border-radius: var(--corner); }
+.lighter > aside { margin: 0; padding: 0; animation: none; }
+.lighter [role="status"] { color: var(--lit); }
+
+.taps { position: fixed; inset: 0; pointer-events: none; }
+.taps button { position: absolute; translate: -50% -50%; border-radius: 50%; pointer-events: auto; }
+.plate > :not(.taps) { position: relative; }
+.dishes { display: grid; border-radius: var(--corner); }
+.dishes button { width: 100%; min-height: 52px; padding: 5px 16px; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: center; text-align: left; line-height: 1.3; }
+.dishes [aria-pressed="true"] { color: var(--lit); }
+.demo .buy { margin-top: 16px; }
+.demo .buy ul { columns: 2 9em; column-gap: 24px; }
+
+.tick { padding: 0 18px; border-radius: var(--corner); }
+.tick > li { border: 0; }
+.demo.beside h2 { margin-top: 18px; font-size: 1.1875rem; line-height: calc(1.35 + var(--tall)); font-weight: 500; }
+
+/* The seven squares and the way on, in the same place on every stop. */
+.bar { position: sticky; bottom: 0; z-index: 2; margin-top: auto; display: flex; align-items: center; gap: 18px; padding: 12px 0 max(12px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--page) 14px); }
+.bar ol { display: flex; margin-left: -8px; }
+.bar li button { display: grid; place-items: center; width: 28px; height: 44px; }
+.bar li:nth-child(3), .bar li:nth-child(5) { margin-right: 6px; }
+.bar li i { width: 12px; height: 12px; box-shadow: inset 0 0 0 1.5px var(--open); transition: background .24s steps(3), scale .2s; }
+.bar li [data-done] i { background: var(--open); }
+.bar li [aria-current] i { background: var(--lit); box-shadow: none; scale: 1.25; }
+.bar small { font-size: var(--small); color: var(--soft); }
+.steps { margin-left: auto; display: flex; gap: 10px; }
+.gone { display: grid; visibility: hidden; }
+@media (hover: hover) { .leave:hover, .quiet:hover, .two button:hover { color: var(--ink); } .ask:hover, .two button:hover { box-shadow: inset 0 0 0 1px var(--lit); } .bar li button:hover i { box-shadow: inset 0 0 0 1.5px var(--lit); } }
+
+@media (min-aspect-ratio: 9/10) and (max-height: 50em) {
+  .column { padding: 18px 0 14px; } .words { padding-top: 8px; } .stop { padding-bottom: 12px; } .demo { margin-top: 18px; } .do { margin-top: 14px; }
+}
+/* a phone on its side: the way on stays in the words' column */
+@media (min-aspect-ratio: 9/10) and (max-height: 30em) {
+  .bar { gap: 8px; } .bar li button { width: 20px; } .bar li:nth-child(3), .bar li:nth-child(5) { margin-right: 3px; } .steps { gap: 6px; } .steps button { padding-inline: 12px; font-size: 1rem; }
+  .stop h1 { font-size: calc(var(--title) * .8); } .text { margin-top: 6px; font-size: 1.0625rem; } .demo { margin-top: 12px; }
+}
+@media (max-width: 34em), (max-aspect-ratio: 9/10) {
+  .column { width: auto; margin: 0 var(--side); padding: 14px 0 0; }
+  /* the picture has what the words leave, and never less than this */
+  .header { gap: 16px; margin-bottom: 24svh; }
+  .page[data-stop="sees"] .header { margin-bottom: 6px; } .page[data-stop="buddy"] .header { margin-bottom: 14svh; }
+  .words { flex: 0 0 auto; margin-top: auto; padding-top: 0; }
+  .stop { margin: 0; padding: 0 0 8px; }
+  .stop h1 { font-size: calc(var(--title) * .92); }
+  .text { font-size: 1.0625rem; margin-top: 8px; }
+  .demo { margin-top: 14px; font-size: 1.0625rem; width: 100%; }
+  .answer, .cue { margin-top: 10px; font-size: 1.125rem; }
+  .ask { min-height: 60px; padding: 10px 16px; font-size: 1.1875rem; }
+  .you { padding: 10px 16px 8px; font-size: 1.125rem; }
+  .do { margin-top: 14px; gap: 10px; }
+  .film { position: relative; right: auto; top: auto; translate: none; width: min(100%, 36svh); margin: 0 auto 12px; }
+  .header > :last-child { margin-left: 0; }
+  .do > a { flex: 1 1 auto; }
+  .dishes button { min-height: 44px; padding: 3px 14px; } .dishes i { scale: .85; }
+  /* how much stands under its name, so that a long name has the whole of its half */
+  .demo .buy { margin-top: 10px; } .demo .buy label { grid-template-columns: 14px minmax(0, 1fr); gap: 0 10px; padding: 5px 0; font-size: 1rem; line-height: 1.3; } .demo .buy b { grid-column: 2; font-size: .9375rem; }
+  .page:lang(ta) .film, .page:lang(ml) .film { width: min(100%, 27svh); }
+  .page:lang(ta)[data-stop="plate"] .header, .page:lang(ta)[data-stop="buddy"] .header { margin-bottom: 12svh; }
+  .demo .buy ul { columns: 2 8em; column-gap: 18px; }
+  .lighter { padding: 4px 16px 8px; } .tick { padding: 0 14px; }
+  /* his side takes less, so that there is room for him */
+  .tick label > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .tick > li > label:first-child { padding: 11px 0; }
+  .demo.beside h2 { margin-top: 12px; font-size: 1.0625rem; } .demo.beside h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .demo.beside > section > div { margin-top: 8px; gap: 10px; } .demo.beside > section > div > p { margin: 0; font-size: .9375rem; line-height: calc(1.3 + var(--tall)); }
+  .bar { flex-wrap: wrap; gap: 0 12px; padding-top: 6px; }
+  .bar nav { flex: 1 1 auto; }
+  .steps { flex: 1 0 100%; margin: 0; } .steps > * { flex: 1; } .steps > :first-child { flex: 0 1 auto; min-width: 6.75rem; }
+}
+@media (max-width: 34em) and (max-height: 44em) {
+  .header { margin-bottom: 15svh; } .page[data-stop="buddy"] .header, .page[data-stop="say"] .header { margin-bottom: 8svh; }
+  .text { font-size: 1rem; line-height: 1.4; margin-top: 6px; } .demo { margin-top: 10px; } .film { width: min(100%, 30svh); margin-bottom: 8px; }
+  .demo .count { padding: 8px 16px 6px; font-size: 1.375rem; } .answer, .cue { margin-top: 8px; } .do { margin-top: 8px; } .small { margin-top: 6px; font-size: .9375rem; line-height: 1.35; }
+}
+@media (prefers-reduced-motion: reduce) { .ask i { animation: none !important; } }

@@ -1,6 +1,8 @@
 # Taal ताल
 
-### The workout coach you can interrupt, in your own language.
+### Be in sync with your body.
+
+A health coach you talk to, in your own language. It sees you move, shows you how, and plans around your day.
 
 Ask a question in the middle of a squat. The coach pauses, and a 3D body turns around and **shows you the answer**.
 
@@ -9,8 +11,9 @@ Ask a question in the middle of a squat. The coach pauses, and a 3D body turns a
 *Recorded in the real app. The question is "Wait, where should my knees go?" The body turns to the front, and the coach answers.*
 
 <p align="center">
-<b><a href="https://taal-health.vercel.app/try">▶ Try a squat now</a></b> &nbsp;·&nbsp;
-<b><a href="https://taal-health.vercel.app/film">Watch the film, 88 seconds</a></b> &nbsp;·&nbsp;
+<b><a href="https://taal-health.vercel.app/demo">▶ Try the demo, 2 minutes</a></b> &nbsp;·&nbsp;
+<b><a href="https://taal-health.vercel.app/try">Try a squat</a></b> &nbsp;·&nbsp;
+<b><a href="https://taal-health.vercel.app/film">Watch the film, 43 seconds</a></b> &nbsp;·&nbsp;
 <b><a href="https://taal-health.vercel.app/example">Look around with made-up days</a></b>
 </p>
 
@@ -28,7 +31,7 @@ Ask a question in the middle of a squat. The coach pauses, and a 3D body turns a
 | **Where it runs** | In a browser, on a phone or a laptop. It speaks **ten languages** and understands **eleven**, with Punjabi |
 | **What it costs** | Free. An account is your choice |
 | **What it's built on** | **Eleven Sarvam products**: nine are open to every visitor today, and two are built and open next |
-| **What to try first** | [The squat](https://taal-health.vercel.app/try). It takes a minute. Interrupt it with a question |
+| **What to try first** | [The demo](https://taal-health.vercel.app/demo): seven stops with made-up days, no microphone needed. Then [the squat](https://taal-health.vercel.app/try): interrupt it with a question |
 
 Satvik Sawhney built Taal for the Sarvam Year-End Hackathon, "Hit the Gym" track.
 
@@ -84,8 +87,8 @@ It's January, and you mean it. You put on a video and start your first squat. Th
 | [Put reminders in your calendar](https://taal-health.vercel.app/you) | Your phone's own calendar rings for workouts and medicines, and keeps the medicine's name private |
 | [Keep one person to call](https://taal-health.vercel.app/you#amma) | Their number comes up under 112 when you need help |
 | **STICK TO IT** | |
-| [Have a buddy](https://taal-health.vercel.app/buddy) | One friend sees that you moved |
-| [Send a nudge](https://taal-health.vercel.app/buddy) | Six kind sentences to choose from |
+| [Have a buddy](https://taal-health.vercel.app/buddy) | One person sees that you moved, and only what you tick |
+| [Send a nudge](https://taal-health.vercel.app/buddy) | Eight kind sentences to choose from |
 | [Move together](https://taal-health.vercel.app/buddy) | The same three minutes, at the same time |
 | [Get a notification](https://taal-health.vercel.app/you) | For a nudge, or after three quiet days, always during the day. On an iPhone, put Taal on your home screen first |
 | [Keep your rhythm](https://taal-health.vercel.app/progress) | Five beats complete a week, and rest is one of them |
@@ -127,13 +130,15 @@ It's January, and you mean it. You put on a video and start your first squat. Th
 
 *The buddy page, shown with made-up people. [Open it in the example](https://taal-health.vercel.app/example).*
 
-- **A buddy.** You choose one person and tick what they may see: that you moved today, your week, your days ahead, your last movement. Your food, weight, sleep, mood, pain and medicines stay with you. All they need is a link.
-- **Nudges.** *"I'm with you." "Well done! That made me happy." "Rest well today."* You pick one of six, up to three a day, and it arrives in your friend's own language.
+- **A buddy.** You choose one person and tick what they may see: that you moved today, your week, your days ahead, your last movement. With someone you really trust you can **share a little more**: today's workout, meals, hours of sleep, or how many of your medicines are taken, each with a tick of its own that starts empty. A medicine's name, your weight, mood and pain are never offered. All they need is a link.
+- **Nudges.** *"I'm with you." "Well done! That made me happy." "Rest well today."* You pick one of eight, up to three a day, and it arrives in your friend's own language.
 - **Moving together.** Both of you tap ready, and the same three gentle minutes start at the same moment, wherever you are.
 
 [How each of these works, step by step →](doc/FEATURES.md#stick-to-it)
 
 ## A two-minute tour
+
+**No time to talk?** [The demo](https://taal-health.vercel.app/demo) walks you through seven stops in about two minutes: a question, a mistake, the camera, one sentence, a lighter day, a meal, and a buddy. The days are made up, and it needs no sign-in, no microphone and no camera.
 
 Open **[the squat](https://taal-health.vercel.app/try)**, answer one question about your health, and allow the microphone. Typing works too.
 
@@ -303,7 +308,7 @@ Taal grows in phases. Each part is built behind its own switch, checked, and the
 | **6. Closer to home** | A voice lent by someone at home, an evening check-in, sleep read from a watch, a reminder by phone | **Built**, in this code, opens next |
 | **7. Side by side** | Your outline beside the coach's, a whole workout led by voice, and a look back at your own movement | **Planned** |
 
-**First come people.** Today the words are checked by Sarvam's models, the rules are our own, and the camera has been tried with drawn figures. The next readers are native speakers of each language, a doctor, a dietitian and a trainer, and the next repetitions belong to real people in front of the camera.
+**First come people.** Today the words are checked by Sarvam's models, the rules are our own, and the camera has been tried with drawn figures and by one person, with four movements. The next readers are native speakers of each language, a doctor, a dietitian and a trainer, and the next repetitions belong to many more people in front of the camera.
 
 [The whole roadmap, and the ideas after it →](doc/ROADMAP.md) · [Everything still to be tested →](doc/TESTING.md#not-tested-yet)
 
@@ -335,7 +340,7 @@ Put your key in `.env`, and open http://localhost:3000/try. The pages, the body 
 
 | To see | Do this |
 |---|---|
-| Everything one person can use on the live site | In `.env`, take the `#` away in front of `CAMERA`, `WELCOME`, `REPLAN`, `AMMA`, `FRONT`, `CARD`, `PLACES`, `MEALS`, `WATCH`, `BODY`, `STORY` and `FLOWS`, and start it again |
+| Everything one person can use on the live site | In `.env`, take the `#` away in front of `CAMERA`, `TOUR`, `WELCOME`, `REPLAN`, `AMMA`, `FRONT`, `CARD`, `PLACES`, `MEALS`, `WATCH`, `BODY`, `STORY` and `FLOWS`, and start it again |
 | The buddy, notifications and moving together | Add a database and keys of your own, then `BUDDY`, `PUSH` and `TOGETHER`. The file says which keys |
 | That it all holds | `pnpm check` |
 

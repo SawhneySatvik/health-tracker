@@ -6,8 +6,14 @@ What comes next is on the [roadmap](doc/ROADMAP.md).
 
 ## 29 December 2026: the places, the plate and twenty movements
 
+**Evening**
+- A new main line in ten languages, "Be in sync with your body.", and a new picture for shared links
+- "Try the demo" on the first page: seven stops through made-up days, in ten languages, with no sign-in, microphone or camera
+- Share a little more with your buddy: today's workout, meals, hours of sleep, or how many medicines are taken. Each has its own tick, all empty at first, and can be taken back
+- Looking around in the example no longer makes the first page think that you have a day of your own
+
 **Midday**
-- The camera counts 20 movements, the squat included. In 15 of them it also says one thing to change, aloud and in ten languages. It works on its own page and in a workout, and the picture stays on your device. Tried on films of our own drawn body, and [not on real people yet](doc/TESTING.md#not-tested-yet)
+- The camera counts 20 movements, the squat included. In 15 of them it also says one thing to change, aloud and in ten languages. It works on its own page and in a workout, and the picture stays on your device. Tried on films of our own drawn body, and [by one real person, with four movements](doc/TESTING.md#not-tested-yet)
 - The first page is one story in seven scenes. You can turn the body, come closer and go through a movement by hand. Every page has the same header, with help one tap away
 
 **Night**

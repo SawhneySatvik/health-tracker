@@ -7,6 +7,7 @@ import type { PlaceName } from "@/stage";
 import { useField, type PlaceId } from "@/field";
 import front from "../../../../content/words/new/front.json";
 import story from "../../../../content/words/new/story.json";
+import tour from "../../../../content/words/new/tour.json";
 import { SWITCHES } from "@/switches";
 import { Button, ButtonLink, Help, LightSwitch, Mark } from "../../parts";
 import { useHere } from "../../home/here";
@@ -240,6 +241,8 @@ export function StoryPage({ cards }: { cards: StoryCards }) {
   const here = useHere() && SWITCHES.flows, behind = useMemo(() => ({ body, breath: () => breath.current }), [body]);
   const tryLabel = say(state === "no_microphone" ? "first.try.typing" : "first.try");
   const tryIt = state === "offline" ? <Button main disabled>{tryLabel}</Button> : <ButtonLink main href="/try">{tryLabel}</ButtonLink>;
+  /** The walk is the shorter way to see it all, and leads to the example itself at its end. */
+  const demo = sayIn(tour, language)("tour.try"), look = SWITCHES.tour ? <Link href="/demo" prefetch={false}>{demo}</Link> : <Link href="/example" prefetch={false}>{sayIn(front, language)("front.example")}</Link>;
 
   return (
     <div ref={track} data-first="" className={css.story} data-story={body ? "body" : body === null ? "films" : "waiting"} style={{ "--apart": APART } as CSSProperties}>
@@ -250,7 +253,7 @@ export function StoryPage({ cards }: { cards: StoryCards }) {
           <LightSwitch />
           {SWITCHES.flows && <Help sign />}
           {/* one tap away in every scene. The first one has them beside its button. */}
-          <span className={css.quiet} data-foot="" data-in={now > 0 || undefined}><Link href="/example" prefetch={false}>{sayIn(front, language)("front.example")}</Link><Link href="/film" prefetch={false}>{say("preview.film.link")}</Link></span>
+          <span className={css.quiet} data-foot="" data-in={now > 0 || undefined}>{look}<Link href="/film" prefetch={false}>{say("preview.film.link")}</Link></span>
           <span className={`${first.top} ${css.top}`} data-last={now === LAST || undefined} data-in={(now > 0 && (now < LAST || long[LAST])) || undefined}>{state !== "offline" && <ButtonLink main small href="/try">{tryLabel}</ButtonLink>}</span>
           {here ? <ButtonLink small href="/home" className={first.signin}>{say("home.today.go")}</ButtonLink> : <ButtonLink small href="/account" className={first.signin}>{say("first.sign_in")}</ButtonLink>}
         </header>
@@ -270,7 +273,7 @@ export function StoryPage({ cards }: { cards: StoryCards }) {
                     </p>
                   )}
                   {i === 0 && (!body || bare) && <p className="unseen">{own("story.figure")}</p>}
-                  {i === 0 && <div className={`${first.actions} ${css.ways} ${css.wide}`}>{tryIt}<Link href="/example" prefetch={false}>{sayIn(front, language)("front.example")}</Link><Link href="/film" prefetch={false}>{say("preview.film.link")}</Link></div>}
+                  {i === 0 && <div className={`${first.actions} ${css.ways} ${css.wide}`}>{tryIt}{SWITCHES.tour ? <span className={css.demo}><ButtonLink href="/demo">{demo}</ButtonLink></span> : look}<Link href="/film" prefetch={false}>{say("preview.film.link")}</Link></div>}
                   {i === 0 && <Languages className={css.languages} />}
                   {i === LAST && <><div className={`${first.actions} ${css.ways} ${css.end}`}>{tryIt}</div><small className={`${first.small} ${css.small}`}>{say("first.rhythm.small")}</small><nav className={first.foot}><PlainLinks /><Link href="/credits" prefetch={false}>{say("credits.link")}</Link></nav></>}
                 </article>

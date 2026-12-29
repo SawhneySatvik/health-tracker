@@ -40,5 +40,9 @@ export const SWITCHES = {
   flows: on(process.env.NEXT_PUBLIC_TAAL_FLOWS),
   /** The plate shows the real meal, dish by dish, and the week's meals make a shopping list. */
   meals: on(process.env.NEXT_PUBLIC_TAAL_MEALS),
+  /** Someone you really trust may see a little more of today: your workout, meals, hours of sleep, and how many medicines are taken. Each after its own tick. Needs "buddy", and the database file "closer". */
+  close: on(process.env.NEXT_PUBLIC_TAAL_CLOSE) && on(process.env.NEXT_PUBLIC_TAAL_BUDDY),
+  /** "Try the demo" on the first page: a walk through the example in seven stops. Needs "front". */
+  tour: on(process.env.NEXT_PUBLIC_TAAL_TOUR),
 };
 export type Switch = keyof typeof SWITCHES;

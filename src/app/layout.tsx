@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: en["app.about"],
   applicationName: en["app.name"],
   metadataBase: new URL("https://taal-health.vercel.app"),
-  openGraph: { type: "website", siteName: en["app.name"], images: [{ url: "/film/clock-card.jpg", width: 1200, height: 630, alt: en["app.title"] }] },
+  openGraph: { type: "website", siteName: en["app.name"], images: [{ url: "/card.jpg", width: 1200, height: 630, alt: en["app.title"] }] },
   twitter: { card: "summary_large_image" },
 };
 

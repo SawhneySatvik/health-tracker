@@ -1,4 +1,7 @@
 import { z } from "zod";
+import { SWITCHES } from "../switches.ts";
+import { DISHES_MOST, FIRST, MOVES_MOST, NUDGES, SHOWS } from "./lists.ts";
+import type * as List from "./lists.ts";
 
 // What the pages and our server say to each other about the buddy, notifications, and moving together. Safe for the browser: no server code in it.
 
@@ -10,21 +13,49 @@ const Day = z.iso.date(), Zone = z.string().min(1).max(60), When = z.iso.datetim
 export const Clock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 
 export { NAME_MOST, plainName } from "./name.ts";
+export { NUDGES, SHOWS } from "./lists.ts";
 /** As it is typed. Our server makes it plain, and refuses one with no letter in it, and one that says somebody is in danger. */
 const Typed = z.string().max(200);
 
-/** What a person may switch on, one by one, each off at first. */
-export const SHOWS = ["week", "plan", "last", "cheers"] as const;
-export const Show = z.enum(SHOWS), Shows = z.array(Show).max(SHOWS.length);
-export type Show = z.infer<typeof Show>;
+export const Show = z.enum(SHOWS as readonly [Show, ...Show[]]), Shows = z.array(Show).max(SHOWS.length);
+export type Show = List.Show;
+const Tick = z.strictObject({ show: Show, on: z.boolean() });
+/** In an invitation. The four are for somebody who is there already, so nobody finds them ticked in a link. */
+const First = z.array(z.enum(FIRST)).max(FIRST.length);
 
-/** Ready-made lines, by id. There is no free text, either way. The words are in content/words/new/nudges.json, as nudge.<id>. */
-export const NUDGES = ["go", "proud", "here", "rest", "kind", "thanks"] as const;
-export const Nudge = z.enum(NUDGES);
-export type Nudge = z.infer<typeof Nudge>;
+export const Nudge = z.enum(NUDGES as readonly [Nudge, ...Nudge[]]);
+export type Nudge = List.Nudge;
 /** Who sees the other's days may send the first list. Who shows their own may send the second. Someone who does both may send any. */
 export const TO_WHO_SHOWS: Nudge[] = ["go", "proud", "here", "rest", "kind"], TO_WHO_SEES: Nudge[] = ["thanks", "go", "proud", "here"];
 export const NUDGES_A_DAY = 3;
+
+const Id = z.string().regex(/^[a-z0-9_]{1,60}$/), Named = z.strictObject({ id: Id, name: z.string() }), some = (n: number) => z.number().int().min(0).max(n);
+/** Half hours, and nothing finer. */
+const Hours = z.number().min(0).max(24).multipleOf(0.5);
+/** Two small numbers. There is no place in it for a name, a dose, a time or which one. */
+const Meds = z.strictObject({ taken: some(99), of: z.number().int().min(1).max(99) }).refine((m) => m.taken <= m.of);
+const bySlot = <T extends z.ZodType>(of: T) => z.strictObject({ breakfast: of.optional(), lunch: of.optional(), snack: of.optional(), dinner: of.optional() });
+
+/**
+ * What the device sends of today, and only what is ticked. Ids of our own and small numbers: free text has no way in.
+ * `moves` are movements we have a card for. Null means that nothing is written down yet.
+ */
+export const Closer = z.strictObject({
+  day: Day,
+  workout: z.strictObject({ moves: z.array(Id).max(MOVES_MOST), minutes: some(1440), reps: some(9999), on: z.boolean() }).nullable().optional(),
+  meals: bySlot(z.array(Id).min(1).max(DISHES_MOST)).refine((m) => Object.values(m).flat().length <= DISHES_MOST).nullable().optional(),
+  sleep: Hours.nullable().optional(),
+  meds: Meds.nullable().optional(),
+});
+export type Closer = z.infer<typeof Closer>;
+/** The same as it is shown: the names come from our cards and our table of dishes, in the reader's language. */
+const Closely = {
+  /** `workout`: `more` counts the movements that aren't named. `on`: it is going on now. When it isn't any more, nothing says why. */
+  workout: z.strictObject({ names: z.array(z.string()).max(3), more: some(MOVES_MOST), minutes: some(1440), reps: some(9999), on: z.boolean() }).nullable().optional(),
+  meals: bySlot(z.array(Named).min(1).max(DISHES_MOST)).nullable().optional(),
+  sleep: Hours.nullable().optional(),
+  meds: Meds.nullable().optional(),
+};
 
 /**
  * Everything one person can ever see of the other. This list is the whole of it: our server builds the answer from it field by field, and an extra field stops the answer.
@@ -42,6 +73,8 @@ export const Shown = z.strictObject({
   last: z.strictObject({ id: z.string(), name: z.string() }).nullable().optional(),
   /** `cheers`: how many nudges they had in the last seven days. */
   cheers: z.number().int().min(0).optional(),
+  /** The four of today, each only when it is ticked. Null: nothing is written down yet. */
+  ...Closely,
   /** Three quiet days, and they said you may be told. Then offer the nudge `kind`, first. False says nothing. */
   quiet: z.boolean(),
 });
@@ -92,16 +125,20 @@ export const Invited = z.strictObject({ token: z.string(), standing: Standing })
 /** The device sends the last seven days whole, with today, as it knows them, and the rest days ahead. A day that is missing was neither. */
 export const Days = z.array(z.strictObject({ day: Day, what: z.enum(["moved", "rest"]) })).max(15);
 export const BuddyAsk = z.discriminatedUnion("do", [
-  z.strictObject({ do: z.literal("invite"), me: Typed, other: Typed.optional(), shows: Shows, quiet_ok: z.boolean(), language: Language, zone: Zone }),
+  z.strictObject({ do: z.literal("invite"), me: Typed, other: Typed.optional(), shows: First, quiet_ok: z.boolean(), language: Language, zone: Zone }),
   /** A new link while nobody has said yes. The old one opens nothing from then on. After the yes it is for a friend with another phone: their key ends too, and it waits for a yes again. Not for a friend with an account. */
   z.strictObject({ do: z.literal("again") }),
-  z.strictObject({ do: z.literal("change"), me: Typed.optional(), shares: z.boolean().optional(), shows: Shows.optional(), quiet_ok: z.boolean().optional() }),
-  z.strictObject({ do: z.literal("show"), days: Days, plan: z.array(Day).max(7).optional(), last: z.string().max(60).nullable().optional(), zone: Zone }),
+  z.strictObject({ do: z.literal("change"), me: Typed.optional(), shares: z.boolean().optional(), shows: Shows.optional(), quiet_ok: z.boolean().optional(),
+    /** One thing, on or off, put into what stands on our server now. It is the only way one of the four is ever switched on: a whole list from an old page can take one out, and never bring one in. */
+    tick: (SWITCHES.close ? Tick : z.never()).optional() as z.ZodOptional<typeof Tick>,
+    /** Which yes a tick for one of the four is meant for: the `until` of the pair, as the page shows it. Every yes has a new one, so a tick can't pass on to whoever comes after them. Neither of the two is there with the switch off. */
+    yes: (SWITCHES.close ? When : z.never()).optional() as z.ZodOptional<typeof When> }).refine((c) => !(c.tick && c.shows)),
+  z.strictObject({ do: z.literal("show"), days: Days, plan: z.array(Day).max(7).optional(), last: z.string().max(60).nullable().optional(), zone: Zone, /** The four of today. Refused with the switch off, as anything we don't know. */ closer: (SWITCHES.close ? Closer : z.never()).optional() as z.ZodOptional<typeof Closer> }),
   z.strictObject({ do: z.literal("nudge"), what: Nudge }),
   z.strictObject({ do: z.literal("seen"), ids: z.array(z.uuid()).min(1).max(30) }),
   z.strictObject({ do: z.literal("stop") }),
   /** Someone who has Taal takes the invitation with their own account. */
-  z.strictObject({ do: z.literal("take"), token: z.string().max(200), me: Typed, shares: z.boolean(), shows: Shows, quiet_ok: z.boolean(), zone: Zone }),
+  z.strictObject({ do: z.literal("take"), token: z.string().max(200), me: Typed, shares: z.boolean(), shows: First, quiet_ok: z.boolean(), zone: Zone }),
 ]);
 export type BuddyAsk = z.infer<typeof BuddyAsk>;
 /** `kept`: false when there is no buddy to show it to, and then nothing was written down. */
@@ -118,8 +155,8 @@ export const WithAsk = z.discriminatedUnion("do", [
 ]);
 export type WithAsk = z.infer<typeof WithAsk>;
 export const With = z.discriminatedUnion("state", [
-  /** Before the yes: who asks, and what would be seen. No day of theirs is in it. `you` is the name the person gave, `language` the one they asked in. */
-  z.strictObject({ state: z.literal("asked"), from: z.string(), you: z.string().nullable(), shows: Shows, quiet_ok: z.boolean(), language: Language, until: When }),
+  /** Before the yes: who asks, and what would be seen. No day of theirs is in it, and never one of the four, because those are only ticked for somebody who is there. `you` is the name the person gave, `language` the one they asked in. */
+  z.strictObject({ state: z.literal("asked"), from: z.string(), you: z.string().nullable(), shows: First, quiet_ok: z.boolean(), language: Language, until: When }),
   z.strictObject({ state: z.literal("on"), you: z.string().nullable(), until: When, them: Shown, ...Between }),
   /** The answer to `stop`, once. After it the link opens nothing. */
   z.strictObject({ state: z.literal("over") }),

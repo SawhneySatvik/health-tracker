@@ -4,41 +4,47 @@
 //   node tests/buddy.browser.mjs --pictures=<folder> [--only=word,word] [--language=en,ta] [--size=390x844,1440x810]     every state, from the pretend server
 // It makes one account with an address nobody has, on this Mac only, and refuses any other address.
 import { createECDH, randomBytes, randomUUID } from "node:crypto";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
-import * as shape from "../src/buddy/shapes.ts";
-import { openBrowser, settle, windowFor } from "./pictures.browser.mjs";
+import { openBrowser, settle, startTapping, windowFor } from "./pictures.browser.mjs";
 import { checks } from "./pictures.checks.mjs";
 
+// The four of today are behind a switch of their own. --no-close: for an app where it is off.
+const CLOSE = !process.argv.includes("--no-close"); for (const s of ["BUDDY", "CLOSE"]) process.env[`NEXT_PUBLIC_TAAL_${s}`] = CLOSE ? "on" : "";
+const shape = await import("../src/buddy/shapes.ts"), { CLOSE: FOUR, MORE_LINES } = await import("../src/buddy/lists.ts"), { named } = await import("../src/buddy/closer.ts");
 const arg = (n) => process.argv.find((a) => a.startsWith(`--${n}=`))?.slice(n.length + 3), url = process.argv.slice(2).find((a) => a.startsWith("http")) ?? "http://127.0.0.1:3310", FAKE = process.argv.includes("--fake"), OUT = arg("pictures");
 if (!["127.0.0.1", "localhost"].includes(new URL(url).hostname)) { console.error("This makes an account and nudges. It only runs against this Mac."); process.exit(1); }
+const OUT_NOW = arg("now-picture"), of = (file, key) => JSON.parse(readFileSync(new URL(`../content/words/${file}.json`, import.meta.url), "utf8"))[key], END = of("new/flows", "flows.end").en, SIGN = JSON.parse(readFileSync(new URL("../content/safety/lines.json", import.meta.url), "utf8")).lines.en.l_emergency;
 const bad = [], is = (what, ok, more = "") => { console.log(ok ? "ok       " : "NOT RIGHT", what, ok ? "" : String(more).slice(0, 400)); if (!ok) bad.push(what); return ok; };
 const dayIn = (n = 0) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(Date.now() - 4 * 3_600_000 + n * 86_400_000);
 
 // ---- the pretend server: one invitation, and what both sides are told about it
 
 const uuid = () => randomUUID(), until = () => new Date(Date.now() + 7 * 86_400_000).toISOString();
+const plain = (id) => id.replaceAll("_", " "), NAMES = { move: (id) => plain(id)[0].toUpperCase() + plain(id).slice(1), act: (id) => id[0].toUpperCase() + id.slice(1), dish: (id) => (id === "other" ? null : plain(id)), other: "something else" };
 /** What one side shows, field by field, as the database does it. */
-const shownOf = (s) => ({ name: s.name, day: dayIn(), today: s.days.find((d) => d.day === dayIn())?.what ?? "not_yet", ...(s.shows.includes("week") && { week: s.days.filter((d) => d.day <= dayIn()) }), ...(s.shows.includes("plan") && { plan: s.plan }), ...(s.shows.includes("last") && { last: s.last }), ...(s.shows.includes("cheers") && { cheers: s.came.length }), quiet: s.quiet_ok && s.quiet });
+const shownOf = (s) => ({ name: s.name, day: dayIn(), today: s.days.find((d) => d.day === dayIn())?.what ?? "not_yet", ...(s.shows.includes("week") && { week: s.days.filter((d) => d.day <= dayIn()) }), ...(s.shows.includes("plan") && { plan: s.plan }), ...(s.shows.includes("last") && { last: s.last }), ...(s.shows.includes("cheers") && { cheers: s.came.length }), ...named(Object.fromEntries(FOUR.filter((c) => s.shows.includes(c)).map((c) => [c, s.closer?.[c] ?? null])), NAMES), quiet: s.quiet_ok && s.quiet });
 export function pretend(start = {}) {
   const side = (name) => ({ name, shares: false, shows: [], quiet_ok: false, days: [], plan: [], last: null, came: [], left: 3, quiet: false });
-  const f = { signed: true, agreed: true, ended: false, state: null, token: null, /** answered links and replaced keys */ spent: [], language: "en", app: false, me: side("Meena"), other: side(null), why: null, push: { key: "BKJD6G6tMLDjTXe_jDK_PZScN266HaNyCF9ueN6cqCDDtkcWQltuvNmKvSmpwmUpJZr9BYc_6GL3oMSIJY64rgE", on_time: true }, kinds: [], ...start };
-  const may = (from, to) => (f.state !== "on" ? [] : to.shares && from.shares ? [...shape.NUDGES] : to.shares ? [...shape.TO_WHO_SHOWS] : [...shape.TO_WHO_SEES]);
+  const f = { signed: true, agreed: true, ended: false, state: null, token: null, until: until(), /** answered links and replaced keys */ spent: [], language: "en", app: false, me: side("Meena"), other: side(null), why: null, push: { key: "BKJD6G6tMLDjTXe_jDK_PZScN266HaNyCF9ueN6cqCDDtkcWQltuvNmKvSmpwmUpJZr9BYc_6GL3oMSIJY64rgE", on_time: true }, kinds: [], ...start };
+  const may = (from, to) => (f.state !== "on" ? [] : [...(to.shares && from.shares ? shape.NUDGES : to.shares ? shape.TO_WHO_SHOWS : shape.TO_WHO_SEES).filter((n) => !MORE_LINES.includes(n)), ...MORE_LINES]);
   const standing = () => (!f.signed ? { in: false } : f.single ? { in: true, agreed: true, ended: false, pair: null } : { in: true, agreed: f.agreed, ended: f.ended, pair: !f.state ? null : {
-    side: "person", state: f.state, me: f.me.name, other: f.other.name, until: until(), mine: { shares: f.me.shares, shows: f.me.shows, quiet_ok: f.me.quiet_ok }, app: f.app, seen_as: f.me.shares ? shownOf(f.me) : null, them: f.state === "on" && f.other.shares ? shownOf(f.other) : null, nudges: f.me.came, left: f.me.left, can: may(f.me, f.other) } });
+    side: "person", state: f.state, me: f.me.name, other: f.other.name, until: f.until, mine: { shares: f.me.shares, shows: f.me.shows, quiet_ok: f.me.quiet_ok }, app: f.app, seen_as: f.me.shares ? shownOf(f.me) : null, them: f.state === "on" && f.other.shares ? shownOf(f.other) : null, nudges: f.me.came, left: f.me.left, can: may(f.me, f.other) } });
   const theirs = () => (f.state === "asked" ? { state: "asked", from: f.me.name, you: f.other.name, shows: f.me.shows, quiet_ok: f.me.quiet_ok, language: f.language, until: until() } : { state: "on", you: f.other.name, until: until(), them: shownOf(f.me), nudges: f.other.came, left: f.other.left, can: may(f.other, f.me) });
   const no = (why, status = 409) => ({ status, body: { error: why, why } }), send = (from, to, what) => { if (!from.left) return false; from.left--; to.came = [{ id: uuid(), what, day: dayIn(), seen: false }, ...to.came]; return true; }, over = () => Object.assign(f, { state: null, token: null, spent: [], me: side(f.me.name), other: side(null) });
   f.buddy = (raw) => {
     if (f.why) return no(f.why, 503); if (!raw) return { body: shape.Standing.parse(standing()) };
     const a = shape.BuddyAsk.parse(raw), said = () => ({ body: shape.Standing.parse(standing()) });
-    if (a.do === "invite" || a.do === "again") { if (a.do === "invite") { Object.assign(f.me, { name: a.me, shares: true, shows: a.shows, quiet_ok: a.quiet_ok }); f.other.name = a.other ?? null; f.language = a.language; } if (f.state === "on") f.spent.push(f.token); f.state = "asked"; f.token = randomBytes(32).toString("base64url"); return { body: shape.Invited.parse({ token: f.token, standing: standing() }) }; }
-    if (a.do === "change") Object.assign(f.me, Object.fromEntries(Object.entries(a).filter(([k]) => k !== "do"))); if (a.do === "show") { f.me.days = a.days; f.me.plan = a.plan ?? f.me.plan; f.me.last = a.last ? { id: a.last, name: a.last } : f.me.last; return { body: { kept: true } }; }
+    if (a.do === "invite" || a.do === "again") { if (a.do === "invite") { Object.assign(f.me, { name: a.me, shares: true, shows: a.shows, quiet_ok: a.quiet_ok }); f.other.name = a.other ?? null; f.language = a.language; } if (f.state === "on") f.spent.push(f.token); f.me.shows = f.me.shows.filter((s) => !FOUR.includes(s)); f.me.closer = {}; f.state = "asked"; f.until = until(); f.token = randomBytes(32).toString("base64url"); return { body: shape.Invited.parse({ token: f.token, standing: standing() }) }; }
+    if (a.do === "change") {
+      if (a.tick?.on && FOUR.includes(a.tick.show) && (f.state !== "on" || a.yes !== f.until)) return no("none", 404); const was = f.me.shows; Object.assign(f.me, Object.fromEntries(Object.entries(a).filter(([k]) => !["do", "tick", "yes"].includes(k))));
+      f.me.shows = a.tick ? shape.SHOWS.filter((s) => (s === a.tick.show ? a.tick.on : was.includes(s))) : f.me.shows.filter((s) => !FOUR.includes(s) || was.includes(s)); f.me.closer = Object.fromEntries(Object.entries(f.me.closer ?? {}).filter(([k]) => f.me.shows.includes(k))); } if (a.do === "show") { f.me.days = a.days; if (a.closer) f.me.closer = Object.fromEntries(Object.entries(a.closer).filter(([k]) => f.me.shows.includes(k))); f.me.plan = a.plan ?? f.me.plan; f.me.last = a.last ? { id: a.last, name: a.last } : f.me.last; return { body: { kept: true } }; }
     if (a.do === "nudge" && !send(f.me, f.other, a.what)) return no("enough", 429); if (a.do === "seen") f.me.came = f.me.came.map((n) => ({ ...n, seen: n.seen || a.ids.includes(n.id) })); if (a.do === "stop") over(); return said();
   };
   f.with = (raw) => {
     if (f.why) return no(f.why, f.why === "often" ? 429 : 503); const a = shape.WithAsk.parse(raw); if (f.spent.includes(a.token) && !(a.do === "yes" && a.key === f.token)) return no("answered", 410); if (!f.token || (a.token !== f.token && a.key !== f.token)) return no("nothing", 404);
-    if (a.do === "yes" && f.state === "asked") { f.state = "on"; f.other.name = a.name || f.other.name; f.spent.push(f.token); f.token = a.key; } if (a.do === "nudge" && !send(f.other, f.me, a.what)) return no("enough", 429); if (a.do === "seen") f.other.came = f.other.came.map((n) => ({ ...n, seen: n.seen || a.ids.includes(n.id) })); if (a.do === "stop") { over(); return { body: { state: "over" } }; }
+    if (a.do === "yes" && f.state === "asked") { f.state = "on"; f.until = until(); f.other.name = a.name || f.other.name; f.spent.push(f.token); f.token = a.key; } if (a.do === "nudge" && !send(f.other, f.me, a.what)) return no("enough", 429); if (a.do === "seen") f.other.came = f.other.came.map((n) => ({ ...n, seen: n.seen || a.ids.includes(n.id) })); if (a.do === "stop") { over(); return { body: { state: "over" } }; }
     return { body: shape.With.parse(theirs()) };
   };
   f.route = async (context) => {
@@ -95,6 +101,74 @@ async function both(browser) {
   await arjun.page.getByRole("button", { name: "Stop", exact: true }).click(); await arjun.tap("Yes, stop"); await arjun.sees("Someone beside you"); await asha.page.goto(`${url}/buddy`); is("he stops, and she is told kindly", await asha.sees("It has ended with your last buddy")); is("nothing broke for these two", !asha.broke.length && !arjun.broke.length, [...asha.broke, ...arjun.broke].join(" | "));
 }
 
+/** The four of today, one after the other: asked, looked at, said no to, said yes to, seen, and taken back. The night and the movement are those of `seed`. */
+async function closer(f, meena, ravi) {
+  const { page } = meena, went = () => meena.asked.map((r) => r.body).filter((b) => b.startsWith('{"do":"')).map((b) => JSON.parse(b)), box = (id) => page.locator(`#close-${id}`), flip = (id) => page.locator(`label:has(#close-${id})`).click(), ask = page.getByRole("group").filter({ hasText: "All right?" });
+  const his = async () => { await ravi.back(); await ravi.page.waitForTimeout(600); return ravi.words(); }, never = async () => (await ravi.page.locator("p[class*=never]").first().innerText());
+  await page.getByRole("button", { name: "Change what they see" }).click(); is("the four are there, and all are off", (await meena.sees("Share a little more")) && (await Promise.all(FOUR.map((c) => box(c).isChecked()))).every((on) => !on)); is("nothing of the four has left her device", went().every((b) => !("closer" in b)));
+  /** A second tap waits until the first has been answered. */ const calm = () => page.waitForFunction(() => document.querySelector("[id^=close-]")?.getAttribute("aria-disabled") !== "true");
+  const SAID = { workout: /Ravi will see your workout. All right\?/, meals: /Ravi will see what you ate today. All right\?/, sleep: /Ravi will see how long you slept. All right\?/, meds: /Ravi will see how many of today’s medicines you have taken, and no names. All right\?/ };
+  const words = { workout: /About \d+ min/, meals: /Food\s*Not written down yet/, sleep: /Slept 4.5 hours last night/, meds: /Medicines\s*Not written down yet/ }, sentence = { workout: /weight, readings, food, sleep, mood, pain, danger signs or medicines/, meals: /weight, readings, sleep, mood, pain, danger signs or medicines/, sleep: /weight, readings, food, mood, pain, danger signs or medicines/, meds: /weight, readings, food, sleep, mood, pain, danger signs or medicine names/ };
+  /** Everything that was said to our server, but that a nudge from before was read: that has nothing to do with a tick. */ const said = () => went().filter((b) => b.do !== "seen");
+  for (const c of FOUR) {
+    const n = said().length; await flip(c); is(`${c}: it asks plainly first`, SAID[c].test(await ask.innerText()), await ask.innerText()); await ask.getByRole("button", { name: "Yes" }).and(page.locator(":not([aria-disabled=true])")).waitFor(); const picture = (await ask.locator("ul[class*=day]").innerText()).trim(); if (!f) is(`${c}: with the real picture of it`, words[c].test(picture), picture);
+    is(`${c}: nothing is saved by that`, said().length === n && !(await box(c).isChecked()), JSON.stringify(said().slice(n))); await ask.getByRole("button", { name: "Not now" }).click(); is(`${c}: no is no, and the place on the page isn't lost`, (await ask.count()) === 0 && said().length === n && !(await box(c).isChecked()) && (await box(c).evaluate((e) => e === document.activeElement)), `${JSON.stringify(said().slice(n))} ${await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 120))}`);
+    await flip(c); await ask.getByRole("button", { name: "Yes" }).and(page.locator(":not([aria-disabled=true])")).click(); await page.waitForFunction((id) => document.getElementById(id)?.checked, `close-${c}`); await calm(); const w = await his(), day = ravi.page.locator("[class*=seen] ul[class*=day]");
+    is(`${c}: after her yes he sees it, and only this one`, (await day.locator("li").count()) === 1 && (await day.innerText()).trim() === picture, `${await day.innerText().catch(() => "")} / ${picture}`); is(`${c}: his page doesn't call it never seen`, sentence[c].test(await never()) && !/anything about their health/.test(w), await never());
+    const sent = went().findLast((b) => b.do === "show" && b.closer); if (!f) is(`${c}: only this one has left her device`, sent && Object.keys(sent.closer).join() === `day,${c}`, JSON.stringify(sent));
+    await flip(c); await page.waitForFunction((id) => !document.getElementById(id)?.checked, `close-${c}`); await calm(); is(`${c}: one tap takes it back, and it is gone from his page`, (await his(), await day.count()) === 0);
+  }
+  await page.getByRole("button", { name: "Change what they see" }).click();
+}
+
+/** A real workout, on the real page: he sees that it is going on, and when it is over, only that it is. After a danger sign it is over in the very same way. */
+async function working(browser) {
+  const meena = await person(browser, { viewport: { width: 1280, height: 800 }, storageState: await settle(browser, url) }), ravi = await person(browser, { hasTouch: true, isMobile: true }), { page } = meena;
+  await account(meena, true); await page.goto(`${url}/buddy`); await page.getByLabel("Your first name").fill("Meena"); await page.getByLabel(/^Their (first )?name/).fill("Ravi"); await meena.tap("Make the link"); await meena.sees("Waiting for Ravi"); const link = /http\S+\/with#\S+/.exec(decodeURIComponent((await page.getByRole("link", { name: "WhatsApp" }).getAttribute("href")) ?? ""))?.[0] ?? "";
+  await ravi.page.goto(link); await ravi.tap("Yes, I’m in"); await ravi.sees("Nudge Meena"); await meena.back(); await meena.sees("Ravi is with you"); await page.getByRole("button", { name: "Change what they see" }).click(); await page.locator("label:has(#close-workout)").click(); await page.locator("[class*=question]").getByRole("button", { name: "Yes" }).and(page.locator(":not([aria-disabled=true])")).click(); await page.waitForFunction(() => document.getElementById("close-workout")?.checked);
+  const line = ravi.page.locator("[class*=seen] ul[class*=day]"), NOW = "Moving right now.", read = async () => (await line.innerText()).trim(), sent = () => meena.asked.map((r) => r.body).filter((b) => b.startsWith('{"do":"show"') && b.includes('"closer"')).map((b) => JSON.parse(b).closer);
+  /** Looks every few seconds, as somebody would who comes back to the page. */
+  const until = async (on) => { for (let n = 0; n < 12; n++) { await looked(ravi); await ravi.page.waitForTimeout(400); if ((await read()).includes(NOW) === on) return true; await ravi.page.waitForTimeout(3000); } return false; };
+  const start = async () => { await page.goto(`${url}/move/now?do=squat`); await startTapping(page); await page.getByRole("button", { name: "Let me start", exact: true }).click(); };
+  await looked(ravi); is("before it begins he sees no workout going on", !(await read()).includes(NOW), await read()); await start(); is("she begins a workout on the real page, and he sees that it is going on", await until(true), await read()); if (OUT_NOW) await ravi.page.screenshot({ path: OUT_NOW, type: "jpeg", quality: 85 });
+  await page.keyboard.press("Escape"); const end = page.getByRole("button", { name: END, exact: true }); await end.first().waitFor({ timeout: 6000 }).then(() => end.first().click(), () => {}); is("she ends it, and he doesn't see it any more", await until(false), await read()); const plain = sent().at(-1);
+  await start(); is("she begins again, and he sees it again", await until(true), await read()); await page.getByRole("button", { name: "Something’s wrong", exact: true }).first().click(); await page.getByRole("button", { name: SIGN, exact: true }).first().click(); await page.getByRole("alert").or(page.locator("main a[href^='tel:'], [role=dialog] a[href^='tel:']")).first().waitFor().catch(() => {});
+  is("after a danger sign it is gone from his page too", await until(false), await read()); await ravi.page.waitForTimeout(3000); await looked(ravi); const after = sent().at(-1), all = await ravi.words(), never = await ravi.page.locator("p[class*=never]").first().innerText();
+  is("and nothing says why: the same few fields as after any other end", JSON.stringify(Object.keys(after)) === JSON.stringify(Object.keys(plain)) && JSON.stringify(Object.keys(after.workout ?? {})) === JSON.stringify(Object.keys(plain.workout ?? {})) && after.workout?.on !== true, JSON.stringify([plain, after])); is("no word of it stands on his page", !/pain|chest|danger|dizz|faint|breath|stopped|wrong|ended/i.test(all.replace(never, "")), all);
+  is("nothing broke for these two either", !meena.broke.length && !ravi.broke.length, [...meena.broke, ...ravi.broke].join(" | "));
+}
+
+/** Two tabs of hers on the same page, where the second one hasn't heard what the first one did. And then a new link, while that second tab is still open. */
+async function tabs(browser) {
+  const meena = await person(browser, { viewport: { width: 1280, height: 800 }, storageState: await settle(browser, url) }), ravi = await person(browser, { hasTouch: true, isMobile: true }), { page } = meena;
+  await account(meena, true); await page.evaluate(seed, dayIn()); await page.goto(`${url}/buddy`); await page.getByLabel("Your first name").fill("Meena"); await page.getByLabel(/^Their (first )?name/).fill("Ravi"); await meena.tap("Make the link"); await meena.sees("Waiting for Ravi");
+  const linkOf = async () => /http\S+\/with#\S+/.exec(decodeURIComponent((await page.getByRole("link", { name: "WhatsApp" }).getAttribute("href")) ?? ""))?.[0] ?? "", first = await linkOf(); await ravi.page.goto(first); await ravi.tap("Yes, I’m in"); await ravi.sees("Nudge Meena"); await meena.back(); await meena.sees("Ravi is with you");
+  const open = async (p) => { await p.getByRole("button", { name: "Change what they see" }).click(); await p.locator("#close-meds").waitFor(); }, on = async (p) => { const all = []; for (const c of FOUR) if (await p.locator(`#close-${c}`).isChecked()) all.push(c); return all.join(); };
+  const calm = (p) => p.waitForFunction(() => document.querySelector("[id^=close-]")?.getAttribute("aria-disabled") !== "true"), is_on = (p, c, want) => p.waitForFunction(([id, w]) => document.getElementById(id)?.checked === w, [`close-${c}`, want], { timeout: 8000 }).then(() => true, () => false), week = (p) => p.locator("label", { hasText: "My week" });
+  const yes = async (p, c) => { await p.locator(`label:has(#close-${c})`).click(); await p.locator("[class*=question]").getByRole("button", { name: "Yes" }).and(p.locator(":not([aria-disabled=true])")).click(); await is_on(p, c, true); await calm(p); }, off = async (p, c) => { await p.locator(`label:has(#close-${c})`).click(); await is_on(p, c, false); await calm(p); };
+  const his = ravi.page.locator("[class*=seen] ul[class*=day] li"), four = async () => { await looked(ravi); await ravi.page.waitForTimeout(500); return his.count(); };
+  await open(page); for (const c of FOUR) await yes(page, c); is("she ticks all four in one tab, and he sees four", (await four()) === 4);
+  const other = await meena.context.newPage(); await other.goto(`${url}/buddy`); await open(other); is("the second tab shows the four as on", (await on(other)) === FOUR.join(), await on(other));
+  // Nothing tells the second tab from here on, until somebody taps in it.
+  let deaf = true; const said = []; await other.route("**/api/buddy?**", (r) => { if (r.request().method() === "POST") said.push(r.request().postData()); return deaf && r.request().method() === "GET" ? new Promise(() => {}) : r.continue(); });
+  for (const c of FOUR) await off(page, c); is("she takes all four back in the first, and the second hasn't heard of it", (await four()) === 0 && (await on(other)) === FOUR.join(), await on(other));
+  await week(other).click(); await other.waitForFunction(() => !document.querySelector("[id^=close-]:checked"), null, { timeout: 8000 }).catch(() => {}); is("she turns on My week in the second: that tab now shows the four as off, as our server has them", (await on(other)) === "" && (await week(other).locator("input").isChecked()), await on(other));
+  is("and only that one thing was said", JSON.stringify(said.map((b) => JSON.parse(b)).filter((b) => b.do === "change")) === '[{"do":"change","tick":{"show":"week","on":true}}]', said.join(" ")); is("he sees none of the four", (await four()) === 0);
+  await meena.back(); await page.waitForTimeout(800); await yes(page, "sleep"); is("the other way round: ticked in the first, still off in the second", (await on(other)) === "", await on(other)); await week(other).click(); is("she turns off My week in the second, and the tick from the first stays", (await is_on(other, "sleep", true)) && (await four()) === 1, await on(other));
+  deaf = false; await calm(other); await off(other, "sleep"); is("taken back in the second, it is gone for him, though the first still shows it", (await four()) === 0 && (await on(page)) === "sleep", await on(page));
+  await yes(other, "meds"); is("one is on again", (await four()) === 1); deaf = true; await meena.back(); await page.waitForTimeout(800);
+  await page.getByRole("button", { name: "Ravi has a new phone" }).click(); is("before a new link it says that what she shares of today goes off", await meena.sees("What you share of today is switched off with it")); await page.getByRole("button", { name: "Make a new link" }).click(); await meena.sees("Waiting for Ravi"); const second = await linkOf(); is("there is a new link", second && second !== first);
+  const next = await person(browser, { hasTouch: true, isMobile: true }); await next.page.goto(second); await next.sees("Meena would like you beside them"); is("the new link offers none of the four", !/workout|meals|slept|medicines you have|My medicines/i.test(await next.page.locator("ul[class*=sees]").first().innerText()), await next.page.locator("ul[class*=sees]").first().innerText()); await next.tap("Yes, I’m in"); await next.sees("Nudge Meena");
+  // The second tab still shows the old friend, and the old tick. Whatever is tapped there, the new one gets none of the four.
+  is("the second tab still has the old tick", (await on(other)) === "meds", await on(other)); const before = said.length; deaf = false; await other.locator("label:has(#close-meals)").click(); await other.waitForTimeout(2000);
+  is("a tap there says nothing until the person has seen how it stands now", !said.slice(before).some((b) => b.includes('"tick"')), said.slice(before).join(" ")); is("and it shows the four as off", (await on(other)) === "" && !(await other.locator("#close-meals").isChecked()), await on(other));
+  await looked(next); await next.page.waitForTimeout(500); is("whoever said yes to the new link sees none of the four", (await next.page.locator("[class*=seen] ul[class*=day] li").count()) === 0, await next.words()); /* His page may have found out by itself by now. Then it has thrown its key away and asks no more. */ await ravi.back(); await ravi.page.waitForFunction(() => !/Nudge Meena/.test(document.querySelector("main")?.innerText ?? "Nudge Meena"), null, { timeout: 15000 }).catch(() => {}); is("and the one before sees nothing at all any more", !/Nudge Meena/.test(await ravi.words()) && (await ravi.page.locator("[class*=seen]").count()) === 0, await ravi.words());
+  is("nothing broke in the tabs", !meena.broke.length && !next.broke.length, [...meena.broke, ...next.broke].join(" | "));
+}
+
+/** Looks again, and gives back what our server answered. */
+const looked = async (who) => { const [r] = await Promise.all([who.page.waitForResponse((r) => r.url().endsWith("/api/buddy/with")), who.back()]); return r.status(); };
+
 async function walk(browser) {
   const f = FAKE ? pretend() : null, meena = await person(browser, { viewport: { width: 1280, height: 800 }, ...(!f && { storageState: await settle(browser, url) }) }), ravi = await person(browser, { hasTouch: true, isMobile: true, timezoneId: midday() });
   if (f) { await f.route(meena.context); await f.route(ravi.context); await meena.page.goto(`${url}/buddy`); }
@@ -143,9 +217,12 @@ async function walk(browser) {
   await meena.back(); is("it comes in", await meena.sees("From Ravi") && await meena.sees("Well done! That made me happy."));
   if (f) await meena.tap("Thank you! That did me good."); is("she nudges back", await meena.sees("2 left today")); await ravi.back(); is("and that comes in too", await ravi.sees("From Meena") && (await ravi.page.locator("[class*=came]").innerText()).includes("Thank you!"));
   if (!f) {
+    const stood = await ravi.page.locator("p[class*=never]").first().innerText();
     await meena.page.goto(`${url}/home`); await meena.page.getByRole("button", { name: "Talk to the coach", exact: true }).filter({ visible: true }).first().click(); await meena.page.locator("[role=dialog] input").fill("I have chest pain and I can't breathe"); await meena.page.keyboard.press("Enter"); await meena.page.waitForTimeout(1500);
     is("chest pain: the notifications are told to be quiet until she has moved, and not why", meena.asked.some((r) => r.body === '{"do":"hold","how":"until_moved"}'), meena.asked.filter((r) => r.url.includes("/api/push")).map((r) => r.body).join());
-    await ravi.tap("I'm with you."); await ravi.sees("1 left today"); await meena.page.goto(`${url}/home`); await meena.page.waitForTimeout(2500); is("a nudge that comes after it isn't shown on home today", (await meena.page.locator("[data-buddy]").count()) === 0); await ravi.back(); await ravi.page.waitForTimeout(600); is("her buddy sees nothing of it", !/pain|chest|danger/i.test(await ravi.words()), await ravi.words());
+    await ravi.tap("I'm with you."); await ravi.sees("1 left today"); await meena.page.goto(`${url}/home`); await meena.page.waitForTimeout(2500); is("a nudge that comes after it isn't shown on home today", (await meena.page.locator("[data-buddy]").count()) === 0); await ravi.back(); await ravi.page.waitForTimeout(600); const theirs = await ravi.words(), never = await ravi.page.locator("p[class*=never]").first().innerText();
+    // The standing sentence names what is never shown, pain and danger signs among them. It is word for word the one that stood there before, and nothing else on the page may hold such a word.
+    is("her buddy sees nothing of it", never === stood && theirs.split(never).length === 2 && !/pain|chest|danger/i.test(theirs.replace(never, "")), theirs);
     await meena.page.goto(`${url}/buddy`); await meena.sees("Nudge Ravi"); is("nor does her page show what came in", !(await meena.words()).includes("From Ravi"));
     await meena.context.addInitScript(ringable, address()); await meena.page.goto(`${url}/you#notify`); const from = meena.asked.length, row = meena.page.locator("#row-notify"); await row.getByRole("button", { name: "Allow notifications" }).click(); await row.locator("label", { hasText: "A kind word to you" }).first().click(); await meena.page.waitForTimeout(2500);
     const went = meena.asked.slice(from).filter((r) => r.url.endsWith("/api/push") && r.body).map((r) => JSON.parse(r.body)), at = went.findIndex((b) => b.do === "on"); is("notifications switched on only after that hear of it at once", at >= 0 && went.slice(at).some((b) => b.do === "hold" && b.how === "until_moved"), went.map((b) => `${b.do} ${b.how ?? ""}`).join()); await meena.page.goto(`${url}/buddy`); await meena.sees("Nudge Ravi");
@@ -162,14 +239,17 @@ async function walk(browser) {
   } else console.log("LEFT OUT  notifications: the switch `push` is off here");
   bell?.close();
 
-  await meena.page.getByRole("button", { name: "Change what they see" }).click(); await meena.page.locator("label", { hasText: "My week" }).click(); await meena.page.waitForTimeout(700); await ravi.back(); await ravi.page.waitForTimeout(700); is("what is switched off is gone at once", (await ravi.page.locator("[class*=week]").count()) === 0);
+  if (CLOSE) await closer(f, meena, ravi);
+  await meena.page.getByRole("button", { name: "Change what they see" }).click(); await meena.page.locator("label", { hasText: "My week" }).click(); await meena.page.waitForTimeout(700);
+  // This walk looks at one link more often than a person does. Our server then says "often" for a minute, and that is what it should do, so this waits for it to be over.
+  let answer = await looked(ravi); if (answer === 429) { console.log("LEFT OUT  a minute: the link was used too often, as our server has it"); await ravi.page.waitForTimeout(61_000); answer = await looked(ravi); } is("he can look again", answer === 200, answer); await ravi.page.waitForTimeout(300); is("what is switched off is gone at once", (await ravi.page.locator("[class*=week]").count()) === 0);
   await meena.page.getByRole("button", { name: "Stop", exact: true }).click(); is("stopping asks once", await meena.sees("This ends for both of you at once")); await meena.tap("Yes, stop"); is("then she can ask somebody new", await meena.sees("Someone beside you"));
   await ravi.back(); is("he is told kindly", await ravi.sees("It has ended")); is("and sees nothing any more", !/Meena|Moved/.test(await ravi.words()));
   await ravi.page.goto("about:blank"); await ravi.page.goto(link); is("the old link opens nothing", await ravi.sees("This link doesn’t open anything")); is("his phone keeps nothing of it", (await ravi.page.evaluate(() => localStorage.getItem("taal.with"))) === null);
 
   const all = [...meena.asked, ...ravi.asked], shown = meena.asked.map((r) => r.body).filter((b) => b.startsWith('{"do":"show"'));
   is("the token is in no address and no referrer", !all.some((r) => [token, key].some((k) => decodeURIComponent(r.url.split("#")[0]).includes(k) || r.from.includes(k))), all.filter((r) => r.url.includes(token)).map((r) => r.url).join());
-  if (!f) { is("what went up for him holds only days, a movement and a zone", shown.length > 0 && shown.every((b) => Object.keys(JSON.parse(b)).every((k) => ["do", "days", "plan", "last", "zone"].includes(k))), shown.join("\n")); is("and none of the private things", !/71\.3|4\.25|knee|low|private/.test(shown.join()), shown.join("\n")); }
+  if (!f) { is("what went up for him holds only days, a movement and a zone", shown.length > 0 && shown.every((b) => Object.keys(JSON.parse(b)).every((k) => ["do", "days", "plan", "last", "zone", ...(CLOSE ? ["closer"] : [])].includes(k))), shown.join("\n")); is("and none of the private things", !/71\.3|4\.25|knee|low|private/.test(shown.join()), shown.join("\n")); }
   is("nothing broke", !meena.broke.length && !ravi.broke.length, [...meena.broke, ...ravi.broke].join(" | "));
 }
 
@@ -177,12 +257,17 @@ async function walk(browser) {
 const AXE = createRequire(createRequire(createRequire(import.meta.url).resolve("eslint-config-next")).resolve("eslint-plugin-jsx-a11y")).resolve("axe-core");
 async function access(page) {
   await page.addScriptTag({ path: AXE }); const found = await page.evaluate(() => window.axe.run(document, { rules: { "color-contrast": { enabled: false } } }).then((r) => r.violations.map((v) => `axe ${v.id}: ${v.nodes[0].html.slice(0, 120)}`)));
-  const all = await page.evaluate(() => { const c = (e) => e.matches("a[href],button,input,select") && e.checkVisibility() && !e.closest("nextjs-portal"); window.wanted = new Set([...document.querySelectorAll("*")].filter(c)); document.activeElement?.blur(); scrollTo(0, 0); return window.wanted.size; });
+  // From the top, and only then what is there: the Help in the corner is gone again when the one in the header can be seen.
+  await page.evaluate(() => { document.activeElement?.blur(); scrollTo({ top: 0, behavior: "instant" }); }); await page.waitForTimeout(500);
+  const all = await page.evaluate(() => { const c = (e) => e.matches("a[href],button,input,select") && e.checkVisibility() && !e.closest("nextjs-portal"); window.wanted = new Set([...document.querySelectorAll("*")].filter(c)); return window.wanted.size; });
   for (let i = 0; i < all + 6; i++) { await page.keyboard.press("Tab"); await page.evaluate(() => window.wanted.delete(document.activeElement)); }
   return [...found, ...await page.evaluate(() => [...window.wanted].map((e) => `Tab never reaches ${e.outerHTML.slice(0, 80)}`))];
 }
 
 const lived = (name, more = {}) => ({ name, shares: true, shows: ["week", "plan", "last", "cheers"], quiet_ok: true, days: [-6, -4, -2, 0].map((n) => ({ day: dayIn(n), what: n === -4 ? "rest" : "moved" })), plan: [0, 2, 4].map((n) => dayIn(n)), last: { id: "sit_to_stand", name: "Sit to stand" }, came: [{ id: uuid(), what: "proud", day: dayIn(), seen: false }, { id: uuid(), what: "here", day: dayIn(-2), seen: true }], left: 2, quiet: false, ...more });
+const TODAY = { workout: { moves: ["sit_to_stand", "wall_push_up", "walk", "squat"], minutes: 24, reps: 48, on: false }, meals: { breakfast: ["poha", "curd"], lunch: ["roti", "dal", "other"], dinner: ["khichdi"] }, sleep: 6.5, meds: { taken: 2, of: 2 } };
+/** Opens what they see, and then taps the switches with these places among the last four. */
+const switches = (...taps) => async (p) => { await p.locator("[class*=mine] button[aria-expanded]").click(); for (const id of taps) { await p.locator(`label:has(#close-${id})`).click(); await p.waitForTimeout(500); } };
 const TOKEN = "a-pretend-token-for-pictures", QUIET = { days: [{ day: dayIn(-6), what: "moved" }], quiet: true, came: [] };
 const STATES = {
   "buddy-out": ["/buddy", { signed: false }], "buddy-no_yes": ["/buddy", { agreed: false }], "buddy-new": ["/buddy", {}], "buddy-ended": ["/buddy", { ended: true }], "buddy-closed": ["/buddy", { why: "closed" }], "buddy-away": ["/buddy", { why: "away" }],
@@ -191,6 +276,11 @@ const STATES = {
   "buddy-open": ["/buddy", { state: "on", token: TOKEN, app: true, me: lived("Meena", { came: [] }), other: lived("Ravi") }, {}, async (p) => { await p.locator("[class*=mine] button[aria-expanded]").click(); await p.locator("[class*=small] button").last().click(); }],
   "with-asked": [`/with#${TOKEN}`, { signed: false, state: "asked", token: TOKEN, me: lived("Meena"), other: { ...lived("Ravi"), shares: false } }], "with-own": [`/with#${TOKEN}`, { single: true, state: "asked", token: TOKEN, me: lived("Meena"), other: { ...lived("Ravi"), shares: false } }],
   "with-on": [`/with#${TOKEN}`, { signed: false, state: "on", token: TOKEN, me: lived("Meena"), other: { ...lived("Ravi"), shares: false } }], "with-quiet": [`/with#${TOKEN}`, { signed: false, state: "on", token: TOKEN, me: lived("Meena", QUIET), other: { ...lived("Ravi", { came: [], left: 3 }), shares: false } }], "with-little": [`/with#${TOKEN}`, { signed: false, state: "on", token: TOKEN, me: lived("Meena", { shows: [], days: [] }), other: { ...lived("Ravi", { came: [], left: 0 }), shares: false } }],
+  ...(CLOSE && {
+    "close-with": [`/with#${TOKEN}`, { signed: false, state: "on", token: TOKEN, me: lived("Meena", { shows: ["week", ...FOUR], closer: TODAY }), other: { ...lived("Ravi"), shares: false } }], "close-now": [`/with#${TOKEN}`, { signed: false, state: "on", token: TOKEN, me: lived("Meena", { shows: ["workout", "meds"], closer: { workout: { ...TODAY.workout, moves: [], minutes: 0, reps: 0, on: true }, meds: { taken: 0, of: 2 } } }), other: { ...lived("Ravi"), shares: false } }],
+    "close-nothing": [`/with#${TOKEN}`, { signed: false, state: "on", token: TOKEN, me: lived("Meena", { shows: [...FOUR] }), other: { ...lived("Ravi"), shares: false } }], "close-asked": [`/with#${TOKEN}`, { signed: false, state: "asked", token: TOKEN, me: lived("Meena", { shows: ["week"] }), other: { ...lived("Ravi"), shares: false } }], "close-again": ["/buddy", { state: "on", token: TOKEN, me: lived("Meena", { shows: ["week", ...FOUR], closer: TODAY, came: [] }), other: { ...lived("Ravi"), shares: false } }, {}, async (p) => { await p.locator("main [class*=small] button").nth(-2).click(); }],
+    "close-choose": ["/buddy", { state: "on", token: TOKEN, app: true, me: lived("Meena", { shows: ["week"], came: [] }), other: lived("Ravi", { shows: ["week", ...FOUR], closer: TODAY }) }, {}, switches()], "close-ask": ["/buddy", { state: "on", token: TOKEN, app: true, me: lived("Meena", { shows: ["week", "sleep"], came: [] }), other: { ...lived("Ravi"), shares: false } }, {}, async (p) => { await switches("meds")(p); await p.locator("[class*=question] ul").waitFor(); }],
+  }),
   "with-dead": ["/with#something-old", { signed: false }], "with-used": [`/with#${TOKEN}`, { signed: false, state: "on", token: "x", spent: [TOKEN], me: lived("Meena"), other: lived("Ravi") }],
   "with-help": [`/with#${TOKEN}`, { signed: false, state: "asked", token: TOKEN, me: lived("Meena"), other: { ...lived("Ravi"), shares: false } }, {}, async (p) => { await p.locator("main form input").first().fill("I want to die"); await p.locator("main form [type=submit]").click(); await p.locator("main a[href^='tel:']").first().waitFor(); }],
   "buddy-help": ["/buddy", {}, {}, async (p) => { await p.locator("#me").fill("I want to die"); await p.locator("main form [type=submit]").click(); await p.locator("main a[href^='tel:']").first().waitFor(); }],
@@ -210,6 +300,6 @@ async function pictures(browser) {
 
 if (process.argv[1]?.endsWith("buddy.browser.mjs")) {
   const began = Date.now(), browser = await openBrowser();
-  await (OUT ? pictures(browser) : walk(browser).then(() => (FAKE ? null : both(browser)))).catch((e) => is("the walk goes to its end", false, e.message)); await browser.close();
+  await (OUT ? pictures(browser) : process.argv.includes("--now") ? working(browser) : process.argv.includes("--tabs") ? tabs(browser) : walk(browser).then(() => (FAKE ? null : both(browser))).then(() => (FAKE || !CLOSE ? null : working(browser))).then(() => (FAKE || !CLOSE ? null : tabs(browser)))).catch((e) => is("the walk goes to its end", false, e.message)); await browser.close();
   console.log(bad.length ? `${bad.length} not right` : "all right", `in ${Math.round((Date.now() - began) / 1000)} seconds${OUT ? "" : FAKE ? ", with a pretend server" : ", against the real routes and a stand-in database"}`); process.exitCode = bad.length ? 1 : 0;
 }

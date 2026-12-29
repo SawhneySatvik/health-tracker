@@ -9,7 +9,7 @@ const title = words["with.head"].en, description = words["with.about"].en;
 /** What a chat shows beside the link says no name. No search engine keeps the page, and no page after it learns where somebody came from. */
 export const metadata: Metadata = {
   title, description, robots: { index: false, follow: false }, referrer: "no-referrer",
-  openGraph: { type: "website", siteName: en["app.name"], title, description, images: [{ url: "/film/clock-card.jpg", width: 1200, height: 630, alt: en["app.title"] }] },
+  openGraph: { type: "website", siteName: en["app.name"], title, description, images: [{ url: "/card.jpg", width: 1200, height: 630, alt: en["app.title"] }] },
 };
 export default function Page() {
   if (!SWITCHES.buddy) notFound();

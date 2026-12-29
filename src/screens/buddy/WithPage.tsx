@@ -16,6 +16,7 @@ import { Asking } from "./Asking";
 import { Frame, Waiting } from "./Frame";
 import type { Found } from "./Help";
 import { MoveTogether } from "./MoveTogether";
+import { neverSees, tickedIn } from "./never";
 import { Nudges } from "./Nudges";
 import { saidOf as told, useSaid, type Said } from "./said";
 import { Seen } from "./Seen";
@@ -64,7 +65,7 @@ export function WithPage() {
           {!hush && <MoveTogether />}
           <p className={css.note} role="status">{note && words(note)}</p>
           <LinkNotify token={token()} />
-          <p className={css.never}>{say("with.chose", { name: on.them.name })}</p>
+          <p className={css.never}>{SWITCHES.close ? `${say("with.chose.only", { name: on.them.name })} ${neverSees("with", tickedIn(on.them), language)}` : say("with.chose", { name: on.them.name })}</p>
           <Stop sure={sure} busy={busy} onAsk={setSure} onStop={() => void act(stop)} />
         </>
         : at === "used" ? plain(say("with.used"), say("with.used.text"), what)
@@ -80,14 +81,14 @@ async function take(token: string, typed: string): Promise<Why | null> {
 
 /** Who asks, what a yes shows and never shows, and a no that costs nothing. */
 function Invitation({ asked, busy, note, onYes, onNo, onTake }: { asked: Extract<With, { state: "asked" }>; busy: boolean; note: Said | null; onYes: (name: string) => void; onNo: () => void; onTake: (name: string) => void }) {
-  const { say } = useMore(table), words = useSaid(), [name, setName] = useState(asked.you ?? ""), own = useOwnTaal(true);
+  const { say, language } = useMore(table), words = useSaid(), [name, setName] = useState(asked.you ?? ""), own = useOwnTaal(true);
   return (
     <>
       <h1 tabIndex={-1}>{say("with.asks", { name: asked.from })}</h1>
       <p>{say("with.asks.text")}</p>
       <h2>{say("with.see")}</h2>
       <ul className={css.sees}><li>{say("with.see.always")}</li>{asked.shows.map((s) => <li key={s}>{say(`with.see.${s}`)}</li>)}{asked.quiet_ok && <li>{say("with.see.quiet")}</li>}</ul>
-      <p className={css.never}>{say("with.never")}</p>
+      <p className={css.never}>{neverSees("with", asked.shows, language)}{SWITCHES.close && ` ${say("with.more", { name: asked.from })}`}</p>
       <form onSubmit={(e) => { e.preventDefault(); onYes(name.trim()); }}>
         <label className={form.field}><span>{say("with.name")}</span><input value={name} maxLength={NAME_MOST} autoComplete="given-name" onChange={(e) => setName(e.target.value)} /></label>
         {note && <p className={css.why} role="alert">{words(note)}</p>}

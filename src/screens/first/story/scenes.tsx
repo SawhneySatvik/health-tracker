@@ -19,7 +19,7 @@ import { useTyped } from "../demos";
 import { Safety, Squat } from "../demos.new";
 import first from "../first.module.css";
 import { useHear } from "../hear";
-import type { Line } from "../scene";
+import { HELLO, type Line } from "../scene";
 import type { Body } from "./body";
 import { breathAt } from "./path";
 import css from "./story.module.css";
@@ -36,7 +36,7 @@ const own = (key: keyof typeof story) => (language: string) => sayIn(story, lang
 
 /** A part that is switched off isn't spoken of. */
 export const STORY: readonly StoryScene[] = [
-  { id: "hello", place: "lake", title: "first.squat.title", text: own("story.hello.text"), live: { card: "squat", place: "lake", speed: 0.75 } },
+  { id: "hello", place: "lake", ...HELLO, live: { card: "squat", place: "lake", speed: 0.75 } },
   { id: "ask", place: "lunge", title: own("story.ask.title"), text: own("story.ask.text"), Demo: Ask, live: { card: "lunge", place: "gym" } },
   ...(SWITCHES.camera ? [{ id: "sees", place: "gym", title: said("front.camera.title"), text: said("front.camera.text"), Demo: Sees, live: { card: "squat", place: "gym", view: "side", beside: true } } as const] : []),
   { id: "day", place: "thali", title: own("story.day.title"), text: own("story.day.text"), Demo: Day },
