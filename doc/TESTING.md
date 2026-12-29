@@ -162,6 +162,7 @@ One Sarvam model writes a line, reads it back into English, and another says whe
 - **More than one real person in front of the camera.** One person tried four of its 20 movements on one Mac, on 29 December: the squat looked good, and it counted 10 of 10 biceps curls, 9 of 10 jumping jacks and 10 of 10 lunges. The other 16 have only seen drawn bodies. Nobody has tried it on a phone.
 - **Two real people as buddies.** Two made-up ones have done all of it, on a database like the real one. One real notification reached Chrome on a laptop with Taal closed. None has been tried on a phone.
 - **A range of real phones, Safari and Firefox, a noisy room, and a real person's voice.** In the recordings the questions are spoken by a computer voice.
+- **A voice from home, in real families.** Its tests run against a stand-in for Sarvam. It has been open since the evening of 29 December and has hardly been used with real voices. How close a copy sounds, and how soon Sarvam deletes it, is not measured.
 - **A screen reader,** used by somebody who needs one.
 - **Photos of real plates** and of real, handwritten prescriptions.
 - **The shopping list, by somebody who cooks from it.** Its amounts and names come from our own recipes, and nobody else has checked them.

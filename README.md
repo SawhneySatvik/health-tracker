@@ -32,7 +32,7 @@ Ask a question in the middle of a squat. The coach pauses, and a 3D body turns a
 | **Who it's for** | Beginners in India, 18 and over, who train at home, on their own, in the language they think in |
 | **Where it runs** | In a browser, on a phone or a laptop. It speaks **ten languages** and understands **eleven**, with Punjabi |
 | **What it costs** | Free. An account is your choice |
-| **What it's built on** | **Eleven Sarvam products**: nine are open to every visitor today, and two are built and open next |
+| **What it's built on** | **Eleven Sarvam products**: nine are open to every visitor today, one opens once you sign in, and one is built and opens next |
 | **What to try first** | [The demo](https://taal-health.vercel.app/demo): seven stops with made-up days, no microphone needed. Then [the squat](https://taal-health.vercel.app/try): interrupt it with a question |
 
 Satvik Sawhney built Taal for the Sarvam Year-End Hackathon, "Hit the Gym" track.
@@ -205,7 +205,7 @@ So you can ask anything, and the movement stays inside what the file allows. On 
 | **7. Sarvam Translate and Mayura**<br>`sarvam-translate:v1`, with `mayura:v1` as its backup<br>**Live**: doctor's page | Put your own lines into your doctor's language. Prism then checks that each one still means the same |
 | **8. Token Factory**<br>`gemma4`<br>`glm5.3-flash`<br>`clef`<br>**Live**: plate, and behind the coach | `gemma4` sees the dishes on your plate. All three step in when another model is slow |
 | **9. Cowork**<br>Taal's own connector, `/api/mcp`<br>**Live**: Sarvam Cowork | An agent asks your days, minutes and health questions, and gets back Taal's own plan |
-| **10. Content Studio**<br>`instant-voice-cloning`<br>**Built, opens next**: after a set | Someone at home lends their voice to cheer you on with five fixed lines |
+| **10. Content Studio**<br>`instant-voice-cloning`<br>**Live, new**: after a set, with an account | Someone at home lends their voice to cheer you on with five fixed lines, in English and Hindi |
 | **11. Voice Agents**<br>`web-call`<br>**Built, opens next**: evening | An evening check-in inside the app: four short questions |
 
 *Mayura and Sarvam Translate share one job, so they count as one. All model names live in one file, [`routes.ts`](packages/sarvam-router/src/routes.ts).*
@@ -235,9 +235,9 @@ flowchart TB
     direction LR
     hear["<b>Hear</b><br/>Saaras<br/>Dictate"]
     think["<b>Think and check</b><br/>Sarvam 105B<br/>Sarvam Prism<br/>Token Factory"]
-    speak["<b>Speak</b><br/>Bulbul"]
+    speak["<b>Speak</b><br/>Bulbul<br/>Content Studio"]
     read["<b>Read and write</b><br/>Document AI<br/>Translate and Mayura"]
-    next["<b>Opening next</b><br/>Content Studio<br/>Voice Agents"]
+    next["<b>Opening next</b><br/>Voice Agents"]
     hear ~~~ think ~~~ speak
     read ~~~ next
   end
@@ -307,7 +307,7 @@ Taal grows in phases. Each part is built behind its own switch, checked, and the
 | **3. The places and the plate** | Light and air in every place the body stands in, your real meal on the plate dish by dish, a shopping list from your week | **Live** |
 | **4. More for the camera** | It counts 20 movements and says one thing to change in 15 of them, on its own page and in your workout | **Live**, new |
 | **5. The story** | A first page told in seven scenes, a body you come closer to and take through a movement by hand, help one tap away on every page | **Live**, new |
-| **6. Closer to home** | A voice lent by someone at home, an evening check-in, sleep read from a watch, a reminder by phone | **Built**, in this code, opens next |
+| **6. Closer to home** | A voice lent by someone at home, an evening check-in, sleep read from a watch, a reminder by phone | The voice is **live**, new, with an account. The rest is **built**, in this code, and opens next |
 | **7. Side by side** | Your outline beside the coach's, a whole workout led by voice, and a look back at your own movement | **Planned** |
 
 **First come people.** Today the words are checked by Sarvam's models, the rules are our own, and the camera has been tried with drawn figures and by one person, with four movements. The next readers are native speakers of each language, a doctor, a dietitian and a trainer, and the next repetitions belong to many more people in front of the camera.

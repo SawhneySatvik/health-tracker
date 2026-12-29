@@ -35,13 +35,14 @@ flowchart TB
 
 **5. The story** *(29 December).* The first page told in seven scenes with the live body in them. A body you turn, come closer to and take through a movement by hand. The same header everywhere, with help one tap away. What comes next after a workout.
 
+**From phase 6: a voice from home** *(29 December, evening).* Someone at home lends their voice for five fixed lines, in English and Hindi. It needs an account, so that one tap can delete it everywhere. A few families trying it come next.
+
 ## Built, in this repository, opening next
 
-**6. Closer to home.** Each waits for something outside the code:
+**6. Closer to home.** A voice from home is live. Each of the others waits for something outside the code:
 
 | | What it waits for |
 |---|---|
-| A voice lent by someone at home | A few real people to try it with, and a last look at how the voice is deleted |
 | An evening check-in | The agent set up at Sarvam with the shortest storage there is |
 | Sleep read from a watch | A project at Google, and its review |
 | A reminder by phone | A number to call from, and a real test call. Today it only runs as practice, on a page |

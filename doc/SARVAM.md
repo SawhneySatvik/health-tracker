@@ -2,7 +2,7 @@
 
 [All docs](README.md) · [README](../README.md)
 
-Eleven Sarvam products are built into Taal. Nine are open to every visitor, and two are built and open next. For each: the model by the name the code uses, what goes in, what comes out, how long we wait, what stands in for it, what it costs, and what we measured.
+Eleven Sarvam products are built into Taal. Nine are open to every visitor, one opens once you sign in, and one is built and opens next. For each: the model by the name the code uses, what goes in, what comes out, how long we wait, what stands in for it, what it costs, and what we measured.
 
 [At a glance](#at-a-glance) · [One by one](#one-by-one) · [One door](#one-door) · [What it costs](#what-it-costs) · [What we learned](#what-we-learned-from-using-them)
 
@@ -99,7 +99,7 @@ It does three jobs, with two versions of the model.
 - **How:** Taal answers at `/api/mcp` with three tools, `plan_week`, `find_movements` and `explain_movement`. It asks no model there, and keeps nothing.
 - **Connect it:** [five steps](../cowork/README.md). **Code:** [`connector.ts`](../src/server/cowork/connector.ts)
 
-### 10. Content Studio lends a voice · *built, opens next*
+### 10. Content Studio lends a voice · *live, new, with an account*
 
 - **In:** someone at home reads a yes aloud, with a number that changes each time. That recording is the sample.
 - **Out:** five fixed lines in their voice: a hello, *one more*, *the last one*, *well done* and *time to move*. It cheers, and it never coaches.
