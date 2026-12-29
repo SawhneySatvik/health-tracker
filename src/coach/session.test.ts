@@ -5,20 +5,20 @@ import type { TurnEvent } from "@/turn";
 import type { EarEvents } from "@/voice/ears";
 import { Player, type Tick } from "@/voice/player";
 import type { Said } from "./ask";
-import { countWord, countsRep, repLine, toRecord } from "./lines";
+import { countWord, countsRep, lineOf, repLine, toRecord } from "./lines";
 import { feltOf, playOf, swapped, type Part } from "./parts";
 import { Session, type Body, type Needs, type Voice } from "./session";
 
 const file = (n: string) => readFileSync(`content/moves/${n}.yaml`, "utf8");
 const en = (id: string) => readCard(file(id), id), hi = (id: string) => speak(en(id), "hi", readWords(file(`${id}.hi`), en(id), id));
-const cards = { en: { squat: en("squat"), sit_to_stand: en("sit_to_stand"), one_arm_row: en("one_arm_row"), surya_namaskar: en("surya_namaskar") }, hi: { squat: hi("squat"), sit_to_stand: hi("sit_to_stand"), one_arm_row: hi("one_arm_row"), surya_namaskar: hi("surya_namaskar") } };
+const cards = { en: { squat: en("squat"), sit_to_stand: en("sit_to_stand"), one_arm_row: en("one_arm_row"), surya_namaskar: en("surya_namaskar"), biceps_curl: en("biceps_curl"), jumping_jack: en("jumping_jack") }, hi: { squat: hi("squat"), sit_to_stand: hi("sit_to_stand"), one_arm_row: hi("one_arm_row"), surya_namaskar: hi("surya_namaskar") } };
 
 beforeEach(() => { vi.useFakeTimers(); });
 afterEach(() => { vi.useRealTimers(); });
 
 /** The whole lesson with a real player and a made-up world: every line takes a second to say. */
-function lesson(o: Partial<Needs> & { turn?: (said: Said) => AsyncGenerator<TurnEvent>; parts?: Part[] } = {}) {
-  const ticks = new Set<(t: Tick) => void>(), said: string[] = [], asked: Parameters<Needs["ask"]>[0][] = []; let player: Player | null = null, ears!: EarEvents;
+function lesson(o: Partial<Needs> & { turn?: (said: Said) => AsyncGenerator<TurnEvent>; parts?: Part[]; /** Which sounds are on the device already. All of them, when it isn't said. */ has?: (url: string) => boolean } = {}) {
+  const ticks = new Set<(t: Tick) => void>(), said: string[] = [], fetched: string[] = [], asked: Parameters<Needs["ask"]>[0][] = []; let player: Player | null = null, ears!: EarEvents;
   const body: Body = {
     get player() { return player; }, play(card: Card, p) { player = new Player({ card, reps: p.reps, sets: p.sets ?? 1, rest: p.rest ?? 30, hold: p.hold }, (t) => ticks.forEach((f) => f(t))); },
     obey: (x) => player!.obey(x), now: () => player!.now(), onTick: (f) => { ticks.add(f); return () => void ticks.delete(f); },
@@ -28,7 +28,7 @@ function lesson(o: Partial<Needs> & { turn?: (said: Said) => AsyncGenerator<Turn
       open() {}, close() {}, duck: vi.fn(), louder: vi.fn(), saying: "", level: 0, get busy() { return until > Date.now(); }, get ahead() { return Math.max(0, until - Date.now()) / 1000; },
       add() { until = Math.max(until, Date.now()) + 500; clearTimeout(timer); timer = setTimeout(done, until - Date.now()); },
       async line(_url, words = "") { said.push(words); until = Math.max(until, Date.now()) + (words.length > 12 ? 1000 : 300); clearTimeout(timer); timer = setTimeout(done, until - Date.now()); return true; },
-      stop() { until = 0; clearTimeout(timer); },
+      ready(url) { fetched.push(url); }, stop() { until = 0; clearTimeout(timer); }, ...(o.has && { has: o.has }),
     }; return v;
   };
   const muted = vi.fn(), needs: Needs = {
@@ -38,7 +38,7 @@ function lesson(o: Partial<Needs> & { turn?: (said: Said) => AsyncGenerator<Turn
   const s = new Session(needs, o.parts ?? "squat");
   /** Lets time pass for the body, the voice and the clock together. */
   const pass = async (seconds: number, until: () => boolean = () => false) => { for (let t = 0; t < seconds * 20 && !until(); t++) { player!.step(50); s.look(); await vi.advanceTimersByTimeAsync(50); } };
-  return { s, pass, said, asked, muted, body, get ears() { return ears; }, get player() { return player!; } };
+  return { s, pass, said, fetched, asked, muted, body, get ears() { return ears; }, get player() { return player!; } };
 }
 const end: TurnEvent = { is: "end", ms: { heard: 1, first_sound: 1, all: 1 }, credits: 0 };
 const heard = (words: string, language: "en" | "hi" = "en"): TurnEvent => ({ is: "heard", words, language });
@@ -266,6 +266,36 @@ describe("with the camera on", () => {
   it("says how to stand when it can't tell, not again and again, and corrects nothing then", async () => {
     const l = lesson(); await inSet(l); l.s.sees(true); l.s.saw(f({ sees: "not_side", ready: false })); await l.pass(3); l.s.saw(f({})); l.s.saw(f({ sees: "not_side" })); await l.pass(3); expect(l.said.filter((x) => x === SIDE)).toHaveLength(1); expect(l.s.shown.eyes).toMatchObject({ blind: "not_side", cue: null });
   });
+  it("in another movement, says how its own card puts that mistake right, once, and nothing the card doesn't have", async () => {
+    const l = lesson({ parts: [{ move: "biceps_curl", reps: 4, sets: 1, rest: 10, talk: "counts" }] }), FIX = cards.en.biceps_curl.mistakes.find((m) => m.id === "elbows_forward")!.fix; await inSet(l); l.s.sees(true); l.s.saw(f({ reps: 1 }));
+    l.s.saw(f({ reps: 2, cue: "elbows_forward" })); await l.pass(3); expect(l.said.filter((x) => x === FIX)).toHaveLength(1); expect(l.s.shown.eyes).toMatchObject({ reps: 2, cue: "elbows_forward" });
+    const { length } = l.said; l.s.saw(f({ reps: 3, cue: "chest_falls" })); await l.pass(0.3); expect(l.said.slice(length).join(" ")).not.toMatch(/chest/i);
+  });
+  it("says to face the camera where the front is what it needs", async () => { const l = lesson({ parts: [{ move: "biceps_curl", reps: 4, sets: 1, rest: 10, talk: "counts" }] }); await inSet(l); l.s.sees(true); l.s.saw(f({ sees: "not_front", ready: false })); await l.pass(3); expect(l.said.filter((x) => x === lineOf("see_not_front", "en"))).toHaveLength(1); });
+  it("gets the one sentence a movement may need ready beforehand, and in a jumping jack says it without the half that can't be counted", async () => {
+    const curl = lesson({ parts: [{ move: "biceps_curl", reps: 4, sets: 1, rest: 10, talk: "counts" }] }); await inSet(curl); curl.s.sees(true); expect(curl.fetched).toContain("/lines/Bring your elbows back to your ribs."); expect(curl.fetched.filter((u) => cards.en.biceps_curl.mistakes.some((m) => u.endsWith(m.fix)))).toHaveLength(1);
+    const jack = lesson({ parts: [{ move: "jumping_jack", reps: 6, sets: 1, rest: 10, talk: "counts" }] }); await inSet(jack); jack.s.sees(true); jack.s.saw(f({ reps: 1 })); jack.s.saw(f({ reps: 2, cue: "arms_half" })); await jack.pass(3); expect(jack.said).toContain(lineOf("see_arms_half", "en")); expect(jack.said.join(" ")).not.toMatch(/keep them low/);
+  });
+  it("begins at nothing with the next movement, and says nothing of the one before", async () => {
+    const l = lesson({ parts: [{ move: "squat", reps: 2, sets: 1, rest: 5, talk: "counts" }, { move: "biceps_curl", reps: 3, sets: 1, rest: 5, talk: "counts" }] }); l.s.begin(true); l.s.arrived(); await l.pass(60, () => l.s.shown.step === "set"); l.s.sees(true); l.s.saw(f({ reps: 2, cue: "chest" }));
+    await l.pass(120, () => l.s.shown.card.id === "biceps_curl"); expect(l.s.shown.eyes).toEqual({ reps: 0, cue: null, blind: null, ready: false }); const { length } = l.said; await l.pass(60, () => l.s.shown.step === "set"); expect(l.said.slice(length)).not.toContain(CHEST);
+    l.s.saw(f({ reps: 1 })); expect(l.s.shown.eyes).toMatchObject({ reps: 1 });
+  });
+  it("tells our server the count in every movement it watches, not only in the squat", async () => {
+    const l = lesson({ parts: [{ move: "biceps_curl", reps: 4, sets: 1, rest: 10, talk: "counts" }], turn: async function* () { yield end; } }); await inSet(l); l.s.sees(true); l.s.saw(f({ reps: 2, cue: "elbows_forward" })); l.s.type("am I doing it right"); await l.pass(1); expect(l.asked[0].eyes).toEqual({ reps: 2, cue: "elbows_forward", clear: true });
+  });
+  it("a set begins at nothing after another movement was asked for in the middle of one, whatever they tried along with the showing", async () => {
+    const l = lesson({ parts: [{ move: "squat", reps: 5, sets: 1, rest: 10, talk: "full" }], turn: async function* () { yield { is: "do", order: { do: "change", to: "biceps_curl", why: "It is easy on the legs." } }; yield end; } }); await inSet(l); l.s.sees(true); l.s.saw(f({ reps: 2 })); await l.pass(1);
+    l.s.type("give me another one"); await l.pass(1); expect(l.s.shown.card.id).toBe("biceps_curl"); l.s.saw(f({ reps: 1 })); l.s.saw(f({ reps: 2 })); await l.pass(90, () => l.s.shown.step === "set"); expect(l.s.shown.step).toBe("set"); expect(l.s.shown.eyes).toMatchObject({ reps: 0 }); l.s.saw(f({ reps: 3 })); expect(l.s.shown.eyes).toMatchObject({ reps: 1 });
+  });
+  it("counts the other side from nothing, as the lesson does", async () => {
+    const l = lesson({ parts: [{ move: "one_arm_row", reps: 3, sets: 1, rest: 10, talk: "counts" }] }); await inSet(l); l.s.sees(true); const { side } = l.s.shown; l.s.saw(f({ reps: 3 })); expect(l.s.shown.eyes).toMatchObject({ reps: 3 }); await l.pass(90, () => l.s.shown.side !== side && l.s.shown.eyes?.reps === 0); expect(l.s.shown.step).toBe("set"); expect(l.s.shown.eyes).toMatchObject({ reps: 0 }); l.s.saw(f({ reps: 4 })); expect(l.s.shown.eyes).toMatchObject({ reps: 1 });
+  });
+  it("a correction whose sound isn't there doesn't take the count's place", async () => {
+    const l = lesson({ parts: [{ move: "biceps_curl", reps: 6, sets: 1, rest: 10, talk: "counts" }], has: () => false }), FIX = cards.en.biceps_curl.mistakes.find((m) => m.id === "elbows_forward")!.fix; await inSet(l); l.s.sees(true); l.s.saw(f({ reps: 1 })); const { length } = l.said; l.s.saw(f({ reps: 2, cue: "elbows_forward" })); await l.pass(3);
+    expect(l.said).not.toContain(FIX); expect(l.said.length).toBeGreaterThan(length); expect(l.s.shown.eyes).toMatchObject({ cue: "elbows_forward" });
+  });
+  it("shows that only part of the way was gone, and never says it aloud", async () => { const l = lesson({ parts: [{ move: "biceps_curl", reps: 4, sets: 1, rest: 10, talk: "counts" }] }); await inSet(l); l.s.sees(true); l.s.saw(f({ half: true })); expect(l.s.shown.eyes).toMatchObject({ reps: 0, half: true }); l.s.saw(f({ reps: 1 })); expect(l.s.shown.eyes).not.toHaveProperty("half"); });
   it("tells our server the count and the one thing, and only while it is on", async () => {
     const l = lesson({ turn: async function* () { yield end; } }); await inSet(l); l.s.type("why do my heels lift"); await l.pass(1); expect(l.asked[0]).not.toHaveProperty("eyes");
     l.s.sees(true); l.s.saw(f({ reps: 2, cue: "lower" })); l.s.type("am I low enough"); await l.pass(1); expect(l.asked[1].eyes).toEqual({ reps: 2, cue: "lower", clear: true }); l.s.sees(false); l.s.type("and now"); await l.pass(1); expect(l.asked[2]).not.toHaveProperty("eyes");

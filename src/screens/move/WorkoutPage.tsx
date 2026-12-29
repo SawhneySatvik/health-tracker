@@ -25,7 +25,7 @@ import { Button, ButtonLink, Header, WhyThis } from "../parts";
 import { dayWords } from "../progress/dates";
 import { FIRST_LOOK } from "../setup/PersonStep";
 import { orEnglish } from "../shell/languages";
-import { useMore } from "../shell/more";
+import { sayIn, useMore } from "../shell/more";
 import { useAwake } from "../shell/useAwake";
 import { usePieces } from "../shell/usePieces";
 import { show, useClear, useStage } from "../shell/useStage";
@@ -33,6 +33,8 @@ import { Unopened } from "../shell/Unopened";
 import { useWords, type Say, type WordKey } from "../shell/words";
 import { cardName, dayMinutes, reasons, wordsOf } from "../week/words";
 import { useEyes } from "../sight/useEyes";
+import { canWatch } from "@/sight/plans";
+import seen from "../../../content/words/new/watch.json";
 import css from "./move.module.css";
 import { WatchOnly } from "../example/WatchOnly";
 import { DoAgain, EasyTitle } from "./Again";
@@ -115,7 +117,7 @@ export function WorkoutPage() {
   /** On, and out for today, stand side by side while it waits. */
   const out = lesson && shown && !signs && wayOut(shown, lesson.few) ? tryOf("end", say, more("flows.end")) : null;
   // Where the button for the camera would stand, said once: with the greeting, before a movement is shown. On a small phone it would lift the panel over the body.
-  const aside = SWITCHES.flows && SWITCHES.camera && go && !signs && shown?.part === 1 && shown.step === "hello" && begun?.parts.every((p) => p.move !== "squat") && begun.parts.some((p) => find(p.move)?.group !== "breath") ? more("flows.watch.only") : undefined;
+  const aside = SWITCHES.flows && SWITCHES.camera && go && !signs && shown?.part === 1 && shown.step === "hello" && begun?.parts.every((p) => !canWatch(p.move)) && begun.parts.some((p) => find(p.move)?.group !== "breath") ? (SWITCHES.watch ? sayIn(seen, language)("watch.none") : more("flows.watch.only")) : undefined;
   const tries = ((): CoachTry[] => {
     if (!shown || shown.state === "danger" || shown.step === "done") return [];
     if (signs) return signTries(language, say("try.go.back"));

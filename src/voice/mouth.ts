@@ -54,6 +54,7 @@ export class Mouth {
     if (!b || mine !== this.turn) return false;
     this.saying = words; this.lay(b, url); return true;
   }
+  has(url: string) { return this.here.has(url); }
   ready(url: string): Promise<AudioBuffer | null> {
     if (!this.lines.has(url)) this.lines.set(url, fetch(url).then(async (r) => (r.ok ? await this.context!.decodeAudioData(await r.arrayBuffer()) : null)).then((b) => { if (b) this.here.add(url); else this.lines.delete(url); return b; }).catch(() => { this.lines.delete(url); return null; }));
     return this.lines.get(url)!;

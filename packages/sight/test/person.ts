@@ -18,6 +18,7 @@ export const dice = (seed: number) => () => { seed = (seed * 1_664_525 + 1_013_9
 
 export function person(at: number, pose: Pose, { shake = 0, roll = () => 0.5 }: { shake?: number; roll?: () => number } = {}): Picture {
   const { bend, lean, turned = 0, faces = "right", tall = 0.72, x = 0.5, floor = 0.9, built = GROWN } = pose, size = tall * H, ahead = faces === "right" ? 1 : -1;
+  // It has no arms: the squat doesn't look at them.
   // From the foot up, in parts of a body's height: how far forward and how high each joint is.
   const shin = rad(bend * 0.28), thigh = rad(bend * 0.72), trunk = rad(lean), knee = [built.shin * Math.sin(shin), 0.04 + built.shin * Math.cos(shin)], hip = [knee[0] - built.thigh * Math.sin(thigh), knee[1] + built.thigh * Math.cos(thigh)], shoulder = [hip[0] + built.trunk * Math.sin(trunk), hip[1] + built.trunk * Math.cos(trunk)];
   const joints: Record<string, number[]> = { ankle: [0, 0.04], toe: [0.13, 0.01], knee, hip, shoulder, ear: [shoulder[0] + 0.03, shoulder[1] + built.neck], nose: [shoulder[0] + 0.09, shoulder[1] + 0.1] };
@@ -28,7 +29,7 @@ export function person(at: number, pose: Pose, { shake = 0, roll = () => 0.5 }: 
     points[i] = { x: x + (across * size + off()) / W, y: floor - (up * size + off()) / H, z: -out * Math.cos(rad(turned)), visibility: surely };
     world[i] = { x: across * 1.7, y: -up * 1.7, z: -out * Math.cos(rad(turned)) * 1.7, visibility: surely };
   };
-  for (const side of ["left", "right"] as const) for (const [name, i] of Object.entries(JOINTS[side])) put(i, joints[name], (name === "shoulder" ? 0.11 : 0.06) * (side === near ? 1 : -1), side === near ? 0.95 : name === "knee" ? 0.35 : 0.6);
+  for (const side of ["left", "right"] as const) for (const [name, i] of Object.entries(JOINTS[side])) if (joints[name]) put(i, joints[name], (name === "shoulder" ? 0.11 : 0.06) * (side === near ? 1 : -1), side === near ? 0.95 : name === "knee" ? 0.35 : 0.6);
   put(0, joints.nose, 0, 0.99);
   return { at, width: W, height: H, points, world };
 }

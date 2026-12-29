@@ -4,6 +4,7 @@
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { linesFor, taught, toRecord, type Taught } from "../src/coach/lines.ts";
+import { tipsOf } from "../src/coach/tips.ts";
 import { rowOf } from "../packages/rules/src/index.ts";
 import { OPEN_MOVES } from "../src/screens/shell/preview.ts";
 import { card } from "../src/server/cards.ts";
@@ -18,7 +19,7 @@ console.log = ((say) => (...a: unknown[]) => { if (!String(a[0]).startsWith("{")
 for (const l of rest.filter((x) => taught(x as Language)) as Taught[]) {
   const dir = `public/lines/${l}`, index = `${dir}/index.json`, kept: Record<string, string> = existsSync(index) ? JSON.parse(readFileSync(index, "utf8")) : {};
   const cards = MOVES.map((id) => card(id, l)!), lesson = (id: string) => { const long = rowOf(id)?.seconds?.[0]; return { sets: 1, ...(long ? { seconds: long } : { reps: REPS }) }; };
-  const all = [...new Set([...toRecord(cards, l, REPS), ...cards.flatMap((c) => linesFor(c, lesson(c.id), l))])], name = (w: string) => `${createHash("sha256").update(`${VOICE[l]}:${w}`).digest("hex").slice(0, 12)}.mp3`;
+  const all = [...new Set([...toRecord(cards, l, REPS), ...cards.flatMap((c) => [...linesFor(c, lesson(c.id), l), ...tipsOf(c, l)])])], name = (w: string) => `${createHash("sha256").update(`${VOICE[l]}:${w}`).digest("hex").slice(0, 12)}.mp3`;
   const missing = all.filter((w) => kept[w] !== name(w) || !existsSync(`${dir}/${name(w)}`)), size = missing.join("").length;
   console.log(`${l}: ${all.length} lines, ${missing.length} to record, ${size} characters, about ${(size * 0.002).toFixed(2)} credits`);
   if (what !== "make") continue;

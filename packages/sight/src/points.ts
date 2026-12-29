@@ -17,13 +17,17 @@ export type Spot = readonly [x: number, y: number];
 export const NOSE = 0;
 /** Where each joint is among the 33. */
 export const JOINTS = {
-  left: { ear: 7, shoulder: 11, hip: 23, knee: 25, ankle: 27, toe: 31 },
-  right: { ear: 8, shoulder: 12, hip: 24, knee: 26, ankle: 28, toe: 32 },
+  left: { ear: 7, shoulder: 11, elbow: 13, wrist: 15, hip: 23, knee: 25, ankle: 27, toe: 31 },
+  right: { ear: 8, shoulder: 12, elbow: 14, wrist: 16, hip: 24, knee: 26, ankle: 28, toe: 32 },
 } as const satisfies Record<Side, Record<string, number>>;
 
 const degrees = (r: number) => (r * 180) / Math.PI;
 export const far = (a: Spot, b: Spot) => Math.hypot(a[0] - b[0], a[1] - b[1]);
 export const middle = (all: readonly number[]) => { const s = [...all].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+/** As many pictures of somebody keeping still as it takes to know how they stand. */
+export const ENOUGH = 5;
+/** The pictures of the last so many milliseconds. A slow phone finds four in a second, and would never have enough: there the last few count, for up to twice as long. They have to be just as steady. */
+export const lately = <T extends { at: number }>(all: readonly T[], ms: number): T[] => { const now = all.at(-1)!.at; return all.filter((x, i) => now - x.at <= ms || (all.length - i <= ENOUGH && now - x.at <= 2 * ms)); };
 
 /** A point in the picture's own pixels. */
 export const spot = (p: Picture, joint: number): Spot => [p.points[joint].x * p.width, p.points[joint].y * p.height];

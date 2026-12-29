@@ -78,7 +78,7 @@ HOW YOU SPEAK
 
 /** Two of the rules above aren't true while the camera on their device counts along. Everybody else gets them unchanged, so what was tried out with them still holds. */
 const RULES: [string, string][] = [
-  [`- You cannot see or feel the person. Never say or hint that you can.`, `- You get no picture of the person, and you can't feel what they feel. A small program on their own device watches the squat and tells you only what stands under THE CAMERA. Say nothing about how they move beyond that. Never say that you can't see them.`],
+  [`- You cannot see or feel the person. Never say or hint that you can.`, `- You get no picture of the person, and you can't feel what they feel. A small program on their own device watches this movement and tells you only what stands under THE CAMERA. Say nothing about how they move beyond that. Never say that you can't see them.`],
   [`When they wonder if they are doing it right. You can't see them, so ask.`, `When they wonder if they are doing it right and THE CAMERA noticed nothing. If it did, say that instead.`],
 ];
 export const WATCHED = RULES.reduce((all, [was, now]) => all.replace(was, now), HOW);
@@ -127,7 +127,7 @@ export function about(b: Brief): string {
   return `THE PERSON
 ${line("Name", b.name)}Language: ${LANGUAGE[b.language]}
 ${line("Goal", b.goal)}${line("Be careful about", b.careful.join("; "))}${line("Worth knowing", b.facts.slice(0, 12).join("; "))}${line("Today", b.today.join("; "))}${line("Earlier in this talk", b.note)}
-${nowText(b)}${b.eyes ? eyesText(b.eyes, b.language) : ""}`;
+${nowText(b)}${b.eyes ? eyesText(b.eyes, b.language, b.card) : ""}`;
 }
 
 /** Fixed parts first, changing parts last, so that as much as possible is cached. */

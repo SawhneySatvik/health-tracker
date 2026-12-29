@@ -6,6 +6,8 @@ import { useField, type Field } from "@/field";
 import type { LiveStage, PlaceName } from "@/stage";
 import { useLight } from "./light";
 
+/** Whoever shows the movements when nobody has chosen yet. */
+export const WHO: Person = { shape: "woman", height_cm: 162, build: 0.45, muscle: 0.6, curves: 0.5, skin: "brown", hair: "bun-black", wear: "clay" };
 export type StageState = "loading" | "ready" | "missing";
 /** What the field shows now, a body or a plate. Only its own page may take it away. */
 type Shown = Pick<LiveStage, "live" | "close">;

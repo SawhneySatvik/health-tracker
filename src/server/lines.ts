@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { everyLine, type Taught } from "@/coach/lines.ts";
+import { tipsOf } from "@/coach/tips.ts";
 import { cards } from "./cards.ts";
 import { BACKUP, VOICE } from "./coach/voices.ts";
 import { router } from "./router.ts";
@@ -11,7 +12,7 @@ const known = new Map<Taught, Set<string>>();
 /** Only words we wrote ourselves can be asked for here, so nobody can make the coach say theirs. */
 export function isOurs(words: string, l: Taught): boolean {
   let all = known.get(l);
-  if (!all) { all = everyLine(cards(l), l); if (process.env.NODE_ENV === "production") known.set(l, all); }
+  if (!all) { all = new Set([...everyLine(cards(l), l), ...cards(l).flatMap((c) => tipsOf(c, l))]); if (process.env.NODE_ENV === "production") known.set(l, all); }
   return all.has(words);
 }
 

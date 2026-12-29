@@ -1,6 +1,6 @@
-import { Squats, type Point } from "@taal/sight";
+import { Reps, Squats, type Point } from "@taal/sight";
 import { onlyHome } from "./home";
-import type { Ask, Chip, Tell } from "./talk";
+import type { Ask, Chip, Count, Tell } from "./talk";
 
 /** The little we use of @mediapipe/tasks-vision 1.5.0. */
 interface Found { landmarks: Point[][]; worldLandmarks: Point[][] }
@@ -11,7 +11,7 @@ interface Library {
 }
 
 const here = self as unknown as { postMessage(m: Tell): void; onmessage: ((e: MessageEvent<Ask>) => void) | null };
-let finder: Finder | null = null, counter = new Squats(), last = 0, people = 2, bad = 0;
+let finder: Finder | null = null, counter: Squats | Reps = new Squats(), last = 0, people = 2, bad = 0;
 /** The finder wants whole milliseconds that only go forward. */
 const look = (picture: ImageBitmap | OffscreenCanvas, at: number) => finder!.detectForVideo(picture, (last = Math.max(last + 1, Math.round(at))));
 
@@ -22,7 +22,11 @@ async function warm(home: string) {
   look(empty, 4); body?.close();
 }
 
-async function open({ home, chip, depthAllowed }: Extract<Ask, { do: "open" }>) {
+/** One counter for each movement. What the last one knew of how somebody stood goes with it. */
+let which = 0;
+const count = ({ plan, depthAllowed, n }: Count & { n: number }) => { which = n; counter = plan ? new Reps(plan) : new Squats({ depthAllowed }); };
+
+async function open({ home, chip }: Extract<Ask, { do: "open" }>) {
   onlyHome(self as never, home, (where) => here.postMessage({ is: "refused", where }));
   // Both ways of working need WebGL here. Better to know before nine megabytes are fetched.
   if (typeof OffscreenCanvas === "undefined" || !new OffscreenCanvas(1, 1).getContext("webgl2")) return here.postMessage({ is: "failed", why: "unsupported" });
@@ -34,7 +38,6 @@ async function open({ home, chip, depthAllowed }: Extract<Ask, { do: "open" }>) 
   } catch { return here.postMessage({ is: "failed", why: "no_signal" }); }
   finder = await library.PoseLandmarker.createFromOptions(await library.FilesetResolver.forVisionTasks(folder, true), { baseOptions: { modelAssetBuffer: model, delegate: chip }, runningMode: "VIDEO", numPoses: people });
   await warm(home);
-  counter = new Squats({ depthAllowed });
   here.postMessage({ is: "ready" });
 }
 
@@ -46,14 +49,15 @@ async function why(e: unknown, home: string): Promise<"unsupported" | "no_signal
 
 here.onmessage = async ({ data }) => {
   if (data.do === "open") return void open(data).catch(async (e: unknown) => here.postMessage({ is: "failed", why: await why(e, data.home) }));
+  if (data.do === "count") return count(data);
   const { picture, at } = data, begun = performance.now(), { width, height } = picture;
   let found: Found = { landmarks: [], worldLandmarks: [] };
   try { found = look(picture, at + 10); bad = 0; } catch (e) { console.warn("A picture couldn't be read", e); bad++; }
   picture.close();
   // One can go wrong. When none can be read any more, that is said, and not "there is no one".
   if (bad > 9) return here.postMessage({ is: "failed", why: "unsupported" });
-  const fact = counter.look({ at, width, height, points: found.landmarks[0] ?? [], world: found.worldLandmarks[0], people: found.landmarks.length });
+  const n = which, fact = counter.look({ at, width, height, points: found.landmarks[0] ?? [], world: found.worldLandmarks[0], people: found.landmarks.length });
   // Until it counts it looks for a second person, to be able to say "one at a time". Then it stays with the one it has: that is quicker, and the finder steadies the points by itself.
   if (people !== (fact.ready ? 1 : 2)) await finder!.setOptions({ numPoses: (people = fact.ready ? 1 : 2) }).catch(() => {});
-  here.postMessage({ is: "seen", fact, ms: performance.now() - begun });
+  here.postMessage({ is: "seen", n, fact, ms: performance.now() - begun });
 };

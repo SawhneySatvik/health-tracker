@@ -1,6 +1,6 @@
 "use client";
 import type { Fact } from "@taal/sight";
-import type { Ask, Chip, Tell } from "./talk";
+import type { Ask, Chip, Count, Tell } from "./talk";
 
 /**
  * `asking`: the browser asks about the camera. `loading`: the camera is on, and the body finder is being fetched. `watching`: it counts.
@@ -8,11 +8,9 @@ import type { Ask, Chip, Tell } from "./talk";
  * `bad_film` when the chosen file can't be played here, which says nothing about the camera, `ended` when a film is over, and `stopped` by a tap, a hidden page or a camera that went away.
  */
 export type WatchState = "asking" | "loading" | "watching" | "refused" | "no_camera" | "unsupported" | "no_signal" | "bad_film" | "ended" | "stopped";
-export interface Watch {
+export interface Watch extends Count {
   /** The camera, or a film from this device. */
   source: "camera" | Blob;
-  /** How far this person's plan lets their knees bend, in the squat card's degrees. Leave it out and nobody is ever asked to go lower. */
-  depthAllowed?: number;
   /** Where the person can see themselves. Without one, nothing is shown. */
   video?: HTMLVideoElement;
   /** Only when something in it has changed. */
@@ -28,14 +26,16 @@ const WIDE = 640;
 const CAMERA: MediaStreamConstraints = { audio: false, video: { facingMode: "user", width: { ideal: WIDE }, height: { ideal: 480 }, frameRate: { ideal: 30 }, resizeMode: "none" } as MediaTrackConstraints };
 
 /**
- * Watches one person squat, on this device only. Call it from a tap, because the browser asks about the camera then.
+ * Watches one person move, on this device only. Call it from a tap, because the browser asks about the camera then.
  * No picture is kept, recorded or sent. `stop` turns the camera off at once and may be called at any time, also twice.
+ * `plan` says which movement. Without one it is the squat, and `depthAllowed` is how far this person's plan lets their knees bend, in that card's degrees: leave it out and nobody is ever asked to go lower.
+ * `count` goes on with another movement, from nothing, and the camera stays as it is.
  *
- *   const watching = watchSquat({ source: "camera", video, onState, onFact: ({ reps, depth, cue, sees, ready }) => ... });
+ *   const watching = watch({ source: "camera", video, onState, onFact: ({ reps, depth, cue, sees, ready }) => ... });
  *   watching.stop();
  */
-export function watchSquat({ source, depthAllowed, video = document.createElement("video"), onFact, onState, onPace }: Watch): { stop(): void } {
-  let over = false, stream: MediaStream | null = null, film: string | null = null, worker: Worker | null = null, busy = true, begun = false, fact: Fact | null = null;
+export function watch({ source, plan, depthAllowed, video = document.createElement("video"), onFact, onState, onPace }: Watch): { stop(): void; count(what: Count): void } {
+  let over = false, stream: MediaStream | null = null, film: string | null = null, worker: Worker | null = null, busy = true, begun = false, fact: Fact | null = null, what: Count = { plan, depthAllowed }, n = 0;
   const till = new AbortController(), { signal } = till, times: { at: number; ms: number }[] = [], refused: string[] = [];
 
   const end = (state: WatchState) => {
@@ -78,10 +78,12 @@ export function watchSquat({ source, depthAllowed, video = document.createElemen
       if (data.is === "ready") { begun = true; onState("watching"); next(); if (film) void video.play().catch(() => end("bad_film")); return; }
       const now = performance.now(); times.push({ at: now, ms: data.ms }); while (now - times[0].at > 2_000) times.shift();
       onPace?.({ perSecond: times.length > 1 ? (times.length - 1) / ((now - times[0].at) / 1000) : 0, ms: times.map((t) => t.ms).sort((a, b) => a - b)[times.length >> 1], refused });
-      const same = fact && (["reps", "depth", "cue", "sees", "ready", "anew"] as const).every((k) => fact![k] === data.fact[k]);
+      // It was still about the movement before.
+      if (data.n !== n) return;
+      const same = fact && (Object.keys({ ...fact, ...data.fact }) as (keyof Fact)[]).every((k) => fact![k] === data.fact[k]);
       if (!same) onFact((fact = data.fact));
     };
-    ask({ do: "open", home: location.origin, chip, depthAllowed });
+    ask({ do: "count", n, ...what }); ask({ do: "open", home: location.origin, chip });
   };
 
   /** The last picture of a film may still be looked at. */
@@ -109,5 +111,5 @@ export function watchSquat({ source, depthAllowed, video = document.createElemen
     }
     onState("loading"); start("GPU");
   })();
-  return { stop };
+  return { stop, count(next) { what = next; fact = null; ask({ do: "count", n: ++n, ...next }); } };
 }

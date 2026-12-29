@@ -75,7 +75,7 @@ export function voices(caller: Caller, brief: Brief): Voices {
       yield { credits: trace.credits };
       const call = value.calls[0], did = answered(call, value.text, words, brief.card);
       if (did.order) yield { order: did.order };
-      yield { text: brief.eyes ? notBlind(did.words, brief.language) : did.words };
+      yield { text: brief.eyes ? notBlind(did.words, brief.language, brief.card) : did.words };
     },
     speak: (words, language, u) => speak(caller, words, language, u),
   };

@@ -30,7 +30,7 @@ export const ways = (on: Switches): { row: PrivacyKey; device: Is; sarvam: Is; a
   ...(on.amma ? [{ row: "privacy.row.amma", device: "kept", sarvam: "never", account: "never" } as const] : []),
 ];
 /** The switches whose part this page speaks of. A new one has to be thought about here, or the test stops the build. */
-export const PRIVACY_KNOWS: Switch[] = ["camera", "amma", "buddy", "push", "together", "card", "welcome", "replan", "front", "body", "story", "flows", "places", "meals"];
+export const PRIVACY_KNOWS: Switch[] = ["camera", "amma", "buddy", "push", "together", "card", "welcome", "replan", "front", "body", "story", "flows", "places", "meals", "watch"];
 /** Not spoken of yet, so they can't go live before they are. */
 export const PRIVACY_OWES: Switch[] = ["sleep", "ring"];
 
@@ -50,20 +50,20 @@ export const safetyParts = (on: Switches): Section<SafetyKey>[] => [
   { title: "safety.misses", lines: ["safety.misses.1", "safety.misses.2", "safety.misses.3"] },
   { title: "safety.not", lines: ["safety.not.1", "safety.not.2", "safety.not.3", "safety.not.4"] },
   { title: "safety.before", lines: ["safety.before.1", "safety.before.2", "safety.before.3", "safety.before.4"] },
-  ...(on.camera ? [{ title: "safety.camera", lines: ["safety.camera.1", "safety.camera.2"] } as Section<SafetyKey>] : []),
+  ...(on.camera ? [{ title: "safety.camera", lines: ["safety.camera.1", on.watch ? "safety.camera.more" : "safety.camera.2"] } as Section<SafetyKey>] : []),
 ];
 export const ABOUT_PARTS: Section<AboutKey>[] = [
   { title: "about.problem", lines: ["about.problem.1"] }, { title: "about.who", lines: ["about.who.1"] }, { title: "about.new", lines: ["about.new.1", "about.new.2"] },
   { title: "about.made", lines: ["about.made.1"] }, { title: "about.report", lines: ["about.report.1", "about.report.2"] },
 ];
 
-export interface Feature { id: string; href: string; /** Asks for setup first. */ after?: boolean; count?: keyof Counts }
+export interface Feature { id: string; href: string; /** Which words it goes by, where they aren't those of its name. */ says?: string; /** Asks for setup first. */ after?: boolean; count?: keyof Counts }
 /** Only what is open in this build. */
 export const featuresOf = (on: Switches): Feature[] => [
-  { id: "lesson", href: "/try" }, ...(on.camera ? [{ id: "camera", href: "/try" }] : []), { id: "library", href: "/move", count: "moves" },
+  { id: "lesson", href: "/try" }, ...(on.camera ? [on.watch ? { id: "camera", says: "watch", href: "/sight" } : { id: "camera", href: "/try" }] : []), { id: "library", href: "/move", count: "moves" },
   { id: "week", href: "/setup" }, { id: "home", href: "/home", after: true }, { id: "meals", href: "/meals", after: true, count: "dishes" },
   { id: "plate", href: "/plate", after: true }, { id: "pain", href: "/pain" }, { id: "calm", href: "/calm" },
   { id: "mind", href: "/home", after: true }, { id: "paper", href: "/setup" }, { id: "doctor", href: "/doctor", count: "doctor" },
   { id: "catchup", href: "/home?catchup", after: true }, ...(on.buddy ? [{ id: "buddy", href: "/buddy" }] : []), ...(on.card ? [{ id: "card", href: "/card", after: true }] : []), ...(on.front ? [{ id: "example", href: "/example" }] : []),
 ];
-export const nameOf = (f: Feature) => `features.${f.id}` as FeatureKey, textOf = (f: Feature) => `features.${f.id}.text` as FeatureKey;
+export const nameOf = (f: Feature) => `features.${f.says ?? f.id}` as FeatureKey, textOf = (f: Feature) => `features.${f.says ?? f.id}.text` as FeatureKey;

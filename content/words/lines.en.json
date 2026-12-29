@@ -58,7 +58,9 @@
     "see_chest": "Keep your chest up.",
     "see_lower": "Go a little lower.",
     "see_cut_off": "Step back, until your head and feet are in the picture.",
-    "see_not_side": "Turn your side to me."
+    "see_not_side": "Turn your side to me.",
+    "see_not_front": "Turn to face me.",
+    "see_arms_half": "Reach up over your head."
   },
   "setup": {
     "goal": "What would you like more of? Moving most days, getting stronger, losing weight slowly, calm and sleep, or looking after a condition?",

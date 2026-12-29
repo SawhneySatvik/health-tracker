@@ -1,7 +1,7 @@
 import type { Fact } from "@taal/sight";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Tell } from "./talk";
-import { watchSquat, type WatchState } from "./watch";
+import { watch, type WatchState } from "./watch";
 
 /** A film as the browser gives it: the test says when it is read, and when it can't be. */
 class Film extends EventTarget {
@@ -16,7 +16,7 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 async function watching(video = new Film()) {
-  const states: WatchState[] = [], facts: Fact[] = []; watchSquat({ source: new Blob(["x"]), video: video as never, onFact: (f) => facts.push(f), onState: (s) => states.push(s) });
+  const states: WatchState[] = [], facts: Fact[] = []; watch({ source: new Blob(["x"]), video: video as never, onFact: (f) => facts.push(f), onState: (s) => states.push(s) });
   await vi.waitFor(() => expect(states).toEqual(["loading"]));
   return { video, states, facts, tell: (data: Tell) => worker.onmessage!({ data }) };
 }
@@ -36,4 +36,8 @@ describe("a file that isn't a video", () => {
 });
 it("a browser that can't find bodies still says so", async () => {
   const { states, tell } = await watching(); tell({ is: "failed", why: "unsupported" }); expect(states).toEqual(["loading"]); tell({ is: "failed", why: "unsupported" }); expect(states).toEqual(["loading", "unsupported"]);
+});
+it("tells the page whenever anything in what was seen is new, whichever part of it, and not again when nothing is", async () => {
+  const { facts, tell } = await watching(), seen = (fact: Partial<Fact>) => tell({ is: "seen", n: 0, fact: { reps: 0, sees: true, ready: true, ...fact }, ms: 1 }), each: Partial<Fact>[] = [{}, { half: true }, {}, { anew: true }, { cue: "chest" }, { depth: "low" }, { reps: 1 }, { sees: "hands" }, { ready: false }];
+  for (const f of each) { seen(f); seen(f); } expect(facts.map(({ reps, sees, ready, ...rest }) => ({ ...(reps && { reps }), ...(sees !== true && { sees }), ...(!ready && { ready }), ...rest }))).toEqual(each);
 });

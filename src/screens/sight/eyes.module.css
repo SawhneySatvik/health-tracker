@@ -19,6 +19,8 @@
   .eyes, .eyes[data-large] { position: static; display: contents; }
   .view { position: fixed; z-index: 1; right: 12px; top: 14px; width: min(23vw, 190px); height: auto; max-height: 20svh; }
   .eyes[data-large] .view { width: min(34vw, 280px); max-height: 26svh; }
+  /* Whoever lies on the floor is as wide as the screen, and their head is up there. */
+  .eyes[data-large][data-floor] .view { width: min(26vw, 220px); }
   .words { position: fixed; z-index: 3; left: 0; right: 0; top: var(--from, 45svh); padding: 8px 28px 6px; background: color-mix(in srgb, var(--page) 88%, transparent); }
   .words p[role] { font-size: 1.0625rem; min-height: 0; }
   .words p[role]:empty { display: none; }

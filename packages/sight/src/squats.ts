@@ -1,4 +1,4 @@
-import { bendOf, far, JOINTS, leanOf, lengthOf, middle, spot, type Picture, type Side, type Spot } from "./points.ts";
+import { bendOf, ENOUGH, far, JOINTS, lately, leanOf, lengthOf, middle, spot, type Picture, type Side, type Spot } from "./points.ts";
 import { see, type Unseen } from "./see.ts";
 import { buildOf, Follow, type Build } from "./who.ts";
 
@@ -9,13 +9,15 @@ export interface Fact {
   /** Where the last movement turned round: high is a shallow one. Left out when it wasn't clear enough to say. */
   depth?: "high" | "middle" | "low";
   /** The one thing to change. It stands until the next movement is over, or until we can't see. */
-  cue?: Cue;
+  cue?: Cue | (string & {});
   /** Or why not. Then nothing is corrected. */
   sees: true | Unseen;
   /** They have stood still for a second, so we know how they stand and may begin. */
   ready: boolean;
   /** The count began again, because this may be somebody else than before. It stands until the first squat after that. */
   anew?: true;
+  /** Twice now they went only part of the way, and that isn't counted. It stands until a whole one. */
+  half?: true;
 }
 export type Cue = "chest" | "lower";
 export interface Allowed {
@@ -113,9 +115,9 @@ export class Squats {
 
   /** How they stand is measured on themselves, over one second without moving. The straightest such second counts, in case the first one was with soft knees. */
   private stand(now: Still) {
-    this.still = [...this.still, now].filter((s) => now.at - s.at <= STAND);
+    this.still = lately([...this.still, now], STAND);
     const { still } = this, bends = still.map((s) => s.bend), usual = (of: (s: Still) => number) => middle(still.map(of));
-    if (now.at - still[0].at < STAND * 0.9 || still.length < 5) return;
+    if (now.at - still[0].at < STAND * 0.9 || still.length < ENOUGH) return;
     if (Math.max(...bends) > STRAIGHT || Math.max(...bends) - Math.min(...bends) > STEADY || still.some((s) => s.side !== now.side || far(s.foot, now.foot) > STEADY_FOOT * now.long)) return;
     const stood = { build: now.build.map((_, i) => usual((s) => s.build[i])), foot: [usual((s) => s.foot[0]), usual((s) => s.foot[1])] as const, long: usual((s) => s.long) }, again = !this.standing;
     // Nobody takes over another one's count, nor how the other one stood. When we can't say who it is, it begins again too, and that is told.

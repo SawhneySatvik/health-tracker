@@ -25,7 +25,8 @@ const HEAR = "(() => { const heard = window.heard = [], p = s.player, was = p.te
 try {
   // ---- with a mouse, at the library
   const p = await person(), { page } = p; await p.open("squat"); const mid = [1130, 430];
-  const before = await p.look(); await page.mouse.move(...mid); await page.mouse.down(); for (let i = 1; i <= 8; i++) { await page.mouse.move(mid[0] + i * 14, mid[1]); await wait(page, 16); } const held = await p.look(); await page.mouse.up();
+  // A hand that rests before it lets go leaves the body where it is, and so does a busy computer that takes long to look: then it is dragged again.
+  let before, held; for (let n = 0; n < 6; n++) { before = await p.look(); await page.mouse.move(...mid); await page.mouse.down(); for (let i = 1; i <= 8; i++) { await page.mouse.move(mid[0] + i * 14, mid[1]); await wait(page, 16); } const t = Date.now(); held = await p.look(); const quick = Date.now() - t < 50; await page.mouse.up(); if (quick) break; await wait(page, 1500); await page.mouse.dblclick(...mid); await wait(page, 1500); }
   const turns = []; for (let i = 0; i < 14; i++) { await wait(page, 120); turns.push((await p.look()).yaw); }
   is("dragging turns the body", held.drag - before.drag > 0.9, [before, held]); is("it goes on a little after the hand has left", turns.at(-1) - held.yaw > 0.03, [held.yaw, turns]); is("and stops by itself", Math.abs(turns.at(-1) - turns.at(-3)) < 0.002 && turns.at(-1) - held.yaw < 0.8, [held.yaw, turns]);
   is("each step after that is no longer than the one before", turns.every((v, i) => i < 2 || v - turns[i - 1] <= turns[i - 1] - turns[i - 2] + 0.03), turns);

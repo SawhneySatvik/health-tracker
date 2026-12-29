@@ -8,6 +8,8 @@ const on = (setting: string | undefined) => setting === "on";
 export const SWITCHES = {
   /** The camera watches a squat, on the device only. */
   camera: on(process.env.NEXT_PUBLIC_TAAL_CAMERA),
+  /** The camera counts more than the squat: nineteen more movements, read from their cards. Needs "camera". */
+  watch: on(process.env.NEXT_PUBLIC_TAAL_WATCH),
   /** One person you choose sees that you moved, and can nudge you. */
   buddy: on(process.env.NEXT_PUBLIC_TAAL_BUDDY),
   /** Notifications on the phone. */

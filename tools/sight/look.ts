@@ -1,0 +1,3 @@
+import { readFileSync } from "node:fs"; import { readCard } from "../../packages/cards/src/index.ts"; import { shapeOf } from "../../packages/sight/src/shape.ts"; import { bodyAt, pictureOf } from "./rig.ts";
+for (const id of process.argv.slice(2)) { const card = readCard(readFileSync(`content/moves/${id}.yaml`, "utf8")); console.log("==", id, card.sides);
+  for (const [view, round] of [["side", 90], ["front", 0]] as const) for (const s of card.sides === "both" ? ["both"] as const : ["left", "right"] as const) for (const m of card.moments) console.log(view, s, m.id.padEnd(14), Object.entries(shapeOf(pictureOf(bodyAt(card, m.id, s), 0, { round }), view, "left")).map(([k, v]) => `${k} ${v.toFixed(0)}`).join("  ")); }

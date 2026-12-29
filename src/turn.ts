@@ -40,7 +40,7 @@ export const TurnAsk = z.strictObject({
   saying: short(1200).optional(),
   aloud: z.boolean(),
   /** While the camera watches on their device: what it counted in this set, and the one thing it noticed. Never a picture. */
-  eyes: z.strictObject({ reps: z.number().int().min(0).max(999), cue: z.enum(["chest", "lower"]).nullable(), clear: z.boolean() }).optional(),
+  eyes: z.strictObject({ reps: z.number().int().min(0).max(999), cue: z.string().regex(/^[a-z_]{2,40}$/).nullable(), clear: z.boolean() }).optional(),
   who: z.strictObject({ gate: z.enum(["go", "gentle", "doctor"]), careful: z.array(short(160)).max(12), conditions: z.array(short(40)).max(20), lowersSugar: z.boolean(), name: short(40).optional(), goal: short(120).optional() }),
 });
 export type TurnAsk = z.infer<typeof TurnAsk>;

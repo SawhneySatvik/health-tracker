@@ -12,6 +12,27 @@
 .choose input { position: absolute; inset: 0; width: 100%; opacity: 0; font-size: 0; cursor: pointer; }
 .choose:has(:focus-visible) { outline: 2px solid var(--lit); outline-offset: 3px; }
 @media (hover: hover) { .choose:hover { color: var(--lit); box-shadow: inset 0 0 0 1px var(--lit); } }
+/* One square drawing for each movement, in the pose that tells it apart, and the part of the body over them. */
+.moves { margin: 14px 0 0; padding: 0; border: 0; min-width: 0; max-width: 35rem; }
+.parts { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0 0 10px; font-size: 1.125rem; }
+.parts button { min-height: 44px; color: var(--rest); transition: color .2s; }
+.parts [aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 -2px var(--lit); }
+@media (hover: hover) { .parts button:hover { color: var(--ink); } }
+/* As high for two movements as for ten, so that the button stays where it was, and stays on the screen of a small laptop. */
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(118px, auto)); gap: 8px; }
+.tiles label { position: relative; display: grid; grid-template-rows: 58px 1fr; justify-items: center; align-items: end; gap: 6px; min-width: 0; padding: 10px 6px 8px; background: color-mix(in srgb, var(--lift) 82%, transparent); color: var(--soft); text-align: center; font-size: .9375rem; line-height: 1.2; cursor: pointer; transition: color .2s; }
+:global(:not(:lang(en))) .moves label { line-height: calc(1.24 + var(--tall)); }
+/* Long names that have no place to break. */
+:global(:is(:lang(ta), :lang(te), :lang(kn), :lang(ml))) .tiles label { padding-inline: 3px; font-size: .84rem; }
+.moves label span { align-self: center; max-width: 100%; text-wrap: balance; overflow-wrap: break-word; }
+.moves svg { height: 100%; max-width: 100%; fill: currentColor; shape-rendering: crispEdges; }
+.moves input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.moves label:has(:checked) { color: var(--ink); background: var(--lift); box-shadow: inset 0 0 0 2px var(--lit); }
+.moves label:has(:checked) svg { fill: var(--lit); }
+.moves label:has(:focus-visible) { outline: 2px solid var(--lit); outline-offset: 3px; }
+@media (hover: hover) { .moves label:hover { color: var(--ink); } }
+.moves p { min-height: 1.45em; margin: 12px 0 0; font-size: 1.0625rem; line-height: 1.4; color: var(--soft); text-wrap: pretty; }
+.moves p b { font-weight: 500; color: var(--ink); }
 .ask > .deeper { margin-top: 10px; font-size: 1.0625rem; }
 .deeper button { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-align: left; color: var(--soft); transition: color .2s; }
 .deeper button:hover, .deeper button[aria-pressed="true"] { color: var(--ink); }
@@ -46,6 +67,15 @@
 .testing dl div { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; border-top: 1px solid var(--line); }
 .testing dd { margin: 0; color: var(--ink); font-variant-numeric: tabular-nums; }
 
+/* On a narrow or a low laptop: room for long names, and the button still in sight. */
+@media (min-aspect-ratio: 9/10) and (max-width: 76em) { :global(:is(:lang(ta), :lang(te), :lang(kn), :lang(ml))) .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(108px, auto)); } }
+@media (min-aspect-ratio: 9/10) and (max-height: 52em) {
+  .ask:has(.moves) { padding-top: 12px; }
+  .ask:has(.moves) h1 { font-size: calc(var(--title) * .74); }
+  .ask:has(.moves) > p { font-size: 1.0625rem; margin-top: 10px; }
+  .tiles { grid-template-rows: repeat(2, minmax(106px, auto)); }
+  .ask:has(.moves) .do { margin-top: 14px; }
+}
 @media (max-width: 34em), (max-aspect-ratio: 9/10) {
   .column { width: auto; margin: 0 var(--side); padding: 14px 0 20px; }
   .header { justify-content: space-between; }
@@ -54,6 +84,16 @@
   .ask > p { font-size: 1.0625rem; margin-top: 10px; }
   .do { margin-top: 16px; }
   .do > * { flex: 1 0 auto; }
+  /* Two rows to push sideways, past the edge of the page, so that it shows there is more. */
+  .moves { max-width: none; margin-top: 8px; }
+  .parts { gap: 0 clamp(10px, 4vw, 24px); margin-bottom: 6px; font-size: 1.0625rem; }
+  :global(:not(:lang(en))) .parts { font-size: 1rem; gap: 0 clamp(8px, 3vw, 24px); }
+  .tiles { grid-auto-flow: column; grid-template-columns: none; grid-template-rows: repeat(2, minmax(118px, auto)); grid-auto-columns: 29.5%; overflow: auto hidden; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 0 var(--side); margin: 0 calc(var(--side) * -1); padding: 2px var(--side); }
+  .tiles label { scroll-snap-align: start; }
+  :global(:is(:lang(hi), :lang(mr), :lang(bn), :lang(gu), :lang(od))) .tiles label { padding-inline: 4px; font-size: .875rem; }
+  :global(:is(:lang(ta), :lang(te), :lang(kn), :lang(ml))) .tiles { grid-auto-columns: 34%; }
+  /* Two or three stand side by side, and leave no half of the screen empty. */
+  .tiles:not(:has(label:nth-child(4))) { grid-template-rows: minmax(118px, auto); }
   .choose { padding: 2px 18px 0; }
   .ask > .deeper { margin-top: 4px; font-size: 1rem; }
   .small { margin-top: 4px; }

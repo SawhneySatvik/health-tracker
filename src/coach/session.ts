@@ -12,6 +12,7 @@ import { wav } from "@/voice/wav";
 import type { Asks, Said } from "./ask";
 import { countWord, countsRep, leftLine, lineOf, nameOf, numberOf, repLine, taught, type LineKey, type Taught } from "./lines";
 import { feltOf, isFlow, playOf, swapped, type Felt, type Part, type SetDone } from "./parts";
+import { tipFor, tipsOf } from "./tips";
 import { worse } from "./worse";
 
 // ---- what a session needs. The real ones are the live body, the browser's sound and our server; tests bring their own.
@@ -28,6 +29,8 @@ export interface Voice {
   readonly busy: boolean; readonly ahead: number; readonly level: number; saying: string;
   /** Fetches a line that may be needed soon. */
   ready?(url: string): unknown;
+  /** Whether it is on this device by now. */
+  has?(url: string): boolean;
 }
 export interface Hearing { open(): Promise<boolean>; listen(): Promise<boolean>; mute(): void; unmute(): void; press(): void; release(): void; close(): void }
 /** A voice someone at home has lent, once its sounds are on this device. `whose` is the coach, saying whose it is and that a machine made it. */
@@ -80,7 +83,8 @@ export interface Shown {
   eyes: Eyes | null;
 }
 /** `reps`: whole squats in this set. `blind`: why it can't tell. Then nothing is corrected. `anew`: it may be somebody else now, so it counts from the start. */
-export interface Eyes { reps: number; cue: Cue | null; blind: Unseen | null; ready: boolean; anew?: true }
+/** `cue`: "chest" or "lower" for the squat, and for any other movement the name of a mistake on its card. */
+export interface Eyes { reps: number; cue: Cue | (string & {}) | null; blind: Unseen | null; ready: boolean; anew?: true; half?: true }
 
 /** One of these has come, so the danger check is over: nothing is sent before it. */
 export const CHECKED: ReadonlySet<string> = new Set(["do", "say", "sound", "command", "fill", "lines", "plan", "open", "mood", "remember", "lost", "resting", "end"]);
@@ -101,7 +105,8 @@ const NOBODY = 15_000;
 /** So near the end of a rest, the next set is called out. */
 const CALL = 4;
 /** What the camera noticed is said within this time or not at all, and how to stand no more often than this. */
-const DUE = 3_000, HOW_TO_STAND = 12_000, EYES = ["see_chest", "see_lower", "see_cut_off", "see_not_side"] as const;
+const DUE = 3_000, HOW_TO_STAND = 12_000, EYES = ["see_chest", "see_lower", "see_cut_off", "see_not_side", "see_not_front"] as const;
+const UNSEEN: Eyes = { reps: 0, cue: null, blind: null, ready: false };
 
 /**
  * One lesson with the coach: teaches, counts, listens, answers, and goes on. It joins the body, the voice and the ears,
@@ -166,7 +171,7 @@ export class Session {
   // ---- a workout: one movement after the other
   private startPart() {
     const { part } = this, card = this.needs.cards[this.language]?.[part.move] ?? this.needs.cards.en![part.move];
-    this.card = card; this.tried = []; this.put();
+    this.teach(card); this.put();
     this.show({ card, moment: card.moments[0].id, breath: card.moments[0].breath, rep: 1, reps: playOf(card, part).reps, part: this.at + 1, set: 1, sets: part.sets, rest: 0, hold: null, side: "both", did: null });
     if (!this.may) return this.go("free");
     const mine = ++this.run, name = nameOf(card, this.l), warm = part.warm && this.at === 0;
@@ -207,7 +212,7 @@ export class Session {
   end() { this.halt(); clearTimeout(this.asking); if (this.now_.step === "set") this.log(false); this.show({ early: this.now_.early || (this.now_.step !== "done" && !(this.now_.step === "felt" && this.at >= this.parts.length - 1)), step: "done", waiting: false }); this.leave(); }
 
   // ---- the lesson
-  private go(step: Step): void { this.answers = false;
+  private go(step: Step): void { this.answers = false; if (step !== this.now_.step) this.setOf = ""; // What they did along with the showing isn't part of the set.
     // A danger sign ends the lesson. Only a new start, asked for by hand, begins another.
     if (this.now_.danger || this.closed) return;
     // Someone with a yes to a health question is never counted in, whichever way the lesson got here.
@@ -263,7 +268,7 @@ export class Session {
     if (t.tick === "rep" && step === "set") this.counted++;
     if (t.tick === "side_done" && step === "set") {
       const p = this.needs.body.player!, mine = this.run; p.hold(); this.wasMoving = true; this.short ??= this.counted < f.reps ? this.counted : null;
-      this.speak("other_side", () => { if (mine === this.run && !this.closed) { this.wasMoving = false; p.resume(); this.idle(); } });
+      this.speak("other_side", () => { if (mine === this.run && !this.closed) { this.wasMoving = false; this.setOf = ""; this.show({}); p.resume(); this.idle(); } });
     }
     if (t.tick === "set_done" && step === "set") this.log(true);
     if (t.tick === "rest") return this.go("rest");
@@ -345,15 +350,21 @@ export class Session {
 
   // ---- the camera
   // It adds to the lesson and never leads it. The beat, the steps and what is written down are the same without it.
-  private fact: Fact | null = null; private before = 0; private setOf = ""; private due: { key: LineKey; until: number } | null = null; private toldToStand = -Infinity;
+  private fact: Fact | null = null; private before = 0; private setOf = ""; private due: { words: string; until: number; cue?: string } | null = null; private toldToStand = -Infinity;
   /** The camera has begun to watch, or it is off again. */
   sees(on: boolean) {
     if (this.closed || on === Boolean(this.now_.eyes)) return;
     // A line that has to be fetched first would come too late to be true.
-    if (on) for (const k of EYES) { const url = this.needs.recorded(lineOf(k, this.l), this.l); if (url) void this.voice.ready?.(url); }
-    this.fact = null; this.due = null; this.setOf = ""; this.show({ eyes: on && !this.now_.danger ? { reps: 0, cue: null, blind: null, ready: false } : null });
+    if (on) this.fetchHints();
+    this.fact = null; this.due = null; this.setOf = ""; this.show({ eyes: on && !this.now_.danger ? { ...UNSEEN } : null });
     // "I can't see you" stops being true in the middle of being said.
     if (on && this.now_.step === "hello" && !this.whole && !this.now_.waiting && !this.stop && this.now_.state === "speaking") { this.voice.stop(); clearTimeout(this.timer); this.lines = 0; this.after = null; this.go("demo"); }
+  }
+  private fetchHints() { for (const words of [...EYES.map((k) => lineOf(k, this.l)), ...tipsOf(this.card, this.l)]) { const url = this.needs.recorded(words, this.l); if (url) void this.voice.ready?.(url); } }
+  /** Another movement. What the camera made out of the one before says nothing about it. */
+  private teach(card: Card) {
+    const other = card.id !== this.card.id; this.card = card; this.tried = []; if (!other || !this.now_.eyes) return;
+    this.fact = null; this.due = null; this.before = 0; this.setOf = ""; this.now_ = { ...this.now_, eyes: { ...UNSEEN } }; this.fetchHints();
   }
   /** Something new was made out. One thing to change is said once, when it is first noticed. */
   saw(f: Fact) {
@@ -361,13 +372,13 @@ export class Session {
     // Whoever asked for a higher squat isn't told to go lower.
     if (f.cue === "lower" && (this.needs.body.player?.range.knee_bend ?? 0) < 0) f = { ...f, cue: undefined };
     const was = this.fact; this.fact = f; if (f.reps < (was?.reps ?? 0)) this.before = 0; // it began again
-    this.show({ eyes: { reps: Math.max(0, f.reps - this.before), cue: f.cue ?? null, blind: f.sees === true ? null : f.sees, ready: f.ready, ...(f.anew && { anew: true }) } });
-    if (f.cue && f.cue !== was?.cue) this.due = { key: `see_${f.cue}`, until: Date.now() + DUE };
+    this.show({ eyes: { reps: Math.max(0, f.reps - this.before), cue: f.cue ?? null, blind: f.sees === true ? null : f.sees, ready: f.ready, ...(f.anew && { anew: true }), ...(f.half && { half: true }) } });
+    const words = f.cue && f.cue !== was?.cue ? tipFor(this.card, f.cue, this.l) : null; if (words) this.due = { words, until: Date.now() + DUE, cue: f.cue };
     else if (f.sees !== was?.sees) this.stand(f.sees);
     this.hint();
   }
-  /** Three steps away nobody can read the screen, so the two that help most are said. */
-  private stand(why: Fact["sees"]) { this.due = (why === "cut_off" || why === "not_side") && Date.now() - this.toldToStand > HOW_TO_STAND ? { key: `see_${why}`, until: Date.now() + DUE } : null; }
+  /** Three steps away nobody can read the screen, so those that help most are said. */
+  private stand(why: Fact["sees"]) { this.due = (why === "cut_off" || why === "not_side" || why === "not_front") && Date.now() - this.toldToStand > HOW_TO_STAND ? { words: lineOf(`see_${why}`, this.l), until: Date.now() + DUE } : null; }
   /** A new set counts from nothing. */
   private eachSet() {
     const { step, part, set, eyes } = this.now_, now = `${part} ${set}`; if (step !== "set" || now === this.setOf) return;
@@ -378,8 +389,10 @@ export class Session {
     const { due, now_: { step, state, waiting, danger, eyes } } = this; if (!due) return false;
     if (!eyes || danger || waiting || this.stop || step !== "set" || state !== "listening" || due.until < Date.now() || this.needs.body.player?.frame.phase === "held") { this.due = null; return false; }
     if (this.voice.ahead > 0.4) return false;
-    this.due = null; const words = lineOf(due.key, this.l), url = this.needs.recorded(words, this.l); if (!url) return false;
-    this.remember(words); void this.voice.line(url, words, true).then((said) => { if (said && (due.key === "see_cut_off" || due.key === "see_not_side")) this.toldToStand = Date.now(); if (!said && !this.due && this.fact?.cue && due.key === `see_${this.fact.cue}`) this.due = due; }); return true;
+    this.due = null; const { words, cue } = due, url = this.needs.recorded(words, this.l); if (!url) return false;
+    // One that isn't here can't be said on a beat. The count goes on meanwhile.
+    if (this.voice.has && !this.voice.has(url)) { this.due = due; return false; }
+    this.remember(words); void this.voice.line(url, words, true).then((said) => { if (said && !cue) this.toldToStand = Date.now(); if (!said && !this.due && cue && this.fact?.cue === cue) this.due = due; }); return true;
   }
 
   // ---- hearing
@@ -451,7 +464,7 @@ export class Session {
     if (!only) { this.stop = stop; this.checked = false; }
     if (!only) this.show({ state: "thinking", reply: "", did: null, ...("words" in said && { heard: quote(said.words) }) });
     const slow = setTimeout(() => { if (here() && this.now_.state === "thinking") { const w = fixed("slow", this.language), url = this.needs.recorded(w, this.l); if (url) void this.voice.line(url, w); } }, 2_000);
-    const ask = { language: this.language, card: this.card.id, now: this.stamp, reps: this.now_.reps, tried: this.tried.slice(-80), said: this.said.slice(-8), saying: "sound" in said ? this.saying() : undefined, aloud: true, who: { gate: this.needs.gate, careful: [], conditions: [], lowersSugar: false, ...this.needs.who }, ...(this.now_.eyes && this.card.id === "squat" && { eyes: { reps: this.now_.eyes.reps, cue: this.now_.eyes.cue, clear: this.now_.eyes.ready && !this.now_.eyes.blind } }) };
+    const ask = { language: this.language, card: this.card.id, now: this.stamp, reps: this.now_.reps, tried: this.tried.slice(-80), said: this.said.slice(-8), saying: "sound" in said ? this.saying() : undefined, aloud: true, who: { gate: this.needs.gate, careful: [], conditions: [], lowersSugar: false, ...this.needs.who }, ...(this.now_.eyes && { eyes: { reps: this.now_.eyes.reps, cue: this.now_.eyes.cue, clear: this.now_.eyes.ready && !this.now_.eyes.blind } }) };
     let reply = "", order: Order | null = null, any = false, ended = false, silence: ReturnType<typeof setTimeout> | undefined;
     /** What happens once the last sentence has been said. */
     let then: () => void = () => this.settle(order);
@@ -518,7 +531,7 @@ export class Session {
     if (order.do === "change") { const next = this.needs.cards[this.language]?.[order.to]; if (!next || (this.needs.may && !this.needs.may(next))) return;
       if (this.now_.step === "set") this.log(false);
       const old = this.card.id; this.parts[this.at] = this.whole ? swapped(this.part, next.id) : { ...this.part, move: next.id }; this.needs.onSwap?.(old, next.id);
-      this.card = next; this.tried = []; this.put(); this.show({ card: next, moment: next.moments[0].id, rep: 1, reps: playOf(next, this.part).reps, set: 1, sets: this.part.sets, rest: 0, hold: null });
+      this.teach(next); this.put(); this.show({ card: next, moment: next.moments[0].id, rep: 1, reps: playOf(next, this.part).reps, set: 1, sets: this.part.sets, rest: 0, hold: null });
     }
     else if (order.do !== "carry_on") { this.answers = true; body.obey(order); }
     this.show({ did: { order } });

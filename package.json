@@ -21,6 +21,8 @@
     "lines:more": "node --experimental-transform-types --disable-warning=ExperimentalWarning --conditions react-server --import ./scripts/at.mjs --env-file-if-exists=.env scripts/lines-more.ts",
     "languages": "node --experimental-transform-types --disable-warning=ExperimentalWarning --conditions react-server --import ./scripts/at.mjs --env-file-if-exists=.env scripts/languages.ts",
     "preview": "node --experimental-transform-types --disable-warning=ExperimentalWarning --conditions react-server --import ./scripts/at.mjs scripts/preview.ts",
+    "sight:plan": "node --experimental-transform-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/sight/plan.ts",
+    "sight:try": "node --experimental-transform-types --disable-warning=ExperimentalWarning --disable-warning=MODULE_TYPELESS_PACKAGE_JSON tools/sight/try.ts",
     "scan": "node scripts/scan-keys.mjs",
     "check": "node scripts/check.mjs",
     "access": "node tests/access.mjs",

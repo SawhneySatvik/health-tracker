@@ -35,7 +35,7 @@ describe("counting", () => {
   it.each([[1.3, "fast"], [3, "at an ordinary pace"], [7, "slowly"]])("counts ten squats of %s seconds, %s", (seconds) => {
     expect(watch(times(10, { seconds })).fact).toEqual({ reps: 10, depth: "low", sees: true, ready: true });
   });
-  it.each([8, 15, 30, 60])("counts the same at %s pictures a second", (fps) => expect(watch(times(10), { fps }).fact.reps).toBe(10));
+  it.each([3, 4, 8, 15, 30, 60])("counts the same at %s pictures a second", (fps) => expect(watch(times(10), { fps }).fact.reps).toBe(10));
   it("counts ten with shaky points", () => expect(watch(times(10), { shake: 9 }).fact.reps).toBe(10));
   it("counts someone facing left, someone small in the picture, and someone standing a little crooked", () => {
     for (const pose of [{ faces: "left" }, { tall: 0.4 }, { turned: 25 }] as Partial<Pose>[]) expect(watch(times(10), { pose }).fact.reps).toBe(10);

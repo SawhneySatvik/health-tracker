@@ -1,7 +1,7 @@
 // The camera inside a squat lesson, tried without a person: a film of our own drawn body is given to the browser as if it were its camera.
 // What it looks at: nothing opens before the tap, the coach stops saying "I can't see you", a dropped chest is said once it is seen, danger words win and turn the camera off, and no picture leaves.
-//   node tests/eyes.mjs http://127.0.0.1:3310 [lesson workout danger refused small] [--pictures <folder>]
-// The films are made by tests/sight.mjs, which has to have run once.
+//   node tests/eyes.mjs http://127.0.0.1:3310 [lesson workout moves danger refused small] [--pictures <folder>]
+// The films are made by tests/sight.mjs, which has to have run once. Those of the movements beside the squat are made by tests/films.mjs, and `moves` needs the switch NEXT_PUBLIC_TAAL_WATCH.
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -20,8 +20,9 @@ const index = await fetch(`${url}/lines/en/index.json`).then((r) => r.json()), w
 async function lesson(film, size = { width: 1440, height: 810 }, language = "en", path = "/try") {
   const upright = size.width < size.height, launch = ["--use-angle=metal", "--enable-gpu", `--host-resolver-rules=MAP * ~NOTFOUND , EXCLUDE ${new URL(url).hostname}`, "--disable-component-update", "--disable-background-networking", "--autoplay-policy=no-user-gesture-required"];
   if (film) {
-    const out = `${films}${film}-${upright ? "high" : "wide"}.mjpeg`;
-    if (!existsSync(out)) execFileSync("ffmpeg", ["-v", "error", "-y", "-i", `${films}${film}.mp4`, "-vf", upright ? "crop=480:640:80:0" : "scale=480:480,pad=640:480:80:0:color=0x111a21", "-q:v", "3", "-an", out]);
+    // Somebody on the floor is wide, and a phone that stands up sees all of them only from further away.
+    const move = film.includes("/"), out = `${films}${film.replace("/", "-")}-${upright ? "high" : "wide"}.mjpeg`;
+    if (!existsSync(out)) execFileSync("ffmpeg", ["-v", "error", "-y", "-i", move ? `${films}../moves/${film}.mp4` : `${films}${film}.mp4`, "-vf", !upright ? "scale=480:480,pad=640:480:80:0:color=0x111a21" : move ? "scale=480:480,pad=480:640:0:80:color=0x111a21" : "crop=480:640:80:0", "-q:v", "3", "-an", out]);
     launch.push("--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${out}`, "--use-fake-ui-for-media-stream");
   }
   const b = await chromium.launch({ executablePath: browserPath(), args: launch }), c = await b.newContext({ viewport: size, colorScheme: "dark", ...(path !== "/try" && { storageState: await settle(b, url) }) }), p = await c.newPage(), sent = [], away = [];
@@ -77,6 +78,24 @@ const CASES = {
     // With the switch "flows" stopping holds the set first, and the end is a tap of its own.
     const old = l.chip("Done"); if (await old.count()) await old.click(); else { await l.chip("Stop").click(); await l.chip("End for today").click(); }
     check(await until(async () => (await l.asked()).filter((a) => a.video).every((a) => a.state === "ended"), 4), "the camera is off when the workout is closed"); await l.b.close();
+  },
+  /** Movements beside the squat: one for the arms, one watched from the front, one on the floor and two quick ones. Each film has a mistake in it that is put right, on the screen and aloud. */
+  async moves() {
+    const cards = await fetch(`${url}/api/cards/en`).then((r) => r.json()), tries = [["biceps_curl", "elbows_forward"], ["side_raise", "too_high"], ["push_up", "hips_sag"], ["high_knees", "leans_back"], ["jumping_jack", "arms_half", "Reach up over your head."]];
+    const one = async ([id, mistake, own], i) => {
+      const card = cards.find((c) => c.id === id), fix = own ?? card.mistakes.find((m) => m.id === mistake).fix, size = i % 2 ? { width: 390, height: 844 } : { width: 1440, height: 810 }, l = await lesson(`${id}/fault_${mistake}`, size, "en", `/move/now?do=${id}`), seen = async () => (await eyes(l).innerText({ timeout: 1000 }).catch(() => "")).replace(/\s+/g, " "), n = async () => Number(new RegExp(`(?:${card.names.en}|Counted): (\\d+)`, "i").exec(await seen())?.[1] ?? 0);
+      await startTapping(l.p); check((await l.asked()).every((a) => !a.video), `${id}: no camera before the tap`); await l.chip("Let Taal watch").click({ timeout: 20_000 }); await l.p.waitForTimeout(2500); await l.picture(`${id}-stand`);
+      let most = 0; const words = []; const both = await until(async () => { most = Math.max(most, await n()); const t = await seen(); if (t.includes(fix) && !words.length) { words.push(t); await l.picture(`${id}-cue`); } return most >= 2 && words.length > 0; }, 110);
+      check(both, `${id}: in a workout it counts (${most}), and shows "${fix}"${both ? "" : `. The page says: ${await seen()}`}`);
+      // Nothing was counted, so there is nothing more to learn here. The workout goes on without the camera and is over by now, with no box to type in.
+      if (!both) return l.b.close();
+      // In a rest nobody is corrected. If the film's mistake came just then, the next set shows it.
+      check(await until(async () => { await l.chip("I’m ready").click({ timeout: 200 }).catch(() => {}); return (await l.played()).some((x) => x.words === fix && x.set); }, 100), `${id}: and in a set the coach says it aloud, from its recording`);
+      check(l.away.length === 0 && l.sent.every((s) => s.body < 20_000), `${id}: nothing went to another site, and nothing as large as a picture was sent (${l.sent.map((s) => `${s.path} ${s.body}`).join(", ")})`);
+      await l.p.getByRole("textbox").first().fill("my chest hurts").catch(() => {}); await l.p.keyboard.press("Enter"); const danger = await l.p.locator("[data-danger]").first().waitFor({ timeout: 6000 }).then(() => true, () => false);
+      check(danger && await until(async () => (await l.asked()).filter((a) => a.video).every((a) => a.state === "ended"), 4), `${id}: a danger word turns the camera off`); await l.picture(`${id}-danger`); await l.b.close();
+    };
+    await Promise.all([tries.slice(0, 2), tries.slice(2)].map(async (two, k) => { for (const [i, t] of two.entries()) await one(t, k + i).catch((e) => check(false, `${t[0]}: ${e.message.slice(0, 300)}`)); }));
   },
   /** The longest words on the smallest phone. Only the picture is looked at, and that nothing is wider than the screen. */
   async small() {

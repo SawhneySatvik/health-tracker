@@ -28,7 +28,8 @@ describe("the four plain pages", () => {
     expect(said(next)).toMatch(/privacy\.camera/); expect(said(next)).toMatch(/safety\.camera/); expect(said(next)).not.toMatch(/buddy|push/); expect(said(every)).toMatch(/privacy\.buddy\.2/);
   });
   it("use every line that was written for them", () => {
-    const used = new Set<string>([...ways(every).map((w) => w.row), ...privacyParts(every).flatMap((p) => [p.title, ...p.lines]), ...safetyParts(every).flatMap((p) => [p.title, ...p.lines]), ...ABOUT_PARTS.flatMap((p) => [p.title, ...p.lines]), ...featuresOf(every).flatMap((f) => [nameOf(f), textOf(f)])]);
+    // one part changes the words of another, so both ways are read
+    const used = new Set<string>([every, { ...every, watch: false }].flatMap((on) => [...ways(on).map((w) => w.row), ...privacyParts(on).flatMap((p) => [p.title, ...p.lines]), ...safetyParts(on).flatMap((p) => [p.title, ...p.lines]), ...ABOUT_PARTS.flatMap((p) => [p.title, ...p.lines]), ...featuresOf(on).flatMap((f) => [nameOf(f), textOf(f)])]));
     // what is left are the titles, the names of the columns and the words on links, which the pages name themselves
     const code = readdirSync("src/screens/plain").filter((f) => f.endsWith(".tsx")).map((f) => readFileSync(`src/screens/plain/${f}`, "utf8")).join("\n");
     const left = [about, features, privacy, safety].flatMap((t) => Object.keys(t)).filter((k) => !used.has(k) && !code.includes(`"${k}"`) && !/^privacy\.(is|way)\./.test(k)); expect(left).toEqual([]);

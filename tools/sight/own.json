@@ -1,0 +1,21 @@
+{
+  "sit_to_stand": { "fault": "dropping_down", "quick": 170 },
+  "goblet_squat": {},
+  "sumo_squat": { "view": "front", "fault": "knees_cave" },
+  "split_squat": { "fault": "chest_falls" },
+  "reverse_lunge": { "fault": "chest_falls" },
+  "dumbbell_reverse_lunge": { "fault": "chest_falls" },
+  "side_lunge": { "view": "front" },
+  "hip_hinge": { "fault": "squatting", "part": 0.6 },
+  "romanian_deadlift": { "fault": "squatting", "part": 0.6 },
+  "biceps_curl": { "fault": "elbows_forward" },
+  "hammer_curl": { "fault": "elbows_forward", "whole": 0.6 },
+  "shoulder_press": {},
+  "side_raise": { "view": "front", "fault": "too_high", "stays": { "apart": 8 } },
+  "bent_over_row": { "fault": "stands_up", "whole": 0.55 },
+  "wall_push_up": {},
+  "knee_push_up": {},
+  "push_up": { "fault": "hips_sag", "all": true },
+  "high_knees": { "fault": "leans_back" },
+  "jumping_jack": { "fault": "arms_half", "meant": 60 }
+}

@@ -57,6 +57,8 @@ export class Follow {
     this.known = now; this.unseen = this.leapt = false;
     return other;
   }
+  /** After they were lost, or somebody else's body was in their place: back where they stood, as large, and not clearly built otherwise. Whoever was out of sight has to be built alike, because somebody else may have come. */
+  found(now: Stood, was: Stood): boolean { const is = sameBuild(was.build, now.build); return (this.unseen || this.leapt) && far(now.foot, was.foot) < PLACE * was.long && Math.abs(Math.log(now.long / was.long)) < LARGE && (this.unseen ? is === "same" : is !== "other"); }
   /** Nothing has happened since that makes it worth asking. */
   get sure() { return this.known !== null && !this.unseen && !this.leapt; }
 }
