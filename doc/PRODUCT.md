@@ -50,5 +50,5 @@ Honestly: we don't yet. We know [how fast and how right it is](TESTING.md). Whet
 - **Not for children.** It is for adults, 18 and over.
 - **Not an emergency service.** It shows 112 and Tele-MANAS (14416). You make the call.
 - **Not a calorie counter.** It gives ranges, keeps them above a floor, and leaves numbers out altogether where they could do harm.
-- **Not a judge of your form.** The camera counts squats and gives one of two tips. It can't see that something hurts.
+- **Not a judge of your form.** The camera counts, and gives one tip at a time. It can't see that something hurts.
 - **Not a replacement for a good trainer.** It is for the many mornings when there isn't one.

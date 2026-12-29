@@ -22,7 +22,7 @@ Every feature has a number, so you can point at it. A new one gets the next free
 | **4.** **296 mistakes, drawn**<br>In any lesson | Ask for the wrong way. The body does it wrong, lit up, then right | **Live**<br>Opens at once: 24 in the seven open lessons. The rest after setup<br>Languages: as feature 3<br>No account |
 | **5.** **Five ways to explain**<br>Say *"I don't get it"* | What to do, what to aim for around you, what happens inside, what to feel, or a picture to hold in your head | **Live**<br>Opens at once<br>10 languages<br>No account |
 | **6.** **Fifteen quick words**<br>In any lesson | Stop, wait, carry on, again, slower, faster, other side, from the side, from the front, next, skip, how many left, done, louder, quieter. No language model is asked, so they work at once | **Live**<br>Opens at once<br>11 languages<br>No account |
-| **7.** **Taal watches your squat**<br>[Squat](https://taal-health.vercel.app/try), "Let Taal watch" | Tells you how to stand, counts, measures the depth, and gives one of two tips: chest up, or a little lower. The picture stays on your device | **Live**. New, and [not tried on real people yet](TESTING.md#not-tested-yet)<br>Opens at once<br>10 languages<br>No account |
+| **7.** **Taal watches you move**<br>[The camera](https://taal-health.vercel.app/sight), or "Let Taal watch" in a lesson | Tells you how to stand and counts [20 movements](#what-the-camera-counts). In 15 of them it gives one tip at a time. The picture stays on your device | **Live**. New, and [not tried on real people yet](TESTING.md#not-tested-yet)<br>Opens at once<br>10 languages<br>No account |
 | **8.** **A coach that gets quieter**<br>[You](https://taal-health.vercel.app/you) | Says less once you know a movement. Or choose: every step, only what matters, only the count | **Live**<br>Opens after setup<br>10 languages<br>No account |
 | **9.** **A week that fits**<br>[Setup](https://taal-health.vercel.app/setup) | Your goal, days, minutes, room, food, health and medicines become a week. Every part says why it is there | **Live**<br>Opens after setup<br>10 languages<br>No account |
 | **10.** **Change anything**<br>[Week](https://taal-health.vercel.app/week) | Swap, fewer sets, another day, take out, add, undo. If something doesn't suit you, it says why | **Live**<br>Opens after setup<br>10 languages<br>No account |
@@ -33,6 +33,15 @@ Every feature has a number, so you can point at it. A new one gets the next free
 ![A squat lesson at the second of five squats, with the small camera picture beside the coach](../media/camera.jpg)
 
 *Feature 7, with a film of our own drawn body in front of the camera.*
+
+### What the camera counts
+
+| | Movements |
+|---|---|
+| **Counts, and says one thing to change** | Squat, sit to stand, sumo squat, split squat, reverse lunge, dumbbell reverse lunge, hip hinge, Romanian deadlift, biceps curl, hammer curl, side raise, bent-over row, push-up, high knees, jumping jack |
+| **Counts** | Goblet squat, side lunge, shoulder press, wall push-up, knee push-up |
+
+It counts the movement you opened. Some look the same to it, such as a biceps curl and a hammer curl. A drink of water or a bend to the floor between two repetitions can count as one.
 
 ## Eat
 
@@ -134,6 +143,9 @@ Every feature has a number, so you can point at it. A new one gets the next free
 | **41.** **Made-up days to look around in**<br>[Example](https://taal-health.vercel.app/example) | The second week of Asha, who doesn't exist. Lessons there only show and talk | **Live**<br>No account |
 | **42.** **Keyboard, large letters, less movement**<br>Any page | Every page works with the Tab key, with letters at double size, and with animation off | **Live**. [Not tried with a real screen reader user](TESTING.md#not-tested-yet)<br>No account |
 | **43.** **A copy of everything, or all of it gone**<br>[Your data](https://taal-health.vercel.app/you#data) | One tap for a copy, two to delete | **Live**<br>No account |
+| **48.** **A body to handle**<br>[Squat](https://taal-health.vercel.app/try) | Turn it, come closer, and go through a movement by hand | **Live**. New, and [not tried on a real phone yet](TESTING.md#not-tested-yet)<br>10 languages<br>No account |
+| **49.** **The first page as a story**<br>[First page](https://taal-health.vercel.app) | Seven scenes, with the live body in them | **Live**. New, and [not tried on a real phone yet](TESTING.md#not-tested-yet)<br>10 languages<br>No account |
+| **50.** **Help one tap away, everywhere**<br>Any page | The same header on every page, old and new side by side when something changes, and what comes next after a workout | **Live**. New, and [not tried on a real phone yet](TESTING.md#not-tested-yet)<br>10 languages<br>No account |
 
 ## Built and opening next
 
@@ -145,8 +157,5 @@ In this repository with their tests, and switched off on the live site. Nobody c
 | **45.** **An evening check-in**<br>[`evening.ts`](../src/server/evening/evening.ts) | Four short questions, talked through inside the app once a day. Each answer waits for your yes | **Built and opening next**<br>English, Hindi<br>With an account |
 | **46.** **Sleep from a watch**<br>[`google.ts`](../src/server/sleep/google.ts) | Reads last night from Google Health once, after your tap, and gives the permission back | **Built and opening next**<br>10 languages<br>No account |
 | **47.** **A reminder by phone**<br>[`ring.ts`](../src/server/ring/ring.ts) | A call at the time you choose, which says it is a machine and never calls again once you say so. Today it only runs as a practice call on a page | **Built and opening next**<br>10 languages<br>No account |
-| **48.** **A body to handle**<br>[`src/screens/body`](../src/screens/body) | Turn it, come closer, and go through a movement by hand | **Built and opening next**<br>10 languages<br>No account |
-| **49.** **The first page as a story**<br>[`first/story`](../src/screens/first/story) | Seven scenes, with the live body in them | **Built and opening next**<br>10 languages<br>No account |
-| **50.** **Help one tap away, everywhere**<br>[`src/screens/shell`](../src/screens/shell) | The same header on every page, old and new side by side when something changes, and what comes next after a workout | **Built and opening next**<br>10 languages<br>No account |
 
 Each has its own switch in [`src/switches.ts`](../src/switches.ts) or [`.env.example`](../.env.example). What comes after them is on the [roadmap](ROADMAP.md).

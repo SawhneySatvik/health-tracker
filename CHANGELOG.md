@@ -4,7 +4,11 @@ How Taal grew, day by day, from its own commits. The times are India's. Before a
 
 What comes next is on the [roadmap](doc/ROADMAP.md).
 
-## 29 December 2026: the places and the plate
+## 29 December 2026: the places, the plate and twenty movements
+
+**Midday**
+- The camera counts 20 movements, the squat included. In 15 of them it also says one thing to change, aloud and in ten languages. It works on its own page and in a workout, and the picture stays on your device. Tried on films of our own drawn body, and [not on real people yet](doc/TESTING.md#not-tested-yet)
+- The first page is one story in seven scenes. You can turn the body, come closer and go through a movement by hand. Every page has the same header, with help one tap away
 
 **Night**
 - The plate shows your real meal. Tap a dish to see it, swap it or write it down, and the week makes a shopping list on your device ([`34d4c09`](https://github.com/SawhneySatvik/health-tracker/commit/34d4c09))

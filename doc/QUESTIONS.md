@@ -9,7 +9,7 @@ No. Your record stays on your device, and everything but having a buddy of your 
 No. Talking is limited, because every answer costs us money: 10 minutes a day, yours and the coach's together, 25 with an account, and less on a day when many people talk. Workouts, tapping, typed danger words and your record go on after that.
 
 **Can Taal see me?**
-Only if you tap "Let Taal watch" in a squat. The picture is looked at on your device and thrown away. Otherwise it can't, and it tells you so in the first lesson. [What the camera part may do](PRIVACY-AND-SAFETY.md#the-camera)
+Only if you tap "Let Taal watch", in one of [20 movements](FEATURES.md#what-the-camera-counts). The picture is looked at on your device and thrown away. Otherwise it can't, and it tells you so in the first lesson. [What the camera part may do](PRIVACY-AND-SAFETY.md#the-camera)
 
 **Does somebody hear what I say?**
 Your voice goes to Sarvam to be turned into words, and the words to be answered. We never keep your voice. A sentence that couldn't be read yet waits on your device, and in your account if you have one, until it is read. [What stays, and what goes](PRIVACY-AND-SAFETY.md#what-stays-and-what-goes)

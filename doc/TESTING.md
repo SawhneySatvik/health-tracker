@@ -27,7 +27,7 @@ pnpm check
 - **Movements.** Eleven checks on five body shapes. The tests hold them against a squat and seven others, and hold every drawn mistake against the right way. [`packages/body/test`](../packages/body/test), [`library.test.ts`](../tests/library.test.ts), [`mistakes.test.ts`](../tests/mistakes.test.ts)
 - **Rules.** Danger words, health answers, food limits, the week, medicine times. No model is in here, so the same question always gets the same answer. [`packages/rules/test`](../packages/rules/test)
 - **The door to Sarvam.** Time limits, backups, money set aside before a call. [`packages/sarvam-router/test`](../packages/sarvam-router/test)
-- **The camera's counter,** on squats that are drawn point by point: slow and fast, tilted, half out of the picture, two people, a child. [`squats.test.ts`](../packages/sight/test/squats.test.ts)
+- **The camera's counter,** on squats that are drawn point by point: slow and fast, tilted, half out of the picture, two people, a child. [`squats.test.ts`](../packages/sight/test/squats.test.ts). For the other 19 movements, a body moved by their own files: the right way counts, the wrong way gets its tip, and other movements, other people and gaps don't add to the count. [`reps.test.ts`](../tests/reps.test.ts)
 - **Words.** Every new line is there in ten languages, in its own letters, with the same blanks, and is shown somewhere. [`more.test.ts`](../src/screens/shell/more.test.ts)
 - **The shape of the code.** Who may use whom, and where a model's name or a key may stand. [`imports.test.ts`](../tests/imports.test.ts)
 - **The pages about Taal.** What privacy, safety, features and about say, and [`/llms.txt`](https://taal-health.vercel.app/llms.txt), comes from one place, and the numbers in it are counted, or compared with this page. [`plain.test.ts`](../src/server/plain.test.ts)
@@ -48,6 +48,8 @@ pnpm dev -p 3310
 | `node tests/states.mjs <address>` | Every page with no signal, no microphone, a failing server and more |
 | `node tests/offline.mjs <address>` | What still works after the signal is gone. It needs a built app: `pnpm build`, then `pnpm start -p 3310` |
 | `node tests/meals.mjs <address>` | Every dish on the plate is tapped, swapped, undone, logged and taken back, on a phone size and a laptop size. Then the shopping list. It needs the switch `MEALS` |
+| `node tests/story.mjs <address>`, `hand.mjs`, `flows.mjs` | The seven scenes of the first page, the body turned and gone through by hand, and every way through the app tapped as somebody new would. They need `FRONT`, `STORY`, `BODY` and `FLOWS` |
+| `node tests/watch.mjs <address>` | The same for the other 19 movements: a film of each, with the count on the screen and the one thing to change. It checks that nothing leaves the browser. `node tests/films.mjs` makes the films, and `pnpm sight:try <movement>` counts them again without the page. Needs the switches `CAMERA` and `WATCH` |
 | `node tests/eyes.mjs <address>` | A film of our own drawn body is given to the browser as its camera. It counts, says one thing, sends no picture, and stops on a danger word. `node tests/sight.mjs` makes the films first. Both need `ffmpeg` and the switch `CAMERA`. With a key, one question to the coach costs a little |
 
 ## With real Sarvam calls
@@ -156,13 +158,13 @@ One Sarvam model writes a line, reads it back into English, and another says whe
 
 ## Not tested yet
 
-- **A real person in front of the camera.** It has only seen drawn bodies.
+- **A real person in front of the camera,** in any of its 20 movements. It has only seen drawn bodies.
 - **Two real people as buddies.** Two made-up ones have done all of it, on a database like the real one. One real notification reached Chrome on a laptop with Taal closed. None has been tried on a phone.
 - **A range of real phones, Safari and Firefox, a noisy room, and a real person's voice.** In the recordings the questions are spoken by a computer voice.
 - **A screen reader,** used by somebody who needs one.
 - **Photos of real plates** and of real, handwritten prescriptions.
 - **The shopping list, by somebody who cooks from it.** Its amounts and names come from our own recipes, and nobody else has checked them.
-- **The new light in the places on a real phone:** how warm it gets, and how long the battery lasts.
+- **The new light in the places, the first page as a story, and the body you turn by hand, on a real phone:** how smooth they are, how warm it gets, and how long the battery lasts.
 - **The words in the Indian languages, read by people who speak them.** In the longest languages a few lines are cut short on a small phone.
 - **The movements and the rules, by a doctor, a dietitian or a trainer.**
 - **Whether people keep moving because of it.**

@@ -106,16 +106,18 @@ What you say in Mind never reaches the others. They only learn *low*, *okay* or 
 
 ## The camera
 
-It is closed until you tap "Let Taal watch", and it knows one movement, the squat.
+It is closed until you tap "Let Taal watch", and it counts 20 movements. In 15 of them it also picks one thing to change.
 
 ```mermaid
 flowchart LR
   cam([Your camera]) --> worker["A worker on your device<br/>finds 33 points of the body,<br/>then throws the picture away"]
-  worker --> count["Code counts, measures the depth<br/>and picks one tip"]
-  count --> coach["The coach says it:<br/>chest up, or a little lower"]
+  worker --> count["Code counts<br/>and picks one tip"]
+  count --> coach["The coach says it,<br/>in the words of that movement"]
 ```
 
 The body finder is Google's MediaPipe, served from Taal's own address. Before it is loaded, the ways out of its worker that we know of are shut. [What leaves, and what doesn't](PRIVACY-AND-SAFETY.md#the-camera).
+
+**One counter reads them all.** [`plan.ts`](../tools/sight/plan.ts) takes the angles in a movement's file and works out what the camera has to look at: which joint, how far it goes, from which side, and which one mistake shows. The answers are in [`plan.json`](../content/sight/plan.json), and [`reps.ts`](../packages/sight/src/reps.ts) counts with them. The squat has [a counter of its own](../packages/sight/src/squats.ts), because it also measures the depth.
 
 ## The data
 

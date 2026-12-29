@@ -38,10 +38,10 @@ It opens only when you tap, and closes when you leave.
 
 1. Google's MediaPipe finds a body in the picture, inside a worker on your device. The file comes from Taal's own address, not from Google. [`finder.worker.ts`](../src/sight/finder.worker.ts)
 2. Before it is loaded, the ways out of that worker that we know of are shut: it may fetch files from Taal, and send nothing to anyone else. [`home.ts`](../src/sight/home.ts), and [the test that tries them](../src/sight/home.test.ts)
-3. What comes out is a count, a depth, one short note, and whether it sees you clearly. [`squats.ts`](../packages/sight/src/squats.ts)
+3. What comes out is a count, in the squat a depth, one short note, and whether it sees you clearly. [`squats.ts`](../packages/sight/src/squats.ts) and, for the other movements, [`reps.ts`](../packages/sight/src/reps.ts)
 4. When you talk to the coach, the count, the note and whether it sees you clearly go along. Never a picture.
 
-It knows one movement, the squat. It tells you how to stand, and gives one of two tips: chest up, or a little lower. It says "lower" only to someone who answered no to the health question, and in your own workout only when nothing hurts. It can't see that something hurts.
+It knows [20 movements](FEATURES.md#what-the-camera-counts). It tells you how to stand, and in 15 of them gives one tip at a time. In a squat that is chest up, or a little lower. It says "lower" only to someone who answered no to the health question, and in your own workout only when nothing hurts. It can't see that something hurts.
 
 ## Danger
 

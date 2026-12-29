@@ -58,7 +58,7 @@ It's January, and you mean it. You put on a video and start your first squat. Th
 | [See the wrong way](https://taal-health.vercel.app/try/push_up) | 296 mistakes are drawn. The body does it wrong, then right |
 | [Say *"I don't get it"*](https://taal-health.vercel.app/try/shoulder_press) | It explains again in another of five ways: what to do, what to aim for, what happens inside, what to feel, or a picture to hold in your head |
 | [Use quick words](https://taal-health.vercel.app/try) | *Slower, again, from the side, how many left, stop*: fifteen commands are obeyed at once |
-| [Let Taal watch your squat](https://taal-health.vercel.app/try) *("Let Taal watch")* | It counts, measures the depth and gives one tip at a time. Each picture is looked at on your device and thrown away |
+| [Let Taal watch you move](https://taal-health.vercel.app/sight) | It counts 20 movements, from squats and push-ups to curls and jumping jacks, and in 15 of them gives one tip at a time. Each picture is looked at on your device and thrown away |
 | [Get a week that fits](https://taal-health.vercel.app/setup) | Your days, minutes, room and health become a plan, and every part says why it is there |
 | [Change anything](https://taal-health.vercel.app/week) | Swap, fewer sets, another day, take out, add, undo |
 | [Do today's workout](https://taal-health.vercel.app/move/now) | The coach shows, counts and answers. Hard sets make the next one lighter |
@@ -213,7 +213,7 @@ flowchart TB
     direction LR
     voice["<b>Ears and mouth</b><br/>hear you start and stop"]
     body["<b>3D body</b><br/>53 bones,<br/>100 movements"]
-    camera["<b>Camera eyes</b><br/>count squats,<br/>on the device"]
+    camera["<b>Camera eyes</b><br/>count 20 movements,<br/>on the device"]
     record[("<b>Your record</b><br/>days, plan,<br/>answers")]
     voice ~~~ body
     camera ~~~ record
@@ -296,14 +296,14 @@ Taal grows in phases. Each part is built behind its own switch, checked, and the
 | Phase | What it brings | Where it stands |
 |---|---|---|
 | **1. The coach** | The squat you can interrupt, the danger check, 100 movements, ten languages, the whole day in one place | **Live** |
-| **2. The company** | The camera for the squat, the buddy, nudges, moving together, notifications, the week as a picture | **Live** |
+| **2. The company** | The camera, first for the squat, the buddy, nudges, moving together, notifications, the week as a picture | **Live** |
 | **3. The places and the plate** | Light and air in every place the body stands in, your real meal on the plate dish by dish, a shopping list from your week | **Live** |
-| **4. The story** | A first page told in seven scenes, a body you come closer to and take through a movement by hand, help one tap away on every page | **Built**, in this code, opens next |
-| **5. Closer to home** | A voice lent by someone at home, an evening check-in, sleep read from a watch, a reminder by phone | **Built**, in this code, opens next |
-| **6. More for the camera** | Counting five more movements: sit to stand, reverse lunge, biceps curl, shoulder press, jumping jack | **Begun**, and joins once real people have tried the squat camera |
+| **4. More for the camera** | It counts 20 movements and says one thing to change in 15 of them, on its own page and in your workout | **Live**, new |
+| **5. The story** | A first page told in seven scenes, a body you come closer to and take through a movement by hand, help one tap away on every page | **Live**, new |
+| **6. Closer to home** | A voice lent by someone at home, an evening check-in, sleep read from a watch, a reminder by phone | **Built**, in this code, opens next |
 | **7. Side by side** | Your outline beside the coach's, a whole workout led by voice, and a look back at your own movement | **Planned** |
 
-**First come people.** Today the words are checked by Sarvam's models, the rules are our own, and the camera has been tried with drawn figures. The next readers are native speakers of each language, a doctor, a dietitian and a trainer, and the next squats belong to real people in front of the camera.
+**First come people.** Today the words are checked by Sarvam's models, the rules are our own, and the camera has been tried with drawn figures. The next readers are native speakers of each language, a doctor, a dietitian and a trainer, and the next repetitions belong to real people in front of the camera.
 
 [The whole roadmap, and the ideas after it →](doc/ROADMAP.md) · [Everything still to be tested →](doc/TESTING.md#not-tested-yet)
 
@@ -313,7 +313,7 @@ Taal grows in phases. Each part is built behind its own switch, checked, and the
 
 - **Danger comes first.** If your words sound like it, coaching stops and **112** comes up, or **Tele-MANAS (14416)** for someone in despair. Typed danger words work offline too.
 - **Your health shapes the plan.** Six questions come before any plan, and fixed rules turn the answers into gentler movements, or into "please see a doctor first".
-- **The camera opens when you tap.** During a squat, each picture is looked at on your device and thrown away. A photo of a plate or a prescription goes to Sarvam to be read, and Taal keeps the words you say yes to.
+- **The camera opens when you tap.** While it counts, each picture is looked at on your device and thrown away. A photo of a plate or a prescription goes to Sarvam to be read, and Taal keeps the words you say yes to.
 - **Your record lives on your device.** With an account and your yes, it is on your other devices too. Take a copy or delete it all, whenever you like.
 - **What you say goes to Sarvam** to be understood and answered. [What stays and what goes, thing by thing →](doc/PRIVACY-AND-SAFETY.md)
 
@@ -335,7 +335,7 @@ Put your key in `.env`, and open http://localhost:3000/try. The pages, the body 
 
 | To see | Do this |
 |---|---|
-| Everything one person can use on the live site | In `.env`, take the `#` away in front of `CAMERA`, `WELCOME`, `REPLAN`, `AMMA`, `FRONT`, `CARD`, `PLACES` and `MEALS`, and start it again |
+| Everything one person can use on the live site | In `.env`, take the `#` away in front of `CAMERA`, `WELCOME`, `REPLAN`, `AMMA`, `FRONT`, `CARD`, `PLACES`, `MEALS`, `WATCH`, `BODY`, `STORY` and `FLOWS`, and start it again |
 | The buddy, notifications and moving together | Add a database and keys of your own, then `BUDDY`, `PUSH` and `TOGETHER`. The file says which keys |
 | That it all holds | `pnpm check` |
 
